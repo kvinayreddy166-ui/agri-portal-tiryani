@@ -198,7 +198,7 @@ export function Login() {
                   <PortalLogo size="md" />
                 </div>
                 <div>
-                  <h2 className="whitespace-nowrap text-xl font-black tracking-wider text-[#c59b27] dark:text-gold-300 font-[var(--font-stylish)]">
+                  <h2 className="agronix-wordmark whitespace-nowrap text-xl font-bold tracking-wider text-[#c59b27] dark:text-gold-300">
                     {t('AGRONIX', 'అగ్రోనిక్స్')}
                   </h2>
                   <p className="text-xs font-semibold text-emerald-700 dark:text-emerald-300">
