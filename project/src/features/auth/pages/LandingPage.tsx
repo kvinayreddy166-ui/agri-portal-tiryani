@@ -411,7 +411,6 @@ export function LandingPage() {
       {/* ──────────────────────── Hero Section ──────────────────────── */}
       <section className="relative overflow-hidden border-b border-[#E2DAC4] bg-[#F5F2E8] text-[#17251E]">
         {/* Crop-drill rows + soft field light */}
-        <div className="pointer-events-none absolute inset-0 [background-image:repeating-linear-gradient(90deg,transparent_0_34px,rgba(22,101,52,0.05)_34px_35px)]" />
         <div className="pointer-events-none absolute -right-24 top-0 h-96 w-96 rounded-full bg-emerald-700/10 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-32 -left-24 h-96 w-96 rounded-full bg-[#D89B18]/10 blur-3xl" />
 
@@ -579,12 +578,12 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* ──────────────── Stats Band — ledger strip ──────────────── */}
+      {/* ──────────────── Stats Band — separate cards ──────────────── */}
       <section className="border-b border-[#E2DAC4] bg-[#FFFDF6]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <dl className="grid grid-cols-2 gap-px bg-[#E2DAC4] sm:grid-cols-4">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+          <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
             {STATS.map((s) => (
-              <div key={s.label} className="bg-[#FFFDF6] px-5 py-6">
+              <div key={s.label} className="rounded-xl border border-[#E2DAC4] bg-[#FFFDF6] px-5 py-6 text-center shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#14532D]/40 hover:shadow-md">
                 <dd className="font-[var(--font-stylish)] text-3xl font-extrabold tracking-tight text-[#14532D] sm:text-4xl">
                   <ShinyText text={s.value} color="#14532D" shineColor="#D89B18" speed={3} shineWidth={60} trigger="view" />
                 </dd>
@@ -757,11 +756,11 @@ export function LandingPage() {
             </p>
           </div>
 
-          <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-[#E2DAC4] bg-[#E2DAC4] sm:grid-cols-2">
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {MODULE_HIGHLIGHTS.map((mod) => (
               <div
                 key={mod.title}
-                className="group flex h-full flex-col bg-[#FFFDF6] p-5 transition-colors hover:bg-[#F7F3E6]"
+                className="group flex h-full flex-col rounded-xl border border-[#E2DAC4] bg-[#FFFDF6] p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#14532D]/40 hover:shadow-md"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div
@@ -811,7 +810,6 @@ export function LandingPage() {
       <section id="help" className="scroll-mt-20 border-t border-[#E2DAC4] bg-[#F1EDE0] py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="relative overflow-hidden rounded-2xl border border-[#E2DAC4] bg-[#FFFDF6] p-8 text-[#17251E] shadow-sm sm:p-12">
-            <div className="pointer-events-none absolute inset-0 [background-image:repeating-linear-gradient(90deg,transparent_0_34px,rgba(22,101,52,0.05)_34px_35px)]" />
             <div className="relative grid items-center gap-8 md:grid-cols-12">
               <div className="space-y-3 md:col-span-8">
                 <div className="inline-flex items-center gap-1.5 rounded-full border border-[#D89B18]/40 bg-[#F3E7C8] px-3 py-1 text-xs font-bold text-[#8A6D1F]">
@@ -1047,7 +1045,6 @@ export function LandingPage() {
 
           {/* Vision Statement */}
           <div className="relative mt-10 overflow-hidden rounded-2xl border border-[#E2DAC4] bg-[#FFFDF6] p-8 shadow-sm sm:p-10">
-            <div className="pointer-events-none absolute inset-0 [background-image:repeating-linear-gradient(90deg,transparent_0_34px,rgba(22,101,52,0.05)_34px_35px)]" />
             <div className="relative mx-auto max-w-3xl text-center">
               <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-[#D89B18]/40 bg-[#F3E7C8] text-[#8A6D1F]">
                 <Sparkles className="h-6 w-6" />

@@ -149,7 +149,7 @@ export function Login() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F5F2E8] [background-image:repeating-linear-gradient(90deg,transparent_0_34px,rgba(22,101,52,0.05)_34px_35px)] flex flex-col items-center justify-center p-3 sm:p-4">
+    <div className="min-h-screen bg-[#F5F2E8] flex flex-col items-center justify-center p-3 sm:p-4">
 
         <div className="relative w-full max-w-[26rem]">
           <section className="relative flex flex-col justify-start overflow-hidden rounded-2xl border border-[#E2DAC4] bg-[#FFFDF6] p-5 shadow-sm animate-fadeIn sm:p-6">
