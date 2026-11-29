@@ -288,9 +288,9 @@ export function LandingPage() {
               <PortalLogo size="sm" />
             </div>
             <div className="min-w-0">
-              <span className="agronix-wordmark block truncate text-lg font-bold tracking-tight text-[#14532D]">
+              <span className="agronix-wordmark block truncate text-base font-extrabold tracking-[0.04em] sm:text-lg">
                 {'AGRONIX'.split('').map((ch, i) => (
-                  <span key={i} className="agronix-letter" style={{ animationDelay: `${i * 35}ms` }} aria-hidden="true">{ch}</span>
+                  <span key={i} className={`agronix-letter ${i < 4 ? 'text-[#14532D]' : 'text-[#8A6D1F]'}`} style={{ animationDelay: `${i * 35}ms` }} aria-hidden="true">{ch}</span>
                 ))}
                 <span className="sr-only">AGRONIX</span>
               </span>

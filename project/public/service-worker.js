@@ -25,6 +25,7 @@ const STATIC_ASSETS = [
   '/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2',
   '/fonts/atkinson-hyperlegible-next-latin-800-normal.woff2',
   '/fonts/space-grotesk-latin-wght-normal.woff2',
+  '/fonts/unbounded-latin-wght-normal.woff2',
 ];
 
 self.addEventListener('install', (event) => {
