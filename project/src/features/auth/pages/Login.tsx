@@ -142,17 +142,17 @@ export function Login() {
 
   if (showStatutoryForms || showFormsLibrary || calculatorOpen || fertilizerCalculatorOpen) {
     return (
-      <React.Suspense fallback={<div className="flex min-h-screen items-center justify-center bg-[#F5F2E8]"><Spinner size="lg" className="text-[#166534]" label="Loading" /></div>}>
+      <React.Suspense fallback={<div className="flex min-h-screen items-center justify-center bg-white"><Spinner size="lg" className="text-[#166534]" label="Loading" /></div>}>
         <PublicOfficerTools />
       </React.Suspense>
     );
   }
 
   return (
-    <div className="min-h-screen bg-white flex flex-col items-center justify-center p-3 sm:p-4">
+    <div className="min-h-screen bg-[linear-gradient(180deg,#FFFFFF_0%,#F2F8EE_45%,#E3F0DC_100%)] flex flex-col items-center justify-center p-3 sm:p-4">
 
         <div className="relative w-full max-w-[26rem]">
-          <section className="relative flex flex-col justify-start overflow-hidden rounded-2xl border border-[#E2DAC4] bg-[#FFFDF6] p-5 shadow-sm animate-fadeIn sm:p-6">
+          <section className="relative flex flex-col justify-start overflow-hidden rounded-2xl border border-[#E2DAC4] bg-white p-5 shadow-sm animate-fadeIn sm:p-6">
             <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#14532D] via-[#D89B18] to-[#14532D]" />
             
             <div className="flex items-center justify-between mb-3">
