@@ -274,9 +274,9 @@ export function LandingPage() {
   const currentTab = ECOSYSTEM_TABS.find((tab) => tab.id === activeTab) || ECOSYSTEM_TABS[0];
 
   return (
-    <div className="min-h-screen bg-[#F5F2E8] text-[#17251E]">
+    <div className="min-h-screen bg-[linear-gradient(180deg,#FFFFFF_0%,#F2F8EE_45%,#E3F0DC_100%)] text-[#17251E]">
       {/* ──────────────────────── Top Bar & Navbar ──────────────────────── */}
-      <header className="sticky top-0 z-50 border-b border-[#E2DAC4] bg-[#F5F2E8]/90 backdrop-blur-md">
+      <header className="sticky top-0 z-50 border-b border-[#E2DAC4] bg-white/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           {/* Brand */}
           <button
@@ -289,10 +289,10 @@ export function LandingPage() {
             </div>
             <div className="min-w-0">
               <span className="agronix-wordmark block truncate text-base font-extrabold tracking-[0.04em] sm:text-lg">
-                {'AGRONIX'.split('').map((ch, i) => (
-                  <span key={i} className={`agronix-letter ${i < 4 ? 'text-[#14532D]' : 'text-[#8A6D1F]'}`} style={{ animationDelay: `${i * 35}ms` }} aria-hidden="true">{ch}</span>
+                {'Agronix'.split('').map((ch, i) => (
+                  <span key={i} className={`agronix-letter ${'text-[#0C3B2E]'}`} style={{ animationDelay: `${i * 35}ms` }} aria-hidden="true">{ch}</span>
                 ))}
-                <span className="sr-only">AGRONIX</span>
+                <span className="sr-only">Agronix</span>
               </span>
               <p className="truncate text-[10px] font-semibold tracking-wide text-[#8A6D1F]">
                 Agriculture Meets Intelligence
@@ -409,7 +409,7 @@ export function LandingPage() {
       </header>
 
       {/* ──────────────────────── Hero Section ──────────────────────── */}
-      <section className="relative overflow-hidden border-b border-[#E2DAC4] bg-[#F5F2E8] text-[#17251E]">
+      <section className="relative overflow-hidden border-b border-[#E2DAC4] bg-transparent text-[#17251E]">
         {/* Crop-drill rows + soft field light */}
         <div className="pointer-events-none absolute -right-24 top-0 h-96 w-96 rounded-full bg-emerald-700/10 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-32 -left-24 h-96 w-96 rounded-full bg-[#D89B18]/10 blur-3xl" />
@@ -741,7 +741,7 @@ export function LandingPage() {
       </section>
 
       {/* ──────────────── Core Capabilities & Modules Grid ──────────────── */}
-      <section id="features" className="scroll-mt-20 bg-[#F5F2E8] py-12 sm:py-14">
+      <section id="features" className="scroll-mt-20 bg-transparent py-12 sm:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D89B18]/40 bg-[#F3E7C8] px-3 py-1 text-xs font-bold text-[#8A6D1F]">
@@ -1067,7 +1067,7 @@ export function LandingPage() {
       </section>
 
       {/* ──────────────── Call to Action Banner ──────────────── */}
-      <section className="bg-[#F5F2E8] py-12 sm:py-14">
+      <section className="bg-transparent py-12 sm:py-14">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#14532D] bg-[#14532D] text-[#F5F2E8] shadow-md">
             <Tractor className="h-7 w-7" />
@@ -1113,7 +1113,7 @@ export function LandingPage() {
               <div className="flex items-center gap-2.5">
                 <PortalLogo size="sm" />
                 <div>
-                  <span className="agronix-wordmark text-base font-bold text-[#166534]">
+                  <span className="agronix-wordmark text-base font-bold text-[#0C3B2E]">
                     {t('AGRONIX', 'అగ్రోనిక్స్')}
                   </span>
                   <p className="text-[10px] font-semibold text-[#8A8574]">

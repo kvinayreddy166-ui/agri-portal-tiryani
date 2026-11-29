@@ -272,6 +272,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, [fetchOfficerProfile]);
 
+  // Re-validate the officer profile when the user returns to the tab so a
+  // mid-session suspension signs them out instead of waiting for next login.
+  useEffect(() => {
+    if (!user) return;
+    const recheck = () => {
+      if (document.visibilityState === 'visible') void fetchOfficerProfile(user);
+    };
+    document.addEventListener('visibilitychange', recheck);
+    window.addEventListener('focus', recheck);
+    return () => {
+      document.removeEventListener('visibilitychange', recheck);
+      window.removeEventListener('focus', recheck);
+    };
+  }, [user, fetchOfficerProfile]);
+
   const signIn = async (email: string, password: string, captchaToken?: string) => {
     const normalizedEmail = email.trim().toLowerCase();
 

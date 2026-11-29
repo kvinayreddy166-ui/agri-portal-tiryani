@@ -149,7 +149,7 @@ export function Login() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F5F2E8] flex flex-col items-center justify-center p-3 sm:p-4">
+    <div className="min-h-screen bg-white flex flex-col items-center justify-center p-3 sm:p-4">
 
         <div className="relative w-full max-w-[26rem]">
           <section className="relative flex flex-col justify-start overflow-hidden rounded-2xl border border-[#E2DAC4] bg-[#FFFDF6] p-5 shadow-sm animate-fadeIn sm:p-6">
@@ -199,8 +199,7 @@ export function Login() {
                 </div>
                 <div>
                   <h2 className="agronix-wordmark whitespace-nowrap text-xl font-extrabold tracking-[0.04em]">
-                    <span className="text-[#14532D]">{t('AGRO', 'అగ్రో')}</span>
-                    <span className="text-[#8A6D1F]">{t('NIX', 'నిక్స్')}</span>
+                    <span className="text-[#0C3B2E]">{t('Agronix', 'అగ్రోనిక్స్')}</span>
                   </h2>
                   <p className="text-xs font-semibold text-[#8A6D1F]">
                     {t('Information Management System', 'సమాచార నిర్వహణ వ్యవస్థ')}
