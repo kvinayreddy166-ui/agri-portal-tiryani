@@ -1,7 +1,7 @@
-const RESCUE_SW_VERSION = 'agronix-rescue-sw-v17';
+const RESCUE_SW_VERSION = 'agronix-rescue-sw-v18';
 const RECOVERY_URL = '/?refresh=sw-missing-asset&reason=missing-asset';
-const STATIC_CACHE_NAME = 'agronix-static-v17';
-const RUNTIME_CACHE_NAME = 'agronix-runtime-v17';
+const STATIC_CACHE_NAME = 'agronix-static-v18';
+const RUNTIME_CACHE_NAME = 'agronix-runtime-v18';
 
 // Get recovery URL that preserves current path for public routes
 function getRecoveryUrl(request) {
@@ -24,6 +24,7 @@ const STATIC_ASSETS = [
   '/images/agri-emblem-192.webp',
   '/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2',
   '/fonts/atkinson-hyperlegible-next-latin-800-normal.woff2',
+  '/fonts/space-grotesk-latin-wght-normal.woff2',
 ];
 
 self.addEventListener('install', (event) => {
