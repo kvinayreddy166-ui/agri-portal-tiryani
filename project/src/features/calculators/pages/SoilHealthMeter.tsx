@@ -107,7 +107,7 @@ const initialFieldIndicators: FieldIndicatorState = {
   rootGrowth: 1,
 };
 
-export function SoilHealthMeter() {
+export function SoilHealthMeter({ embedded = false }: { embedded?: boolean } = {}) {
   const navigate = useNavigate();
   const { language, toggleLanguage, t } = useLanguage();
   const { isAdminUser, isTestUser, isOfficerUser } = useAuth();
@@ -567,6 +567,7 @@ export function SoilHealthMeter() {
       <ToastContainer toasts={toasts} removeToast={removeToast} />
 
       {/* Header */}
+      {!embedded && (
       <div className="mx-auto max-w-7xl px-4 pt-3 pb-1 sm:px-6 lg:px-8 print:hidden">
         {showCompactHeader ? (
           <ModulePageHeader
@@ -613,6 +614,7 @@ export function SoilHealthMeter() {
           </section>
         )}
       </div>
+      )}
 
       <div className="mx-auto max-w-7xl space-y-4 px-4 pb-8 sm:px-6 lg:px-8">
         {/* Tab Selector: Mode 1 vs Mode 2 vs Advisory & Reset */}

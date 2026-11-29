@@ -4,7 +4,6 @@ import { LanguageProvider } from '../shared/context/LanguageContext';
 import { ThemeProvider, useTheme } from '../shared/context/ThemeContext';
 import { GlobalMobileDatePickerProvider } from '../shared/components/ui/DateInput';
 import { confirmDiscardIfDirty } from '../features/officers-toolkit/inspection/useDirtyGuard';
-import { TOUR_DIARY_BACK_EVENT } from '../features/tour-diary/lib/tourDiaryData';
 import { ACTS_AND_ORDERS_BACK_EVENT } from '../shared/lib/breadcrumbTrail';
 import { BrowserRouter, Navigate, useLocation, useNavigate, useNavigationType } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';

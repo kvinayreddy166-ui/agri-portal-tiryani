@@ -1363,7 +1363,7 @@ function recommendationNpkLabel(recommendation: CropRecommendation) {
   return `${recommendationValue(recommendation.n)}:${recommendationValue(recommendation.p)}:${recommendationValue(recommendation.k)}`;
 }
 
-export function FertilizerCalculator() {
+export function FertilizerCalculator({ embedded = false }: { embedded?: boolean } = {}) {
   const navigate = useNavigate();
   const { isAdminUser, isTestUser, isOfficerUser, user } = useAuth();
   const toast = useToast();
@@ -1974,6 +1974,7 @@ export function FertilizerCalculator() {
   return (
     <div className="space-y-4 print:space-y-2">
       {/* Header */}
+      {!embedded && (
       <div className="mx-auto max-w-7xl px-4 pt-3 pb-1 sm:px-6 lg:px-8 print:hidden">
         {showCompactHeader ? (
           <ModulePageHeader
@@ -1985,7 +1986,7 @@ export function FertilizerCalculator() {
             actions={!user ? <LanguageToggle language={language} onClick={toggleLanguage} accent="emerald" /> : undefined}
           />
         ) : (
-          <section className="relative overflow-hidden rounded-2xl border border-emerald-300/60 bg-gradient-to-br from-emerald-600 via-teal-700 to-emerald-800 p-3.5 sm:p-4 text-white shadow-md dark:border-emerald-700/60">
+          <section className="relative overflow-hidden rounded-xl border border-emerald-300/60 bg-gradient-to-br from-emerald-600 via-teal-700 to-emerald-800 p-3.5 sm:p-4 text-white shadow-md dark:border-emerald-700/60">
             <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-white/30 via-white/70 to-white/30" />
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-start gap-3 sm:gap-3.5 min-w-0 flex-1">
@@ -2018,6 +2019,7 @@ export function FertilizerCalculator() {
 
 
       </div>
+      )}
 
       <div className="mx-auto max-w-7xl space-y-4 px-4 pb-6 sm:px-6 sm:pb-8 lg:px-8">
         {/* Step Guide Banner with Reset All */}

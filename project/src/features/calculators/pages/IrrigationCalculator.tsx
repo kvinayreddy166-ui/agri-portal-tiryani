@@ -111,7 +111,7 @@ function formatWhole(value: number): string {
   return new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 }).format(Math.round(value));
 }
 
-export function IrrigationCalculator() {
+export function IrrigationCalculator({ embedded = false }: { embedded?: boolean } = {}) {
   const navigate = useNavigate();
   const { language, toggleLanguage, t } = useLanguage();
   const { user, isAdminUser, isTestUser, isOfficerUser } = useAuth();
@@ -216,6 +216,7 @@ export function IrrigationCalculator() {
       <ToastContainer toasts={toasts} removeToast={removeToast} />
 
       {/* Header */}
+      {!embedded && (
       <div className="mx-auto max-w-7xl px-4 pt-3 pb-1 sm:px-6 lg:px-8 print:hidden">
         {showCompactHeader ? (
           <ModulePageHeader
@@ -230,7 +231,7 @@ export function IrrigationCalculator() {
             actions={!user ? <LanguageToggle language={language} onClick={toggleLanguage} accent="teal" /> : undefined}
           />
         ) : (
-          <section className="relative overflow-hidden rounded-2xl border border-cyan-300/60 bg-gradient-to-br from-cyan-600 via-sky-600 to-blue-700 p-3.5 sm:p-4 text-white shadow-md dark:border-cyan-700/60">
+          <section className="relative overflow-hidden rounded-xl border border-cyan-300/60 bg-gradient-to-br from-cyan-600 via-sky-600 to-blue-700 p-3.5 sm:p-4 text-white shadow-md dark:border-cyan-700/60">
             <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-white/30 via-white/70 to-white/30" />
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-start gap-3 sm:gap-3.5 min-w-0 flex-1">
@@ -264,6 +265,7 @@ export function IrrigationCalculator() {
           </section>
         )}
       </div>
+      )}
 
       <div className="mx-auto max-w-7xl space-y-4 px-4 pb-8 sm:px-6 lg:px-8">
         {/* Mode Switcher Tabs */}

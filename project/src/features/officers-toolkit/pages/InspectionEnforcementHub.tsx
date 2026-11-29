@@ -24,6 +24,9 @@ const SeedStopSaleRevokeEntry = lazy(() => import('../components/SeedStopSaleRev
 const FertilizerReanalysis = lazy(() =>
   import('../../sampling-hub/components/FertilizerReanalysis').then((m) => ({ default: m.FertilizerReanalysis }))
 );
+const SeedDealerInspection = lazy(() => import('./SeedDealerInspection').then((m) => ({ default: m.SeedDealerInspection })));
+const FertilizerDealerInspection = lazy(() => import('./FertilizerDealerInspection').then((m) => ({ default: m.FertilizerDealerInspection })));
+const InsecticideDealerInspection = lazy(() => import('./InsecticideDealerInspection').then((m) => ({ default: m.InsecticideDealerInspection })));
 
 const LazySubLoader = () => (
   <div className="flex items-center justify-center p-8">
@@ -150,6 +153,23 @@ const noticeModalThemes: Record<NoticeCategory, { header: string; icon: string; 
   },
 };
 
+type InspectionModalKey = 'seed' | 'fertilizer' | 'pesticide';
+
+const inspectionModals: Record<
+  InspectionModalKey,
+  {
+    component: React.LazyExoticComponent<React.ComponentType<{ embedded?: boolean }>>;
+    icon: typeof Sprout;
+    theme: NoticeCategory;
+    eyebrow: string;
+    title: string;
+  }
+> = {
+  seed: { component: SeedDealerInspection, icon: Sprout, theme: 'seed', eyebrow: 'Seed inspection', title: 'Seed dealer inspection form' },
+  fertilizer: { component: FertilizerDealerInspection, icon: FlaskConical, theme: 'fertiliser', eyebrow: 'Fertilizer inspection', title: 'Fertilizer dealer inspection form' },
+  pesticide: { component: InsecticideDealerInspection, icon: Bug, theme: 'pesticide', eyebrow: 'Insecticide inspection', title: 'Pesticide dealer inspection form' },
+};
+
 export function InspectionEnforcementHub() {
   const navigate = useNavigate();
   const { t } = useLanguage();
@@ -170,6 +190,9 @@ export function InspectionEnforcementHub() {
   const [showSeedSeizure, setShowSeedSeizure] = useState(false);
   const [showPesticideSeizure, setShowPesticideSeizure] = useState(false);
   const [showReanalysis, setShowReanalysis] = useState(false);
+  const [activeInspection, setActiveInspection] = useState<InspectionModalKey | null>(null);
+
+  const activeInspectionModal = activeInspection ? inspectionModals[activeInspection] : null;
 
   const toggleCard = (card: HubCardKey) =>
     setOpenCard((current) => (current === card ? null : card));
@@ -184,9 +207,9 @@ export function InspectionEnforcementHub() {
       icon: ClipboardCheck,
       theme: 'teal',
       items: [
-        { label: 'Seed Inspection', teLabel: 'విత్తన డీలర్ తనిఖీ', desc: 'Seeds Act, 1966 & Seeds Rules', teDesc: 'విత్తన చట్టం ప్రకారం డీలర్ తనిఖీ', icon: Sprout, tone: 'emerald', onClick: () => navigate('/officer-toolkit/seed-dealer-inspection') },
-        { label: 'Fertilizer Inspection', teLabel: 'ఎరువుల డీలర్ తనిఖీ', desc: 'FCO 1985', teDesc: 'ఎఫ్.సి.ఒ 1985 ప్రకారం తనిఖీ', icon: FlaskConical, tone: 'sky', onClick: () => navigate('/officer-toolkit/fertilizer-dealer-inspection') },
-        { label: 'Pesticide Inspection', teLabel: 'పురుగుమందుల డీలర్ తనిఖీ', desc: 'Insecticides Act, 1968 & Rules', teDesc: 'పురుగుమందు చట్టం ప్రకారం తనిఖీ', icon: Bug, tone: 'amber', onClick: () => navigate('/officer-toolkit/insecticide-dealer-inspection') },
+        { label: 'Seed Inspection', teLabel: 'విత్తన డీలర్ తనిఖీ', desc: 'Seeds Act, 1966 & Seeds Rules', teDesc: 'విత్తన చట్టం ప్రకారం డీలర్ తనిఖీ', icon: Sprout, tone: 'emerald', onClick: () => setActiveInspection('seed') },
+        { label: 'Fertilizer Inspection', teLabel: 'ఎరువుల డీలర్ తనిఖీ', desc: 'FCO 1985', teDesc: 'ఎఫ్.సి.ఒ 1985 ప్రకారం తనిఖీ', icon: FlaskConical, tone: 'sky', onClick: () => setActiveInspection('fertilizer') },
+        { label: 'Pesticide Inspection', teLabel: 'పురుగుమందుల డీలర్ తనిఖీ', desc: 'Insecticides Act, 1968 & Rules', teDesc: 'పురుగుమందు చట్టం ప్రకారం తనిఖీ', icon: Bug, tone: 'amber', onClick: () => setActiveInspection('pesticide') },
       ],
     },
     {
@@ -685,6 +708,40 @@ export function InspectionEnforcementHub() {
             <div className="min-h-0 flex-1 overflow-y-auto p-2.5 sm:p-3">
               <Suspense fallback={<LazySubLoader />}>
                 <PesticideSeizureOrderEntry />
+              </Suspense>
+            </div>
+          </section>
+        </div>
+      )}
+
+      {activeInspection && activeInspectionModal && (
+        <div className="fixed inset-0 z-[90] flex items-center justify-center bg-slate-950/70 p-0 backdrop-blur-sm sm:p-4">
+          <section className="flex h-full max-h-none w-full max-w-7xl flex-col overflow-hidden bg-white shadow-2xl dark:bg-slate-900 sm:h-auto sm:max-h-[94vh] sm:rounded-2xl">
+            <header className={`relative flex shrink-0 items-start justify-between gap-3 border-b bg-gradient-to-r px-4 py-4 sm:px-6 ${noticeModalThemes[activeInspectionModal.theme].header}`}>
+              <div className="relative flex min-w-0 flex-1 items-start gap-3">
+                <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-white shadow-lg ${noticeModalThemes[activeInspectionModal.theme].icon}`}>
+                  <activeInspectionModal.icon className="h-5 w-5" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className={`text-[10px] font-black uppercase tracking-widest ${noticeModalThemes[activeInspectionModal.theme].eyebrow}`}>
+                    {t('Inspections', 'తనిఖీలు')} — {activeInspectionModal.eyebrow}
+                  </p>
+                  <h2 className="max-w-full whitespace-normal text-base font-black leading-tight text-slate-900 dark:text-white sm:text-lg">
+                    {activeInspectionModal.title}
+                  </h2>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveInspection(null)}
+                className="relative inline-flex shrink-0 items-center justify-center rounded-lg border border-red-600 bg-red-600 px-3 py-1.5 text-xs font-black text-white shadow-sm transition hover:bg-red-700 hover:border-red-700"
+              >
+                Close
+              </button>
+            </header>
+            <div className="min-h-0 flex-1 overflow-y-auto p-0">
+              <Suspense fallback={<LazySubLoader />}>
+                <activeInspectionModal.component embedded />
               </Suspense>
             </div>
           </section>

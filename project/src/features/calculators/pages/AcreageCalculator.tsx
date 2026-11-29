@@ -47,7 +47,7 @@ function WhatsAppIcon({ className = '' }: React.SVGProps<SVGSVGElement>) {
   );
 }
 
-export function AcreageCalculator() {
+export function AcreageCalculator({ embedded = false }: { embedded?: boolean } = {}) {
   const navigate = useNavigate();
   const { user, isAdminUser, isTestUser, isOfficerUser } = useAuth();
   const { language, toggleLanguage, t } = useLanguage();
@@ -138,6 +138,7 @@ export function AcreageCalculator() {
       <ToastContainer toasts={toasts} removeToast={removeToast} />
 
       {/* Header */}
+      {!embedded && (
       <div className="mx-auto max-w-7xl px-4 pt-3 pb-1 sm:px-6 lg:px-8 print:hidden">
         {showCompactHeader ? (
           <ModulePageHeader
@@ -188,6 +189,7 @@ export function AcreageCalculator() {
 
 
       </div>
+      )}
 
       <div className="mx-auto max-w-7xl space-y-4 px-4 pb-8 sm:px-6 lg:px-8">
         {/* Step 1: Input Mode Selector Bar */}

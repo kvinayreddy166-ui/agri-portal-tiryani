@@ -306,7 +306,21 @@ function DiaryDialog({ dialog, onResolve }: { dialog: DialogState; onResolve: (v
   );
 }
 
-export function TourDiary({ startInEditor = false, resumeDraft = false }: { startInEditor?: boolean; resumeDraft?: boolean } = {}) {
+export function TourDiary({
+  startInEditor = false,
+  resumeDraft = false,
+  embedded = false,
+  initialDraftId,
+  onOpenEditor,
+  onExitEditor,
+}: {
+  startInEditor?: boolean;
+  resumeDraft?: boolean;
+  embedded?: boolean;
+  initialDraftId?: string;
+  onOpenEditor?: (mode: 'new' | 'resume', draftId?: string) => void;
+  onExitEditor?: () => void;
+} = {}) {
   const navigate = useNavigate();
   const location = useLocation();
   const { user, officerProfile } = useAuth();
@@ -373,9 +387,13 @@ export function TourDiary({ startInEditor = false, resumeDraft = false }: { star
   const [exportMenuOpen, setExportMenuOpen] = useState(false);
   const [pdfPreview, setPdfPreview] = useState<{ blob: Blob; fileName: string } | null>(null);
   const [showMyDiariesDropdown, setShowMyDiariesDropdown] = useState(false);
-  const [diaryResetNonce, setDiaryResetNonce] = useState(0);
 
   const handleBack = () => {
+    // Embedded mode: return to the diary landing view inside the host overlay
+    if (embedded && onExitEditor) {
+      onExitEditor();
+      return;
+    }
     // In chromeless mode (startInEditor or resumeDraft), go back to Tour Diary landing page
     if (startInEditor || resumeDraft) {
       navigate('/officer-toolkit/tour-diary', { replace: true });
@@ -386,6 +404,20 @@ export function TourDiary({ startInEditor = false, resumeDraft = false }: { star
     const idx = (window.history.state as { idx?: number } | null)?.idx;
     if (typeof idx === 'number' && idx > 0) window.history.back();
     else window.location.href = '/officer-toolkit';
+  };
+
+  const openTourEditor = (mode: 'new' | 'resume', draftId?: string, replace = true) => {
+    if (onOpenEditor) {
+      onOpenEditor(mode, draftId);
+      return;
+    }
+    const path =
+      mode === 'new'
+        ? '/officer-toolkit/tour-diary-new'
+        : draftId
+          ? `/officer-toolkit/tour-diary-resume?draftId=${encodeURIComponent(draftId)}`
+          : '/officer-toolkit/tour-diary-resume';
+    navigate(path, { replace });
   };
 
   const pdfPreviewUrl = useMemo(() => {
@@ -781,7 +813,7 @@ export function TourDiary({ startInEditor = false, resumeDraft = false }: { star
     if (!resumeDraft) return;
 
     const searchParams = new URLSearchParams(location.search);
-    const draftId = searchParams.get('draftId');
+    const draftId = initialDraftId ?? searchParams.get('draftId');
 
     const loadAndOpen = async (draftToLoad: TourDiaryDraft) => {
       await loadDraftFromLocal(draftToLoad, true); // Skip unsaved check for auto-resume
@@ -798,7 +830,7 @@ export function TourDiary({ startInEditor = false, resumeDraft = false }: { star
       // Otherwise load the auto-detected resumable draft
       void loadAndOpen(resumableDraft);
     }
-  }, [resumeDraft, resumableDraft, allDrafts, location.search, loadDraftFromLocal]);
+  }, [resumeDraft, resumableDraft, allDrafts, location.search, initialDraftId, loadDraftFromLocal]);
 
   // Load data when month/year changes
   useEffect(() => {
@@ -959,7 +991,7 @@ export function TourDiary({ startInEditor = false, resumeDraft = false }: { star
     loadOfficerInfo();
     prefillOfficerDetailsFromProfile();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user, officerProfile, diaryResetNonce]);
+  }, [user, officerProfile]);
 
   // Load officer information — prefers the officer_profiles record (kept in
   // sync via Settings) over auth user_metadata.
@@ -2074,19 +2106,21 @@ export function TourDiary({ startInEditor = false, resumeDraft = false }: { star
       <>
         <div className="mx-auto max-w-7xl p-4 sm:p-6 lg:p-8">
           {/* Header */}
+          {!embedded && (
           <ModulePageHeader
             className="mb-4"
             title={t('Tour Diary', 'టూర్ డైరీ')}
             subtitle={t('Manage your monthly tour diaries', 'మీ నెలవారీ టూర్ డైరీలను నిర్వహించండి')}
             icon={NotebookPen}
           />
+          )}
 
           {/* Action Cards - Modern Mobile-First Design */}
           <div className="mb-8 flex flex-col gap-4">
             {/* New Tour Diary Card */}
             <button
               onClick={() => {
-                navigate('/officer-toolkit/tour-diary-new', { replace: true });
+                openTourEditor('new');
               }}
               className="group flex w-full items-center gap-3 rounded-xl border border-emerald-200/60 bg-white px-4 py-3 text-left shadow-sm transition-colors hover:border-emerald-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:border-emerald-800/50 dark:bg-slate-900/80 dark:hover:border-emerald-600"
             >
@@ -2108,7 +2142,7 @@ export function TourDiary({ startInEditor = false, resumeDraft = false }: { star
             {resumableDraft && (
               <button
                 onClick={() => {
-                  navigate('/officer-toolkit/tour-diary-resume', { replace: true });
+                  openTourEditor('resume');
                 }}
                 className="group flex w-full items-center gap-3 rounded-xl border border-amber-200/60 bg-amber-50/60 px-4 py-3 text-left shadow-sm transition-colors hover:border-amber-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 dark:border-amber-800/50 dark:bg-amber-950/20 dark:hover:border-amber-600"
               >
@@ -2163,7 +2197,7 @@ export function TourDiary({ startInEditor = false, resumeDraft = false }: { star
                         <button
                           onClick={() => {
                             setShowMyDiariesDropdown(false);
-                            navigate('/officer-toolkit/tour-diary-new');
+                            openTourEditor('new', undefined, false);
                           }}
                           className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-bold text-white hover:bg-emerald-700"
                         >
@@ -2246,7 +2280,7 @@ export function TourDiary({ startInEditor = false, resumeDraft = false }: { star
                                     <button
                                       role="menuitem"
                                       onClick={() => {
-                                        navigate(`/officer-toolkit/tour-diary-resume?draftId=${item.id}`, { replace: true });
+                                        openTourEditor('resume', item.id);
                                         setDraftMenuOpen(null);
                                         setShowMyDiariesDropdown(false);
                                       }}
@@ -2405,7 +2439,7 @@ export function TourDiary({ startInEditor = false, resumeDraft = false }: { star
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-emerald-50 to-cyan-50 dark:from-slate-950 dark:via-emerald-950 dark:to-emerald-950 pb-10">
+    <div className={`${embedded ? 'min-h-0' : 'min-h-screen'} bg-gradient-to-br from-emerald-50 via-emerald-50 to-cyan-50 dark:from-slate-950 dark:via-emerald-950 dark:to-emerald-950 pb-10`}>
       {/* Toast notifications */}
       <ToastStack toasts={toasts} onDismiss={dismissToast} />
 
@@ -2413,6 +2447,7 @@ export function TourDiary({ startInEditor = false, resumeDraft = false }: { star
       {dialogState && <DiaryDialog dialog={dialogState} onResolve={resolveDialog} />}
 
       {/* Header */}
+      {!embedded && (
       <header className="relative flex shrink-0 items-start justify-between gap-3 border-b border-green-100/60 bg-gradient-to-r from-green-50 via-white to-emerald-50 px-4 py-4 sm:px-6 dark:border-emerald-900/50 dark:from-emerald-950/70 dark:via-slate-900 dark:to-emerald-950/60">
         <div className="relative flex min-w-0 flex-1 items-start gap-3">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-green-600 to-emerald-600 text-white shadow-lg shadow-green-500/25">
@@ -2431,6 +2466,7 @@ export function TourDiary({ startInEditor = false, resumeDraft = false }: { star
           Close
         </button>
       </header>
+      )}
 
       <div className="mx-auto max-w-7xl p-4 sm:p-6 lg:p-8">
 

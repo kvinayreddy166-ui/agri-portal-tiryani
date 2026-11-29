@@ -100,7 +100,7 @@ function WhatsAppIcon({ className = '' }: React.SVGProps<SVGSVGElement>) {
   );
 }
 
-export function PesticideCalculator() {
+export function PesticideCalculator({ embedded = false }: { embedded?: boolean } = {}) {
   const navigate = useNavigate();
   const { language, toggleLanguage, t } = useLanguage();
   const { user, isAdminUser, isTestUser, isOfficerUser } = useAuth();
@@ -182,6 +182,7 @@ export function PesticideCalculator() {
       <ToastContainer toasts={toasts} removeToast={removeToast} />
 
       {/* Header */}
+      {!embedded && (
       <div className="mx-auto max-w-7xl px-4 pt-3 pb-1 sm:px-6 lg:px-8 print:hidden">
         {showCompactHeader ? (
           <ModulePageHeader
@@ -196,7 +197,7 @@ export function PesticideCalculator() {
             actions={!user ? <LanguageToggle language={language} onClick={toggleLanguage} accent="teal" /> : undefined}
           />
         ) : (
-          <section className="relative overflow-hidden rounded-2xl border border-rose-300/60 bg-gradient-to-br from-rose-600 via-rose-500 to-red-700 p-3.5 sm:p-4 text-white shadow-md dark:border-rose-800/60">
+          <section className="relative overflow-hidden rounded-xl border border-rose-300/60 bg-gradient-to-br from-rose-600 via-rose-500 to-red-700 p-3.5 sm:p-4 text-white shadow-md dark:border-rose-800/60">
             <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-white/30 via-white/70 to-white/30" />
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-start gap-3 sm:gap-3.5 min-w-0 flex-1">
@@ -232,6 +233,7 @@ export function PesticideCalculator() {
 
 
       </div>
+      )}
 
       <div className="mx-auto max-w-7xl space-y-4 px-4 pb-8 sm:px-6 lg:px-8">
         {/* Step 1: Quick Common Chemical Formulations Bar */}

@@ -63,6 +63,8 @@ import {
   PublicOfficerTools,
   TermsConditions,
   TourDiary,
+  TourDiaryNew,
+  TourDiaryResume,
   UserManagement,
 } from './lazyPages';
 
@@ -204,9 +206,9 @@ export function PageSwitch({ currentPage, isAdminUser, isTestUser, isOfficerUser
     case 'tour-diary':
       return <TourDiary />;
     case 'tour-diary-new':
-      return <TourDiary startInEditor />;
+      return <TourDiaryNew />;
     case 'tour-diary-resume':
-      return <TourDiary startInEditor resumeDraft />;
+      return <TourDiaryResume />;
     case 'seed-dealer-inspection':
       return <SeedDealerInspection />;
     case 'fertilizer-dealer-inspection':
@@ -428,8 +430,10 @@ export function PublicPageSwitch({ currentPage, onPublicShellHome }: PublicPageS
       return <PublicToolkitPage><OfficerContacts /></PublicToolkitPage>;
     case 'tour-diary':
       return <PublicToolkitPage><TourDiary /></PublicToolkitPage>;
+    case 'tour-diary-new':
+      return <PublicToolkitPage><TourDiaryNew /></PublicToolkitPage>;
     case 'tour-diary-resume':
-      return <PublicToolkitPage><TourDiary startInEditor resumeDraft /></PublicToolkitPage>;
+      return <PublicToolkitPage><TourDiaryResume /></PublicToolkitPage>;
     case 'seed-dealer-inspection':
       return <PublicToolkitPage><SeedDealerInspection /></PublicToolkitPage>;
     case 'fertilizer-dealer-inspection':

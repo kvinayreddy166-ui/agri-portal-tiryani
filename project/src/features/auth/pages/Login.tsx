@@ -284,7 +284,7 @@ export function Login() {
                     <button
                       type="submit"
                       disabled={loading}
-                      className="mt-3 flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-[#14532D] hover:bg-[#1B6B3A] active:bg-[#0F3D22] px-4 text-sm font-bold text-[#F5F2E8] shadow-sm transition active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed"
+                      className="mt-3 flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-[#166534] bg-[#166534] px-4 text-sm font-bold text-white shadow-sm transition hover:bg-[#15803D] active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed"
                     >
                       {loading ? <Loader2 className="h-4 w-4 animate-spin shrink-0" /> : <LogIn className="h-4 w-4 shrink-0" />}
                       <span>{loading ? t('Signing in...', 'లాగిన్ అవుతోంది...') : t('Sign In as Officer', 'అధికారిగా లాగిన్ అవ్వండి')}</span>
@@ -352,7 +352,7 @@ export function Login() {
                     <button
                       type="submit"
                       disabled={loading}
-                      className="mt-3 flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-[#14532D] hover:bg-[#1B6B3A] active:bg-[#0F3D22] px-4 text-sm font-bold text-[#F5F2E8] shadow-sm transition active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed"
+                      className="mt-3 flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-[#166534] bg-[#166534] px-4 text-sm font-bold text-white shadow-sm transition hover:bg-[#15803D] active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed"
                     >
                       {loading ? <Loader2 className="h-4 w-4 animate-spin shrink-0" /> : loginMode === 'dealer' ? <Store className="h-4 w-4 shrink-0" /> : <LogIn className="h-4 w-4 shrink-0" />}
                       <span>{loading ? t('Signing in...', 'లాగిన్ అవుతోంది...') : loginMode === 'dealer' ? t('Dealer Sign In', 'డీలర్ లాగిన్') : t('Sign In', 'లాగిన్')}</span>

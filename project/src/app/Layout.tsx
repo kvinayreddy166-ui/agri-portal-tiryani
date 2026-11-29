@@ -169,7 +169,7 @@ export function Layout({ children, currentPage, onNavigate, onBack }: LayoutProp
             </button>
 
             <div className="flex min-w-0 items-center gap-2">
-              {!hidePortalLogo && <PortalLogo size="xs" />}
+              {!hidePortalLogo && !user && <PortalLogo size="xs" />}
               <div className="min-w-0">
                 <h1 className="truncate text-sm font-black tracking-tight sm:text-base text-gold-300 font-[var(--font-stylish)]">
                   {t('Agronix', 'తిర్యాని వ్యవసాయ పోర్టల్')}

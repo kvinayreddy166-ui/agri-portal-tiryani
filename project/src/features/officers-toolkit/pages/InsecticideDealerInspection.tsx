@@ -133,7 +133,7 @@ function migrateForm(parsed: Partial<InspectionForm>): Partial<InspectionForm> {
   return next;
 }
 
-export function InsecticideDealerInspection() {
+export function InsecticideDealerInspection({ embedded = false }: { embedded?: boolean } = {}) {
   const navigate = useNavigate();
   const { toasts, removeToast, showSaved, showLoaded, showDeleted, showReset, showSuccess, showInfo, showWarning } = useToast();
   const [confirmAction, setConfirmAction] = useState<{ title: string; message?: string; action: () => void } | null>(null);
@@ -428,7 +428,7 @@ export function InsecticideDealerInspection() {
 
   return (
     <InspectionTheme tone="amber">
-    <div className="min-h-screen bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50 dark:from-slate-950 dark:via-amber-950 dark:to-orange-950 pb-10">
+    <div className={`${embedded ? 'min-h-0' : 'min-h-screen'} bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50 dark:from-slate-950 dark:via-amber-950 dark:to-orange-950 pb-10`}>
       <ToastContainer toasts={toasts} removeToast={removeToast} />
       {confirmDialog}
       <ConfirmDialog
@@ -438,6 +438,7 @@ export function InsecticideDealerInspection() {
         onConfirm={() => { const action = confirmAction?.action; setConfirmAction(null); action?.(); }}
         onCancel={() => setConfirmAction(null)}
       />
+      {!embedded && (
       <header className="relative flex shrink-0 items-start justify-between gap-3 border-b border-amber-100/60 bg-gradient-to-r from-amber-50 via-white to-yellow-50 px-4 py-4 sm:px-6 dark:border-amber-900/50 dark:from-amber-950/70 dark:via-slate-900 dark:to-yellow-950/60">
         <div className="relative flex min-w-0 flex-1 items-start gap-3">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-amber-500 to-yellow-600 text-white shadow-lg shadow-amber-500/25">
@@ -456,6 +457,7 @@ export function InsecticideDealerInspection() {
           Close
         </button>
       </header>
+      )}
       <div className="relative mx-auto max-w-7xl p-4 sm:p-6 lg:p-8">
         {error && <div className="mb-4 rounded-lg border border-red-300 dark:border-red-700 bg-red-50 dark:bg-red-950/40 px-3 py-2 text-sm font-bold text-red-700 dark:text-red-300">{error}</div>}
 

@@ -86,7 +86,7 @@ function WhatsAppIcon({ className = '' }: React.SVGProps<SVGSVGElement>) {
   );
 }
 
-export function SeedRateCalculator() {
+export function SeedRateCalculator({ embedded = false }: { embedded?: boolean } = {}) {
   const navigate = useNavigate();
   const { language, toggleLanguage, t } = useLanguage();
   const { user, isAdminUser, isTestUser, isOfficerUser } = useAuth();
@@ -167,6 +167,7 @@ export function SeedRateCalculator() {
       <ToastContainer toasts={toasts} removeToast={removeToast} />
 
       {/* Header */}
+      {!embedded && (
       <div className="mx-auto max-w-7xl px-4 pt-3 pb-1 sm:px-6 lg:px-8 print:hidden">
         {showCompactHeader ? (
           <ModulePageHeader
@@ -181,7 +182,7 @@ export function SeedRateCalculator() {
             actions={!user ? <LanguageToggle language={language} onClick={toggleLanguage} accent="emerald" /> : undefined}
           />
         ) : (
-          <section className="relative overflow-hidden rounded-2xl border border-lime-300/60 bg-gradient-to-br from-lime-600 via-green-600 to-emerald-700 p-3.5 sm:p-4 text-white shadow-md dark:border-lime-700/60">
+          <section className="relative overflow-hidden rounded-xl border border-lime-300/60 bg-gradient-to-br from-lime-600 via-green-600 to-emerald-700 p-3.5 sm:p-4 text-white shadow-md dark:border-lime-700/60">
             <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-white/30 via-white/70 to-white/30" />
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-start gap-3 sm:gap-3.5 min-w-0 flex-1">
@@ -217,6 +218,7 @@ export function SeedRateCalculator() {
 
 
       </div>
+      )}
 
       <div className="mx-auto max-w-7xl space-y-4 px-4 pb-8 sm:px-6 lg:px-8">
         {/* Step 1: Quick Crop Seed Label Presets */}

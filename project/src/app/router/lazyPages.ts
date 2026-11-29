@@ -40,6 +40,8 @@ export const StockReceiptsSales = lazy(() => import('../../features/dealer-stock
 export const OfficerContacts = lazy(() => import('../../features/contacts/pages/OfficerContacts').then((m) => ({ default: m.OfficerContacts })));
 export const OfficerContactsAdmin = lazy(() => import('../../features/contacts/pages/OfficerContactsAdmin').then((m) => ({ default: m.OfficerContactsAdmin })));
 export const TourDiary = lazy(() => import('../../features/tour-diary/pages/TourDiary').then((m) => ({ default: m.TourDiary })));
+export const TourDiaryNew = lazy(() => import('../../features/tour-diary/pages/TourDiaryNew').then((m) => ({ default: m.TourDiaryNew })));
+export const TourDiaryResume = lazy(() => import('../../features/tour-diary/pages/TourDiaryResume').then((m) => ({ default: m.TourDiaryResume })));
 export const SeedDealerInspection = lazy(() => import('../../features/officers-toolkit/pages/SeedDealerInspection').then((m) => ({ default: m.SeedDealerInspection })));
 export const FertilizerDealerInspection = lazy(() => import('../../features/officers-toolkit/pages/FertilizerDealerInspection').then((m) => ({ default: m.FertilizerDealerInspection })));
 export const InsecticideDealerInspection = lazy(() => import('../../features/officers-toolkit/pages/InsecticideDealerInspection').then((m) => ({ default: m.InsecticideDealerInspection })));
