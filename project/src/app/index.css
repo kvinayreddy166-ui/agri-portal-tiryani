@@ -91,7 +91,7 @@
 
 /* AGRONIX wordmark — modern display face */
 .agronix-wordmark {
-  font-family: 'Unbounded', 'Space Grotesk', 'Atkinson Hyperlegible Next', 'Inter', sans-serif;
+  font-family: 'Unbounded', 'Space Grotesk', 'Atkinson Hyperlegible Next', 'Inter', 'Noto Sans Telugu', 'Nirmala UI', 'Gautami', sans-serif;
   letter-spacing: -0.02em;
 }
 @tailwind base;

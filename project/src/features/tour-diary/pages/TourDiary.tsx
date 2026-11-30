@@ -931,34 +931,65 @@ export function TourDiary({
     };
   }, [hasUnsavedChanges, autosaveDraft]);
 
+  // Persist the recovery snapshot synchronously (used by the debounced effect
+  // and by the background-flush handler).
+  const persistRecoveryNow = useCallback((force = false) => {
+    if ((force || hasUnsavedChanges) && officerName && currentMonth && currentYear) {
+      const recoveryDraft: TourDiaryDraft = {
+        version: DRAFT_VERSION,
+        id: generateDraftId(officerName, currentYear, currentMonth),
+        officerName,
+        designation,
+        mandal,
+        division,
+        district,
+        month: currentMonth,
+        year: currentYear,
+        journeys,
+        dateStatusOverrides,
+        openingMeter: tourDiary?.opening_meter || 0,
+        closingMeter: tourDiary?.closing_meter || null,
+        totalKm: tourDiary?.total_km || 0,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      };
+      saveRecoveryState(recoveryDraft);
+    }
+  }, [hasUnsavedChanges, officerName, designation, district, mandal, division, journeys, dateStatusOverrides, currentMonth, currentYear, tourDiary]);
+
   // Auto-save recovery state with debouncing
   useEffect(() => {
-    const timer = setTimeout(() => {
-      if (hasUnsavedChanges && officerName && currentMonth && currentYear) {
-        const recoveryDraft: TourDiaryDraft = {
-          version: DRAFT_VERSION,
-          id: generateDraftId(officerName, currentYear, currentMonth),
-          officerName,
-          designation,
-          mandal,
-          division,
-          district,
-          month: currentMonth,
-          year: currentYear,
-          journeys,
-          dateStatusOverrides,
-          openingMeter: tourDiary?.opening_meter || 0,
-          closingMeter: tourDiary?.closing_meter || null,
-          totalKm: tourDiary?.total_km || 0,
-          createdAt: new Date().toISOString(),
-          updatedAt: new Date().toISOString()
-        };
-        saveRecoveryState(recoveryDraft);
-      }
-    }, 1000);
-
+    const timer = setTimeout(() => persistRecoveryNow(), 1000);
     return () => clearTimeout(timer);
-  }, [hasUnsavedChanges, officerName, designation, district, mandal, division, journeys, dateStatusOverrides, currentMonth, currentYear, tourDiary]);
+  }, [persistRecoveryNow]);
+
+  // Flush pending draft + recovery writes when the page is backgrounded
+  // (phone call, app switch) so debounced saves are not lost.
+  const autosaveDraftRef = useRef(autosaveDraft);
+  const persistRecoveryRef = useRef(persistRecoveryNow);
+  useEffect(() => {
+    autosaveDraftRef.current = autosaveDraft;
+    persistRecoveryRef.current = persistRecoveryNow;
+  });
+
+  useEffect(() => {
+    const flushOnHidden = () => {
+      if (document.visibilityState === 'hidden') {
+        persistRecoveryRef.current(true);
+        void autosaveDraftRef.current();
+      }
+    };
+    const flushOnPageHide = () => {
+      persistRecoveryRef.current(true);
+      void autosaveDraftRef.current();
+    };
+    document.addEventListener('visibilitychange', flushOnHidden);
+    window.addEventListener('pagehide', flushOnPageHide);
+    return () => {
+      document.removeEventListener('visibilitychange', flushOnHidden);
+      window.removeEventListener('pagehide', flushOnPageHide);
+    };
+  }, []);
 
   // Before unload protection
   useEffect(() => {
@@ -1711,6 +1742,7 @@ export function TourDiary({
       }
       if (Object.keys(errors).length > 0) {
         setFormErrors(errors);
+        showToast(Object.values(errors)[0], 'warning');
         return;
       }
       setFormErrors({});
