@@ -381,6 +381,22 @@ export async function generateTourDiaryPdf(options: GenerateTourDiaryPdfOptions)
     doc.text('Asst.Director of Agriculture', 200, signatureY);
   }
 
+  // Stamp AGRONIX branding in the bottom-right footer on every page (matching covering letters)
+  const totalPages = doc.getNumberOfPages();
+  const pageWidth = doc.internal.pageSize.getWidth();
+  const currentFont = doc.getFont();
+  const currentFontSize = doc.getFontSize();
+  for (let p = 1; p <= totalPages; p += 1) {
+    doc.setPage(p);
+    doc.setFont('courier', 'bold');
+    doc.setFontSize(7);
+    doc.setTextColor(128);
+    doc.text('AGRONIX', pageWidth - 10, pageHeight - 10, { align: 'right' });
+  }
+  doc.setFont(currentFont.fontName, currentFont.fontStyle);
+  doc.setFontSize(currentFontSize);
+  doc.setTextColor(0);
+
   const fileName = `Tour_Diary_${MONTHS[currentMonth - 1]}_${currentYear}.pdf`;
 
   if (forPrint) {
