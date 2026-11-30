@@ -471,7 +471,7 @@ export function CoveringLetterModal({ isOpen, onClose, officerDetails, coveringL
 
   return (
     <>
-      <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/70 p-2 backdrop-blur-sm sm:p-4">
+      <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/70 px-2 pb-2 backdrop-blur-sm sm:px-4 sm:pb-4">
         <div role="dialog" aria-modal="true" className="flex max-h-[94vh] w-full max-w-[95vw] sm:max-w-7xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl dark:bg-slate-900">
           <header className="flex shrink-0 flex-wrap items-start justify-between gap-3 border-b border-emerald-800/30 bg-gradient-to-r from-emerald-700 via-emerald-800 to-teal-900 px-6 py-4 text-white">
             <div className="flex min-w-0 flex-1 items-center gap-3">

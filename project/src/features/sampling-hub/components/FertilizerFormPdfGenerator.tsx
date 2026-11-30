@@ -113,7 +113,7 @@ export function FertilizerFormPdfGenerator({ form, onClose }: { form: PdfFormEnt
   }, [form.pdfPath, form.page]);
 
   return (
-    <div className="fixed inset-0 z-[90] flex items-center justify-center bg-slate-950/70 p-2 backdrop-blur-sm sm:p-4">
+    <div className="fixed inset-0 z-[90] flex items-center justify-center bg-slate-950/70 px-2 pb-2 backdrop-blur-sm sm:px-4 sm:pb-4">
       <section className="flex max-h-[96vh] w-full max-w-7xl flex-col overflow-hidden rounded-xl bg-white shadow-2xl dark:bg-slate-950">
         <header className="flex shrink-0 flex-col gap-3 border-b border-slate-200 px-3 py-2.5 dark:border-slate-800 sm:flex-row sm:items-start sm:justify-between sm:px-4">
           <div className="min-w-0 flex-1">
