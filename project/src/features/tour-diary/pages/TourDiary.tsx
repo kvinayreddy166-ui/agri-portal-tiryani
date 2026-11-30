@@ -2595,8 +2595,8 @@ export function TourDiary({
   }
 
   return (
-    <div className={embedded ? 'min-h-0 bg-slate-50 dark:bg-slate-950 pb-10' : 'fixed inset-0 z-[90] m-0 flex items-center justify-center bg-slate-950/70 p-0 backdrop-blur-sm sm:p-4 print:static print:block print:bg-transparent print:p-0 print:backdrop-blur-none'}>
-      <div className={embedded ? '' : 'flex h-full max-h-none w-full max-w-7xl flex-col overflow-hidden bg-slate-50 shadow-2xl dark:bg-slate-950 sm:h-auto sm:max-h-[94vh] sm:rounded-2xl print:h-auto print:max-h-none print:overflow-visible print:rounded-none print:bg-transparent print:shadow-none print:dark:bg-transparent'}>
+    <div className={embedded ? 'min-h-0 bg-slate-50 dark:bg-slate-950 pb-10' : 'fixed inset-0 z-[90] flex items-center justify-center bg-slate-950/70 p-2 backdrop-blur-sm sm:p-4 print:static print:block print:bg-transparent print:p-0 print:backdrop-blur-none'}>
+      <div className={embedded ? '' : 'flex h-full max-h-none w-full max-w-7xl flex-col overflow-hidden rounded-2xl bg-slate-50 shadow-2xl dark:bg-slate-950 sm:h-auto sm:max-h-[94vh] print:h-auto print:max-h-none print:overflow-visible print:rounded-none print:bg-transparent print:shadow-none print:dark:bg-transparent'}>
         {/* Toast notifications */}
         <ToastStack toasts={toasts} onDismiss={dismissToast} />
 

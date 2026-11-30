@@ -284,7 +284,7 @@ export function LandingPage() {
   const currentTab = ECOSYSTEM_TABS.find((tab) => tab.id === activeTab) || ECOSYSTEM_TABS[0];
 
   return (
-    <div className="min-h-screen bg-[linear-gradient(180deg,#FFFFFF_0%,#F0FDF4_45%,#DCFCE7_100%)] text-[#17251E]">
+    <div className="min-h-screen bg-white text-[#17251E]">
       {/* ──────────────────────── Top Bar & Navbar ──────────────────────── */}
       <header className="sticky top-0 z-50 border-b border-[#E2DAC4] bg-white/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
