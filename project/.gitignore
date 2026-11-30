@@ -28,3 +28,4 @@ vite.config.*.timestamp-*.mjs
 
 # Devin local MCP config (contains API keys)
 .devin/mcp_config.local.json
+.bla-hardened/

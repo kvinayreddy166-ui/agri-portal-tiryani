@@ -271,38 +271,49 @@ export async function saveDraft(
     const db = await getDatabase();
     const id = generateDiaryId(officerId, month, year);
     const now = new Date().toISOString();
-
-    const record: DraftRecord = {
-      id,
-      officer_id: officerId,
-      officer_name: officerName,
-      designation,
-      district,
-      mandal,
-      year,
-      month,
-      opening_meter: openingMeter,
-      journeys,
-      dateStatusOverrides,
-      dateRemarks,
-      status: 'DRAFT',
-      totalEntries: journeys.length,
-      explicitly_saved: explicitlySaved,
-      createdAt: now,
-      updatedAt: now
-    };
+    const safeJourneys = Array.isArray(journeys) ? journeys : [];
 
     return new Promise((resolve, reject) => {
       const transaction = db.transaction([DRAFTS_STORE_NAME], 'readwrite');
       const store = transaction.objectStore(DRAFTS_STORE_NAME);
-      const request = store.put(record);
+      const getRequest = store.get(id);
 
-      request.onsuccess = () => {
-        resolve(record);
+      getRequest.onsuccess = () => {
+        const existing = getRequest.result as DraftRecord | undefined;
+        const record: DraftRecord = {
+          id,
+          officer_id: officerId,
+          officer_name: officerName || existing?.officer_name,
+          designation: designation || existing?.designation,
+          district: district || existing?.district,
+          mandal: mandal || existing?.mandal,
+          year,
+          month,
+          opening_meter: openingMeter,
+          journeys: safeJourneys,
+          dateStatusOverrides: dateStatusOverrides || {},
+          dateRemarks: dateRemarks || {},
+          status: 'DRAFT',
+          totalEntries: safeJourneys.length,
+          displayName: existing?.displayName,
+          explicitly_saved: explicitlySaved || existing?.explicitly_saved || false,
+          createdAt: existing?.createdAt || now,
+          updatedAt: now
+        };
+
+        const putRequest = store.put(record);
+
+        putRequest.onsuccess = () => {
+          resolve(record);
+        };
+
+        putRequest.onerror = () => {
+          reject(new Error('Failed to save draft to IndexedDB'));
+        };
       };
 
-      request.onerror = () => {
-        reject(new Error('Failed to save draft to IndexedDB'));
+      getRequest.onerror = () => {
+        reject(new Error('Failed to check existing draft in IndexedDB'));
       };
     });
   } catch (error) {

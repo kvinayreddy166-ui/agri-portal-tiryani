@@ -370,8 +370,8 @@ export function TourDiary({
   // Toast + dialog state (replaces native alert/confirm/prompt)
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const toastSeq = useRef(0);
-  const autoResumeUserRef = useRef<string | null>(null);
   const restoredPeriodRef = useRef<{ year: number; month: number } | null>(null);
+  const draftLoadedRef = useRef<string | null>(null);
   const [dialogState, setDialogState] = useState<DialogState | null>(null);
   const [expandedOverrides, setExpandedOverrides] = useState<Record<string, boolean>>({});
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
@@ -539,27 +539,30 @@ export function TourDiary({
     try {
       const indexedDbDrafts = await getAllDraftsFromIndexedDB();
       // Convert DraftRecord to TourDiaryDraft format
-      const tourDrafts: TourDiaryDraft[] = indexedDbDrafts.map(draft => ({
-        version: DRAFT_VERSION,
-        id: draft.id,
-        officerName: draft.officer_name || '',
-        designation: draft.designation || '',
-        district: draft.district || '',
-        mandal: draft.mandal || '',
-        division: '',
-        year: draft.year,
-        month: draft.month,
-        openingMeter: draft.opening_meter,
-        closingMeter: null,
-        totalKm: (draft.journeys || []).reduce((sum: number, j: { distance_km?: number }) => sum + (j.distance_km || 0), 0),
-        journeys: draft.journeys,
-        dateStatusOverrides: draft.dateStatusOverrides || {},
-        dateRemarks: draft.dateRemarks || {},
-        displayName: draft.displayName,
-        explicitlySaved: draft.explicitly_saved,
-        createdAt: draft.createdAt,
-        updatedAt: draft.updatedAt
-      }));
+      const tourDrafts: TourDiaryDraft[] = indexedDbDrafts.map(draft => {
+        const rawJourneys = Array.isArray(draft.journeys) ? draft.journeys : [];
+        return {
+          version: DRAFT_VERSION,
+          id: draft.id,
+          officerName: draft.officer_name || '',
+          designation: draft.designation || '',
+          district: draft.district || '',
+          mandal: draft.mandal || '',
+          division: '',
+          year: draft.year,
+          month: draft.month,
+          openingMeter: draft.opening_meter,
+          closingMeter: null,
+          totalKm: rawJourneys.reduce((sum: number, j: { distance_km?: number }) => sum + (j.distance_km || 0), 0),
+          journeys: rawJourneys,
+          dateStatusOverrides: draft.dateStatusOverrides || {},
+          dateRemarks: draft.dateRemarks || {},
+          displayName: draft.displayName,
+          explicitlySaved: draft.explicitly_saved,
+          createdAt: draft.createdAt,
+          updatedAt: draft.updatedAt
+        };
+      });
       setAllDrafts(tourDrafts);
       return tourDrafts;
     } catch (error) {
@@ -581,16 +584,16 @@ export function TourDiary({
       data: TourDiaryDraft | DiaryPdfMetadata;
     }> = [];
 
-    // My Diaries lists only drafts the user explicitly saved via "Save Draft".
-    // Leftover autosaved work is surfaced separately through Resume Draft.
-    allDrafts.filter(draft => draft.explicitlySaved === true).forEach(draft => {
+    // My Diaries lists all drafts currently saved locally
+    allDrafts.forEach(draft => {
+      const entryCount = (draft.journeys || []).length;
       items.push({
         id: draft.id,
         type: 'draft',
         month: draft.month,
         year: draft.year,
         title: draft.displayName || `${MONTHS[draft.month - 1]} ${draft.year}`,
-        subtitle: `Draft • ${draft.journeys.length} entries`,
+        subtitle: `Draft • ${entryCount} ${entryCount === 1 ? 'entry' : 'entries'}`,
         date: draft.updatedAt,
         data: draft
       });
@@ -647,12 +650,10 @@ export function TourDiary({
   // Prefers drafts belonging to the logged-in officer.
   const resumableDraft = useMemo(() => {
     const hasContent = (d: TourDiaryDraft) =>
-      d.journeys.length > 0 ||
+      (d.journeys && d.journeys.length > 0) ||
       Object.keys(d.dateStatusOverrides || {}).length > 0 ||
       Object.keys(d.dateRemarks || {}).length > 0;
-    const candidates = allDrafts.filter(
-      (d) => hasContent(d) && d.explicitlySaved !== true
-    );
+    const candidates = allDrafts.filter(hasContent);
     if (candidates.length === 0) return null;
     if (!user) return candidates[0];
     const nameKeys = [
@@ -665,7 +666,7 @@ export function TourDiary({
     return (
       candidates.find((d) => d.id.startsWith(`${user.id}_`)) ||
       candidates.find((d) => nameKeys.includes(normalizeOfficerName(d.officerName || ''))) ||
-      null
+      candidates[0]
     );
   }, [allDrafts, user, officerProfile]);
 
@@ -685,59 +686,6 @@ export function TourDiary({
       }
     }
   }, [startInEditor, resumeDraft]);
-
-  // Auto-resume the current month's draft for the logged-in officer so
-  // saved entries survive leaving the session and returning. Runs once per user.
-  // Only runs in chromeless mode (startInEditor or resumeDraft), not on landing page.
-  useEffect(() => {
-    if (!user || autoResumeUserRef.current === user.id) return;
-    if (!startInEditor && !resumeDraft) return; // Skip auto-resume on landing page
-    autoResumeUserRef.current = user.id;
-
-    let cancelled = false;
-    loadAllDrafts().then((drafts) => {
-      if (cancelled) return;
-      // A pending recovery prompt already covers restoring unsaved work
-      if (getRecoveryState()) return;
-
-      const now = new Date();
-      const year = now.getFullYear();
-      const month = now.getMonth() + 1;
-      const monthKey = `${year}-${String(month).padStart(2, '0')}`;
-      const hasContent = (d: TourDiaryDraft) =>
-        d.journeys.length > 0 ||
-        Object.keys(d.dateStatusOverrides || {}).length > 0 ||
-        Object.keys(d.dateRemarks || {}).length > 0;
-
-      const candidates = drafts.filter(
-        (d) => d.year === year && d.month === month && hasContent(d)
-      );
-      if (candidates.length === 0) return;
-
-      // Draft ids are `${officerId}_${year}-${MM}` where officerId is the auth
-      // user id when logged in, otherwise the officer name/email.
-      const idMatch = candidates.find((d) => d.id === `${user.id}_${monthKey}`);
-      const nameKeys = [
-        officerProfile?.full_name,
-        user.email,
-        (user.user_metadata?.full_name as string | undefined),
-      ]
-        .filter((v): v is string => !!v)
-        .map(normalizeOfficerName);
-      const match =
-        idMatch ||
-        candidates.find((d) => nameKeys.includes(normalizeOfficerName(d.officerName || '')));
-
-      if (match) {
-        void loadDraftFromLocal(match);
-      }
-    });
-
-    return () => {
-      cancelled = true;
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user, officerProfile, startInEditor, resumeDraft]);
 
   // Load draft from IndexedDB (moved before useEffect that depends on it)
   const loadDraftFromLocal = useCallback(async (draft: TourDiaryDraft, skipUnsavedCheck = false) => {
@@ -767,7 +715,8 @@ export function TourDiary({
       setCurrentMonth(draft.month);
 
       // Add backward compatibility for old drafts without custom fields
-      const backwardCompatibleJourneys = draft.journeys.map(journey => ({
+      const rawJourneys = Array.isArray(draft.journeys) ? draft.journeys : [];
+      const backwardCompatibleJourneys = rawJourneys.map(journey => ({
         ...journey,
         custom_mode_of_journey: journey.custom_mode_of_journey || null,
         custom_purpose: journey.custom_purpose || null,
@@ -794,7 +743,7 @@ export function TourDiary({
         district: draft.district,
         mandal: draft.mandal,
         division: draft.division,
-        journeys: draft.journeys,
+        journeys: backwardCompatibleJourneys,
         dateStatusOverrides: draft.dateStatusOverrides || {}
       }));
       setHasUnsavedChanges(false);
@@ -805,7 +754,7 @@ export function TourDiary({
       console.error('Error loading draft:', error);
       showToast('Failed to load draft. Please try again.', 'error');
     }
-  }, [hasUnsavedChanges, askConfirm, resumeDraft, tourDiary]);
+  }, [hasUnsavedChanges, askConfirm, tourDiary]);
 
   // When resumeDraft prop is true, find and load the resumable draft automatically
   // and skip the landing page (chromeless view)
@@ -815,7 +764,13 @@ export function TourDiary({
     const searchParams = new URLSearchParams(location.search);
     const draftId = initialDraftId ?? searchParams.get('draftId');
 
-    const loadAndOpen = async (draftToLoad: TourDiaryDraft) => {
+    if (draftId && draftLoadedRef.current === draftId) return;
+    if (!draftId && draftLoadedRef.current === 'resumable-loaded') return;
+
+    let cancelled = false;
+
+    const loadAndOpen = async (draftToLoad: TourDiaryDraft, key: string) => {
+      draftLoadedRef.current = key;
       await loadDraftFromLocal(draftToLoad, true); // Skip unsaved check for auto-resume
       setShowLandingPage(false);
     };
@@ -824,12 +779,44 @@ export function TourDiary({
     if (draftId) {
       const specificDraft = allDrafts.find(d => d.id === draftId);
       if (specificDraft) {
-        void loadAndOpen(specificDraft);
+        void loadAndOpen(specificDraft, draftId);
+      } else {
+        // Fallback: fetch directly from IndexedDB if allDrafts hasn't completed loading yet
+        void getDraftFromIndexedDB(draftId).then((record) => {
+          if (cancelled || !record) return;
+          const raw = Array.isArray(record.journeys) ? record.journeys : [];
+          const draftObj: TourDiaryDraft = {
+            version: DRAFT_VERSION,
+            id: record.id,
+            officerName: record.officer_name || '',
+            designation: record.designation || '',
+            district: record.district || '',
+            mandal: record.mandal || '',
+            division: '',
+            year: record.year,
+            month: record.month,
+            openingMeter: record.opening_meter,
+            closingMeter: null,
+            totalKm: raw.reduce((sum: number, j: { distance_km?: number }) => sum + (j.distance_km || 0), 0),
+            journeys: raw,
+            dateStatusOverrides: record.dateStatusOverrides || {},
+            dateRemarks: record.dateRemarks || {},
+            displayName: record.displayName,
+            explicitlySaved: record.explicitly_saved,
+            createdAt: record.createdAt,
+            updatedAt: record.updatedAt
+          };
+          void loadAndOpen(draftObj, draftId);
+        });
       }
     } else if (resumableDraft) {
       // Otherwise load the auto-detected resumable draft
-      void loadAndOpen(resumableDraft);
+      void loadAndOpen(resumableDraft, resumableDraft.id || 'resumable-loaded');
     }
+
+    return () => {
+      cancelled = true;
+    };
   }, [resumeDraft, resumableDraft, allDrafts, location.search, initialDraftId, loadDraftFromLocal]);
 
   // Load data when month/year changes
@@ -870,7 +857,7 @@ export function TourDiary({
 
   // Autosave draft to IndexedDB (debounced)
   const autosaveDraft = useCallback(async () => {
-    const effectiveOfficerName = officerName || officerInfo?.name || user?.email || '';
+    const effectiveOfficerName = (officerName || officerInfo?.name || (user?.user_metadata?.full_name as string) || (user?.user_metadata?.name as string) || user?.email || '').trim();
     if (!effectiveOfficerName || !currentMonth || !currentYear) {
       return;
     }
@@ -894,15 +881,25 @@ export function TourDiary({
         setLastSaved(new Date());
         return;
       }
+
+      // Safeguard: do not overwrite existing draft with empty journeys if current state is not marked unsaved
+      if (!hasEntries && existing && (existing.journeys || []).length > 0 && !hasUnsavedChanges) {
+        return;
+      }
+
+      const effectiveOpeningMeter = journeys.length > 0
+        ? Math.min(...journeys.map(j => j.meter_from))
+        : (tourDiary?.opening_meter || existing?.opening_meter || 0);
+
       await saveDraftToIndexedDB(
         officerId,
         effectiveOfficerName,
-        designation || customDesignation || '',
-        district || customDistrict || '',
-        mandal || customMandal || '',
+        designation || customDesignation || existing?.designation || '',
+        district || customDistrict || existing?.district || '',
+        mandal || customMandal || existing?.mandal || '',
         currentYear,
         currentMonth,
-        tourDiary?.opening_meter || 0,
+        effectiveOpeningMeter,
         journeys,
         dateStatusOverrides,
         dateRemarks,
@@ -912,7 +909,7 @@ export function TourDiary({
     } catch (error) {
       console.error('Error autosaving draft:', error);
     }
-  }, [officerName, officerInfo, designation, customDesignation, district, customDistrict, mandal, customMandal, currentYear, currentMonth, tourDiary, journeys, dateStatusOverrides, dateRemarks, user]);
+  }, [officerName, officerInfo, designation, customDesignation, district, customDistrict, mandal, customMandal, currentYear, currentMonth, tourDiary, journeys, dateStatusOverrides, dateRemarks, user, hasUnsavedChanges]);
 
   // Trigger autosave when hasUnsavedChanges becomes true
   useEffect(() => {
@@ -934,11 +931,16 @@ export function TourDiary({
   // Persist the recovery snapshot synchronously (used by the debounced effect
   // and by the background-flush handler).
   const persistRecoveryNow = useCallback((force = false) => {
-    if ((force || hasUnsavedChanges) && officerName && currentMonth && currentYear) {
+    const effectiveOfficerName = (officerName || officerInfo?.name || (user?.user_metadata?.full_name as string) || (user?.user_metadata?.name as string) || user?.email || '').trim();
+    if ((force || hasUnsavedChanges) && effectiveOfficerName && currentMonth && currentYear) {
+      const calcOpeningMeter = journeys.length > 0 ? Math.min(...journeys.map(j => j.meter_from)) : (tourDiary?.opening_meter || 0);
+      const calcClosingMeter = journeys.length > 0 ? Math.max(...journeys.map(j => j.meter_to)) : (tourDiary?.closing_meter || null);
+      const calcTotalKm = tourDiary?.total_km || journeys.reduce((sum, j) => sum + (j.distance_km || 0), 0);
+
       const recoveryDraft: TourDiaryDraft = {
         version: DRAFT_VERSION,
-        id: generateDraftId(officerName, currentYear, currentMonth),
-        officerName,
+        id: generateDraftId(effectiveOfficerName, currentYear, currentMonth),
+        officerName: effectiveOfficerName,
         designation,
         mandal,
         division,
@@ -947,15 +949,16 @@ export function TourDiary({
         year: currentYear,
         journeys,
         dateStatusOverrides,
-        openingMeter: tourDiary?.opening_meter || 0,
-        closingMeter: tourDiary?.closing_meter || null,
-        totalKm: tourDiary?.total_km || 0,
+        dateRemarks,
+        openingMeter: calcOpeningMeter,
+        closingMeter: calcClosingMeter,
+        totalKm: calcTotalKm,
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString()
       };
       saveRecoveryState(recoveryDraft);
     }
-  }, [hasUnsavedChanges, officerName, designation, district, mandal, division, journeys, dateStatusOverrides, currentMonth, currentYear, tourDiary]);
+  }, [hasUnsavedChanges, officerName, officerInfo, designation, district, mandal, division, journeys, dateStatusOverrides, dateRemarks, currentMonth, currentYear, tourDiary, user]);
 
   // Auto-save recovery state with debouncing
   useEffect(() => {
@@ -1046,17 +1049,21 @@ export function TourDiary({
     }
   }
 
-  // Prefill Officer Details form fields from the officer profile. Only fills
-  // fields that are still empty so drafts and manual entries always win.
+  // Prefill Officer Details form fields from the officer profile or auth metadata.
+  // Only fills fields that are still empty so drafts and manual entries always win.
   function prefillOfficerDetailsFromProfile() {
     const profile = officerProfile;
-    if (!profile) return;
+    const meta = user?.user_metadata || {};
 
-    if (!officerName && profile.full_name) setOfficerName(profile.full_name);
+    if (!officerName) {
+      const detectedName = profile?.full_name || (meta.full_name as string) || (meta.name as string) || (user?.email ? user.email.split('@')[0] : '');
+      if (detectedName) setOfficerName(detectedName);
+    }
 
     let effectiveDesignation = designation;
-    if (!effectiveDesignation && profile.designation) {
-      const statutory = statutoryDesignationForProfile(profile.designation);
+    const profileDesignation = profile?.designation || (meta.designation as string);
+    if (!effectiveDesignation && profileDesignation) {
+      const statutory = statutoryDesignationForProfile(profileDesignation);
       const seed = SEED_DESIGNATION_OPTIONS.find((o) => o.value === statutory);
       if (seed) {
         setDesignation(seed.value);
@@ -1064,51 +1071,58 @@ export function TourDiary({
       } else {
         setDesignation('Others');
         effectiveDesignation = 'Others';
-        const opt = OFFICER_DESIGNATION_OPTIONS.find((o) => o.value === profile.designation);
-        setCustomDesignation(opt ? opt.label : (profile.designation || statutory || ''));
+        const opt = OFFICER_DESIGNATION_OPTIONS.find((o) => o.value === profileDesignation);
+        setCustomDesignation(opt ? opt.label : (profileDesignation || statutory || ''));
       }
     }
 
+    const profileDistrict = profile?.district || (meta.district as string);
     if (!district) {
-      const districtNorm = normalizeTelanganaDistrict(profile.district || '');
+      const districtNorm = normalizeTelanganaDistrict(profileDistrict || '');
       if (districtNorm) {
         setDistrict(districtNorm);
-      } else if (profile.district) {
+      } else if (profileDistrict) {
         setDistrict('Others');
-        setCustomDistrict(profile.district);
+        setCustomDistrict(profileDistrict);
       }
     }
 
-    const districtKey = normalizeTelanganaDistrict(district || profile.district || '');
+    const districtKey = normalizeTelanganaDistrict(district || profileDistrict || '');
     if (!districtKey) return;
 
     const showMandal = effectiveDesignation === 'Mandal Agriculture Officer' || effectiveDesignation === 'Others' || effectiveDesignation === '';
     const showDivision = effectiveDesignation !== 'District Agriculture Officer';
 
-    if (profile.mandal && showMandal && !mandal && !customMandal) {
-      if (profile.mandal === 'District HQ') {
+    const profileMandal = profile?.mandal || (meta.mandal as string);
+    if (profileMandal && showMandal && !mandal && !customMandal) {
+      if (profileMandal === 'District HQ' || profileMandal.toLowerCase() === 'all') {
         setMandal('Others');
         setCustomMandal('District HQ');
       } else {
-        const match = getMandalsForDistrict(districtKey).find((m) => m.toLowerCase() === profile.mandal!.toLowerCase());
+        const match = getMandalsForDistrict(districtKey).find((m) => m.toLowerCase() === profileMandal.toLowerCase());
         if (match) setMandal(match);
-        else { setMandal('Others'); setCustomMandal(profile.mandal); }
+        else { setMandal('Others'); setCustomMandal(profileMandal); }
       }
     }
 
-    if (profile.division && showDivision && !division && !customDivision) {
-      const match = getDivisionsForDistrict(districtKey).find((d) => d.toLowerCase() === profile.division!.toLowerCase());
+    const profileDivision = profile?.division || (meta.division as string);
+    if (profileDivision && showDivision && !division && !customDivision) {
+      const match = getDivisionsForDistrict(districtKey).find((d) => d.toLowerCase() === profileDivision.toLowerCase());
       if (match) setDivision(match);
-      else { setDivision('Others'); setCustomDivision(profile.division); }
+      else { setDivision('Others'); setCustomDivision(profileDivision); }
     }
   }
 
 
   // Save draft to IndexedDB (explicit save)
   async function saveDraftToLocal() {
-    if (!officerName) {
+    const effectiveOfficerName = (officerName || officerInfo?.name || (user?.user_metadata?.full_name as string) || (user?.user_metadata?.name as string) || user?.email || '').trim();
+    if (!effectiveOfficerName) {
       showToast('Please enter Officer Name before saving the draft.', 'error');
       return;
+    }
+    if (!officerName) {
+      setOfficerName(effectiveOfficerName);
     }
 
     if (!currentMonth || !currentYear) {
@@ -1119,16 +1133,20 @@ export function TourDiary({
     setIsSavingDraft(true);
 
     try {
-      const officerId = user?.id || officerName;
+      const officerId = user?.id || effectiveOfficerName;
+      const effectiveOpeningMeter = journeys.length > 0
+        ? Math.min(...journeys.map(j => j.meter_from))
+        : (tourDiary?.opening_meter || 0);
+
       await saveDraftToIndexedDB(
         officerId,
-        officerName,
+        effectiveOfficerName,
         designation || customDesignation || '',
         district || customDistrict || '',
         mandal || customMandal || '',
         currentYear,
         currentMonth,
-        tourDiary?.opening_meter || 0,
+        effectiveOpeningMeter,
         journeys,
         dateStatusOverrides,
         dateRemarks,
@@ -1143,7 +1161,7 @@ export function TourDiary({
 
       setLastSaved(new Date());
       setLastSavedState(JSON.stringify({
-        officerName,
+        officerName: effectiveOfficerName,
         designation,
         district,
         mandal,
@@ -1156,7 +1174,7 @@ export function TourDiary({
       // Reload drafts from IndexedDB
       await loadAllDrafts();
       const monthName = MONTHS[currentMonth - 1];
-      showToast(`${monthName} ${currentYear} draft saved`, 'success');
+      showToast(`${monthName} ${currentYear} draft saved (${journeys.length} ${journeys.length === 1 ? 'entry' : 'entries'})`, 'success');
     } catch (error) {
       console.error('Error saving draft:', error);
       showToast('Failed to save draft. Please try again.', 'error');
@@ -1165,17 +1183,9 @@ export function TourDiary({
     }
   }
 
-  // Load journeys for current month
+  // Load journeys for current month - journeys are managed locally through the draft system
   async function loadJourneys() {
-    // Journeys are now managed locally through the draft system
-    // This function is kept for compatibility but does nothing.
-    // Skip clearing once for a period whose journeys were just restored from a draft.
-    const restored = restoredPeriodRef.current;
-    if (restored && restored.year === currentYear && restored.month === currentMonth) {
-      restoredPeriodRef.current = null;
-      return;
-    }
-    setJourneys([]);
+    // Preserve in-memory journeys; do not clear unconditionally
   }
 
   // Load holidays for current year
@@ -1402,7 +1412,10 @@ export function TourDiary({
 
   // Check if all previous working days in the month have completed journeys
   function arePreviousWorkingDaysCompleted(targetDate: string): boolean {
-    const [targetDay] = targetDate.split('-').map(Number);
+    if (!targetDate) return true;
+    const parts = targetDate.split('-').map(Number);
+    const targetDay = parts[0];
+    if (!targetDay || isNaN(targetDay)) return true;
 
     for (let day = 1; day < targetDay; day++) {
       const date = formatDate(currentYear, currentMonth, day);
@@ -1415,7 +1428,10 @@ export function TourDiary({
 
   // Find the earliest incomplete working day before a target date
   function firstIncompleteWorkingDay(targetDate: string): string | null {
-    const [targetDay] = targetDate.split('-').map(Number);
+    if (!targetDate) return null;
+    const parts = targetDate.split('-').map(Number);
+    const targetDay = parts[0];
+    if (!targetDay || isNaN(targetDay)) return null;
 
     for (let day = 1; day < targetDay; day++) {
       const date = formatDate(currentYear, currentMonth, day);
@@ -1723,6 +1739,14 @@ export function TourDiary({
   // Save journey
   async function saveJourney() {
     try {
+      // Validate that previous working days are completed before allowing saving this journey
+      if (!arePreviousWorkingDaysCompleted(formData.journey_date)) {
+        const missingDate = firstIncompleteWorkingDay(formData.journey_date);
+        showToast(`Cannot save journey without entering previous journey (${missingDate || 'earlier working days'}).`, 'warning');
+        if (missingDate) scrollToDay(missingDate);
+        return;
+      }
+
       // Validation - mandatory fields shown inline
       const errors: Record<string, string> = {};
       if (!formData.to_place) {
@@ -1793,13 +1817,11 @@ export function TourDiary({
           to_place: formData.to_place,
           time_from: formData.time_from,
           time_to: formData.time_to,
-          mode: formData.mode,
-          custom_mode_of_journey: formData.mode === 'Others' ? formData.custom_mode_of_journey : null,
+          mode: formData.mode === 'Others' && formData.custom_mode_of_journey ? `Others (${formData.custom_mode_of_journey})` : formData.mode,
           meter_from: formData.meter_from,
           distance_km: formData.distance_km,
           meter_to: formData.meter_to,
-          purpose: formData.purposes.join(', '),
-          custom_purpose: formData.purposes.includes('Others') ? formData.custom_purpose : null,
+          purpose: formData.purposes.map(p => p === 'Others' && formData.custom_purpose ? `Others (${formData.custom_purpose})` : p).join(', '),
           remarks: formData.remarks || null
         };
 
@@ -1820,6 +1842,9 @@ export function TourDiary({
       }
 
       setShowJourneyForm(false);
+      setEditingJourney(null);
+      setHasUnsavedChanges(true);
+      showToast(editingJourney ? 'Journey updated successfully' : 'Journey added successfully', 'success');
       setEditingJourney(null);
     } catch (error) {
       console.error('Error saving journey:', error);
@@ -1845,21 +1870,119 @@ export function TourDiary({
   }
 
 
+  // Change month/year and switch draft cleanly
+  const changePeriod = useCallback(async (newYear: number, newMonth: number) => {
+    if (newYear === currentYear && newMonth === currentMonth) return;
+
+    // Flush any unsaved changes for the current period first
+    if (hasUnsavedChanges) {
+      const effectiveOfficerName = (officerName || officerInfo?.name || (user?.user_metadata?.full_name as string) || (user?.user_metadata?.name as string) || user?.email || '').trim();
+      if (effectiveOfficerName) {
+        const officerId = user?.id || effectiveOfficerName;
+        const draftId = `${officerId}_${currentYear}-${String(currentMonth).padStart(2, '0')}`;
+        const existing = await getDraftFromIndexedDB(draftId);
+        const effectiveOpeningMeter = journeys.length > 0
+          ? Math.min(...journeys.map(j => j.meter_from))
+          : (tourDiary?.opening_meter || existing?.opening_meter || 0);
+
+        await saveDraftToIndexedDB(
+          officerId,
+          effectiveOfficerName,
+          designation || customDesignation || existing?.designation || '',
+          district || customDistrict || existing?.district || '',
+          mandal || customMandal || existing?.mandal || '',
+          currentYear,
+          currentMonth,
+          effectiveOpeningMeter,
+          journeys,
+          dateStatusOverrides,
+          dateRemarks,
+          existing?.explicitly_saved === true
+        );
+      }
+    }
+
+    setCurrentYear(newYear);
+    setCurrentMonth(newMonth);
+
+    // Look for an existing draft for the new period
+    const effectiveOfficerName = (officerName || officerInfo?.name || (user?.user_metadata?.full_name as string) || (user?.user_metadata?.name as string) || user?.email || '').trim();
+    const officerId = user?.id || effectiveOfficerName;
+    const targetDraftId = `${officerId}_${newYear}-${String(newMonth).padStart(2, '0')}`;
+
+    let targetDraft = allDrafts.find(d => d.year === newYear && d.month === newMonth);
+    if (!targetDraft && officerId) {
+      const direct = await getDraftFromIndexedDB(targetDraftId);
+      if (direct) {
+        const raw = Array.isArray(direct.journeys) ? direct.journeys : [];
+        targetDraft = {
+          version: DRAFT_VERSION,
+          id: direct.id,
+          officerName: direct.officer_name || effectiveOfficerName,
+          designation: direct.designation || designation,
+          district: direct.district || district,
+          mandal: direct.mandal || mandal,
+          division: division || '',
+          year: direct.year,
+          month: direct.month,
+          openingMeter: direct.opening_meter,
+          closingMeter: null,
+          totalKm: raw.reduce((sum: number, j: { distance_km?: number }) => sum + (j.distance_km || 0), 0),
+          journeys: raw,
+          dateStatusOverrides: direct.dateStatusOverrides || {},
+          dateRemarks: direct.dateRemarks || {},
+          displayName: direct.displayName,
+          explicitlySaved: direct.explicitly_saved,
+          createdAt: direct.createdAt,
+          updatedAt: direct.updatedAt
+        };
+      }
+    }
+
+    if (targetDraft) {
+      const raw = Array.isArray(targetDraft.journeys) ? targetDraft.journeys : [];
+      setJourneys(raw);
+      setDateStatusOverrides(targetDraft.dateStatusOverrides || {});
+      setDateRemarks(targetDraft.dateRemarks || {});
+      setLastSavedState(JSON.stringify({
+        officerName: targetDraft.officerName || effectiveOfficerName,
+        designation: targetDraft.designation || designation,
+        district: targetDraft.district || district,
+        mandal: targetDraft.mandal || mandal,
+        division: targetDraft.division || division,
+        journeys: raw,
+        dateStatusOverrides: targetDraft.dateStatusOverrides || {}
+      }));
+    } else {
+      setJourneys([]);
+      setDateStatusOverrides({});
+      setDateRemarks({});
+      setLastSavedState(JSON.stringify({
+        officerName: effectiveOfficerName,
+        designation,
+        district,
+        mandal,
+        division,
+        journeys: [],
+        dateStatusOverrides: {}
+      }));
+    }
+    setHasUnsavedChanges(false);
+  }, [currentYear, currentMonth, hasUnsavedChanges, officerName, officerInfo, user, designation, customDesignation, district, customDistrict, mandal, customMandal, division, journeys, dateStatusOverrides, dateRemarks, tourDiary, allDrafts]);
+
   // Navigate months
   function navigateMonth(direction: 'prev' | 'next') {
     if (direction === 'prev') {
       if (currentMonth === 1) {
-        setCurrentYear(currentYear - 1);
-        setCurrentMonth(12);
+        void changePeriod(currentYear - 1, 12);
       } else {
-        setCurrentMonth(currentMonth - 1);
+        void changePeriod(currentYear, currentMonth - 1);
       }
     } else {
       if (currentMonth === 12) {
-        setCurrentYear(currentYear + 1);
-        setCurrentMonth(1);
+        void changePeriod(currentYear + 1, 1);
       } else {
-        setCurrentMonth(currentMonth + 1);
+        void changePeriod(currentYear, currentMonth + 1);
       }
     }
   }
@@ -2049,8 +2172,9 @@ export function TourDiary({
 
   const summary = calculateMonthlySummary();
 
-  // Handle My Diaries - toggle dropdown
+  // Handle My Diaries - toggle dropdown and refresh drafts from IndexedDB
   const handleMyDiaries = () => {
+    void loadAllDrafts();
     setShowMyDiariesDropdown(!showMyDiariesDropdown);
   };
 
@@ -2174,7 +2298,7 @@ export function TourDiary({
             {resumableDraft && (
               <button
                 onClick={() => {
-                  openTourEditor('resume');
+                  openTourEditor('resume', resumableDraft.id);
                 }}
                 className="group flex w-full items-center gap-3 rounded-xl border border-amber-200/60 bg-amber-50/60 px-4 py-3 text-left shadow-sm transition-colors hover:border-amber-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 dark:border-amber-800/50 dark:bg-amber-950/20 dark:hover:border-amber-600"
               >
@@ -2186,7 +2310,7 @@ export function TourDiary({
                     {t('Resume Draft', 'డ్రాఫ్ట్ కొనసాగించండి')}
                   </h3>
                   <p className="truncate text-xs font-medium text-slate-500 dark:text-slate-400">
-                    {`${MONTHS[resumableDraft.month - 1]} ${resumableDraft.year} • ${resumableDraft.journeys.length} ${t('entries', 'ఎంట్రీలు')}`}
+                    {`${MONTHS[resumableDraft.month - 1]} ${resumableDraft.year} • ${(resumableDraft.journeys || []).length} ${t('entries', 'ఎంట్రీలు')}`}
                   </p>
                 </div>
                 <ChevronRight className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-amber-600 dark:text-slate-500 dark:group-hover:text-amber-400" />
@@ -2208,7 +2332,7 @@ export function TourDiary({
                 </h3>
                 <p className="truncate text-xs font-medium text-slate-500 dark:text-slate-400">
                   {t('Drafts', 'డ్రాఫ్ట్‌లు')}
-                  {allDrafts.filter(d => d.explicitlySaved === true).length > 0 && ` • ${allDrafts.filter(d => d.explicitlySaved === true).length}`}
+                  {allDrafts.length > 0 && ` • ${allDrafts.length}`}
                 </p>
               </div>
               <ChevronDown className={`h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200 group-hover:text-emerald-600 dark:text-slate-500 dark:group-hover:text-emerald-400 ${showMyDiariesDropdown ? 'rotate-180 text-emerald-600 dark:text-emerald-400' : ''}`} />
@@ -2653,7 +2777,7 @@ export function TourDiary({
               <div className="flex items-center gap-2">
                 <select
                   value={currentMonth}
-                  onChange={(e) => setCurrentMonth(parseInt(e.target.value))}
+                  onChange={(e) => void changePeriod(currentYear, parseInt(e.target.value))}
                   aria-label="Select month"
                   className="rounded-lg border border-emerald-200 bg-white px-3 py-2 text-sm font-semibold text-slate-900 dark:border-emerald-800 dark:bg-slate-800 dark:text-white"
                 >
@@ -2663,7 +2787,7 @@ export function TourDiary({
                 </select>
                 <select
                   value={currentYear}
-                  onChange={(e) => setCurrentYear(parseInt(e.target.value))}
+                  onChange={(e) => void changePeriod(parseInt(e.target.value), currentMonth)}
                   aria-label="Select year"
                   className="rounded-lg border border-emerald-200 bg-white px-3 py-2 text-sm font-semibold text-slate-900 dark:border-emerald-800 dark:bg-slate-800 dark:text-white"
                 >
