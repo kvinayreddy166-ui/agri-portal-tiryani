@@ -522,17 +522,12 @@ export function OfficersToolkit({ isAdmin = false, isTestUser = false, isPublic 
           />
         )}
 
-        {/* Section Switcher — Field Tools / Government Portals / Records & Cloud Storage */}
+        {/* Section Switcher — Field Tools / Government Portals */}
         {!fixedTab && activeTab !== 'records' && (
         <div className={`mb-5 transition duration-700 delay-200 ${mounted ? 'opacity-100' : 'opacity-0 translate-y-8'}`}>
           <div className="inline-flex w-full max-w-md items-stretch gap-1 rounded-2xl border border-slate-200/90 bg-white/90 p-1 shadow-2xs backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/90">
             {[
               { id: 'tools' as const, label: 'Field Tools', te: 'ఫీల్డ్ టూల్స్', icon: Calculator, count: sortedToolkitItems.length },
-              ...(canViewOfficerRecords
-                ? [
-                    { id: 'records' as const, label: 'Saved Records & Storage', te: 'సేవ్ చేసిన రికార్డులు & స్టోరేజ్', icon: Archive, count: undefined },
-                  ]
-                : []),
               { id: 'portals' as const, label: 'Government Portals', te: 'ప్రభుత్వ పోర్టల్స్', icon: Globe2, count: sortedExternalPortals.length },
             ].map((tab) => (
               <button
@@ -609,6 +604,18 @@ export function OfficersToolkit({ isAdmin = false, isTestUser = false, isPublic 
           </p>
         </div>
       </div>
+
+      {/* Floating Saved Records & Storage Button */}
+      {canViewOfficerRecords && activeTab !== 'records' && (
+        <button
+          type="button"
+          onClick={() => setActiveTab('records')}
+          className="fixed bottom-4 left-1/2 z-50 inline-flex -translate-x-1/2 items-center gap-2 rounded-full border border-emerald-200/90 bg-white px-4 py-2.5 text-xs font-bold text-emerald-800 shadow-lg shadow-emerald-900/15 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:border-emerald-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:border-emerald-800/60 dark:bg-slate-900 dark:text-emerald-300 dark:hover:border-emerald-600"
+        >
+          <Archive className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>{t('Saved Records & Storage', 'సేవ్ చేసిన రికార్డులు & స్టోరేజ్')}</span>
+        </button>
+      )}
     </div>
   );
 }

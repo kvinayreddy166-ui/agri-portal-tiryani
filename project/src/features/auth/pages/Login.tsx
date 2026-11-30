@@ -152,26 +152,26 @@ export function Login() {
     <div className="min-h-screen bg-[linear-gradient(180deg,#FFFFFF_0%,#F2F8EE_45%,#E3F0DC_100%)] flex flex-col items-center justify-center p-3 sm:p-4">
 
         <div className="relative w-full max-w-[26rem]">
-          <section className="relative flex flex-col justify-start overflow-hidden rounded-2xl border border-[#E2DAC4] bg-white p-5 shadow-sm animate-fadeIn sm:p-6">
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#14532D] via-[#D89B18] to-[#14532D]" />
+          <section className="relative flex flex-col justify-start overflow-hidden rounded-2xl border border-[#22C55E]/20 bg-white p-5 shadow-sm animate-fadeIn sm:p-6">
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#22C55E] via-[#D89B18] to-[#22C55E]" />
             
             <div className="flex items-center justify-between mb-3">
               <Link
                 to="/"
-                className="group inline-flex h-8 items-center gap-1.5 rounded-full border border-[#E2DAC4] bg-[#EFEAD9] px-3 text-xs font-bold text-[#14532D] transition hover:border-[#14532D]/50 hover:bg-[#E7EFE7] active:scale-95"
+                className="group inline-flex h-8 items-center gap-1.5 rounded-full border border-[#22C55E]/30 bg-[#E7EFE7] px-3 text-xs font-bold text-[#22C55E] transition hover:border-[#22C55E]/50 hover:bg-[#D1F2D6] active:scale-95"
               >
-                <Home className="h-3.5 w-3.5 text-[#166534] transition-transform group-hover:scale-110" />
+                <Home className="h-3.5 w-3.5 text-[#22C55E] transition-transform group-hover:scale-110" />
                 <span>{t('Home', 'హోమ్')}</span>
               </Link>
               {/* Animated language toggle */}
               <div
                 role="group"
                 aria-label={language === 'en' ? 'Swap to Telugu' : 'Swap to English'}
-                className="relative flex h-8 items-center rounded-full border border-[#E2DAC4] bg-[#EFEAD9] p-0.5"
+                className="relative flex h-8 items-center rounded-full border border-[#22C55E]/30 bg-[#E7EFE7] p-0.5"
               >
                 <span
                   aria-hidden="true"
-                  className={`absolute left-0.5 top-0.5 h-7 w-[calc(50%-2px)] rounded-full bg-gradient-to-r from-[#1B6B3A] to-[#166534] shadow-md transition-transform duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)] ${language === 'te' ? 'translate-x-[calc(100%+0px)]' : 'translate-x-0'}`}
+                  className={`absolute left-0.5 top-0.5 h-7 w-[calc(50%-2px)] rounded-full bg-gradient-to-r from-[#22C55E] to-[#16A34A] shadow-md transition-transform duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)] ${language === 'te' ? 'translate-x-[calc(100%+0px)]' : 'translate-x-0'}`}
                 />
                 <button
                   type="button"
@@ -199,20 +199,20 @@ export function Login() {
                 </div>
                 <div>
                   <h2 className="agronix-wordmark whitespace-nowrap text-xl font-extrabold tracking-[0.04em]">
-                    <span className="text-[#0C3B2E]">{t('Agronix', 'అగ్రోనిక్స్')}</span>
+                    <span className="text-[#14532D]">{t('Agronix', 'అగ్రోనిక్స్')}</span>
                   </h2>
-                  <p className="text-xs font-semibold text-[#8A6D1F]">
+                  <p className="text-xs font-semibold text-[#D89B18]">
                     {t('Information Management System', 'సమాచార నిర్వహణ వ్యవస్థ')}
                   </p>
                 </div>
               </div>
 
               {/* Mode Switcher */}
-              <div className="mb-4 grid animate-slide-up grid-cols-2 gap-1 rounded-xl bg-[#EFEAD9] p-1 text-xs sm:text-sm font-semibold ring-1 ring-inset ring-[#E2DAC4]">
+              <div className="mb-4 grid animate-slide-up grid-cols-2 gap-1 rounded-xl bg-[#E7EFE7] p-1 text-xs sm:text-sm font-semibold ring-1 ring-inset ring-[#22C55E]/30">
                 <button
                   type="button"
                   onClick={() => { setLoginMode('officer'); setError(null); setSuccessMessage(null); }}
-                  className={`rounded-lg px-2 py-2 transition font-bold flex items-center justify-center gap-1.5 ${loginMode === 'officer' ? 'bg-[#14532D] text-[#F5F2E8] shadow-sm' : 'text-[#5A6B60] hover:text-[#17251E]'}`}
+                  className={`rounded-lg px-2 py-2 transition font-bold flex items-center justify-center gap-1.5 ${loginMode === 'officer' ? 'bg-[#22C55E] text-white shadow-sm' : 'text-[#5A6B60] hover:text-[#17251E]'}`}
                 >
                   <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
                   <span>{t('Officer', 'అధికారి')}</span>
@@ -220,7 +220,7 @@ export function Login() {
                 <button
                   type="button"
                   onClick={() => { setLoginMode('dealer'); setError(null); setSuccessMessage(null); }}
-                  className={`rounded-lg px-2 py-2 transition font-bold ${loginMode === 'dealer' ? 'bg-[#14532D] text-[#F5F2E8] shadow-sm' : 'text-[#5A6B60] hover:text-[#17251E]'}`}
+                  className={`rounded-lg px-2 py-2 transition font-bold ${loginMode === 'dealer' ? 'bg-[#22C55E] text-white shadow-sm' : 'text-[#5A6B60] hover:text-[#17251E]'}`}
                 >
                   {t('Dealer', 'డీలర్')}
                 </button>
@@ -234,8 +234,8 @@ export function Login() {
               )}
 
               {successMessage && (
-                <div className="mb-4 flex gap-2.5 rounded-xl border border-[#166534]/30 bg-[#E7EFE7] p-3.5 text-xs sm:text-sm text-[#14532D] animate-fadeIn">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#166534]" />
+                <div className="mb-4 flex gap-2.5 rounded-xl border border-[#22C55E]/30 bg-[#D1F2D6] p-3.5 text-xs sm:text-sm text-[#14532D] animate-fadeIn">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#22C55E]" />
                   <span>{successMessage}</span>
                 </div>
               )}
@@ -276,7 +276,7 @@ export function Login() {
                       <button
                         type="button"
                         onClick={() => navigate('/forgot-password')}
-                        className="text-xs font-semibold text-[#166534] hover:underline"
+                        className="text-xs font-semibold text-[#22C55E] hover:underline"
                       >
                         {t('Forgot password?', 'పాస్‌వర్డ్ మర్చిపోయారా?')}
                       </button>
@@ -284,7 +284,7 @@ export function Login() {
                     <button
                       type="submit"
                       disabled={loading}
-                      className="mt-3 flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-[#166534] bg-[#166534] px-4 text-sm font-bold text-white shadow-sm transition hover:bg-[#15803D] active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed"
+                      className="mt-3 flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-[#22C55E] bg-[#22C55E] px-4 text-sm font-bold text-white shadow-sm transition hover:bg-[#16A34A] active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed"
                     >
                       {loading ? <Loader2 className="h-4 w-4 animate-spin shrink-0" /> : <LogIn className="h-4 w-4 shrink-0" />}
                       <span>{loading ? t('Signing in...', 'లాగిన్ అవుతోంది...') : t('Sign In as Officer', 'అధికారిగా లాగిన్ అవ్వండి')}</span>
@@ -294,7 +294,7 @@ export function Login() {
                       <button
                         type="button"
                         onClick={() => navigate('/register')}
-                        className="font-semibold text-[#166534] hover:underline"
+                        className="font-semibold text-[#22C55E] hover:underline"
                       >
                         {t('Sign up as Officer', 'అధికారిగా సైన్ అప్')}
                       </button>
@@ -343,7 +343,7 @@ export function Login() {
                         <button
                           type="button"
                           onClick={() => navigate('/forgot-password')}
-                          className="text-xs font-semibold text-[#166534] hover:underline"
+                          className="text-xs font-semibold text-[#22C55E] hover:underline"
                         >
                           {t('Forgot password?', 'పాస్‌వర్డ్ మర్చిపోయారా?')}
                         </button>
@@ -352,7 +352,7 @@ export function Login() {
                     <button
                       type="submit"
                       disabled={loading}
-                      className="mt-3 flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-[#166534] bg-[#166534] px-4 text-sm font-bold text-white shadow-sm transition hover:bg-[#15803D] active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed"
+                      className="mt-3 flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-[#22C55E] bg-[#22C55E] px-4 text-sm font-bold text-white shadow-sm transition hover:bg-[#16A34A] active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed"
                     >
                       {loading ? <Loader2 className="h-4 w-4 animate-spin shrink-0" /> : loginMode === 'dealer' ? <Store className="h-4 w-4 shrink-0" /> : <LogIn className="h-4 w-4 shrink-0" />}
                       <span>{loading ? t('Signing in...', 'లాగిన్ అవుతోంది...') : loginMode === 'dealer' ? t('Dealer Sign In', 'డీలర్ లాగిన్') : t('Sign In', 'లాగిన్')}</span>
@@ -404,7 +404,7 @@ function LoginField({
       <label className="mb-1.5 block text-xs sm:text-sm font-semibold text-[#3E4A42]">{label}</label>
       <div className="relative">
         {React.cloneElement(icon, {
-          className: 'pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A8574] transition-colors group-focus-within:text-[#166534]',
+          className: 'pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A8574] transition-colors group-focus-within:text-[#22C55E]',
         })}
         <input
           type={isPassword && revealed ? 'text' : type}
@@ -412,7 +412,7 @@ function LoginField({
           onChange={(e) => onChange(e.target.value)}
           inputMode={inputMode}
           autoComplete={autoComplete}
-          className={`h-10 w-full rounded-lg border border-[#E2DAC4] bg-[#FFFDF6] pl-10 text-xs sm:text-sm text-[#17251E] shadow-xs outline-none transition placeholder:text-[#8A8574] hover:border-[#C9BFA3] focus:border-[#166534] focus:bg-white focus:ring-2 focus:ring-[#166534]/20 ${isPassword ? 'pr-11' : 'pr-3.5'}`}
+          className={`h-10 w-full rounded-lg border border-[#22C55E]/30 bg-white pl-10 text-xs sm:text-sm text-[#17251E] shadow-xs outline-none transition placeholder:text-[#8A8574] hover:border-[#22C55E]/50 focus:border-[#22C55E] focus:bg-white focus:ring-2 focus:ring-[#22C55E]/20 ${isPassword ? 'pr-11' : 'pr-3.5'}`}
           placeholder={placeholder}
           required
         />
@@ -421,7 +421,7 @@ function LoginField({
             type="button"
             onClick={() => setRevealed((current) => !current)}
             aria-label={revealed ? 'Hide password' : 'Show password'}
-            className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-[#8A8574] transition hover:bg-[#EFEAD9] hover:text-[#17251E]"
+            className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-[#8A8574] transition hover:bg-[#E7EFE7] hover:text-[#17251E]"
           >
             {revealed ? <EyeOff className="h-[18px] w-[18px]" /> : <Eye className="h-[18px] w-[18px]" />}
           </button>
