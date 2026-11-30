@@ -353,95 +353,161 @@ export function LandingPage() {
               </button>
 
               {menuOpen && (
-                <div className="absolute right-0 top-full z-50 mt-3 w-72 overflow-hidden rounded-2xl border border-[#14532D]/15 bg-white/95 shadow-2xl shadow-emerald-950/15 backdrop-blur">
-                  <button
-                    type="button"
-                    onClick={() => { setMenuOpen(false); navigate(user ? '/dashboard' : '/login'); }}
-                    className="group flex w-full cursor-pointer items-center gap-3.5 bg-gradient-to-r from-[#24A85C] to-[#16A34A] px-5 py-4 text-left transition hover:from-[#16A34A] hover:to-[#15803D]"
-                  >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white ring-1 ring-white/25 transition group-hover:bg-white/25">
-                      <LogIn className="h-5 w-5" />
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block text-sm font-bold text-white">
-                        {user ? t('Go to Dashboard', 'డ్యాష్‌బోర్డ్‌కి వెళ్లండి') : t('Sign In', 'లాగిన్')}
-                      </span>
-                      <span className="block text-[10px] font-semibold uppercase tracking-wider text-white/60">
-                        {user ? t('Access your account', 'మీ ఖాతాకు చేరండి') : t('Officer or Dealer login', 'అధికారి లేదా డీలర్ లాగిన్ చేయండి')}
-                      </span>
-                    </span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => { setMenuOpen(false); navigate('/register'); }}
-                    className="group flex w-full cursor-pointer items-center gap-3.5 border-b border-[#E2DAC4] px-5 py-3.5 text-left transition hover:bg-[#F0FDF4]"
-                  >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#DCFCE7] text-[#15803D] ring-1 ring-[#24A85C]/30 transition group-hover:bg-[#24A85C] group-hover:text-white">
-                      <UserPlus className="h-5 w-5" />
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block text-sm font-bold text-[#17251E]">{t('Register as Officer', 'అధికారి నమోదు')}</span>
-                      <span className="block text-[10px] font-semibold text-[#5A6B60]">{t('Your officer account', 'మీ అధికారి ఖాతా') }</span>
-                    </span>
-                  </button>
-                  {[
-                    {
-                      label: t('Features', 'ఫీచర్లు'),
-                      desc: t('All modules & tools', 'అన్ని మాడ్యూల్‌లు & సాధనాలు'),
-                      icon: Sparkles,
-                      onSelect: () => document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' }),
-                    },
-                    {
-                      label: t('Contact', 'సంప్రదించండి'),
-                      desc: t('Contact via WhatsApp', 'వాట్సాప్ ద్వారా సంప్రదించండి'),
-                      icon: Smartphone,
-                      href: 'https://wa.me/918308487046',
-                    },
-                    {
-                      label: t('Help', 'సహాయం'),
-                      desc: t('Guides & help', 'గైడ్‌లు & సహాయం'),
-                      icon: HelpCircle,
-                      onSelect: () => document.getElementById('help')?.scrollIntoView({ behavior: 'smooth' }),
-                    },
-                  ].map((item) =>
-                    'href' in item && item.href ? (
-                      <a
-                        key={item.label}
-                        href={item.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() => setMenuOpen(false)}
-                        className="group flex w-full cursor-pointer items-center gap-3.5 px-5 py-3.5 text-left transition hover:bg-[#F0FDF4]"
-                      >
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#DCFCE7] text-[#15803D] ring-1 ring-[#24A85C]/30 transition group-hover:bg-[#24A85C] group-hover:text-white">
-                          <item.icon className="h-5 w-5" />
+                <div
+                  role="menu"
+                  aria-orientation="vertical"
+                  className="absolute right-0 top-full z-50 mt-3 w-80 overflow-hidden rounded-2xl border border-emerald-950/15 bg-white p-2 shadow-2xl shadow-emerald-950/15 transition-all duration-200"
+                >
+                  {/* Account / Access Section */}
+                  <div className="space-y-1">
+                    {user ? (
+                      <div className="mb-2 rounded-xl bg-emerald-50/80 p-3 border border-emerald-100/80">
+                        <div className="flex items-center gap-2.5">
+                          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-700 text-xs font-bold text-white shadow-sm">
+                            {user.email?.charAt(0).toUpperCase() || 'O'}
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <span className="block truncate text-xs font-bold text-slate-800">
+                              {user.email}
+                            </span>
+                            <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-emerald-700">
+                              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                              {t('Active Session', 'యాక్టివ్ సెషన్')}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    ) : null}
+
+                    {/* Sign In / Dashboard */}
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => { setMenuOpen(false); navigate(user ? '/dashboard' : '/login'); }}
+                      className="group flex w-full cursor-pointer items-center justify-between rounded-xl p-2.5 text-left transition-colors duration-150 hover:bg-emerald-50/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-100/70 text-emerald-800 ring-1 ring-emerald-600/20 transition-all duration-150 group-hover:bg-emerald-600 group-hover:text-white group-hover:ring-emerald-600">
+                          <LogIn className="h-4 w-4" />
                         </span>
-                        <span className="min-w-0">
-                          <span className="block text-sm font-bold text-[#17251E] transition group-hover:text-[#15803D]">{item.label}</span>
-                          <span className="block text-[10px] font-semibold text-[#5A6B60]">{item.desc}</span>
-                        </span>
-                      </a>
-                    ) : (
+                        <div className="min-w-0">
+                          <span className="block text-sm font-bold text-slate-800 transition-colors group-hover:text-emerald-900">
+                            {user ? t('Go to Dashboard', 'డ్యాష్‌బోర్డ్‌కి వెళ్లండి') : t('Sign In', 'లాగిన్')}
+                          </span>
+                          <span className="block text-[11px] font-medium text-slate-500">
+                            {user ? t('Open officer workspace', 'అధికారి వర్క్‌స్పేస్') : t('Officer or Dealer login', 'అధికారి లేదా డీలర్ లాగిన్')}
+                          </span>
+                        </div>
+                      </div>
+                      <ChevronRight className="h-4 w-4 shrink-0 text-slate-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-emerald-700" />
+                    </button>
+
+                    {/* Register as Officer (when not logged in) */}
+                    {!user && (
                       <button
-                        key={item.label}
                         type="button"
-                        onClick={() => { setMenuOpen(false); item.onSelect?.(); }}
-                        className="group flex w-full cursor-pointer items-center gap-3.5 px-5 py-3.5 text-left transition hover:bg-[#F0FDF4]"
+                        role="menuitem"
+                        onClick={() => { setMenuOpen(false); navigate('/register'); }}
+                        className="group flex w-full cursor-pointer items-center justify-between rounded-xl p-2.5 text-left transition-colors duration-150 hover:bg-emerald-50/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
                       >
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#DCFCE7] text-[#15803D] ring-1 ring-[#24A85C]/30 transition group-hover:bg-[#24A85C] group-hover:text-white">
-                          <item.icon className="h-5 w-5" />
-                        </span>
-                        <span className="min-w-0">
-                          <span className="block text-sm font-bold text-[#17251E] transition group-hover:text-[#15803D]">{item.label}</span>
-                          <span className="block text-[10px] font-semibold text-[#5A6B60]">{item.desc}</span>
-                        </span>
+                        <div className="flex items-center gap-3 min-w-0">
+                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-100/70 text-emerald-800 ring-1 ring-emerald-600/20 transition-all duration-150 group-hover:bg-emerald-600 group-hover:text-white group-hover:ring-emerald-600">
+                            <UserPlus className="h-4 w-4" />
+                          </span>
+                          <div className="min-w-0">
+                            <span className="block text-sm font-bold text-slate-800 transition-colors group-hover:text-emerald-900">
+                              {t('Register as Officer', 'అధికారి నమోదు')}
+                            </span>
+                            <span className="block text-[11px] font-medium text-slate-500">
+                              {t('New officer registration', 'కొత్త అధికారి ఖాతా నమోదు')}
+                            </span>
+                          </div>
+                        </div>
+                        <ChevronRight className="h-4 w-4 shrink-0 text-slate-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-emerald-700" />
                       </button>
-                    )
-                  )}
-                  <div className="border-t border-[#E2DAC4] bg-[#F0FDF4] px-5 py-3">
-                    <p className="text-center text-[9px] font-black uppercase tracking-[0.22em] text-[#D89B18]">
-                      {t('Agronix • Agriculture Meets Intelligence', 'అగ్రోనిక్స్ • వ్యవసాయానికి ఆధునిక సాంకేతికత')}
-                    </p>
+                    )}
+                  </div>
+
+                  {/* Section Divider */}
+                  <div className="my-2 border-t border-slate-100" />
+
+                  {/* Navigation & Help Links */}
+                  <div className="space-y-1">
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => { setMenuOpen(false); document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' }); }}
+                      className="group flex w-full cursor-pointer items-center justify-between rounded-xl p-2.5 text-left transition-colors duration-150 hover:bg-emerald-50/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-700 transition-all duration-150 group-hover:bg-emerald-100 group-hover:text-emerald-800">
+                          <Sparkles className="h-4 w-4" />
+                        </span>
+                        <div className="min-w-0">
+                          <span className="block text-sm font-bold text-slate-800 transition-colors group-hover:text-emerald-900">
+                            {t('Features & Tools', 'ఫీచర్లు & సాధనాలు')}
+                          </span>
+                          <span className="block text-[11px] font-medium text-slate-500">
+                            {t('All modules & inspection hub', 'అన్ని మాడ్యూల్‌లు & సాధనాలు')}
+                          </span>
+                        </div>
+                      </div>
+                      <ChevronRight className="h-4 w-4 shrink-0 text-slate-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-emerald-700" />
+                    </button>
+
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => { setMenuOpen(false); document.getElementById('help')?.scrollIntoView({ behavior: 'smooth' }); }}
+                      className="group flex w-full cursor-pointer items-center justify-between rounded-xl p-2.5 text-left transition-colors duration-150 hover:bg-emerald-50/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-700 transition-all duration-150 group-hover:bg-emerald-100 group-hover:text-emerald-800">
+                          <HelpCircle className="h-4 w-4" />
+                        </span>
+                        <div className="min-w-0">
+                          <span className="block text-sm font-bold text-slate-800 transition-colors group-hover:text-emerald-900">
+                            {t('Help & FAQs', 'సహాయం & గైడ్‌లు')}
+                          </span>
+                          <span className="block text-[11px] font-medium text-slate-500">
+                            {t('Step-by-step guides & answers', 'గైడ్‌లు & ప్రశ్నలు')}
+                          </span>
+                        </div>
+                      </div>
+                      <ChevronRight className="h-4 w-4 shrink-0 text-slate-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-emerald-700" />
+                    </button>
+
+                    <a
+                      href="https://wa.me/918308487046"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      role="menuitem"
+                      onClick={() => setMenuOpen(false)}
+                      className="group flex w-full cursor-pointer items-center justify-between rounded-xl p-2.5 text-left transition-colors duration-150 hover:bg-emerald-50/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-700 transition-all duration-150 group-hover:bg-emerald-100 group-hover:text-emerald-800">
+                          <Smartphone className="h-4 w-4" />
+                        </span>
+                        <div className="min-w-0">
+                          <span className="block text-sm font-bold text-slate-800 transition-colors group-hover:text-emerald-900">
+                            {t('WhatsApp Helpdesk', 'వాట్సాప్ హెల్ప్‌డెస్క్')}
+                          </span>
+                          <span className="block text-[11px] font-medium text-slate-500">
+                            {t('Direct officer assistance', 'అధికారుల ప్రత్యక్ష సహాయం')}
+                          </span>
+                        </div>
+                      </div>
+                      <ChevronRight className="h-4 w-4 shrink-0 text-slate-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-emerald-700" />
+                    </a>
+                  </div>
+
+                  {/* Refined Footer */}
+                  <div className="mt-2 -mx-2 -mb-2 border-t border-slate-100 bg-slate-50 px-4 py-2.5 rounded-b-2xl flex items-center justify-center">
+                    <div className="flex items-center gap-1.5">
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
+                      <span className="text-[10px] font-bold tracking-wider text-slate-700">AGRONIX</span>
+                    </div>
                   </div>
                 </div>
               )}

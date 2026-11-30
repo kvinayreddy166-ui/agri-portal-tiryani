@@ -333,25 +333,19 @@ const LICENSE_CATEGORIES = [
 
 // Selected-state palette per category tone — mirrors the header accents used
 // across the toolkit (fertilizer=sky, seed=emerald, pesticide=amber).
-const CATEGORY_SELECTED_STYLES: Record<string, { button: string; subtext: string; badge: string }> = {
-  sky: {
-    button: 'border-sky-700 bg-gradient-to-br from-sky-800 to-sky-900 text-white shadow-md shadow-sky-950/20',
-    subtext: 'text-sky-200',
-    badge: 'bg-sky-50 text-sky-700 border-sky-200/60 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800/60',
-  },
-  emerald: {
-    button: 'border-emerald-700 bg-gradient-to-br from-emerald-800 to-emerald-900 text-white shadow-md shadow-emerald-950/20',
-    subtext: 'text-emerald-200',
-    badge: 'bg-emerald-50 text-emerald-700 border-emerald-200/60 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/60',
-  },
-  amber: {
-    button: 'border-amber-700 bg-gradient-to-br from-amber-600 to-amber-800 text-white shadow-md shadow-amber-950/20',
-    subtext: 'text-amber-200',
-    badge: 'bg-amber-50 text-amber-700 border-amber-200/60 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800/60',
-  },
+const SELECTED_GREEN_STYLE = {
+  button: 'border-emerald-600 bg-gradient-to-br from-emerald-600 to-emerald-700 text-white shadow-md shadow-emerald-900/15',
+  subtext: 'text-emerald-100',
+  badge: 'bg-emerald-50 text-emerald-700 border-emerald-200/60 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/60',
 };
 
-const FALLBACK_SELECTED_STYLE = CATEGORY_SELECTED_STYLES.emerald;
+const CATEGORY_SELECTED_STYLES: Record<string, { button: string; subtext: string; badge: string }> = {
+  sky: SELECTED_GREEN_STYLE,
+  emerald: SELECTED_GREEN_STYLE,
+  amber: SELECTED_GREEN_STYLE,
+};
+
+const FALLBACK_SELECTED_STYLE = SELECTED_GREEN_STYLE;
 
 export function LicenseServices() {
   const { user, isAdminUser, isTestUser, isOfficerUser } = useAuth();
@@ -759,9 +753,6 @@ export function LicenseServices() {
                       : 'border-slate-200/90 bg-slate-50/60 text-slate-800 shadow-2xs hover:-translate-y-0.5 hover:border-slate-400/50 hover:bg-white hover:shadow-xs dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800/80'
                   }`}
                 >
-                  {isSelected && (
-                    <div className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-r from-gold-400 via-gold-300 to-gold-400" />
-                  )}
                   <div className="flex items-center gap-3 min-w-0">
                     <div
                       className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-transform duration-200 group-hover:scale-105 ${
@@ -786,7 +777,7 @@ export function LicenseServices() {
                     </div>
                   </div>
                   {isSelected && (
-                    <span className="shrink-0 text-xs font-black text-gold-300">✓</span>
+                    <span className="shrink-0 text-xs font-black text-white">✓</span>
                   )}
                 </button>
               );

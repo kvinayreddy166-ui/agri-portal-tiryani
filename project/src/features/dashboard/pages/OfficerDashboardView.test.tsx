@@ -184,7 +184,7 @@ describe('Dashboard — Officer vs Admin view isolation', () => {
     expect(html).toContain('Farm Calculators');
     expect(html).toContain('Crop Doctor');
     expect(html).toContain('Enforcement Tracker');
-    expect(html).toContain('Saved Records &amp; Storage');
+    expect(html).toContain('Records &amp; Downloads');
     expect(html).toContain('Knowledge Base');
     expect(html).toContain('GOs &amp; Circulars');
     expect(html).toContain('Tour Diary');

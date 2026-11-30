@@ -500,7 +500,7 @@ function getPageMeta(page: string, t: (key: string, telugu: string) => string): 
     'officer-toolkit': { title: t('Officer Toolkit', 'ఆఫీసర్ టూల్‌కిట్'), breadcrumbs: [dashboard] },
     'field-tools': { title: t('Field Tools Hub', 'క్షేత్ర పరికరాల హబ్'), breadcrumbs: [dashboard] },
     'government-portals': { title: t('Government Portals', 'ప్రభుత్వ పోర్టల్స్'), breadcrumbs: [dashboard] },
-    'officer-records': { title: t('Saved Records & Storage', 'సేవ్ చేసిన రికార్డులు & స్టోరేజ్'), breadcrumbs: [dashboard] },
+    'officer-records': { title: t('Records & Downloads', 'రికార్డులు & డౌన్‌లోడ్‌లు'), breadcrumbs: [dashboard] },
     knowledge: { title: t('Knowledge Base', 'నాలెడ్జ్ బేస్'), breadcrumbs: [dashboard] },
     forms: { title: t('Smart Sampling', 'స్మార్ట్ సాంప్లింగ్'), breadcrumbs: [dashboard] },
     'forms-library': { title: t('Forms & Library', 'ఫారాలు & లైబ్రరీ'), breadcrumbs: [dashboard] },

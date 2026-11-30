@@ -137,19 +137,19 @@ const cardThemes: Record<
 
 const noticeModalThemes: Record<NoticeCategory, { header: string; icon: string; eyebrow: string }> = {
   fertiliser: {
-    header: 'border-blue-100/60 from-blue-50 via-white to-sky-50 dark:border-blue-900/50 dark:from-blue-950/70 dark:via-slate-900 dark:to-sky-950/60',
-    icon: 'from-blue-600 to-sky-600 shadow-blue-500/25',
-    eyebrow: 'text-blue-600/80 dark:text-blue-400',
+    header: 'border-sky-800/30 from-sky-700 via-sky-800 to-slate-800 text-white',
+    icon: 'bg-white/15 ring-1 ring-white/25 backdrop-blur-xs shadow-slate-950/20',
+    eyebrow: 'text-white/75',
   },
   seed: {
-    header: 'border-green-100/60 from-green-50 via-white to-emerald-50 dark:border-emerald-900/50 dark:from-emerald-950/70 dark:via-slate-900 dark:to-emerald-950/60',
-    icon: 'from-green-600 to-emerald-600 shadow-green-500/25',
-    eyebrow: 'text-green-600/80 dark:text-emerald-400',
+    header: 'border-emerald-800/30 from-emerald-700 via-emerald-800 to-teal-900 text-white',
+    icon: 'bg-white/15 ring-1 ring-white/25 backdrop-blur-xs shadow-emerald-950/20',
+    eyebrow: 'text-white/75',
   },
   pesticide: {
-    header: 'border-amber-100/60 from-amber-50 via-white to-yellow-50 dark:border-amber-900/50 dark:from-amber-950/70 dark:via-slate-900 dark:to-yellow-950/60',
-    icon: 'from-amber-500 to-yellow-600 shadow-amber-500/25',
-    eyebrow: 'text-amber-700/80 dark:text-amber-400',
+    header: 'border-amber-800/30 from-amber-700 via-amber-800 to-orange-900 text-white',
+    icon: 'bg-white/15 ring-1 ring-white/25 backdrop-blur-xs shadow-amber-950/20',
+    eyebrow: 'text-white/75',
   },
 };
 
@@ -404,16 +404,16 @@ export function InspectionEnforcementHub() {
       </div>
 
       {selectedNoticeCategory && (
-        <div className="fixed inset-0 z-[90] flex items-center justify-center bg-slate-950/70 p-0 backdrop-blur-sm sm:p-4">
+        <div className="fixed inset-0 z-[90] m-0 flex items-center justify-center bg-slate-950/70 p-0 backdrop-blur-sm sm:p-4">
           <section className="flex h-full max-h-none w-full max-w-7xl flex-col overflow-hidden bg-white shadow-2xl dark:bg-slate-900 sm:h-auto sm:max-h-[94vh] sm:rounded-2xl">
             <header className={`relative flex shrink-0 items-start justify-between gap-3 border-b bg-gradient-to-r px-4 py-4 sm:px-6 ${noticeModalThemes[selectedNoticeCategory].header}`}>
               <div className="relative flex min-w-0 flex-1 items-start gap-3">
-                <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-white shadow-lg ${noticeModalThemes[selectedNoticeCategory].icon}`}>
+                <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-lg ${noticeModalThemes[selectedNoticeCategory].icon}`}>
                   <FileText className="h-5 w-5" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className={`text-[10px] font-black uppercase tracking-widest ${noticeModalThemes[selectedNoticeCategory].eyebrow}`}>Notices &amp; memos</p>
-                  <h2 className="max-w-full whitespace-normal text-base font-black leading-tight text-slate-900 dark:text-white sm:text-lg">
+                  <h2 className="max-w-full whitespace-normal text-base font-black leading-tight text-white sm:text-lg">
                     {NOTICE_TYPES.find((item) => item.category === selectedNoticeCategory)?.label} Show Cause Notice / Memo Entry
                   </h2>
                 </div>
@@ -436,18 +436,18 @@ export function InspectionEnforcementHub() {
       )}
 
       {showPesticideStopSale && (
-        <div className="fixed inset-0 z-[90] flex items-center justify-center bg-slate-950/70 p-0 backdrop-blur-sm sm:p-4">
+        <div className="fixed inset-0 z-[90] m-0 flex items-center justify-center bg-slate-950/70 p-0 backdrop-blur-sm sm:p-4">
           <section className="flex h-full max-h-none w-full max-w-7xl flex-col overflow-hidden bg-white shadow-2xl dark:bg-slate-900 sm:h-auto sm:max-h-[94vh] sm:rounded-2xl">
             <header className={`relative flex shrink-0 items-start justify-between gap-3 border-b bg-gradient-to-r px-4 py-4 sm:px-6 ${noticeModalThemes.pesticide.header}`}>
               <div className="relative flex min-w-0 flex-1 items-start gap-3">
-                <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-white shadow-lg ${noticeModalThemes.pesticide.icon}`}>
+                <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-lg ${noticeModalThemes.pesticide.icon}`}>
                   <Ban className="h-5 w-5" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className={`text-[10px] font-black uppercase tracking-widest ${noticeModalThemes.pesticide.eyebrow}`}>
                     {pestStopSaleTab === 'issue' ? 'Stop Sale Order — Form V(A)' : 'Revocation of Stop Sale Order'}
                   </p>
-                  <h2 className="max-w-full whitespace-normal text-base font-black leading-tight text-slate-900 dark:text-white sm:text-lg">
+                  <h2 className="max-w-full whitespace-normal text-base font-black leading-tight text-white sm:text-lg">
                     {pestStopSaleTab === 'issue' ? 'Pesticide Stop Sale Order Entry' : 'Pesticide Stop Sale Revoke Entry'}
                   </h2>
                 </div>
@@ -495,18 +495,18 @@ export function InspectionEnforcementHub() {
       )}
 
       {showFertilizerStopSale && (
-        <div className="fixed inset-0 z-[90] flex items-center justify-center bg-slate-950/70 p-0 backdrop-blur-sm sm:p-4">
+        <div className="fixed inset-0 z-[90] m-0 flex items-center justify-center bg-slate-950/70 p-0 backdrop-blur-sm sm:p-4">
           <section className="flex h-full max-h-none w-full max-w-7xl flex-col overflow-hidden bg-white shadow-2xl dark:bg-slate-900 sm:h-auto sm:max-h-[94vh] sm:rounded-2xl">
             <header className={`relative flex shrink-0 items-start justify-between gap-3 border-b bg-gradient-to-r px-4 py-4 sm:px-6 ${noticeModalThemes.fertiliser.header}`}>
               <div className="relative flex min-w-0 flex-1 items-start gap-3">
-                <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-white shadow-lg ${noticeModalThemes.fertiliser.icon}`}>
+                <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-lg ${noticeModalThemes.fertiliser.icon}`}>
                   <Ban className="h-5 w-5" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className={`text-[10px] font-black uppercase tracking-widest ${noticeModalThemes.fertiliser.eyebrow}`}>
                     {fertStopSaleTab === 'issue' ? 'Stop Sale Notice — Annexure-A' : 'Revoke of Stop Sale Order — Clause 28'}
                   </p>
-                  <h2 className="max-w-full whitespace-normal text-base font-black leading-tight text-slate-900 dark:text-white sm:text-lg">
+                  <h2 className="max-w-full whitespace-normal text-base font-black leading-tight text-white sm:text-lg">
                     {fertStopSaleTab === 'issue' ? 'Fertilizer Stop Sale Notice Entry' : 'Fertilizer Stop Sale Revoke Entry'}
                   </h2>
                 </div>
@@ -554,18 +554,18 @@ export function InspectionEnforcementHub() {
       )}
 
       {showSeedStopSale && (
-        <div className="fixed inset-0 z-[90] flex items-center justify-center bg-slate-950/70 p-0 backdrop-blur-sm sm:p-4">
+        <div className="fixed inset-0 z-[90] m-0 flex items-center justify-center bg-slate-950/70 p-0 backdrop-blur-sm sm:p-4">
           <section className="flex h-full max-h-none w-full max-w-7xl flex-col overflow-hidden bg-white shadow-2xl dark:bg-slate-900 sm:h-auto sm:max-h-[94vh] sm:rounded-2xl">
             <header className={`relative flex shrink-0 items-start justify-between gap-3 border-b bg-gradient-to-r px-4 py-4 sm:px-6 ${noticeModalThemes.seed.header}`}>
               <div className="relative flex min-w-0 flex-1 items-start gap-3">
-                <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-white shadow-lg ${noticeModalThemes.seed.icon}`}>
+                <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-lg ${noticeModalThemes.seed.icon}`}>
                   <Ban className="h-5 w-5" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className={`text-[10px] font-black uppercase tracking-widest ${noticeModalThemes.seed.eyebrow}`}>
                     {seedStopSaleTab === 'issue' ? 'Stop Sale Order — Form III' : 'Revocation of Stop Sale Order — Annexure-I'}
                   </p>
-                  <h2 className="max-w-full whitespace-normal text-base font-black leading-tight text-slate-900 dark:text-white sm:text-lg">
+                  <h2 className="max-w-full whitespace-normal text-base font-black leading-tight text-white sm:text-lg">
                     {seedStopSaleTab === 'issue' ? 'Seed Stop Sale Order Entry' : 'Seed Stop Sale Revoke Entry'}
                   </h2>
                 </div>
@@ -613,18 +613,18 @@ export function InspectionEnforcementHub() {
       )}
 
       {showFertilizerSeizure && (
-        <div className="fixed inset-0 z-[90] flex items-center justify-center bg-slate-950/70 p-0 backdrop-blur-sm sm:p-4">
+        <div className="fixed inset-0 z-[90] m-0 flex items-center justify-center bg-slate-950/70 p-0 backdrop-blur-sm sm:p-4">
           <section className="flex h-full max-h-none w-full max-w-7xl flex-col overflow-hidden bg-white shadow-2xl dark:bg-slate-900 sm:h-auto sm:max-h-[94vh] sm:rounded-2xl">
             <header className={`relative flex shrink-0 items-start justify-between gap-3 border-b bg-gradient-to-r px-4 py-4 sm:px-6 ${noticeModalThemes.fertiliser.header}`}>
               <div className="relative flex min-w-0 flex-1 items-start gap-3">
-                <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-white shadow-lg ${noticeModalThemes.fertiliser.icon}`}>
+                <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-lg ${noticeModalThemes.fertiliser.icon}`}>
                   <PackageX className="h-5 w-5" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className={`text-[10px] font-black uppercase tracking-widest ${noticeModalThemes.fertiliser.eyebrow}`}>
                     Seizure of Stock — Annexure 'AA', Clause 28(1)(d)
                   </p>
-                  <h2 className="max-w-full whitespace-normal text-base font-black leading-tight text-slate-900 dark:text-white sm:text-lg">
+                  <h2 className="max-w-full whitespace-normal text-base font-black leading-tight text-white sm:text-lg">
                     Fertilizer Seizure Order Entry
                   </h2>
                 </div>
@@ -647,18 +647,18 @@ export function InspectionEnforcementHub() {
       )}
 
       {showSeedSeizure && (
-        <div className="fixed inset-0 z-[90] flex items-center justify-center bg-slate-950/70 p-0 backdrop-blur-sm sm:p-4">
+        <div className="fixed inset-0 z-[90] m-0 flex items-center justify-center bg-slate-950/70 p-0 backdrop-blur-sm sm:p-4">
           <section className="flex h-full max-h-none w-full max-w-7xl flex-col overflow-hidden bg-white shadow-2xl dark:bg-slate-900 sm:h-auto sm:max-h-[94vh] sm:rounded-2xl">
             <header className={`relative flex shrink-0 items-start justify-between gap-3 border-b bg-gradient-to-r px-4 py-4 sm:px-6 ${noticeModalThemes.seed.header}`}>
               <div className="relative flex min-w-0 flex-1 items-start gap-3">
-                <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-white shadow-lg ${noticeModalThemes.seed.icon}`}>
+                <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-lg ${noticeModalThemes.seed.icon}`}>
                   <PackageX className="h-5 w-5" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className={`text-[10px] font-black uppercase tracking-widest ${noticeModalThemes.seed.eyebrow}`}>
                     Receipt of Records — Form IV, Sec. 14(1)(4), Seeds Act 1966
                   </p>
-                  <h2 className="max-w-full whitespace-normal text-base font-black leading-tight text-slate-900 dark:text-white sm:text-lg">
+                  <h2 className="max-w-full whitespace-normal text-base font-black leading-tight text-white sm:text-lg">
                     Seed Seizure — Form IV Entry
                   </h2>
                 </div>
@@ -681,18 +681,18 @@ export function InspectionEnforcementHub() {
       )}
 
       {showPesticideSeizure && (
-        <div className="fixed inset-0 z-[90] flex items-center justify-center bg-slate-950/70 p-0 backdrop-blur-sm sm:p-4">
+        <div className="fixed inset-0 z-[90] m-0 flex items-center justify-center bg-slate-950/70 p-0 backdrop-blur-sm sm:p-4">
           <section className="flex h-full max-h-none w-full max-w-7xl flex-col overflow-hidden bg-white shadow-2xl dark:bg-slate-900 sm:h-auto sm:max-h-[94vh] sm:rounded-2xl">
             <header className={`relative flex shrink-0 items-start justify-between gap-3 border-b bg-gradient-to-r px-4 py-4 sm:px-6 ${noticeModalThemes.pesticide.header}`}>
               <div className="relative flex min-w-0 flex-1 items-start gap-3">
-                <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-white shadow-lg ${noticeModalThemes.pesticide.icon}`}>
+                <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-lg ${noticeModalThemes.pesticide.icon}`}>
                   <PackageX className="h-5 w-5" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className={`text-[10px] font-black uppercase tracking-widest ${noticeModalThemes.pesticide.eyebrow}`}>
                     Receipt for Seized Insecticides — Form V(B), Rule 32, Sec. 21(1)(d)
                   </p>
-                  <h2 className="max-w-full whitespace-normal text-base font-black leading-tight text-slate-900 dark:text-white sm:text-lg">
+                  <h2 className="max-w-full whitespace-normal text-base font-black leading-tight text-white sm:text-lg">
                     Pesticide Seizure — Form V(B) Entry
                   </h2>
                 </div>
@@ -715,18 +715,18 @@ export function InspectionEnforcementHub() {
       )}
 
       {activeInspection && activeInspectionModal && (
-        <div className="fixed inset-0 z-[90] flex items-center justify-center bg-slate-950/70 p-0 backdrop-blur-sm sm:p-4">
+        <div className="fixed inset-0 z-[90] m-0 flex items-center justify-center bg-slate-950/70 p-0 backdrop-blur-sm sm:p-4">
           <section className="flex h-full max-h-none w-full max-w-7xl flex-col overflow-hidden bg-white shadow-2xl dark:bg-slate-900 sm:h-auto sm:max-h-[94vh] sm:rounded-2xl">
             <header className={`relative flex shrink-0 items-start justify-between gap-3 border-b bg-gradient-to-r px-4 py-4 sm:px-6 ${noticeModalThemes[activeInspectionModal.theme].header}`}>
               <div className="relative flex min-w-0 flex-1 items-start gap-3">
-                <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-white shadow-lg ${noticeModalThemes[activeInspectionModal.theme].icon}`}>
+                <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-lg ${noticeModalThemes[activeInspectionModal.theme].icon}`}>
                   <activeInspectionModal.icon className="h-5 w-5" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className={`text-[10px] font-black uppercase tracking-widest ${noticeModalThemes[activeInspectionModal.theme].eyebrow}`}>
                     {t('Inspections', 'తనిఖీలు')} — {activeInspectionModal.eyebrow}
                   </p>
-                  <h2 className="max-w-full whitespace-normal text-base font-black leading-tight text-slate-900 dark:text-white sm:text-lg">
+                  <h2 className="max-w-full whitespace-normal text-base font-black leading-tight text-white sm:text-lg">
                     {activeInspectionModal.title}
                   </h2>
                 </div>

@@ -859,12 +859,12 @@ export function SeedForms({
           <button
             type="button"
             onClick={() => setShowCoveringLetterModal(true)}
-            className="group relative w-full sm:w-auto sm:min-w-[300px] sm:max-w-md inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-xl bg-gradient-to-r from-emerald-700 via-emerald-600 to-emerald-800 px-6 py-3 text-sm font-bold text-white shadow-md shadow-emerald-900/20 ring-1 ring-white/10 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg hover:shadow-emerald-900/30 hover:from-emerald-600 hover:via-emerald-600 hover:to-emerald-700 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 min-h-[44px]"
+            className="group relative w-full sm:w-auto sm:min-w-[300px] sm:max-w-md inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-xl bg-gradient-to-r from-emerald-700 via-emerald-800 to-teal-900 px-6 py-3 text-sm font-bold text-white shadow-md shadow-emerald-950/15 ring-1 ring-white/15 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg hover:shadow-emerald-950/25 hover:from-emerald-600 hover:via-emerald-700 hover:to-teal-800 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 min-h-[44px]"
           >
             <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/15 ring-1 ring-white/20 transition-colors group-hover:bg-white/25">
               <FileText className="h-4 w-4" />
             </span>
-            <span>Generate Official Covering Letter</span>
+            <span>Generate Covering Letter</span>
           </button>
         </div>
         <p className="mt-2 rounded-md border border-amber-200 dark:border-amber-800/50 bg-amber-50 dark:bg-amber-950/40 px-3 py-2 text-[11px] font-bold leading-4 text-amber-700 dark:text-amber-300">

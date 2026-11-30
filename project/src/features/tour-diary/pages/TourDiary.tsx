@@ -2271,23 +2271,23 @@ export function TourDiary({
           />
           )}
 
-          {/* Action Cards - Modern Mobile-First Design */}
-          <div className="mb-8 flex flex-col gap-4">
+          {/* Action Cards - Calculators Grid Style */}
+          <div className="mb-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {/* New Tour Diary Card */}
             <button
               onClick={() => {
                 openTourEditor('new');
               }}
-              className="group flex w-full items-center gap-3 rounded-xl border border-emerald-200/60 bg-white px-4 py-3 text-left shadow-sm transition-colors hover:border-emerald-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:border-emerald-800/50 dark:bg-slate-900/80 dark:hover:border-emerald-600"
+              className="group flex min-h-[84px] w-full cursor-pointer items-center gap-3.5 rounded-xl border border-slate-200 dark:border-slate-700/60 bg-white dark:bg-slate-900 p-3.5 text-left shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-slate-300 dark:hover:border-slate-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50 sm:p-4"
             >
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-600 text-white">
-                <Plus className="h-4 w-4" strokeWidth={2.5} />
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-600 to-green-700 text-white shadow-md transition duration-200 group-hover:scale-105">
+                <Plus className="h-5 w-5" strokeWidth={2.5} aria-hidden="true" />
               </div>
               <div className="min-w-0 flex-1">
-                <h3 className="truncate text-sm font-bold text-slate-900 dark:text-white">
+                <h3 className="text-sm font-bold leading-5 text-emerald-700 dark:text-emerald-300">
                   {t('New Tour Diary', 'కొత్త టూర్ డైరీ')}
                 </h3>
-                <p className="truncate text-xs font-medium text-slate-500 dark:text-slate-400">
+                <p className="mt-0.5 text-xs font-medium leading-5 text-slate-500 dark:text-slate-400">
                   {t('Create a diary for a new month', 'కొత్త నెల కోసం డైరీ సృష్టించండి')}
                 </p>
               </div>
@@ -2300,16 +2300,16 @@ export function TourDiary({
                 onClick={() => {
                   openTourEditor('resume', resumableDraft.id);
                 }}
-                className="group flex w-full items-center gap-3 rounded-xl border border-amber-200/60 bg-amber-50/60 px-4 py-3 text-left shadow-sm transition-colors hover:border-amber-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 dark:border-amber-800/50 dark:bg-amber-950/20 dark:hover:border-amber-600"
+                className="group flex min-h-[84px] w-full cursor-pointer items-center gap-3.5 rounded-xl border border-slate-200 dark:border-slate-700/60 bg-white dark:bg-slate-900 p-3.5 text-left shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-slate-300 dark:hover:border-slate-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500/50 sm:p-4"
               >
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber-500 text-white">
-                  <Play className="h-4 w-4" strokeWidth={2.5} />
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 text-white shadow-md transition duration-200 group-hover:scale-105">
+                  <Play className="h-5 w-5" strokeWidth={2.5} aria-hidden="true" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h3 className="truncate text-sm font-bold text-slate-900 dark:text-white">
+                  <h3 className="text-sm font-bold leading-5 text-amber-700 dark:text-amber-300">
                     {t('Resume Draft', 'డ్రాఫ్ట్ కొనసాగించండి')}
                   </h3>
-                  <p className="truncate text-xs font-medium text-slate-500 dark:text-slate-400">
+                  <p className="mt-0.5 text-xs font-medium leading-5 text-slate-500 dark:text-slate-400">
                     {`${MONTHS[resumableDraft.month - 1]} ${resumableDraft.year} • ${(resumableDraft.journeys || []).length} ${t('entries', 'ఎంట్రీలు')}`}
                   </p>
                 </div>
@@ -2320,22 +2320,22 @@ export function TourDiary({
             {/* My Diaries Card */}
             <button
               onClick={handleMyDiaries}
-              className="group flex w-full items-center gap-3 rounded-xl border border-emerald-200/60 bg-white px-4 py-3 text-left shadow-sm transition-colors hover:border-emerald-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:border-emerald-800/50 dark:bg-slate-900/80 dark:hover:border-emerald-600"
+              className="group flex min-h-[84px] w-full cursor-pointer items-center gap-3.5 rounded-xl border border-slate-200 dark:border-slate-700/60 bg-white dark:bg-slate-900 p-3.5 text-left shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-slate-300 dark:hover:border-slate-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500/50 sm:p-4"
               aria-expanded={showMyDiariesDropdown}
             >
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400">
-                <ClipboardList className="h-4 w-4" />
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-teal-600 to-cyan-700 text-white shadow-md transition duration-200 group-hover:scale-105">
+                <ClipboardList className="h-5 w-5" aria-hidden="true" />
               </div>
               <div className="min-w-0 flex-1">
-                <h3 className="truncate text-sm font-bold text-slate-900 dark:text-white">
+                <h3 className="text-sm font-bold leading-5 text-teal-700 dark:text-teal-300">
                   {t('My Tours', 'నా టూర్లు')}
                 </h3>
-                <p className="truncate text-xs font-medium text-slate-500 dark:text-slate-400">
+                <p className="mt-0.5 text-xs font-medium leading-5 text-slate-500 dark:text-slate-400">
                   {t('Drafts', 'డ్రాఫ్ట్‌లు')}
                   {allDrafts.length > 0 && ` • ${allDrafts.length}`}
                 </p>
               </div>
-              <ChevronDown className={`h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200 group-hover:text-emerald-600 dark:text-slate-500 dark:group-hover:text-emerald-400 ${showMyDiariesDropdown ? 'rotate-180 text-emerald-600 dark:text-emerald-400' : ''}`} />
+              <ChevronDown className={`h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200 group-hover:text-teal-600 dark:text-slate-500 dark:group-hover:text-teal-400 ${showMyDiariesDropdown ? 'rotate-180 text-teal-600 dark:text-teal-400' : ''}`} />
             </button>
           </div>
 
@@ -2595,39 +2595,48 @@ export function TourDiary({
   }
 
   return (
-    <div className={`${embedded ? 'min-h-0' : 'min-h-screen'} bg-gradient-to-br from-emerald-50 via-emerald-50 to-cyan-50 dark:from-slate-950 dark:via-emerald-950 dark:to-emerald-950 pb-10`}>
-      {/* Toast notifications */}
-      <ToastStack toasts={toasts} onDismiss={dismissToast} />
+    <div className={embedded ? 'min-h-0 bg-slate-50 dark:bg-slate-950 pb-10' : 'fixed inset-0 z-[90] m-0 flex items-center justify-center bg-slate-950/70 p-0 backdrop-blur-sm sm:p-4 print:static print:block print:bg-transparent print:p-0 print:backdrop-blur-none'}>
+      <div className={embedded ? '' : 'flex h-full max-h-none w-full max-w-7xl flex-col overflow-hidden bg-slate-50 shadow-2xl dark:bg-slate-950 sm:h-auto sm:max-h-[94vh] sm:rounded-2xl print:h-auto print:max-h-none print:overflow-visible print:rounded-none print:bg-transparent print:shadow-none print:dark:bg-transparent'}>
+        {/* Toast notifications */}
+        <ToastStack toasts={toasts} onDismiss={dismissToast} />
 
-      {/* Confirm / prompt dialog */}
-      {dialogState && <DiaryDialog dialog={dialogState} onResolve={resolveDialog} />}
+        {/* Confirm / prompt dialog */}
+        {dialogState && <DiaryDialog dialog={dialogState} onResolve={resolveDialog} />}
 
-      {/* Header */}
-      {!embedded && (
-      <header className="relative flex shrink-0 items-start justify-between gap-3 border-b border-green-100/60 bg-gradient-to-r from-green-50 via-white to-emerald-50 px-4 py-4 sm:px-6 dark:border-emerald-900/50 dark:from-emerald-950/70 dark:via-slate-900 dark:to-emerald-950/60">
-        <div className="relative flex min-w-0 flex-1 items-start gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-green-600 to-emerald-600 text-white shadow-lg shadow-green-500/25">
-            <NotebookPen className="h-5 w-5" />
+        {/* Header - Calculators Style */}
+        {!embedded && (
+        <header className="relative flex shrink-0 items-start justify-between gap-3 border-b bg-gradient-to-r from-emerald-600 via-teal-700 to-emerald-800 px-4 py-4 text-white sm:px-6 print:hidden">
+          <div className="relative flex min-w-0 flex-1 items-start gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white shadow-lg ring-1 ring-white/25 backdrop-blur-xs">
+              <NotebookPen className="h-5 w-5" aria-hidden="true" />
+            </div>
+            <div className="min-w-0 flex-1">
+              <p className="text-[10px] font-black uppercase tracking-widest text-white/80">
+                {t('Tour Diary', 'టూర్ డైరీ')}
+              </p>
+              <h2 className="max-w-full whitespace-normal text-base font-black leading-tight text-white sm:text-lg">
+                {resumeDraft ? t('Resume Draft', 'డ్రాఫ్ట్ కొనసాగించండి') : t('New Tour Diary', 'కొత్త టూర్ డైరీ')}
+              </h2>
+              <p className="mt-0.5 text-xs font-medium text-white/85">
+                {t('Monthly Tour Diary with Journey Tracking', 'నెలవారీ టూర్ డైరీ మరియు ప్రయాణ వివరాలు')}
+              </p>
+            </div>
           </div>
-          <div className="min-w-0 flex-1">
-            <p className="text-[10px] font-black uppercase tracking-widest text-green-600/80 dark:text-emerald-400">Tour Diary</p>
-            <h2 className="max-w-full whitespace-normal text-base font-black leading-tight text-slate-900 dark:text-white sm:text-lg">Monthly Tour Diary with Journey Tracking</h2>
-          </div>
-        </div>
-        <button
-          type="button"
-          onClick={handleBack}
-          className="relative inline-flex shrink-0 items-center justify-center rounded-lg border border-red-600 bg-red-600 px-3 py-1.5 text-xs font-black text-white shadow-sm transition hover:bg-red-700 hover:border-red-700"
-        >
-          Close
-        </button>
-      </header>
-      )}
+          <button
+            type="button"
+            onClick={handleBack}
+            className="relative inline-flex shrink-0 items-center justify-center rounded-lg border border-red-600 bg-red-600 px-3 py-1.5 text-xs font-black text-white shadow-sm transition hover:bg-red-700 hover:border-red-700"
+          >
+            {t('Close', 'మూసివేయి')}
+          </button>
+        </header>
+        )}
 
-      <div className="mx-auto max-w-7xl p-4 sm:p-6 lg:p-8">
+        <div className={embedded ? '' : 'min-h-0 flex-1 overflow-y-auto pb-10 print:overflow-visible print:p-0'}>
+          <div className="mx-auto max-w-7xl p-3 sm:p-5 lg:p-6">
 
         {/* Officer Details */}
-        <div className={`mb-6 rounded-2xl border border-emerald-200/50 bg-white/80 backdrop-blur-sm p-4 shadow-lg dark:border-emerald-800/50 dark:bg-slate-900/80 transition duration-700 ${mounted ? 'opacity-100' : 'opacity-0 translate-y-8'}`}>
+        <div className={`mb-4 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 transition duration-500 ${mounted ? 'opacity-100' : 'opacity-0 translate-y-4'}`}>
           <h2 className="mb-4 text-sm font-bold text-slate-900 dark:text-white">Officer Details</h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
             <div>
@@ -2764,7 +2773,7 @@ export function TourDiary({
         </div>
 
         {/* Month/Year Selection */}
-        <div className={`relative z-20 mb-6 rounded-2xl border border-emerald-200/50 bg-white/80 backdrop-blur-sm p-4 shadow-lg dark:border-emerald-800/50 dark:bg-slate-900/80 transition duration-700 delay-100 ${mounted ? 'opacity-100' : 'opacity-0 translate-y-8'}`}>
+        <div className={`relative z-20 mb-4 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 transition duration-500 ${mounted ? 'opacity-100' : 'opacity-0 translate-y-4'}`}>
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-2">
               <button
@@ -2804,9 +2813,10 @@ export function TourDiary({
                 <ChevronRight className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-1.5">
               <ActionButton
                 tone="primary"
+                size="sm"
                 onClick={saveDraftToLocal}
                 loading={isSavingDraft}
                 icon={Save}
@@ -2815,6 +2825,7 @@ export function TourDiary({
               </ActionButton>
               <ActionButton
                 tone="secondary"
+                size="sm"
                 onClick={openEditablePreview}
                 icon={Eye}
               >
@@ -2823,13 +2834,14 @@ export function TourDiary({
               <div className="relative" data-menu-root>
                 <ActionButton
                   tone="primary"
+                  size="sm"
                   onClick={() => setExportMenuOpen(prev => !prev)}
                   loading={isGeneratingPDF}
                   icon={Download}
                   aria-haspopup="menu"
                   aria-expanded={exportMenuOpen}
                 >
-                  {isGeneratingPDF ? 'Generating...' : <>Export<ChevronDown className="h-4 w-4" aria-hidden="true" /></>}
+                  {isGeneratingPDF ? 'Generating...' : <>Export<ChevronDown className="h-3.5 w-3.5" aria-hidden="true" /></>}
                 </ActionButton>
                 {exportMenuOpen && (
                   <div role="menu" className="absolute right-0 top-full z-50 mt-1 w-44 rounded-lg border border-emerald-200 bg-white shadow-lg dark:border-emerald-800 dark:bg-slate-800">
@@ -2865,7 +2877,7 @@ export function TourDiary({
         </div>
 
         {/* Monthly Summary */}
-        <details className={`group mb-6 rounded-2xl border border-emerald-200/50 bg-white/80 p-4 shadow-lg backdrop-blur-sm transition duration-700 delay-100 dark:border-emerald-800/50 dark:bg-slate-900/80 ${mounted ? 'opacity-100' : 'translate-y-8 opacity-0'}`}>
+        <details className={`group mb-4 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm transition duration-500 dark:border-slate-800 dark:bg-slate-900 ${mounted ? 'opacity-100' : 'translate-y-4 opacity-0'}`}>
           <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-bold text-slate-900 dark:text-white">
             <span>Monthly Summary</span>
             <span className="flex items-center gap-3">
@@ -2920,7 +2932,7 @@ export function TourDiary({
         </details>
 
         {/* Month Overview: progress + mini calendar */}
-        <details className={`group mb-6 rounded-2xl border border-emerald-200/50 bg-white/80 p-4 shadow-lg backdrop-blur-sm transition duration-700 delay-200 dark:border-emerald-800/50 dark:bg-slate-900/80 ${mounted ? 'opacity-100' : 'translate-y-8 opacity-0'}`}>
+        <details className={`group mb-4 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm transition duration-500 dark:border-slate-800 dark:bg-slate-900 ${mounted ? 'opacity-100' : 'translate-y-4 opacity-0'}`}>
           <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-bold text-slate-900 dark:text-white">
             <span>Daily Progress</span>
             <span className="flex items-center gap-2">
@@ -3043,7 +3055,7 @@ export function TourDiary({
               </button>
             </div>
           </div>
-          <div className="space-y-3">
+          <div className="space-y-2">
           {Array.from({ length: getDaysInMonth(currentYear, currentMonth) }, (_, i) => i + 1).map(day => {
             const date = formatDate(currentYear, currentMonth, day);
             const dayName = getDayName(currentYear, currentMonth, day);
@@ -3059,7 +3071,7 @@ export function TourDiary({
               <div
                 key={date}
                 id={`day-card-${date}`}
-                className="scroll-mt-32 rounded-2xl border border-emerald-200/50 bg-white/80 backdrop-blur-sm p-4 shadow-lg dark:border-emerald-800/50 dark:bg-slate-900/80"
+                className="scroll-mt-32 rounded-xl border border-slate-200/90 bg-white px-3.5 py-2.5 shadow-sm dark:border-slate-800 dark:bg-slate-900"
               >
                 <div className="flex items-start justify-between gap-2">
                   {/* Day header - tap to expand/collapse */}
@@ -3070,28 +3082,28 @@ export function TourDiary({
                     aria-controls={`day-body-${date}`}
                     className="min-w-0 flex-1 rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                   >
-                    <span className="flex items-center gap-2">
-                      <span className="text-sm font-bold text-slate-900 dark:text-white">
+                    <span className="flex items-center gap-1.5">
+                      <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
                         {date} - {dayName}
                       </span>
                       <ChevronDown
-                        className={`h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200 ${expanded ? 'rotate-180' : ''}`}
+                        className={`h-3.5 w-3.5 shrink-0 text-slate-400 transition-transform duration-200 ${expanded ? 'rotate-180' : ''}`}
                         aria-hidden="true"
                       />
                     </span>
-                    <span className="mt-1.5 flex flex-wrap items-center gap-1">
+                    <span className="mt-1 flex flex-wrap items-center gap-1">
                       {isSundayDay && (
-                        <span className="inline-flex items-center rounded-full bg-blue-100 px-2 py-1 text-[10px] font-black uppercase text-blue-800 dark:bg-blue-900/40 dark:text-blue-200">
+                        <span className="inline-flex items-center rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-black uppercase text-blue-800 dark:bg-blue-900/40 dark:text-blue-200">
                           Weekly Holiday
                         </span>
                       )}
                       {isSecondSaturdayDay && (
-                        <span className="inline-flex items-center rounded-full bg-orange-100 px-2 py-1 text-[10px] font-black uppercase text-orange-800 dark:bg-orange-900/40 dark:text-orange-200">
+                        <span className="inline-flex items-center rounded-full bg-orange-100 px-2 py-0.5 text-[10px] font-black uppercase text-orange-800 dark:bg-orange-900/40 dark:text-orange-200">
                           2nd Saturday
                         </span>
                       )}
                       {displayedHolidays.map((holiday) => (
-                        <span key={`${holiday.id}-${holiday.holiday_type}`} className={`inline-flex items-center gap-1 rounded-full px-2 py-1 text-[10px] font-black uppercase ${holiday.holiday_type === 'GENERAL' ? 'bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-200' : 'border border-purple-200 bg-purple-50 text-purple-800 dark:border-purple-800 dark:bg-purple-950/30 dark:text-purple-200'}`}>
+                        <span key={`${holiday.id}-${holiday.holiday_type}`} className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-black uppercase ${holiday.holiday_type === 'GENERAL' ? 'bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-200' : 'border border-purple-200 bg-purple-50 text-purple-800 dark:border-purple-800 dark:bg-purple-950/30 dark:text-purple-200'}`}>
                           {holiday.holiday_name} - {getHolidayTypeLabel(holiday.holiday_type)}
                           {getDateLeaveType(date) === 'OPTIONAL_HOLIDAY' && holiday.holiday_type === 'OPTIONAL' && (
                             <span className="text-[9px]">(Availed)</span>
@@ -3099,16 +3111,16 @@ export function TourDiary({
                         </span>
                       ))}
                       {(getDateLeaveType(date) === 'NORMAL_LEAVE' || getDateLeaveType(date) === 'OPTIONAL_HOLIDAY_LEAVE') && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-gray-100 px-2 py-1 text-[10px] font-black uppercase text-gray-800 dark:bg-gray-900/40 dark:text-gray-200">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-gray-100 px-2 py-0.5 text-[10px] font-black uppercase text-gray-800 dark:bg-gray-900/40 dark:text-gray-200">
                           Leave Availed
                         </span>
                       )}
                       {dayJourneys.length > 0 ? (
-                        <span className="inline-flex items-center rounded-full bg-emerald-100 px-2 py-1 text-[10px] font-black uppercase text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200">
+                        <span className="inline-flex items-center rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-black uppercase text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200">
                           {dayJourneys.length} {dayJourneys.length === 1 ? 'journey' : 'journeys'}
                         </span>
                       ) : !entryDisabled ? (
-                        <span className="inline-flex items-center rounded-full bg-slate-100 px-2 py-1 text-[10px] font-black uppercase text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+                        <span className="inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-black uppercase text-slate-500 dark:bg-slate-800 dark:text-slate-400">
                           No entry
                         </span>
                       ) : null}
@@ -3118,7 +3130,7 @@ export function TourDiary({
                     <button
                       type="button"
                       onClick={() => openJourneyForm(date)}
-                      className="flex shrink-0 items-center gap-1.5 rounded-lg bg-emerald-100 px-3.5 py-2 text-xs font-bold text-emerald-700 hover:bg-emerald-200 dark:bg-emerald-900 dark:text-emerald-300 dark:hover:bg-emerald-800"
+                      className="flex shrink-0 items-center gap-1 rounded-lg bg-emerald-100 px-2.5 py-1.5 text-xs font-bold text-emerald-700 hover:bg-emerald-200 dark:bg-emerald-900 dark:text-emerald-300 dark:hover:bg-emerald-800"
                     >
                       <Plus className="h-3 w-3" aria-hidden="true" />
                       Add Journey
@@ -3127,16 +3139,16 @@ export function TourDiary({
                 </div>
 
                 {expanded && (
-                  <div id={`day-body-${date}`} className="mt-3">
+                  <div id={`day-body-${date}`} className="mt-2">
                     {dateOverride && dateOverride.status !== 'WORKING' && (
-                      <div className="mb-3 max-w-md">
+                      <div className="mb-2 max-w-md">
                         <label htmlFor={`holiday-name-${date}`} className="mb-1 block text-[10px] font-black uppercase text-slate-500 dark:text-slate-400">Holiday Name</label>
                         <input
                           id={`holiday-name-${date}`}
                           type="text"
                           value={dateOverride.holiday_name}
                           onChange={(e) => updateDateStatusOverrideName(date, e.target.value)}
-                          className="w-full rounded-lg border border-emerald-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-900 dark:border-emerald-800 dark:bg-slate-800 dark:text-white"
+                          className="w-full rounded-lg border border-emerald-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-900 dark:border-emerald-800 dark:bg-slate-800 dark:text-white"
                         />
                       </div>
                     )}
@@ -3144,13 +3156,13 @@ export function TourDiary({
                     {dayJourneys.length === 0 ? (
                       <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">No journey recorded</p>
                     ) : (
-                      <div className="space-y-2">
+                      <div className="space-y-1.5">
                         {dayJourneys.map((journey) => (
                           <div
                             key={journey.id}
-                            className="rounded-lg border border-emerald-100 bg-emerald-50 p-3 dark:border-emerald-900 dark:bg-emerald-950/30"
+                            className="rounded-lg border border-emerald-100 bg-emerald-50 p-2.5 dark:border-emerald-900 dark:bg-emerald-950/30"
                           >
-                            <div className="mb-2 flex items-center justify-between">
+                            <div className="mb-1 flex items-center justify-between gap-2">
                               <div>
                                 <p className="text-xs font-bold text-slate-900 dark:text-white">
                                   {journey.from_place} → {journey.to_place}
@@ -3164,17 +3176,17 @@ export function TourDiary({
                                   type="button"
                                   onClick={() => editJourney(journey)}
                                   aria-label={`Edit journey from ${journey.from_place} to ${journey.to_place}`}
-                                  className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-100 text-blue-700 hover:bg-blue-200 dark:bg-blue-900 dark:text-blue-300 dark:hover:bg-blue-800"
+                                  className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-100 text-blue-700 hover:bg-blue-200 dark:bg-blue-900 dark:text-blue-300 dark:hover:bg-blue-800"
                                 >
-                                  <Edit className="h-4 w-4" aria-hidden="true" />
+                                  <Edit className="h-3.5 w-3.5" aria-hidden="true" />
                                 </button>
                                 <button
                                   type="button"
                                   onClick={() => deleteJourney(journey.id)}
                                   aria-label={`Delete journey from ${journey.from_place} to ${journey.to_place}`}
-                                  className="flex h-10 w-10 items-center justify-center rounded-lg bg-red-100 text-red-700 hover:bg-red-200 dark:bg-red-900 dark:text-red-300 dark:hover:bg-red-800"
+                                  className="flex h-8 w-8 items-center justify-center rounded-lg bg-red-100 text-red-700 hover:bg-red-200 dark:bg-red-900 dark:text-red-300 dark:hover:bg-red-800"
                                 >
-                                  <Trash2 className="h-4 w-4" aria-hidden="true" />
+                                  <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                                 </button>
                               </div>
                             </div>
@@ -3182,7 +3194,7 @@ export function TourDiary({
                               {journey.mode === 'Others' ? journey.custom_mode_of_journey : journey.mode} | {journey.purposes && journey.purposes.length > 0 ? journey.purposes.join(', ') : 'No purpose'}
                             </p>
                             {journey.remarks && (
-                              <p className="mt-1 text-[10px] font-medium text-slate-500 dark:text-slate-400">
+                              <p className="mt-0.5 text-[10px] font-medium text-slate-500 dark:text-slate-400">
                                 Remarks: {journey.remarks}
                               </p>
                             )}
@@ -3196,36 +3208,37 @@ export function TourDiary({
                   </div>
                 )}
 
-                <div className="mt-3 flex flex-wrap items-center justify-end gap-1.5 border-t border-emerald-100 pt-3 dark:border-emerald-900/60">
+                <div className="mt-2 flex flex-wrap items-center justify-end gap-1.5 border-t border-slate-100 pt-2 dark:border-slate-800">
                   {dateOverride?.status === 'WORKING' && getDateLeaveType(date) !== 'NONE' && (
-                    <button type="button" onClick={() => cancelLeave(date)} className="rounded-full border border-slate-300 bg-slate-100 px-3 py-1.5 text-[11px] font-black uppercase text-slate-700 hover:bg-slate-200 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100">Cancel Leave</button>
+                    <button type="button" onClick={() => cancelLeave(date)} className="rounded-full border border-slate-300 bg-slate-100 px-2.5 py-1 text-[10px] font-black uppercase text-slate-700 hover:bg-slate-200 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100">Cancel Leave</button>
                   )}
                   {dateOverride?.status === 'WORKING' && getDateLeaveType(date) === 'NONE' && (
-                    <button type="button" onClick={() => restoreDefaultStatus(date)} className="rounded-full border border-amber-200 bg-amber-50 px-3 py-1.5 text-[11px] font-black uppercase text-amber-800 hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-200">Restore Default</button>
+                    <button type="button" onClick={() => restoreDefaultStatus(date)} className="rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-[10px] font-black uppercase text-amber-800 hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-200">Restore Default</button>
                   )}
                   {dateOverride?.status !== 'WORKING' && (isSundayDay || isSecondSaturdayDay || displayedHolidays.some(h => h.holiday_type === 'GENERAL')) && !displayedHolidays.some(h => h.holiday_type === 'OPTIONAL') && (
-                    <button type="button" onClick={() => markAsWorkingDay(date)} className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-[11px] font-black uppercase text-emerald-800 hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-200">Mark Working Day</button>
+                    <button type="button" onClick={() => markAsWorkingDay(date)} className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[10px] font-black uppercase text-emerald-800 hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-200">Mark Working Day</button>
                   )}
                   {dateOverride?.status !== 'WORKING' && !isSundayDay && !isSecondSaturdayDay && !displayedHolidays.some(h => h.holiday_type === 'GENERAL') && !displayedHolidays.some(h => h.holiday_type === 'OPTIONAL') && getDateLeaveType(date) === 'NONE' && (
-                    <button type="button" onClick={() => availLeave(date)} className="rounded-full border border-rose-200 bg-rose-50 px-3 py-1.5 text-[11px] font-black uppercase text-rose-800 hover:bg-rose-100 dark:border-rose-800 dark:bg-rose-950/30 dark:text-rose-200">Avail Leave</button>
+                    <button type="button" onClick={() => availLeave(date)} className="rounded-full border border-rose-200 bg-rose-50 px-2.5 py-1 text-[10px] font-black uppercase text-rose-800 hover:bg-rose-100 dark:border-rose-800 dark:bg-rose-950/30 dark:text-rose-200">Avail Leave</button>
                   )}
                   {dateOverride?.status !== 'WORKING' && displayedHolidays.some(h => h.holiday_type === 'OPTIONAL') && getDateLeaveType(date) === 'NONE' && (
                     <>
-                      <button type="button" onClick={() => availOptionalHoliday(date)} className="rounded-full border border-purple-200 bg-purple-50 px-3 py-1.5 text-[11px] font-black uppercase text-purple-800 hover:bg-purple-100 dark:border-purple-800 dark:bg-purple-950/30 dark:text-purple-200">Avail Optional Holiday</button>
-                      <button type="button" onClick={() => availLeaveOnOptionalHoliday(date)} className="rounded-full border border-rose-200 bg-rose-50 px-3 py-1.5 text-[11px] font-black uppercase text-rose-800 hover:bg-rose-100 dark:border-rose-800 dark:bg-rose-950/30 dark:text-rose-200">Avail Leave</button>
+                      <button type="button" onClick={() => availOptionalHoliday(date)} className="rounded-full border border-purple-200 bg-purple-50 px-2.5 py-1 text-[10px] font-black uppercase text-purple-800 hover:bg-purple-100 dark:border-purple-800 dark:bg-purple-950/30 dark:text-purple-200">Avail Optional Holiday</button>
+                      <button type="button" onClick={() => availLeaveOnOptionalHoliday(date)} className="rounded-full border border-rose-200 bg-rose-50 px-2.5 py-1 text-[10px] font-black uppercase text-rose-800 hover:bg-rose-100 dark:border-rose-800 dark:bg-rose-950/30 dark:text-rose-200">Avail Leave</button>
                     </>
                   )}
                   {dateOverride?.status !== 'WORKING' && displayedHolidays.some(h => h.holiday_type === 'OPTIONAL') && getDateLeaveType(date) === 'OPTIONAL_HOLIDAY' && (
-                    <button type="button" onClick={() => cancelOptionalHoliday(date)} className="rounded-full border border-slate-300 bg-slate-100 px-3 py-1.5 text-[11px] font-black uppercase text-slate-700 hover:bg-slate-200 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100">Cancel Optional Holiday</button>
+                    <button type="button" onClick={() => cancelOptionalHoliday(date)} className="rounded-full border border-slate-300 bg-slate-100 px-2.5 py-1 text-[10px] font-black uppercase text-slate-700 hover:bg-slate-200 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100">Cancel Optional Holiday</button>
                   )}
                   {dateOverride?.status !== 'WORKING' && displayedHolidays.some(h => h.holiday_type === 'OPTIONAL') && getDateLeaveType(date) === 'OPTIONAL_HOLIDAY_LEAVE' && (
-                    <button type="button" onClick={() => cancelLeave(date)} className="rounded-full border border-slate-300 bg-slate-100 px-3 py-1.5 text-[11px] font-black uppercase text-slate-700 hover:bg-slate-200 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100">Cancel Leave</button>
+                    <button type="button" onClick={() => cancelLeave(date)} className="rounded-full border border-slate-300 bg-slate-100 px-2.5 py-1 text-[10px] font-black uppercase text-slate-700 hover:bg-slate-200 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100">Cancel Leave</button>
                   )}
                 </div>
               </div>
             );
           })}
           </div>
+        </div>
         </div>
         </div>
 
@@ -3747,5 +3760,6 @@ export function TourDiary({
       )}
 
       </div>
+    </div>
   );
 }

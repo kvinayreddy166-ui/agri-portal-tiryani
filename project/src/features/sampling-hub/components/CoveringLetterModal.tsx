@@ -473,14 +473,14 @@ export function CoveringLetterModal({ isOpen, onClose, officerDetails, coveringL
     <>
       <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/70 p-2 backdrop-blur-sm sm:p-4">
         <div role="dialog" aria-modal="true" className="flex max-h-[94vh] w-full max-w-[95vw] sm:max-w-7xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl dark:bg-slate-900">
-          <header className="flex shrink-0 flex-wrap items-start justify-between gap-3 border-b border-gray-200 bg-gradient-to-r from-emerald-50 to-white px-6 py-4 dark:border-slate-700 dark:from-emerald-950/40 dark:to-slate-900">
+          <header className="flex shrink-0 flex-wrap items-start justify-between gap-3 border-b border-emerald-800/30 bg-gradient-to-r from-emerald-700 via-emerald-800 to-teal-900 px-6 py-4 text-white">
             <div className="flex min-w-0 flex-1 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-red-500 to-red-600 text-white shadow-lg">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white shadow-lg ring-1 ring-white/25 backdrop-blur-xs">
                 <FileText className="h-5 w-5" />
               </div>
               <div className="min-w-0">
-                <h2 className="text-lg font-bold text-gray-900 dark:text-white">Covering Letter Generation</h2>
-                <p className="text-sm text-gray-600 dark:text-slate-300">Review and edit sample details before generating</p>
+                <h2 className="text-lg font-bold text-white">Covering Letter Generation</h2>
+                <p className="text-sm text-white/80">Review and edit sample details before generating</p>
               </div>
             </div>
             <button

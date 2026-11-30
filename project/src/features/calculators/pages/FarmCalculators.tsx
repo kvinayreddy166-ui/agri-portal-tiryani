@@ -154,7 +154,8 @@ export function FarmCalculators() {
   }, [activePath]);
 
   return (
-    <div className="space-y-4">
+    <>
+      <div className="space-y-4">
       <div className="mx-auto max-w-7xl px-4 pt-3 pb-1 sm:px-6 lg:px-8">
         {showCompactHeader ? (
           <ModulePageHeader
@@ -208,9 +209,10 @@ export function FarmCalculators() {
           ))}
         </section>
       </div>
+      </div>
 
       {activeItem && ActiveComponent && (
-        <div className="fixed inset-0 z-[90] flex items-center justify-center bg-slate-950/70 p-0 backdrop-blur-sm sm:p-4 print:static print:block print:bg-transparent print:p-0 print:backdrop-blur-none">
+        <div className="fixed inset-0 z-[90] m-0 flex items-center justify-center bg-slate-950/70 p-0 backdrop-blur-sm sm:p-4 print:static print:block print:bg-transparent print:p-0 print:backdrop-blur-none">
           <section className="flex h-full max-h-none w-full max-w-7xl flex-col overflow-hidden bg-white shadow-2xl dark:bg-slate-900 sm:h-auto sm:max-h-[94vh] sm:rounded-2xl print:h-auto print:max-h-none print:overflow-visible print:rounded-none print:bg-transparent print:shadow-none print:dark:bg-transparent">
             <header className={`relative flex shrink-0 items-start justify-between gap-3 border-b bg-gradient-to-r px-4 py-4 sm:px-6 ${activeItem.headerGradient} print:hidden`}>
               <div className="relative flex min-w-0 flex-1 items-start gap-3">
@@ -254,6 +256,6 @@ export function FarmCalculators() {
           </section>
         </div>
       )}
-    </div>
+    </>
   );
 }

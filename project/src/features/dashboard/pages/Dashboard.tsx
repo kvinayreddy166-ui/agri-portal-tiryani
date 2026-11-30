@@ -31,6 +31,7 @@ import { Spinner } from '../../../shared/components/ui/Spinner';
 import { cachedSupabaseValue } from '../../../shared/lib/offlineCache';
 import { groupDistrictCounts } from '../../../shared/utils/districts';
 import { normalizeDistrictName, TELANGANA_DISTRICT_MANDAL_MAPPING } from '../../../shared/data/telanganaDistrictMandalData';
+import { normalizeTelanganaDistrict } from '../../auth/lib/officerInspectorDefaults';
 
 // mandal (squashed: lowercase alphanumeric, markers removed) -> district,
 // used to correct district when the stored district conflicts with the
@@ -196,9 +197,10 @@ export const Dashboard = React.memo(function Dashboard() {
       const districtNames: string[] = [];
       const desigCounts = new Map<string, number>();
       (officersRes.data || [])
-        .filter((row) => row.id !== user?.id)
         .forEach((row) => {
-          districtNames.push(String(row.district ?? ''));
+          const rawDistrict = String(row.district ?? '').trim();
+          const canonical = normalizeTelanganaDistrict(rawDistrict) || normalizeDistrictName(rawDistrict) || 'Not specified';
+          districtNames.push(canonical);
           const designation = String(row.designation || '').trim().toUpperCase() || 'Other';
           desigCounts.set(designation, (desigCounts.get(designation) || 0) + 1);
         });
@@ -540,26 +542,26 @@ export const Dashboard = React.memo(function Dashboard() {
               <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
               {districtUserCounts.length > 0 && (
                 <div className="lg:col-span-3">
-              <div className="mb-4 flex items-center justify-between gap-2 border-b border-slate-100 pb-3 dark:border-slate-800">
-                <h2 className="flex items-center gap-2 text-sm font-bold text-slate-700 dark:text-slate-200">
-                  <Users className="h-4 w-4 text-emerald-700 dark:text-emerald-400" />
-                  {t('Registered Officers by District', 'జిల్లా వారీగా నమోదైన అధికారులు')}
-                </h2>
-                <span className="rounded-full border border-emerald-200/80 bg-emerald-50/80 px-2.5 py-1 text-xs font-bold text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/50 dark:text-emerald-300">
-                  {t('Total', 'మొత్తం')}: {districtUserCounts.reduce((sum, d) => sum + d.count, 0)}
-                </span>
-              </div>
-              <div className="px-2 py-2">
-                <ErrorBoundary FallbackComponent={ChartErrorFallback}>
-                  <Suspense fallback={<div className="h-60 animate-pulse rounded-lg bg-slate-100 dark:bg-slate-800" />}>
-                    <LazySimpleBarChart
-                      data={districtUserCounts.slice(0, 15).map(({ district, count }) => ({ name: district, count }))}
-                      dataKey="count"
-                      nameKey="name"
-                    />
-                  </Suspense>
-                </ErrorBoundary>
-              </div>
+                  <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 dark:border-slate-800">
+                    <h2 className="flex items-center gap-2 text-sm font-bold text-slate-700 dark:text-slate-200">
+                      <Users className="h-4 w-4 text-emerald-700 dark:text-emerald-400" />
+                      {t('Registered Officers by District', 'జిల్లా వారీగా నమోదైన అధికారులు')}
+                    </h2>
+                    <span className="rounded-full border border-emerald-200/80 bg-emerald-50/80 px-2.5 py-1 text-xs font-bold text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/50 dark:text-emerald-300">
+                      {t('Total', 'మొత్తం')}: {districtUserCounts.reduce((sum, d) => sum + d.count, 0)} {t('Officers', 'అధికారులు')} • {districtUserCounts.length} {t('Districts', 'జిల్లాలు')}
+                    </span>
+                  </div>
+                  <div className="px-2 py-2">
+                    <ErrorBoundary FallbackComponent={ChartErrorFallback}>
+                      <Suspense fallback={<div className="h-60 animate-pulse rounded-lg bg-slate-100 dark:bg-slate-800" />}>
+                        <LazySimpleBarChart
+                          data={districtUserCounts.map(({ district, count }) => ({ name: district, count }))}
+                          dataKey="count"
+                          nameKey="name"
+                        />
+                      </Suspense>
+                    </ErrorBoundary>
+                  </div>
                 </div>
               )}
 
@@ -626,7 +628,7 @@ export const Dashboard = React.memo(function Dashboard() {
                     <ErrorBoundary FallbackComponent={ChartErrorFallback}>
                       <Suspense fallback={<div className="h-64 animate-pulse rounded-lg bg-slate-100 dark:bg-slate-800" />}>
                         <LazySimpleBarChart
-                          data={dealerDistrictData.slice(0, 15)}
+                          data={dealerDistrictData}
                           dataKey="count"
                           nameKey="name"
                           height={280}

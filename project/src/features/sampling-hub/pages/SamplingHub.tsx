@@ -47,15 +47,16 @@ const SAMPLE_CATEGORIES = [
   },
 ];
 
-// Selected-state palette per category tone — mirrors the header accents used
-// across the toolkit (fertilizer=sky, seed=emerald, pesticide=amber).
+const BRIGHT_GREEN_SELECTED =
+  'border-emerald-600 bg-gradient-to-br from-emerald-600 to-emerald-700 text-white shadow-md shadow-emerald-900/15';
+
 const CATEGORY_SELECTED_STYLES: Record<string, string> = {
-  sky: 'border-sky-700 bg-gradient-to-br from-sky-800 to-sky-900 text-white shadow-md shadow-sky-950/20',
-  emerald: 'border-emerald-700 bg-gradient-to-br from-emerald-800 to-emerald-900 text-white shadow-md shadow-emerald-950/20',
-  amber: 'border-amber-700 bg-gradient-to-br from-amber-600 to-amber-800 text-white shadow-md shadow-amber-950/20',
+  sky: BRIGHT_GREEN_SELECTED,
+  emerald: BRIGHT_GREEN_SELECTED,
+  amber: BRIGHT_GREEN_SELECTED,
 };
 
-const FALLBACK_SELECTED_STYLE = CATEGORY_SELECTED_STYLES.emerald;
+const FALLBACK_SELECTED_STYLE = BRIGHT_GREEN_SELECTED;
 
 export function SamplingHub() {
   const { t } = useLanguage();
@@ -104,15 +105,12 @@ export function SamplingHub() {
                   : 'border-slate-200/90 bg-white text-slate-800 shadow-sm hover:border-slate-400/50 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100'
               }`}
             >
-              {selected && (
-                <div className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-r from-gold-400 via-gold-300 to-gold-400" />
-              )}
               <div className="flex w-full items-center gap-2.5">
                 <div className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${selected ? 'bg-white/15 text-white' : item.tile}`}>
                   <Icon className="h-4 w-4" />
                 </div>
                 <h2 className="min-w-0 flex-1 truncate text-sm font-black font-[var(--font-heading)]">{t(item.label, item.telugu)}</h2>
-                {selected && <span className="shrink-0 text-xs font-black text-gold-300">✓</span>}
+                {selected && <span className="shrink-0 text-xs font-black text-white">✓</span>}
               </div>
             </button>
           );
@@ -193,21 +191,21 @@ export function SamplingHub() {
           {category === 'seed' ? (
             <div className="fixed inset-0 z-[90] flex items-center justify-center bg-slate-950/70 p-2 backdrop-blur-sm sm:p-4">
               <section className="flex max-h-[94vh] w-full max-w-7xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl dark:bg-slate-900">
-                <header className="relative flex shrink-0 flex-wrap items-start justify-between gap-3 border-b border-green-100/50 bg-gradient-to-r from-green-50 via-white to-emerald-50 px-4 py-4 backdrop-blur-sm dark:border-green-900/50 dark:from-green-950 dark:to-emerald-950 sm:px-6 sm:py-5">
+                <header className="relative flex shrink-0 flex-wrap items-start justify-between gap-3 border-b border-emerald-800/30 bg-gradient-to-r from-emerald-700 via-emerald-800 to-teal-900 px-4 py-4 text-white sm:px-6 sm:py-5">
                   <div className="relative flex min-w-0 flex-1 items-start gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-lime-50 text-lime-600 ring-1 ring-lime-200/70 dark:bg-lime-950/40 dark:text-lime-300 dark:ring-lime-800/50">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white shadow-lg ring-1 ring-white/25 backdrop-blur-xs">
                       <Sprout className="h-5 w-5" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="text-[10px] font-black uppercase tracking-widest text-green-600/80 dark:text-green-300/80">Seed sampling</p>
-                      <h2 className="max-w-full whitespace-normal text-base leading-tight text-slate-900 dark:text-white sm:text-lg">Generate FORM II / FORM V / FORM VI / FORM VIII</h2>
+                      <p className="text-[10px] font-black uppercase tracking-widest text-white/75">Seed sampling</p>
+                      <h2 className="max-w-full whitespace-normal text-base font-black leading-tight text-white sm:text-lg">Generate FORM II / FORM V / FORM VI / FORM VIII</h2>
                     </div>
                   </div>
                   <div className="relative flex shrink-0 items-center gap-1.5">
                     <button
                       type="button"
                       onClick={() => setSeedInstructionOpen(true)}
-                      className="inline-flex shrink-0 items-center justify-center gap-1 rounded-lg border border-lime-200 dark:border-lime-800/60 bg-lime-50 dark:bg-lime-950/40 px-2.5 py-1.5 text-xs font-bold text-lime-700 dark:text-lime-300 shadow-sm transition hover:bg-lime-100 dark:hover:bg-lime-900/60"
+                      className="inline-flex shrink-0 items-center justify-center gap-1 rounded-lg border border-white/25 bg-white/15 px-2.5 py-1.5 text-xs font-bold text-white shadow-sm transition hover:bg-white/25"
                       title="View Seed Sample Drawal Procedure"
                     >
                       <HelpCircle className="h-3.5 w-3.5" />

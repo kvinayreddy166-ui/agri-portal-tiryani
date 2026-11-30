@@ -948,22 +948,21 @@ export function PublicOfficerTools() {
             {statutoryFolder === 'seed' ? (
               <div className="fixed inset-0 z-[90] flex items-center justify-center bg-slate-950/70 p-2 backdrop-blur-sm sm:p-4">
                 <section className="flex max-h-[94vh] w-full max-w-7xl flex-col overflow-hidden rounded-2xl bg-white dark:bg-slate-900 shadow-2xl">
-                  <header className="relative flex shrink-0 flex-wrap items-start justify-between gap-3 border-b border-green-100/50 dark:border-green-900/50 bg-gradient-to-r from-green-50 dark:from-green-950 via-white to-emerald-50 dark:to-emerald-950 px-4 py-4 sm:px-6 sm:py-5 backdrop-blur-sm">
-                    <div className="absolute inset-0 bg-gradient-to-r from-green-500/5 via-emerald-500/5 to-green-500/5 opacity-50" />
+                  <header className="relative flex shrink-0 flex-wrap items-start justify-between gap-3 border-b border-emerald-800/30 bg-gradient-to-r from-emerald-700 via-emerald-800 to-teal-900 px-4 py-4 text-white sm:px-6 sm:py-5">
                     <div className="relative flex min-w-0 flex-1 items-start gap-3">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-green-500 to-emerald-600 text-white shadow-lg shadow-green-500/25">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white shadow-lg ring-1 ring-white/25 backdrop-blur-xs">
                         <Sprout className="h-5 w-5" />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="text-[10px] font-black uppercase tracking-widest text-green-600/80 dark:text-green-300/80">Seed sampling</p>
-                        <h2 className="max-w-full whitespace-normal text-base leading-tight text-slate-900 dark:text-white sm:text-lg">Generate FORM II / FORM V / FORM VI / FORM VIII</h2>
+                        <p className="text-[10px] font-black uppercase tracking-widest text-white/75">Seed sampling</p>
+                        <h2 className="max-w-full whitespace-normal text-base font-black leading-tight text-white sm:text-lg">Generate FORM II / FORM V / FORM VI / FORM VIII</h2>
                       </div>
                     </div>
                     <div className="relative flex shrink-0 items-center gap-1.5">
                       <button
                         type="button"
                         onClick={() => setSeedInstructionOpen(true)}
-                        className="inline-flex shrink-0 items-center justify-center gap-1 rounded-lg border border-lime-200 dark:border-lime-800/60 bg-lime-50 dark:bg-lime-950/40 px-2.5 py-1.5 text-xs font-bold text-lime-700 dark:text-lime-300 shadow-sm transition hover:bg-lime-100 dark:hover:bg-lime-900/60"
+                        className="inline-flex shrink-0 items-center justify-center gap-1 rounded-lg border border-white/25 bg-white/15 px-2.5 py-1.5 text-xs font-bold text-white shadow-sm transition hover:bg-white/25"
                         title="View Seed Sample Drawal Procedure"
                       >
                         <HelpCircle className="h-3.5 w-3.5" />

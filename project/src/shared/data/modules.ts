@@ -56,7 +56,7 @@ export const MODULE_MENU_ITEMS: ModuleMenuItem[] = [
   // Records & Admin
   { id: 'file-directory', label: 'Document Repository', icon: FolderOpen, adminOnly: true, desc: 'Uploaded documents and files', descTe: 'అప్‌లోడ్ చేసిన పత్రాలు & ఫైళ్లు' },
   { id: 'excel', label: 'Office Records', icon: Archive, adminOnly: true, desc: 'Excel uploads and office records', descTe: 'ఎక్స్‌ల్స్ అప్‌లోడ్‌లు & కార్యాలయ రికార్డులు' },
-  { id: 'officer-records', label: 'Saved Records & Storage', icon: Archive, desc: 'Your saved records and cloud storage', descTe: 'మీ సేవ్ చేసిన రికార్డులు & క్లౌడ్ నిల్వ' },
+  { id: 'officer-records', label: 'Records & Downloads', icon: Archive, desc: 'Your saved records and cloud storage', descTe: 'మీ సేవ్ చేసిన రికార్డులు & క్లౌడ్ నిల్వ' },
   { id: 'user-management', label: 'User Management', icon: Users, adminOnly: true, desc: 'Manage registered officer accounts', descTe: 'నమోదిత అధికారి ఖాతాలను నిర్వహించండి' },
   { id: 'feedback-admin', label: 'Feedback Admin', icon: MessageSquareWarning, adminOnly: true, desc: 'Manage and respond to user feedback', descTe: 'వినియోగదారు ఫీడ్‌బ్యాక్‌ను నిర్వహించండి & ప్రతిస్పందించండి' },
   { id: 'settings', label: 'Settings', icon: Settings, desc: 'Account, language and app settings', descTe: 'ఖాతా, భాష & యాప్ సెట్టింగులు' },
@@ -158,7 +158,7 @@ export function translateMenu(label: string) {
     'Dealer Stock Tracking': 'డీలర్ స్టాక్ ట్రాకింగ్',
     'Farmer Database': 'రైతుల డేటాబేస్',
     'Officer Toolkit': 'ఆఫీసర్ టూల్‌కిట్',
-    'Saved Records & Storage': 'సేవ్ చేసిన రికార్డులు & స్టోరేజ్',
+    'Records & Downloads': 'రికార్డులు & డౌన్‌లోడ్‌లు',
     'Field Tools': 'క్షేత్ర పరికరాలు',
     'Field Tools Hub': 'క్షేత్ర పరికరాల హబ్',
     'Government Portals': 'ప్రభుత్వ పోర్టల్స్',

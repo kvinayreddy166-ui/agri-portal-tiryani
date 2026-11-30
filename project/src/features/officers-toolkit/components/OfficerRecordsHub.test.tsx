@@ -109,7 +109,7 @@ describe('OfficerRecordsHub (Enhanced Cloudflare R2 Archive)', () => {
   it('renders records header correctly without redundant officer jurisdiction strip', () => {
     const html = renderToString(<OfficerRecordsHub />);
 
-    expect(html).toContain('Saved Records &amp; Storage');
+    expect(html).toContain('Records &amp; Downloads');
     expect(html).not.toContain('Cloudflare R2 Active');
   });
 
