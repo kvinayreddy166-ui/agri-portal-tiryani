@@ -1,7 +1,7 @@
-const RESCUE_SW_VERSION = 'agronix-rescue-sw-v18';
+const RESCUE_SW_VERSION = 'agronix-rescue-sw-v19';
 const RECOVERY_URL = '/?refresh=sw-missing-asset&reason=missing-asset';
-const STATIC_CACHE_NAME = 'agronix-static-v18';
-const RUNTIME_CACHE_NAME = 'agronix-runtime-v18';
+const STATIC_CACHE_NAME = 'agronix-static-v19';
+const RUNTIME_CACHE_NAME = 'agronix-runtime-v19';
 
 // Get recovery URL that preserves current path for public routes
 function getRecoveryUrl(request) {
@@ -29,10 +29,7 @@ const STATIC_ASSETS = [
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(STATIC_CACHE_NAME)
-      .then((cache) => cache.addAll(STATIC_ASSETS))
-  );
+  event.waitUntil(precacheOfflineAssets());
   // Auto-activate new SW to ensure mobile users get fresh CSS/assets immediately
   self.skipWaiting();
 });
@@ -97,10 +94,17 @@ self.addEventListener('fetch', (event) => {
 });
 
 async function networkOnlyNavigation(request) {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 5000);
   try {
-    return await fetch(new Request(request, { cache: 'no-store' }));
+    const response = await fetch(new Request(request, { cache: 'no-store' }), {
+      signal: controller.signal,
+    });
+    clearTimeout(timeoutId);
+    return response;
   } catch (error) {
-    // Offline: open the cached app shell so the PWA still launches
+    clearTimeout(timeoutId);
+    // Offline or slow mobile timeout: open the cached app shell so the PWA still launches
     const shell = (await caches.match('/')) || (await caches.match('/index.html'));
     if (shell) return shell;
 
@@ -158,14 +162,36 @@ async function networkFirstStatic(request) {
   }
 }
 
+function isHtmlFallbackForAsset(request, response) {
+  const contentType = (response.headers.get('content-type') || '').toLowerCase();
+  if (!contentType.includes('text/html')) return false;
+  const pathname = new URL(request.url).pathname;
+  return /\.(?:m?js|css|json|woff2?|webp|png|jpg|jpeg|svg)$/i.test(pathname) ||
+    request.destination === 'script' ||
+    request.destination === 'style';
+}
+
 async function cacheFirstBuildAsset(request) {
   const cache = await caches.open(RUNTIME_CACHE_NAME);
   const cached = await cache.match(request);
-  if (cached) return cached;
+  if (cached) {
+    if (isHtmlFallbackForAsset(request, cached)) {
+      await cache.delete(request);
+      return missingAssetRecoveryResponse(request);
+    }
+    return cached;
+  }
   try {
     const response = await fetch(new Request(request, { cache: 'no-store' }));
-    if (response.ok || response.type === 'opaque') {
-      if (response.ok) await cache.put(request, response.clone());
+    if (response.ok) {
+      if (isHtmlFallbackForAsset(request, response)) {
+        // SPA rewrite returned index.html for a missing hashed asset after deployment
+        return missingAssetRecoveryResponse(request);
+      }
+      await cache.put(request, response.clone());
+      return response;
+    }
+    if (response.type === 'opaque') {
       return response;
     }
     if (response.status === 404 || response.status === 410) {

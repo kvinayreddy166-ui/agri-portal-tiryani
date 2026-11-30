@@ -187,12 +187,12 @@
 
         window.__TIRYANI_FORCE_REFRESH__ = hardRefresh;
 
-        // Generous 35s timeout only if bundle completely failed to boot on slow mobile connections
+        // 12s timeout if bundle completely failed to boot on mobile connections
         window.setTimeout(function () {
           if (!appBooted() && safeSessionGet('tiryani-skip-watchdog') !== '1') {
             recoverFromStartupFailure('timeout');
           }
-        }, 35000);
+        }, 12000);
 
         // Only listen for fatal script tag load failures before React mounts.
         window.addEventListener('error', function (event) {

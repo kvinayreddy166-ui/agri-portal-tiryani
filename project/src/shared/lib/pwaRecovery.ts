@@ -1,8 +1,8 @@
 const RECOVERY_KEY = 'tiryani-pwa-recovery-attempted-at';
-const RECOVERY_WINDOW_MS = 30_000;
+const RECOVERY_WINDOW_MS = 10_000;
 
 // Must match STATIC_CACHE_NAME / RUNTIME_CACHE_NAME in public/service-worker.js.
-const CURRENT_SW_CACHES = ['agronix-static-v18', 'agronix-runtime-v18'];
+const CURRENT_SW_CACHES = ['agronix-static-v19', 'agronix-runtime-v19'];
 
 const CHUNK_ERROR_PATTERNS = [
   /ChunkLoadError/i,
@@ -10,6 +10,9 @@ const CHUNK_ERROR_PATTERNS = [
   /Failed to fetch dynamically imported module/i,
   /Importing a module script failed/i,
   /error loading dynamically imported module/i,
+  /Expected a JavaScript-or-Wasm module script/i,
+  /Strict MIME type checking/i,
+  /Unexpected token '<'/i,
 ];
 
 export function installPwaRecovery() {
@@ -17,6 +20,11 @@ export function installPwaRecovery() {
   // In dev, Vite handles module errors itself — the SW/reload recovery would
   // interfere with lazy imports used by downloads (jspdf/docx/xlsx).
   if (import.meta.env.DEV) return;
+
+  window.addEventListener('vite:preloadError', (event) => {
+    event.preventDefault();
+    void recoverFromStaleAssets();
+  });
 
   window.addEventListener('error', (event) => {
     const target = event.target as HTMLElement | null;

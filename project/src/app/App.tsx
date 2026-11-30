@@ -88,19 +88,24 @@ function AppContent() {
     const timer = window.setTimeout(() => {
       console.warn('App startup took too long. Showing portal shell instead of keeping the full-page loader.');
       setForceAppShell(true);
-    }, 8000);
+    }, 5000);
 
     return () => window.clearTimeout(timer);
   }, [appReady, authChecked, isHydrated]);
 
-  // Hard refresh escape hatch: if stuck loading for 15s, force reload bypassing cache
+  // Hard refresh escape hatch: if stuck loading for 15s, clear caches & force reload
   useEffect(() => {
     const shellReady = isHydrated && (authChecked || currentPathIsPublic || forceAppShell) && (appReady || currentPathIsPublic || forceAppShell);
     if (shellReady) return;
 
     const hardRefreshTimer = window.setTimeout(() => {
       console.warn('Hard refresh after 15s stuck loader');
-      window.location.reload();
+      const forceRefresh = (window as unknown as { __TIRYANI_FORCE_REFRESH__?: (reason?: string) => void }).__TIRYANI_FORCE_REFRESH__;
+      if (forceRefresh) {
+        forceRefresh('stuck-loader');
+      } else {
+        window.location.reload();
+      }
     }, 15000);
 
     return () => window.clearTimeout(hardRefreshTimer);
