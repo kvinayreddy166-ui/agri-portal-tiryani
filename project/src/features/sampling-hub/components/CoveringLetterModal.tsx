@@ -492,7 +492,7 @@ export function CoveringLetterModal({ isOpen, onClose, officerDetails, coveringL
             </button>
           </header>
 
-          <div className="flex-1 overflow-y-auto p-3 sm:p-6">
+          <div className="flex-1 overflow-y-auto px-4 py-4 sm:px-6 sm:py-6">
             {message && (
               <div className={`mb-4 rounded-lg border px-3 py-2 sm:px-4 sm:py-3 text-sm font-bold ${
                 message.includes('success') || message.includes('downloaded')

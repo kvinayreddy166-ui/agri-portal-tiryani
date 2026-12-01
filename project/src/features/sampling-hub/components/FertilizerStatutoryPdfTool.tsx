@@ -1600,7 +1600,7 @@ export function FertilizerStatutoryPdfTool({ onClose }: { onClose: () => void })
             </div>
           </header>
 
-          <div ref={formScrollRef} className="min-h-0 flex-1 overflow-y-auto p-2.5 sm:p-3">
+          <div ref={formScrollRef} className="min-h-0 flex-1 overflow-y-auto px-4 py-4 sm:px-6 sm:py-6">
             <div className="mb-2 flex justify-end gap-1">
               <button
                 type="button"
