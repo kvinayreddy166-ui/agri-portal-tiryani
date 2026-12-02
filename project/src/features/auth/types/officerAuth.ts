@@ -28,6 +28,7 @@ export interface OfficerRegistrationData {
   phone: string;
   email: string;
   password?: string;
+  otp?: string;
 }
 
 export type StatutoryOrderType = 'stop_sale' | 'seizure' | 'revocation' | 'show_cause';

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import {
   AlertTriangle,
@@ -37,10 +37,20 @@ import { officerWorkflows, stopSaleSeizureMappings } from '../data/stopSaleSeizu
 import { enforcementDeadlines, enforcementMindMap, type EnforcementDeadline, type MindMapNode } from '../data/fcoEnforcementMindMap';
 import { insecticideDeadlines, insecticideMindMap, insecticideOffenceEntries } from '../data/insecticideEnforcement';
 import { applyDeterministicPdfMetadata } from '../../../shared/lib/pdfDeterministic';
-import { FertilizerFormPdfGenerator } from '../../sampling-hub/components/FertilizerFormPdfGenerator';
 import { FcoExplorer, type FcoExplorerSection } from '../components/FcoExplorer';
 import { InsecticideExplorer, type InsecticideExplorerSection } from '../components/InsecticideExplorer';
-import { FcoImplementationModal } from '../../../shared/components/ui/FcoImplementationModal';
+
+const FertilizerFormPdfGenerator = lazy(() =>
+  import('../../sampling-hub/components/FertilizerFormPdfGenerator').then((m) => ({
+    default: m.FertilizerFormPdfGenerator,
+  }))
+);
+
+const FcoImplementationModal = lazy(() =>
+  import('../components/FcoImplementationModal').then((m) => ({
+    default: m.FcoImplementationModal,
+  }))
+);
 
 import { safeStorage } from '../../../shared/lib/safeStorage';
 import { ACTS_AND_ORDERS_BACK_EVENT, setBreadcrumbTrail, clearBreadcrumbTrail } from '../../../shared/lib/breadcrumbTrail';
@@ -64,7 +74,7 @@ import {
   type ReckonerView,
   readBookmarks,
   renderHeadingTitle,
-} from './actsAndOrdersShared';
+} from '../lib/actsAndOrdersShared';
 
 export function ActsAndOrders() {
   const navigate = useNavigate();
@@ -596,19 +606,27 @@ export function ActsAndOrders() {
       {view === 'powers' && selectedLegalArea && <PowersSection area={selectedLegalArea} />}
         </>
       )}
-      {selectedFertilizerForm && (
-        <FertilizerFormPdfGenerator form={selectedFertilizerForm} onClose={() => setSelectedFertilizerForm(null)} />
+      {(selectedFertilizerForm || selectedInsecticideForm || showFcoStructureModal || showIaStructureModal) && (
+        <Suspense fallback={null}>
+          {selectedFertilizerForm && (
+            <FertilizerFormPdfGenerator form={selectedFertilizerForm} onClose={() => setSelectedFertilizerForm(null)} />
+          )}
+          {selectedInsecticideForm && (
+            <FertilizerFormPdfGenerator form={selectedInsecticideForm} onClose={() => setSelectedInsecticideForm(null)} />
+          )}
+          {showFcoStructureModal && (
+            <FcoImplementationModal isOpen={showFcoStructureModal} onClose={() => setShowFcoStructureModal(false)} />
+          )}
+          {showIaStructureModal && (
+            <FcoImplementationModal
+              isOpen={showIaStructureModal}
+              onClose={() => setShowIaStructureModal(false)}
+              imageSrc="/images/insecticide-implementation-structure.webp"
+              imageAlt="Implementation of Insecticides Act, 1968 - Registration, Licensing, Quality Monitoring and Field Enforcement Structure"
+            />
+          )}
+        </Suspense>
       )}
-      {selectedInsecticideForm && (
-        <FertilizerFormPdfGenerator form={selectedInsecticideForm} onClose={() => setSelectedInsecticideForm(null)} />
-      )}
-      <FcoImplementationModal isOpen={showFcoStructureModal} onClose={() => setShowFcoStructureModal(false)} />
-      <FcoImplementationModal
-        isOpen={showIaStructureModal}
-        onClose={() => setShowIaStructureModal(false)}
-        imageSrc="/images/insecticide-implementation-structure.webp"
-        imageAlt="Implementation of Insecticides Act, 1968 - Registration, Licensing, Quality Monitoring and Field Enforcement Structure"
-      />
     </div>
   );
 }

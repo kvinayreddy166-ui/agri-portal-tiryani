@@ -35,7 +35,7 @@ import {
 
 import { AuthStepper } from '../components/AuthStepper';
 import { OtpInput } from '../components/OtpInput';
-import { isPasswordCompliant, PASSWORD_RULES, passwordPolicyErrorMessage } from '../../../shared/lib/passwordPolicy';
+import { isPasswordCompliant, PASSWORD_RULES, passwordPolicyErrorMessage } from '../lib/passwordPolicy';
 
 type SignUpStep = 'details' | 'otp' | 'password' | 'completed';
 
@@ -227,6 +227,7 @@ export function OfficerSignUp() {
       phone: form.phone.trim(),
       email: form.email.trim().toLowerCase(),
       password: trimmedPassword,
+      otp: otp.trim(),
     });
 
     if (regErr) {

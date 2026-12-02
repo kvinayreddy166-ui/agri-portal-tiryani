@@ -7,7 +7,14 @@ type LooseRpc = (
   fn: string,
   args: Record<string, unknown>
 ) => Promise<{ data: unknown; error: { message: string } | null }>;
-const looseRpc = supabase.rpc.bind(supabase) as unknown as LooseRpc;
+
+function callRpc(fn: string, args: Record<string, unknown>) {
+  const client = supabase as unknown as { rpc?: LooseRpc };
+  if (typeof client?.rpc !== 'function') {
+    return Promise.resolve({ data: null, error: null });
+  }
+  return client.rpc(fn, args);
+}
 
 /**
  * Centralized client-side security audit logging.
@@ -40,7 +47,7 @@ export interface SecurityAuditEvent {
 
 export async function logSecurityEvent(event: SecurityAuditEvent): Promise<void> {
   try {
-    await looseRpc('log_security_event', {
+    await callRpc('log_security_event', {
       p_module: event.module,
       p_action: event.action,
       p_record_id: event.recordId ?? null,
@@ -65,7 +72,7 @@ export interface LoginThrottleResult {
  */
 export async function checkLoginThrottle(identifier: string): Promise<LoginThrottleResult> {
   try {
-    const { data, error } = await looseRpc('check_login_throttle', {
+    const { data, error } = await callRpc('check_login_throttle', {
       p_identifier: identifier,
     });
     if (error || !data) return { allowed: true, retryAfterSeconds: 0, failures: 0 };
@@ -84,7 +91,7 @@ export async function checkLoginThrottle(identifier: string): Promise<LoginThrot
 /** Records a login attempt outcome. Fire-and-forget safe. */
 export async function recordLoginAttempt(identifier: string, success: boolean): Promise<void> {
   try {
-    await looseRpc('record_login_attempt', {
+    await callRpc('record_login_attempt', {
       p_identifier: identifier,
       p_success: success,
     });

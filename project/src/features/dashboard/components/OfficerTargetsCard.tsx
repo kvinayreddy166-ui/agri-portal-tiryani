@@ -3,7 +3,7 @@ import { Target, Hash, Trash2, ChevronDown, ChevronUp } from 'lucide-react';
 import { supabase } from '../../../shared/lib/supabase';
 import { useAuth } from '../../../shared/context/AuthContext';
 import { useLanguage } from '../../../shared/context/LanguageContext';
-import { useTargetAllocations, type TargetAllocation } from '../../../shared/hooks/useTargetAllocations';
+import { useTargetAllocations, type TargetAllocation } from '../hooks/useTargetAllocations';
 
 const COMMODITY_LABELS: Record<string, { en: string; te: string }> = {
   fertilizer: { en: 'Fertilizer', te: 'ఎరువులు' },

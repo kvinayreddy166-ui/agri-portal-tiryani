@@ -32,11 +32,11 @@ import {
   Zap,
   type LucideIcon,
 } from 'lucide-react';
-import ShinyText from '../components/react-bits/ShinyText';
+import ShinyText from '../components/ShinyText';
 import { PortalLogo } from '../../../shared/components/ui/PortalLogo';
-import { OfficialChannelsSidebar } from '../../../shared/components/ui/OfficialChannelsSidebar';
-import { FloatingActions } from '../../../shared/components/ui/FloatingActions';
-import { ScrollToTopButton } from '../../../shared/components/ui/ScrollToTopButton';
+import { OfficialChannelsSidebar } from '../components/OfficialChannelsSidebar';
+import { FloatingActions } from '../components/FloatingActions';
+import { ScrollToTopButton } from '../components/ScrollToTopButton';
 import { useLanguage } from '../../../shared/context/LanguageContext';
 import { useAuth } from '../../../shared/context/AuthContext';
 
@@ -516,6 +516,7 @@ export function LandingPage() {
         </div>
       </header>
 
+      <main>
       {/* ──────────────────────── Hero Section ──────────────────────── */}
       <section className="relative overflow-hidden border-b border-[#E2DAC4] bg-transparent text-[#17251E]">
         {/* Crop-drill rows + soft field light */}
@@ -1206,6 +1207,7 @@ export function LandingPage() {
           </div>
         </div>
       </section>
+      </main>
 
       {/* ──────────────── Professional Footer ──────────────── */}
       <footer className="border-t border-[#E2DAC4] bg-[#F0FDF4] px-4 pb-10 pt-10 sm:px-6 lg:px-8">

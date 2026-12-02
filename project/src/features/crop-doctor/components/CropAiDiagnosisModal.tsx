@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import type { CropProtectionCrop, CropProtectionItem, LanguageCode } from '../services/cropProtectionService';
 import { pickLang } from '../services/cropProtectionService';
-import { label } from '../../../shared/services/translationService';
+import { label } from '../services/translationService';
 import {
   analyzeCropImageWithGemini,
   clearGeminiApiKey,

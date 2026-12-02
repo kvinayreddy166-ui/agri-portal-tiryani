@@ -54,9 +54,8 @@ export function SampleTargetsModal({ open, onClose }: { open: boolean; onClose: 
     [targets, financialYear, commodity]
   );
 
-  const fyRange = financialYearRange(financialYear);
-
   const drawnMap = useMemo(() => {
+    const fyRange = financialYearRange(financialYear);
     const map = new Map<string, string>();
     for (const sample of drawnSamples) {
       if (sample.commodity !== commodity) continue;

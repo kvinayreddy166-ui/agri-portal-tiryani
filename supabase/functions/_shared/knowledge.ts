@@ -64,3 +64,17 @@ export const EMBEDDING_BATCH_SIZE = Number(Deno.env.get('RAG_EMBEDDING_BATCH_SIZ
 export function ollamaAvailable(): boolean {
   return OLLAMA_BASE_URL.length > 0;
 }
+
+/**
+ * Converts a natural-language search query into a safe Postgres to_tsquery string.
+ * Strips punctuation/operators that would otherwise trigger SQL syntax errors (42601).
+ */
+export function buildSafeTsQuery(query: string): string {
+  const tokens = query
+    .trim()
+    .split(/\s+/)
+    .map((raw) => raw.replace(/[^\p{L}\p{N}_]+/gu, ''))
+    .filter((token) => token.length > 0);
+  const unique = [...new Set(tokens)];
+  return unique.map((t) => `${t}:*`).join(' & ');
+}

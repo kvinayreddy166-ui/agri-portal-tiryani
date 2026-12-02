@@ -1,9 +1,9 @@
 import type { jsPDF as JsPdfInstance } from 'jspdf';
-import { autoTable } from 'jspdf-autotable';
+import type { autoTable as AutoTableFn } from 'jspdf-autotable';
 import { setupPdfUnicodeFonts } from '../../../shared/lib/pdfUnicodeFonts';
 import { pesticideNameWithoutTrade } from './statutoryPesticidePdf';
 import { isAssistantDirectorOfAgriculture, isAssistantDirectorOfAgricultureT, statutoryDesignationDisplay } from '../../../shared/data/assistantDirectorLocation';
-import { drawJustifiedBodyText } from '../../../shared/lib/pdfText';
+import { drawJustifiedBodyText } from './pdfText';
 import {
   PAGE,
   PDF_FONT,
@@ -73,7 +73,10 @@ export async function generatePesticideCoveringLetterPdf(
   _watermarkEnabled: boolean = false,
   onDocCreated?: (doc: JsPdfInstance) => void
 ) {
-  const { jsPDF } = await import('jspdf');
+  const [{ jsPDF }, { autoTable }] = await Promise.all([
+    import('jspdf'),
+    import('jspdf-autotable'),
+  ]);
 
   const doc = createCoveringLetterDocument(jsPDF, 'Covering Letter - Pesticide Samples', 'Covering Letter for Pesticide Sample Submission');
   onDocCreated?.(doc);
@@ -119,7 +122,7 @@ export async function generatePesticideCoveringLetterPdf(
   drawSampleTableHeading(cursor);
   cursor.y += LINE_HEIGHT;
   
-  drawSampleTable(cursor, queue);
+  drawSampleTable(cursor, queue, autoTable);
   cursor.y = (doc as any).lastAutoTable.finalY + 6;
   
   drawClosing(cursor);
@@ -395,7 +398,7 @@ function drawSampleTableHeading(cursor: PdfCursor) {
   doc.text('The details of the samples drawn are as follows :', PAGE.marginLeft, cursor.y);
 }
 
-function drawSampleTable(cursor: PdfCursor, queue: PesticideCoveringLetterQueueItem[]) {
+function drawSampleTable(cursor: PdfCursor, queue: PesticideCoveringLetterQueueItem[], autoTable: typeof AutoTableFn) {
   const { doc } = cursor;
   
   const tableData = queue.map((item, index) => {

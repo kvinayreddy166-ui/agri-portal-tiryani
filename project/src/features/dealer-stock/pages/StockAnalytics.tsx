@@ -8,6 +8,7 @@ import { DateClearButton } from '../../../shared/components/ui/DateInput';
 import { useAuth } from '../../../shared/context/AuthContext';
 import { useLanguage } from '../../../shared/context/LanguageContext';
 import { supabase } from '../../../shared/lib/supabase';
+import { fetchAllRows } from '../../../shared/lib/pagedFetch';
 import {
   CATEGORY_UNITS,
   FINANCIAL_YEARS,
@@ -161,23 +162,24 @@ function CommandCenter() {
     const range = financialYearRange(filters.financialYear);
     setLoading(true);
     const [dealersRes, stockRes] = await Promise.all([
-      supabase
-        .from('dealers')
-        .select('id, dealer_name, dealer_category, expiry_date, location, phone_number, last_login_at')
-        .order('dealer_name'),
-      supabase
-        .from('stock_inventory_lines')
-        .select('id, dealer_id, category, product_type, opening_balance, receipts, total, sales, closing_balance, report_date, report_month, created_at, updated_at')
-        .gte('report_date', range.start)
-        .lte('report_date', range.end)
-        .order('report_date', { ascending: false }),
+      fetchAllRows<DealerRow>({
+        table: 'dealers',
+        columns: 'id, dealer_name, dealer_category, expiry_date, location, phone_number, last_login_at',
+        order: [{ column: 'dealer_name', ascending: true }],
+      }),
+      fetchAllRows<Record<string, unknown>>({
+        table: 'stock_inventory_lines',
+        columns: 'id, dealer_id, category, product_type, opening_balance, receipts, total, sales, closing_balance, report_date, report_month, created_at, updated_at',
+        order: [{ column: 'report_date', ascending: false }],
+        applyFilters: (q) => q.gte('report_date', range.start).lte('report_date', range.end),
+      }),
     ]);
 
     if (dealersRes.error) {
       console.error(dealersRes.error);
       setDealers([]);
     } else {
-      setDealers((dealersRes.data || []) as DealerRow[]);
+      setDealers(dealersRes.data || []);
     }
 
     if (stockRes.error) {
@@ -188,7 +190,7 @@ function CommandCenter() {
         ...row,
         category: row.category as StockCategory,
         entry_type: 'daily_stock' as const,
-        financial_year: financialYearForDate(row.report_date),
+        financial_year: financialYearForDate(String(row.report_date || '')),
         unit: CATEGORY_UNITS[row.category as StockCategory]?.[0],
       })) as unknown as StockRow[]);
     }
@@ -200,17 +202,23 @@ function CommandCenter() {
   }, [loadData]);
 
   useEffect(() => {
+    let reloadTimer: ReturnType<typeof setTimeout> | null = null;
+    const scheduleReload = () => {
+      if (reloadTimer) clearTimeout(reloadTimer);
+      reloadTimer = setTimeout(() => {
+        reloadTimer = null;
+        void loadData();
+      }, 500);
+    };
+
     const channel = supabase
       .channel('command-center-stock-inventory')
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'stock_inventory_lines' }, () => {
-        void loadData();
-      })
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'dealers' }, () => {
-        void loadData();
-      })
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'stock_inventory_lines' }, scheduleReload)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'dealers' }, scheduleReload)
       .subscribe();
 
     return () => {
+      if (reloadTimer) clearTimeout(reloadTimer);
       void supabase.removeChannel(channel);
     };
   }, [loadData]);

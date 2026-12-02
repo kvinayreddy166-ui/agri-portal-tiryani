@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { BarChart3, Loader2, AlertTriangle, Clock, HelpCircle } from 'lucide-react';
 import { PageHeader } from '../../../shared/components/ui/PageHeader';
-import { ModernStatCard } from '../../../shared/components/ui/ModernCard';
+import { ModernStatCard } from '../components/ModernCard';
 import { useAuth } from '../../../shared/context/AuthContext';
 import { KnowledgeNav } from '../components/KnowledgeNav';
 import { fetchQueryAnalytics } from '../services/knowledgeService';

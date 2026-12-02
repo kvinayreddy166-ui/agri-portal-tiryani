@@ -2,7 +2,7 @@ import { localTodayDate } from '../../../shared/utils/dateUtils';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Edit3, Eye, FolderOpen, Plus, RotateCcw, Save, Search, Trash2, X } from 'lucide-react';
 import { ActionButton } from '../../../shared/components/ui/DesignSystem';
-import { ExportActionsMenu } from '../../../shared/components/ui/ExportActionsMenu';
+import { ExportActionsMenu } from './ExportActionsMenu';
 import { currentFinancialYear } from '../../../shared/utils/financialYear';
 import { CROP_OPTIONS } from '../pages/SeedDealerInspection';
 import { withOthersOption, effectiveLocationValue } from '../../../shared/data/assistantDirectorLocation';
@@ -36,7 +36,7 @@ import {
 import type { SavedSeedStopSaleOrder } from './SeedStopSaleEntry';
 
 import { safeStorage } from '../../../shared/lib/safeStorage';
-import { sha256Hex } from '../../../shared/lib/fileHash';
+import { sha256Hex } from '../lib/fileHash';
 import { OfficerDocumentArchiveService } from '../services/officerDocumentArchiveService';
 import { InspectionTheme, Modal } from '../inspection/ui';
 import { OfficerCloudSyncService } from '../services/officerCloudSyncService';

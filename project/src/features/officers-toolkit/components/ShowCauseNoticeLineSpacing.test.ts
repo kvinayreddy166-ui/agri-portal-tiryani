@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import * as pdfWatermark from '../../../shared/lib/pdfWatermark';
+import * as pdfWatermark from '../lib/pdfWatermark';
 import {
   noticeBlocksHtml,
   noticeDocumentHtml,

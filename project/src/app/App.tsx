@@ -7,9 +7,9 @@ import { confirmDiscardIfDirty } from '../features/officers-toolkit/inspection/u
 import { ACTS_AND_ORDERS_BACK_EVENT } from '../shared/lib/breadcrumbTrail';
 import { BrowserRouter, Navigate, useLocation, useNavigate, useNavigationType } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
-import { SEO, OrganizationSchema } from '../shared/components/seo/SEO';
+import { SEO, OrganizationSchema } from './components/SEO';
 
-const OfflineScreen = lazy(() => import('../shared/components/ui/OfflineScreen').then((m) => ({ default: m.OfflineScreen })));
+const OfflineScreen = lazy(() => import('./components/OfflineScreen').then((m) => ({ default: m.OfflineScreen })));
 import {
   ALWAYS_LIGHT_PATHS,
   PUBLIC_AUTH_ROUTES,
@@ -31,8 +31,6 @@ import { PageSwitch, PublicPageSwitch } from './router/PageSwitch';
 import { Layout, Login, LandingPage } from './router/lazyPages';
 
 import { safeStorage } from '../shared/lib/safeStorage';
-import { OfficerCloudSyncService } from '../features/officers-toolkit/services/officerCloudSyncService';
-import { OfficerDocumentArchiveService } from '../features/officers-toolkit/services/officerDocumentArchiveService';
 // Dealer inspection forms run chromeless — they render their own full-page
 // header/back inside a min-h-screen gradient shell instead of the app Layout.
 const FULL_SCREEN_PAGE_KEYS = new Set([
@@ -65,8 +63,13 @@ function AppContent() {
 
   // Flush officer records & archived documents created offline once connectivity returns
   useEffect(() => {
-    OfficerDocumentArchiveService.initBackgroundSync();
-    if (user) OfficerCloudSyncService.initOfflineSyncRetry();
+    if (!user) return;
+    void import('../features/officers-toolkit/services/officerDocumentArchiveService').then(
+      ({ OfficerDocumentArchiveService }) => OfficerDocumentArchiveService.initBackgroundSync()
+    );
+    void import('../features/officers-toolkit/services/officerCloudSyncService').then(
+      ({ OfficerCloudSyncService }) => OfficerCloudSyncService.initOfflineSyncRetry()
+    );
   }, [user]);
 
   // Wait for hydration to complete before rendering

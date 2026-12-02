@@ -1,7 +1,7 @@
 // =====================================================================
 // knowledge-search — hybrid search (vector + full-text) (Edge Function)
 // =====================================================================
-import { createAdminClient, corsHeaders, EMBEDDING_DIM, errorResponse, json, OLLAMA_BASE_URL, OLLAMA_EMBEDDING_MODEL, RAG_FINAL_RESULTS, RAG_KEYWORD_RESULTS, RAG_VECTOR_RESULTS, verifyUser } from '../_shared/knowledge.ts';
+import { buildSafeTsQuery, createAdminClient, corsHeaders, EMBEDDING_DIM, errorResponse, json, OLLAMA_BASE_URL, OLLAMA_EMBEDDING_MODEL, RAG_FINAL_RESULTS, RAG_KEYWORD_RESULTS, RAG_VECTOR_RESULTS, verifyUser } from '../_shared/knowledge.ts';
 
 interface SearchFilters {
   category?: string;
@@ -37,8 +37,9 @@ Deno.serve(async (req: Request) => {
     const { user } = await verifyUser(req, supabase);
     if (!user) return errorResponse('Authentication required.', 401);
 
-    const { query, filters = {} as SearchFilters, mode = 'hybrid', limit = RAG_FINAL_RESULTS } = await req.json();
+    const { query, filters = {} as SearchFilters, mode = 'hybrid', limit: rawLimit = RAG_FINAL_RESULTS } = await req.json();
     if (!query || typeof query !== 'string') return errorResponse('query is required.', 400);
+    const limit = Math.min(50, Math.max(1, Math.trunc(Number(rawLimit) || RAG_FINAL_RESULTS)));
 
     // --- Vector search ---
     let vectorResults: Array<{ id: string; score: number }> = [];
@@ -64,7 +65,7 @@ Deno.serve(async (req: Request) => {
     // --- Keyword (FTS) search ---
     let keywordResults: Array<{ id: string; score: number }> = [];
     if (mode === 'keyword' || mode === 'hybrid') {
-      const tsquery = query.trim().split(/\s+/).filter(Boolean).map((t) => `${t}:*`).join(' & ');
+      const tsquery = buildSafeTsQuery(query);
       if (tsquery) {
         const { data, error } = await supabase.rpc('knowledge_keyword_search', {
           p_query: tsquery,
@@ -76,7 +77,9 @@ Deno.serve(async (req: Request) => {
           p_language: filters.language ?? null,
           p_limit: RAG_KEYWORD_RESULTS,
         });
-        if (!error && Array.isArray(data)) {
+        if (error) {
+          console.warn('knowledge_keyword_search error:', error.message);
+        } else if (Array.isArray(data)) {
           keywordResults = data as Array<{ id: string; score: number }>;
         }
       }
@@ -95,11 +98,19 @@ Deno.serve(async (req: Request) => {
 
     const vectorWeight = 0.6;
     const keywordWeight = 0.4;
+    const activeWeight =
+      (vectorResults.length > 0 ? vectorWeight : 0) +
+      (keywordResults.length > 0 ? keywordWeight : 0) || 1;
 
     const ranked = [...allIds].map((id) => {
       const v = vecMap.get(id) ?? 0;
       const k = kwMap.get(id) ?? 0;
-      return { id, combinedScore: v * vectorWeight + k * keywordWeight, vectorScore: vecMap.get(id) ?? null, keywordScore: kwMap.get(id) ?? null };
+      return {
+        id,
+        combinedScore: (v * vectorWeight + k * keywordWeight) / activeWeight,
+        vectorScore: vecMap.get(id) ?? null,
+        keywordScore: kwMap.get(id) ?? null,
+      };
     }).sort((a, b) => b.combinedScore - a.combinedScore).slice(0, limit);
 
     // Fetch chunk + document details

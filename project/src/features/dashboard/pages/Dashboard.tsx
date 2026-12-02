@@ -16,6 +16,7 @@ import {
   Store,
 } from 'lucide-react';
 import { supabase } from '../../../shared/lib/supabase';
+import { fetchAllRows } from '../../../shared/lib/pagedFetch';
 import { DailyFertilizerStockSummary, fetchDailyFertilizerStockSummary } from '../../dealer-stock/lib/fertilizerStock';
 import { useAuth } from '../../../shared/context/AuthContext';
 import { useLanguage } from '../../../shared/context/LanguageContext';
@@ -25,11 +26,15 @@ import { WeatherWidget } from '../components/WeatherWidget';
 import { OfficerEnforcementStrip } from '../components/OfficerEnforcementStrip';
 import { OfficerTargetsCard } from '../components/OfficerTargetsCard';
 import { OfficerActivityCharts } from '../components/OfficerActivityCharts';
-import { TargetAllocationModal } from '../components/TargetAllocationModal';
+const TargetAllocationModal = lazy(() =>
+  import('../components/TargetAllocationModal').then((m) => ({
+    default: m.TargetAllocationModal,
+  }))
+);
 import { PortalLogo } from '../../../shared/components/ui/PortalLogo';
 import { Spinner } from '../../../shared/components/ui/Spinner';
 import { cachedSupabaseValue } from '../../../shared/lib/offlineCache';
-import { groupDistrictCounts } from '../../../shared/utils/districts';
+import { groupDistrictCounts } from '../lib/districts';
 import { normalizeDistrictName, TELANGANA_DISTRICT_MANDAL_MAPPING } from '../../../shared/data/telanganaDistrictMandalData';
 import { normalizeTelanganaDistrict } from '../../auth/lib/officerInspectorDefaults';
 
@@ -57,7 +62,7 @@ const LazySimpleBarChart = lazy(() =>
   import('../../../shared/components/charts/SimpleBarChart').then((module) => ({ default: module.SimpleBarChart }))
 );
 const LazyCategoryDonutChart = lazy(() =>
-  import('../../../shared/components/charts/CategoryDonutChart').then((module) => ({ default: module.CategoryDonutChart }))
+  import('../components/CategoryDonutChart').then((module) => ({ default: module.CategoryDonutChart }))
 );
 
 const ChartErrorFallback = () => (
@@ -65,24 +70,6 @@ const ChartErrorFallback = () => (
     <span className="text-xs">Chart unavailable</span>
   </div>
 );
-
-const CHART_STEP_DELAY_MS = 550;
-
-function useSequentialChartSteps(active: boolean, steps: number) {
-  const [readySteps, setReadySteps] = useState(0);
-  useEffect(() => {
-    if (!active) {
-      setReadySteps(0);
-      return;
-    }
-    setReadySteps(0);
-    const timers = Array.from({ length: steps }, (_, index) =>
-      setTimeout(() => setReadySteps(index + 1), CHART_STEP_DELAY_MS * (index + 1))
-    );
-    return () => timers.forEach(clearTimeout);
-  }, [active, steps]);
-  return readySteps;
-}
 
 type FarmerDashboardRow = {
   s_no?: number;
@@ -130,7 +117,7 @@ function getTimeGreeting(): { en: string; te: string; emoji: string } {
 }
 
 export const Dashboard = React.memo(function Dashboard() {
-  const { isAdminUser, isElevatedOfficerUser, officerProfile, user } = useAuth();
+  const { isAdminUser, isElevatedOfficerUser, officerProfile } = useAuth();
   const { t } = useLanguage();
   const greeting = useMemo(() => getTimeGreeting(), []);
   const [fertilizers, setFertilizers] = useState<DailyFertilizerStockSummary[]>([]);
@@ -162,10 +149,6 @@ export const Dashboard = React.memo(function Dashboard() {
         .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name)),
     [dealerLocationChart]
   );
-  const adminChartSteps = useSequentialChartSteps(
-    isAdminUser && (designationCounts.length > 0 || dealerCategoryData.length > 0),
-    2
-  );
   const [targetsModalOpen, setTargetsModalOpen] = useState(false);
   const [loading, setLoading] = useState(isAdminUser || isElevatedOfficerUser);
   const fetchDashboardData = useCallback(async () => {
@@ -176,6 +159,14 @@ export const Dashboard = React.memo(function Dashboard() {
       return;
     }
     try {
+      // Kick off secondary officer widgets immediately so they run concurrently with primary counts
+      const officerWidgetsPromise = wantsOfficerWidgets
+        ? Promise.all([
+            fetchDailyFertilizerStockSummary().catch(() => []),
+            fetchFarmerDashboardStats().catch(() => null),
+          ])
+        : null;
+
       const [contentRes, officersRes, dealersRes] = await Promise.all([
         wantsOfficerWidgets
           ? cachedSupabaseValue<{ content: MandalOverview }>(
@@ -185,7 +176,10 @@ export const Dashboard = React.memo(function Dashboard() {
             )
           : Promise.resolve(null),
         wantsAdminCounts
-          ? supabase.from('officer_profiles').select('id, district, designation').limit(10000)
+          ? fetchAllRows<{ id?: string; district?: string; designation?: string }>({
+              table: 'officer_profiles',
+              columns: 'id, district, designation',
+            })
           : Promise.resolve({ data: [] as { id?: string; district?: string; designation?: string }[] }),
         wantsAdminCounts
           ? fetchAllDealerSummaries()
@@ -299,11 +293,8 @@ export const Dashboard = React.memo(function Dashboard() {
       }
       setLoading(false);
 
-      if (wantsOfficerWidgets) {
-        const [dailyFertilizers, farmerStatsRes] = await Promise.all([
-          fetchDailyFertilizerStockSummary().catch(() => []),
-          fetchFarmerDashboardStats().catch(() => null),
-        ]);
+      if (officerWidgetsPromise) {
+        const [dailyFertilizers, farmerStatsRes] = await officerWidgetsPromise;
         setFertilizers(dailyFertilizers);
         setFarmerStats(farmerStatsRes);
       }
@@ -313,7 +304,7 @@ export const Dashboard = React.memo(function Dashboard() {
     } finally {
       setLoading(false);
     }
-  }, [user?.id, isAdminUser, isElevatedOfficerUser]);
+  }, [isAdminUser, isElevatedOfficerUser]);
 
   useEffect(() => {
     void fetchDashboardData();
@@ -402,10 +393,14 @@ export const Dashboard = React.memo(function Dashboard() {
             </button>
           )}
           <OfficerTargetsCard />
-          <TargetAllocationModal
-            open={targetsModalOpen}
-            onClose={() => setTargetsModalOpen(false)}
-          />
+          {targetsModalOpen && (
+            <Suspense fallback={null}>
+              <TargetAllocationModal
+                open={targetsModalOpen}
+                onClose={() => setTargetsModalOpen(false)}
+              />
+            </Suspense>
+          )}
         </div>
       )}
 
@@ -577,16 +572,12 @@ export const Dashboard = React.memo(function Dashboard() {
                     </span>
                   </div>
                   <ErrorBoundary FallbackComponent={ChartErrorFallback}>
-                    {adminChartSteps >= 1 ? (
-                      <Suspense fallback={<div className="h-64 animate-pulse rounded-lg bg-slate-100 dark:bg-slate-800" />}>
-                        <LazyCategoryDonutChart
-                          data={designationCounts}
-                          centerLabel={t('officers', 'అధికారులు')}
-                        />
-                      </Suspense>
-                    ) : (
-                      <div className="h-64 animate-pulse rounded-lg bg-slate-100 dark:bg-slate-800" />
-                    )}
+                    <Suspense fallback={<div className="h-64 animate-pulse rounded-lg bg-slate-100 dark:bg-slate-800" />}>
+                      <LazyCategoryDonutChart
+                        data={designationCounts}
+                        centerLabel={t('officers', 'అధికారులు')}
+                      />
+                    </Suspense>
                   </ErrorBoundary>
                 </div>
               )}
@@ -643,16 +634,12 @@ export const Dashboard = React.memo(function Dashboard() {
                       {t('Dealers by Category', 'వర్గం వారీగా డీలర్లు')}
                     </h3>
                     <ErrorBoundary FallbackComponent={ChartErrorFallback}>
-                      {adminChartSteps >= 2 ? (
-                        <Suspense fallback={<div className="h-56 animate-pulse rounded-lg bg-slate-100 dark:bg-slate-800" />}>
-                          <LazyCategoryDonutChart
-                            data={dealerCategoryData}
-                            centerLabel={t('dealers', 'డీలర్లు')}
-                          />
-                        </Suspense>
-                      ) : (
-                        <div className="h-56 animate-pulse rounded-lg bg-slate-100 dark:bg-slate-800" />
-                      )}
+                      <Suspense fallback={<div className="h-56 animate-pulse rounded-lg bg-slate-100 dark:bg-slate-800" />}>
+                        <LazyCategoryDonutChart
+                          data={dealerCategoryData}
+                          centerLabel={t('dealers', 'డీలర్లు')}
+                        />
+                      </Suspense>
                     </ErrorBoundary>
                   </div>
                 )}
@@ -762,12 +749,12 @@ const FALLBACK_DASHBOARD_STATS: FarmerDashboardStats = {
 };
 
 async function fetchFarmerDashboardStats(): Promise<FarmerDashboardStats | null> {
-  const { data, error } = await supabase
-    .from('farmer_database')
-    .select('s_no, farmer_name_english, father_or_husband_name_english, aadhaar_no, ppb_no, phone_number, extent, village_english')
-    .limit(25000);
+  const { data, error } = await fetchAllRows<FarmerDashboardRow>({
+    table: 'farmer_database',
+    columns: 's_no, farmer_name_english, father_or_husband_name_english, aadhaar_no, ppb_no, phone_number, extent, village_english',
+  });
 
-  if (!error && data?.length) return buildFarmerDashboardStats(data as FarmerDashboardRow[]);
+  if (!error && data.length) return buildFarmerDashboardStats(data);
   return loadFarmerDashboardStatsFallback();
 }
 

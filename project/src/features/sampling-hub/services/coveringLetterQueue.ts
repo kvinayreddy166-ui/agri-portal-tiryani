@@ -140,3 +140,42 @@ export function buildSampleProductBadges(
     }))
     .filter((badge) => badge.sampleCode.length > 0);
 }
+
+/** Increments the numeric serial portion of a covering letter reference number. */
+export function incrementSerialNumber(letterNumber: string): string {
+  if (!letterNumber) return letterNumber;
+
+  // Pattern 0: Alphanumeric serial at the beginning (e.g., "C1/MAO/TRN/FRT-QC/2026-27/01" to "C2/...")
+  const alphaStartMatch = letterNumber.match(/^([A-Za-z])(\d+)(\/.*)$/);
+  if (alphaStartMatch) {
+    const [, letter, serial, rest] = alphaStartMatch;
+    const incremented = (parseInt(serial, 10) + 1).toString().padStart(serial.length, '0');
+    return `${letter}${incremented}${rest}`;
+  }
+
+  // Pattern 1: Serial at the beginning (e.g., "001/MAO/TRN/FRT-QC/2026-27")
+  const startMatch = letterNumber.match(/^(\d+)(\/.*)$/);
+  if (startMatch) {
+    const [, serial, rest] = startMatch;
+    const incremented = (parseInt(serial, 10) + 1).toString().padStart(serial.length, '0');
+    return `${incremented}${rest}`;
+  }
+
+  // Pattern 2: Serial at the end (e.g., "MAO/TRN/FRT-QC/2026-27/01")
+  const endMatch = letterNumber.match(/^(.*)\/(\d+)$/);
+  if (endMatch) {
+    const [, prefix, serial] = endMatch;
+    const incremented = (parseInt(serial, 10) + 1).toString().padStart(serial.length, '0');
+    return `${prefix}/${incremented}`;
+  }
+
+  // Pattern 3: Serial in middle (e.g., "MAO/TRN/FRT-QC/01/2026-27")
+  const middleMatch = letterNumber.match(/^([^\d]+)\/(\d+)\/(.*)$/);
+  if (middleMatch) {
+    const [, prefix, serial, suffix] = middleMatch;
+    const incremented = (parseInt(serial, 10) + 1).toString().padStart(serial.length, '0');
+    return `${prefix}/${incremented}/${suffix}`;
+  }
+
+  return letterNumber;
+}

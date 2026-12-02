@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   AlertCircle,
@@ -21,7 +21,7 @@ import { useAuth } from '../../../shared/context/AuthContext';
 import { useLanguage } from '../../../shared/context/LanguageContext';
 import { recordSiteHit } from '../../../shared/lib/siteHits';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { TurnstileWidget, type TurnstileWidgetHandle } from '../../../shared/components/security/TurnstileWidget';
+import { TurnstileWidget, type TurnstileWidgetHandle } from '../components/TurnstileWidget';
 import { isTurnstileEnabled } from '../../../shared/lib/turnstile';
 import { safeStorage } from '../../../shared/lib/safeStorage';
 import { Spinner } from '../../../shared/components/ui/Spinner';
@@ -149,7 +149,7 @@ export function Login() {
   }
 
   return (
-    <div className="min-h-screen bg-[linear-gradient(180deg,#FFFFFF_0%,#F2F8EE_45%,#E3F0DC_100%)] flex flex-col items-center justify-center p-3 sm:p-4">
+    <main className="min-h-screen bg-[linear-gradient(180deg,#FFFFFF_0%,#F2F8EE_45%,#E3F0DC_100%)] flex flex-col items-center justify-center p-3 sm:p-4">
 
         <div className="relative w-full max-w-[26rem]">
           <section className="relative flex flex-col justify-start overflow-hidden rounded-2xl border border-[#24A85C]/20 bg-white p-5 shadow-sm animate-fadeIn sm:p-6">
@@ -374,7 +374,7 @@ export function Login() {
           <div className="mt-5 pb-8" />
         </div>
 
-    </div>
+    </main>
   );
 }
 
@@ -398,15 +398,18 @@ function LoginField({
   placeholder?: string;
 }) {
   const [revealed, setRevealed] = useState(false);
+  const fieldId = useId();
   const isPassword = type === 'password';
   return (
     <div className="group">
-      <label className="mb-1.5 block text-xs sm:text-sm font-semibold text-[#3E4A42]">{label}</label>
+      <label htmlFor={fieldId} className="mb-1.5 block text-xs sm:text-sm font-semibold text-[#3E4A42]">{label}</label>
       <div className="relative">
         {React.cloneElement(icon, {
           className: 'pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A8574] transition-colors group-focus-within:text-[#24A85C]',
         })}
         <input
+          id={fieldId}
+          name={autoComplete || fieldId}
           type={isPassword && revealed ? 'text' : type}
           value={value}
           onChange={(e) => onChange(e.target.value)}

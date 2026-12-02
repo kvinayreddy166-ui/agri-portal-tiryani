@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useId, useMemo, useState } from 'react';
 import {
   Bug,
   Flame,
@@ -16,16 +16,45 @@ import { BackButton } from '../../../shared/components/ui/BackButton';
 import { LanguageToggle } from '../../../shared/components/ui/LanguageToggle';
 import { useAuth } from '../../../shared/context/AuthContext';
 import { ToastContainer, useToast } from '../../../shared/components/ui/Toast';
-import { type AgrochemicalCategory, type AgrochemicalItem } from '../types';
-import { AGROCHEMICALS_DATA } from '../data/agrochemicalsData';
+import { type AgrochemicalCategory, type AgrochemicalItem } from '../types/index';
 import {
   filterAgrochemicals,
   getCategoryCounts,
   getAvailableLetters,
 } from '../services/agrochemicalService';
 import { AgrochemicalCard } from '../components/AgrochemicalCard';
-import { AgrochemicalDetailModal } from '../components/AgrochemicalDetailModal';
-import { CropPestInsecticideExplorer } from '../components/CropPestInsecticideExplorer';
+
+const AgrochemicalDetailModal = lazy(() =>
+  import('../components/AgrochemicalDetailModal').then((m) => ({
+    default: m.AgrochemicalDetailModal,
+  }))
+);
+
+const INITIAL_CATEGORY_COUNTS: Record<AgrochemicalCategory, number> = {
+  all: 520,
+  insecticide: 504,
+  fungicide: 5,
+  weedicide: 5,
+  fertilizer: 6,
+};
+
+const INITIAL_AVAILABLE_LETTERS = [
+  'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'Z',
+];
+
+let agrochemicalsDataPromise: Promise<AgrochemicalItem[]> | null = null;
+function loadAgrochemicalsData(): Promise<AgrochemicalItem[]> {
+  if (!agrochemicalsDataPromise) {
+    agrochemicalsDataPromise = import('../data/agrochemicalsData').then((m) => m.AGROCHEMICALS_DATA);
+  }
+  return agrochemicalsDataPromise;
+}
+
+const CropPestInsecticideExplorer = lazy(() =>
+  import('../components/CropPestInsecticideExplorer').then((m) => ({
+    default: m.CropPestInsecticideExplorer,
+  }))
+);
 
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 
@@ -40,21 +69,51 @@ export function AgrochemicalDatabase() {
   const [selectedCategory, setSelectedCategory] = useState<AgrochemicalCategory>('insecticide');
   const [selectedLetter, setSelectedLetter] = useState<string>('');
   const [activeItem, setActiveItem] = useState<AgrochemicalItem | null>(null);
-  const [visibleCount, setVisibleCount] = useState(50);
-  const PAGE_SIZE = 50;
+  const [visibleCount, setVisibleCount] = useState(24);
+  const PAGE_SIZE = 24;
+  const searchInputId = useId();
+  const [agrochemicals, setAgrochemicals] = useState<AgrochemicalItem[] | null>(null);
+  const [loadingAgrochemicals, setLoadingAgrochemicals] = useState(false);
 
-  // Available letters and category counts
-  const categoryCounts = useMemo(() => getCategoryCounts(AGROCHEMICALS_DATA), []);
-  const availableLetters = useMemo(() => new Set(getAvailableLetters(AGROCHEMICALS_DATA)), []);
+  const prefetchAgrochemicalsData = () => {
+    void loadAgrochemicalsData();
+  };
+
+  useEffect(() => {
+    if (selectedCategory === 'insecticide' || agrochemicals !== null) return;
+    let active = true;
+    setLoadingAgrochemicals(true);
+    loadAgrochemicalsData()
+      .then((data) => {
+        if (active) setAgrochemicals(data);
+      })
+      .finally(() => {
+        if (active) setLoadingAgrochemicals(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [selectedCategory, agrochemicals]);
+
+  // Available letters and category counts (defer loading the 1.5 MB dataset until non-insecticide tabs are used)
+  const categoryCounts = useMemo(
+    () => (agrochemicals ? getCategoryCounts(agrochemicals) : INITIAL_CATEGORY_COUNTS),
+    [agrochemicals]
+  );
+  const availableLetters = useMemo(
+    () => new Set(agrochemicals ? getAvailableLetters(agrochemicals) : INITIAL_AVAILABLE_LETTERS),
+    [agrochemicals]
+  );
 
   // Filtered chemicals
   const filteredChemicals = useMemo(() => {
-    return filterAgrochemicals(AGROCHEMICALS_DATA, {
+    if (!agrochemicals) return [];
+    return filterAgrochemicals(agrochemicals, {
       query,
       category: selectedCategory,
       letter: selectedLetter,
     });
-  }, [query, selectedCategory, selectedLetter]);
+  }, [agrochemicals, query, selectedCategory, selectedLetter]);
 
   const visibleChemicals = useMemo(
     () => filteredChemicals.slice(0, visibleCount),
@@ -78,11 +137,15 @@ export function AgrochemicalDatabase() {
       <ToastContainer toasts={toasts} removeToast={removeToast} />
 
       {/* Detail Modal */}
-      <AgrochemicalDetailModal
-        item={activeItem}
-        onClose={() => setActiveItem(null)}
-        onToast={showSuccess}
-      />
+      {activeItem && (
+        <Suspense fallback={null}>
+          <AgrochemicalDetailModal
+            item={activeItem}
+            onClose={() => setActiveItem(null)}
+            onToast={showSuccess}
+          />
+        </Suspense>
+      )}
 
       {/* Header */}
       <div className="mx-auto max-w-7xl px-4 pt-3 pb-1 sm:px-6 lg:px-8 print:hidden">
@@ -142,7 +205,13 @@ export function AgrochemicalDatabase() {
             <div className="relative">
               <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
               <input
-                type="text"
+                id={searchInputId}
+                name="agrochemical-search"
+                type="search"
+                aria-label={t(
+                  'Search agrochemicals by name, brand, pest, crop, or IRAC group',
+                  'రసాయనం పేరు, బ్రాండ్, పురుగు, పంట లేదా IRAC గ్రూప్ ద్వారా వెతకండి'
+                )}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={t(
@@ -168,6 +237,8 @@ export function AgrochemicalDatabase() {
               <button
                 type="button"
                 onClick={() => setSelectedCategory('all')}
+                onMouseEnter={prefetchAgrochemicalsData}
+                onFocus={prefetchAgrochemicalsData}
                 className={`flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
                   selectedCategory === 'all'
                     ? 'bg-slate-900 text-white shadow-xs dark:bg-white dark:text-slate-900'
@@ -199,6 +270,8 @@ export function AgrochemicalDatabase() {
               <button
                 type="button"
                 onClick={() => setSelectedCategory('fungicide')}
+                onMouseEnter={prefetchAgrochemicalsData}
+                onFocus={prefetchAgrochemicalsData}
                 className={`flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
                   selectedCategory === 'fungicide'
                     ? 'bg-purple-600 text-white shadow-xs shadow-purple-950/20'
@@ -215,6 +288,8 @@ export function AgrochemicalDatabase() {
               <button
                 type="button"
                 onClick={() => setSelectedCategory('weedicide')}
+                onMouseEnter={prefetchAgrochemicalsData}
+                onFocus={prefetchAgrochemicalsData}
                 className={`flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
                   selectedCategory === 'weedicide'
                     ? 'bg-amber-600 text-white shadow-xs shadow-amber-950/20'
@@ -231,6 +306,8 @@ export function AgrochemicalDatabase() {
               <button
                 type="button"
                 onClick={() => setSelectedCategory('fertilizer')}
+                onMouseEnter={prefetchAgrochemicalsData}
+                onFocus={prefetchAgrochemicalsData}
                 className={`flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
                   selectedCategory === 'fertilizer'
                     ? 'bg-emerald-600 text-white shadow-xs shadow-emerald-950/20'
@@ -301,10 +378,18 @@ export function AgrochemicalDatabase() {
 
         {/* Conditional View: Crop & Pest Wise Explorer vs Standard Cards Grid */}
         {selectedCategory === 'insecticide' ? (
-          <CropPestInsecticideExplorer
-            onSelectChemical={(selected) => setActiveItem(selected)}
-            onToast={showSuccess}
-          />
+          <Suspense
+            fallback={
+              <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-xs font-semibold text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
+                Loading crop &amp; pest explorer...
+              </div>
+            }
+          >
+            <CropPestInsecticideExplorer
+              onSelectChemical={(selected) => setActiveItem(selected)}
+              onToast={showSuccess}
+            />
+          </Suspense>
         ) : (
           <>
             {/* Results Counter */}
@@ -326,7 +411,11 @@ export function AgrochemicalDatabase() {
             </div>
 
             {/* Responsive Cards Grid */}
-            {filteredChemicals.length > 0 ? (
+            {loadingAgrochemicals && agrochemicals === null ? (
+              <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-xs font-semibold text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
+                {t('Loading agrochemical records...', 'వ్యవసాయ రసాయనాల వివరాలు లోడ్ అవుతున్నాయి...')}
+              </div>
+            ) : filteredChemicals.length > 0 ? (
               <>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
                   {visibleChemicals.map((item) => (

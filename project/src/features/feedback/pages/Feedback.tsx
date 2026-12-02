@@ -41,7 +41,7 @@ import {
   type FeedbackPriority,
   type FeedbackStatus,
   type FeedbackTicket,
-} from '../types';
+} from '../types/index';
 import {
   deleteMyFeedback,
   getMyFeedbackDetail,

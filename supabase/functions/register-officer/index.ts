@@ -29,11 +29,17 @@ Deno.serve(async (req: Request) => {
       mandal,
       division,
       phone,
+      otp,
     } = body;
 
     // Validate required fields
     if (!email || !password || !full_name || !designation || !district || !mandal || !phone) {
       return errorResponse('All required fields must be provided', 400);
+    }
+
+    const otpCode = String(otp ?? '').trim();
+    if (!otpCode || otpCode.length < 6) {
+      return errorResponse('Email verification OTP is required.', 400);
     }
 
     const normalizedEmail = String(email).trim().toLowerCase();
@@ -54,14 +60,38 @@ Deno.serve(async (req: Request) => {
     // Create admin client with service role key
     const supabase = createAdminClient();
 
-    // Check if user already exists
-    const { data: existingUsers } = await supabase.auth.admin.listUsers();
-    const existingUser = existingUsers?.users?.find(
-      (u) => u.email?.toLowerCase() === normalizedEmail
-    );
+    // Check if an officer profile already exists for this email before consuming the OTP
+    const { data: existingProfile, error: existingProfileError } = await supabase
+      .from('officer_profiles')
+      .select('id')
+      .ilike('email', normalizedEmail)
+      .limit(1)
+      .maybeSingle();
 
-    if (existingUser) {
+    if (existingProfileError) {
+      console.error('Failed to check existing officer profile:', existingProfileError);
+      return errorResponse('Failed to check existing registration.', 500);
+    }
+
+    if (existingProfile?.id) {
       return errorResponse('This email is already registered. Please sign in instead.', 409);
+    }
+
+    // Atomically verify & consume the registration OTP
+    const { data: otpCheck, error: otpErr } = await supabase.rpc('consume_officer_email_otp', {
+      p_email: normalizedEmail,
+      p_otp_code: otpCode,
+      p_purpose: 'registration',
+    });
+
+    if (otpErr) {
+      console.error('Failed to verify registration OTP:', otpErr);
+      return errorResponse('Failed to verify OTP code. ' + otpErr.message, 500);
+    }
+
+    if (!otpCheck?.success) {
+      const status = typeof otpCheck?.status === 'number' ? otpCheck.status : 400;
+      return errorResponse(otpCheck?.error || 'Invalid or expired verification code.', status);
     }
 
     // Create user with email already confirmed (bypasses Supabase email confirmation)
@@ -87,6 +117,9 @@ Deno.serve(async (req: Request) => {
 
     if (createError) {
       console.error('Failed to create user:', createError);
+      if (/already/i.test(createError.message || '')) {
+        return errorResponse('This email is already registered. Please sign in instead.', 409);
+      }
       return errorResponse(createError.message || 'Failed to create account', 500);
     }
 

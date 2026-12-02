@@ -1,7 +1,7 @@
 import { localTodayDate } from '../../../shared/utils/dateUtils';
 import React, { useEffect, useState, useRef, useMemo } from 'react';
 import { Eye, FileText, RotateCcw, Save, UserCheck, Store, Microscope, Sprout } from 'lucide-react';
-import { SeedInstructionModal } from '../../../shared/components/ui/SeedInstructionModal';
+import { SeedInstructionModal } from '../components/SeedInstructionModal';
 import { ToastContainer, useToast } from '../../../shared/components/ui/Toast';
 import { DateClearButton } from '../../../shared/components/ui/DateInput';
 import { ConfirmDialog } from '../../../shared/components/ui/ConfirmDialog';
@@ -28,7 +28,7 @@ import { useDealers, dealerAddressLine } from '../../../shared/hooks/useDealers'
 import { DealerPartySelect } from '../../../shared/components/DealerPartySelect';
 import { DivisionPicker } from '../../../shared/components/ui/DivisionPicker';
 import { useSampleTargets } from '../../../shared/hooks/useSampleTargets';
-import { SampleTargetSelect } from '../../../shared/components/SampleTargetSelect';
+import { SampleTargetSelect } from '../components/SampleTargetSelect';
 import type { Dealer } from '../../../shared/types/database';
 const STORAGE_KEY = 'tiryani-seed-forms-draft';
 const DRAFTS_KEY = 'tiryani-seed-forms-named-drafts';
@@ -321,13 +321,6 @@ export function SeedForms({
         }
         return { ...current, manualMandal: value };
       }
-      if (key === 'manualDivision') {
-        // Auto-populate collectionPlace with manual division value for ADA
-        if (value) {
-          return { ...current, manualDivision: value, collectionPlace: value };
-        }
-        return { ...current, manualDivision: value };
-      }
       if (key === 'placeOfCollectionMandal') {
         // Auto-populate collectionPlace with selected mandal
         if (value && value !== 'Others') {
@@ -416,7 +409,18 @@ export function SeedForms({
     isSavingDraft.current = true;
     try {
       // Exclude covering letter fields from draft - they are independently persisted
-      const { financialYear, letterNumber, letterDate, authorityType, memoNumber, memoDate, division, customDivision, officerPhone, ...draftForm } = form;
+      const {
+        financialYear: _financialYear,
+        letterNumber: _letterNumber,
+        letterDate: _letterDate,
+        authorityType: _authorityType,
+        memoNumber: _memoNumber,
+        memoDate: _memoDate,
+        division: _division,
+        customDivision: _customDivision,
+        officerPhone: _officerPhone,
+        ...draftForm
+      } = form;
       const isExisting = savedDrafts.some((item: any) => item.name.trim().toLowerCase() === code.toLowerCase());
       const nextDrafts = upsertSeedDraft(savedDrafts, { name: code, form: draftForm, updatedAt: Date.now() });
       safeStorage.setItem(draftsKey, JSON.stringify(nextDrafts));
@@ -696,7 +700,7 @@ export function SeedForms({
             <button
               type="button"
               onClick={saveDraft}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-700 bg-emerald-700 px-3 py-1.5 text-[11px] font-black text-white shadow-sm transition hover:bg-emerald-800"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#16A34A] bg-[#24A85C] px-3 py-1.5 text-[11px] font-black text-white shadow-sm transition hover:border-[#15803D] hover:bg-[#16A34A]"
               title="Save draft"
             >
               <Save className="h-3.5 w-3.5" />
@@ -726,7 +730,7 @@ export function SeedForms({
             <button
               type="button"
               onClick={saveDraft}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-700 bg-emerald-700 px-3 py-2 text-xs font-black text-white shadow-sm transition hover:bg-emerald-800"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#16A34A] bg-[#24A85C] px-3 py-2 text-xs font-black text-white shadow-sm transition hover:border-[#15803D] hover:bg-[#16A34A]"
               title="Save draft"
             >
               <Save className="h-3.5 w-3.5" />
@@ -859,7 +863,7 @@ export function SeedForms({
           <button
             type="button"
             onClick={() => setShowCoveringLetterModal(true)}
-            className="group relative w-full sm:w-auto sm:min-w-[300px] sm:max-w-md inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-xl bg-gradient-to-r from-emerald-700 via-emerald-800 to-teal-900 px-6 py-3 text-sm font-bold text-white shadow-md shadow-emerald-950/15 ring-1 ring-white/15 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg hover:shadow-emerald-950/25 hover:from-emerald-600 hover:via-emerald-700 hover:to-teal-800 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 min-h-[44px]"
+            className="group relative w-full sm:w-auto sm:min-w-[300px] sm:max-w-md inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-xl bg-gradient-to-r from-[#24A85C] to-[#16A34A] px-6 py-3 text-sm font-bold text-white shadow-md shadow-green-600/20 ring-1 ring-white/15 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg hover:shadow-green-600/30 hover:from-[#16A34A] hover:to-[#15803D] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#24A85C] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 min-h-[44px]"
           >
             <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/15 ring-1 ring-white/20 transition-colors group-hover:bg-white/25">
               <FileText className="h-4 w-4" />
@@ -1112,7 +1116,7 @@ function PdfAction({ label, onPreview, onDownload, primary = false }: any) {
           type="button"
           onClick={onDownload}
           className={`inline-flex items-center justify-center gap-1 rounded-md px-2 py-1.5 text-xs font-black ${
-            primary ? 'bg-emerald-700 text-white hover:bg-emerald-800' : 'bg-slate-900 text-white hover:bg-slate-800'
+            primary ? 'bg-[#24A85C] text-white hover:bg-[#16A34A]' : 'bg-slate-900 text-white hover:bg-slate-800'
           }`}
         >
           <FileText className="h-3.5 w-3.5" />
@@ -1721,7 +1725,7 @@ async function drawWatermark(doc: any) {
         try {
           const gState = doc.GState({ opacity: 0.14 });
           doc.setGState(gState);
-        } catch (e) {
+        } catch {
           // GState not supported, continue without opacity
         }
         
@@ -1731,7 +1735,7 @@ async function drawWatermark(doc: any) {
         // Reset opacity if GState was used
         try {
           doc.setGState(doc.GState({ opacity: 1.0 }));
-        } catch (e) {
+        } catch {
           // GState not supported, ignore
         }
         

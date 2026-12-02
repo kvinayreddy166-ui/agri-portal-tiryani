@@ -78,6 +78,11 @@ export async function authenticateRequest(
 
   try {
     const [headerB64, payloadB64, signatureB64] = parts;
+    const header = JSON.parse(base64UrlDecode(headerB64)) as { alg?: string };
+    if (header.alg !== 'HS256') {
+      return null;
+    }
+
     const payloadJson = base64UrlDecode(payloadB64);
     const payload = JSON.parse(payloadJson) as {
       sub?: string;
@@ -90,10 +95,9 @@ export async function authenticateRequest(
       return null;
     }
 
-    // 1. Check expiration
+    // 1. Require and validate expiration
     const now = Math.floor(Date.now() / 1000);
-    if (typeof payload.exp === 'number' && payload.exp < now) {
-      // Expired token
+    if (typeof payload.exp !== 'number' || !Number.isFinite(payload.exp) || payload.exp <= now) {
       return null;
     }
 

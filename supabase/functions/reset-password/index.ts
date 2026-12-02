@@ -41,50 +41,7 @@ Deno.serve(async (req: Request) => {
 
     const supabase = createAdminClient();
 
-    // 1. Verify OTP code from officer_email_otps table
-    const { data: records, error: fetchErr } = await supabase
-      .from('officer_email_otps')
-      .select('*')
-      .eq('email', email)
-      .eq('purpose', 'reset_password')
-      .eq('consumed', false)
-      .order('created_at', { ascending: false })
-      .limit(1);
-
-    if (fetchErr) {
-      console.error('Error fetching OTP record:', fetchErr);
-      return errorResponse('Failed to verify OTP code. ' + fetchErr.message, 500);
-    }
-
-    const otpRecord = records?.[0];
-
-    if (!otpRecord) {
-      return errorResponse('No active password reset request found. Please request a new verification code.', 400);
-    }
-
-    if (new Date(otpRecord.expires_at) < new Date()) {
-      return errorResponse('Verification code has expired. Please request a new one.', 400);
-    }
-
-    // Brute-force guard: max 5 wrong guesses per OTP (mirrors verify_officer_email_otp)
-    if ((otpRecord.attempts ?? 0) >= 5) {
-      await supabase
-        .from('officer_email_otps')
-        .update({ consumed: true })
-        .eq('id', otpRecord.id);
-      return errorResponse('Too many failed attempts. Please request a new verification code.', 429);
-    }
-
-    if (otpRecord.otp_code !== token) {
-      await supabase
-        .from('officer_email_otps')
-        .update({ attempts: (otpRecord.attempts ?? 0) + 1 })
-        .eq('id', otpRecord.id);
-      return errorResponse('Invalid verification code. Please enter the correct 6-digit code received in your email.', 400);
-    }
-
-    // 2. Find the officer account. officer_profiles.id is the auth user id,
-    // so a direct lookup avoids paging through all auth users.
+    // 1. Find the officer account first so we don't consume an OTP for an unregistered email.
     let targetUserId: string | null = null;
 
     const { data: profile, error: profileErr } = await supabase
@@ -128,6 +85,23 @@ Deno.serve(async (req: Request) => {
       return errorResponse('No registered officer account found with this email address. Please sign up first.', 404);
     }
 
+    // 2. Atomically verify and consume OTP code (prevents concurrent replay/attempt race)
+    const { data: otpCheck, error: otpErr } = await supabase.rpc('consume_officer_email_otp', {
+      p_email: email,
+      p_otp_code: token,
+      p_purpose: 'reset_password',
+    });
+
+    if (otpErr) {
+      console.error('Error verifying OTP record:', otpErr);
+      return errorResponse('Failed to verify OTP code. ' + otpErr.message, 500);
+    }
+
+    if (!otpCheck?.success) {
+      const status = typeof otpCheck?.status === 'number' ? otpCheck.status : 400;
+      return errorResponse(otpCheck?.error || 'Invalid or expired verification code.', status);
+    }
+
     // 3. Update the user password in Supabase Auth
     const { error: updateErr } = await supabase.auth.admin.updateUserById(targetUserId, {
       password: newPassword,
@@ -137,12 +111,6 @@ Deno.serve(async (req: Request) => {
       console.error('Failed to update password:', updateErr);
       return errorResponse('Failed to update password: ' + updateErr.message, 500);
     }
-
-    // 4. Consume OTP code only after successful password update
-    await supabase
-      .from('officer_email_otps')
-      .update({ consumed: true })
-      .eq('id', otpRecord.id);
 
     return json({
       success: true,

@@ -1,5 +1,5 @@
 import { supabase } from '../../../shared/lib/supabase';
-import { FERTILIZER_TYPES } from '../../../shared/lib/constants';
+import { FERTILIZER_TYPES } from './fertilizerConstants';
 import { FertilizerStock } from '../../../shared/types/database';
 import { currentReportDate } from './stockInventory';
 import { cachedSupabaseRows } from '../../../shared/lib/offlineCache';
@@ -50,7 +50,7 @@ export function aggregateFertilizerStock(
 ): FertilizerStock[] {
   const totals = FERTILIZER_TYPES.reduce((result, fertilizer) => {
     result[fertilizer] = allocations
-      .filter((item) => item.fertilizer_type === fertilizer)
+      .filter((item) => canonicalFertilizerType(String(item.fertilizer_type || '')) === fertilizer)
       .reduce((sum, item) => sum + Number(item.quantity_mts || 0), 0);
     return result;
   }, {} as Record<string, number>);
@@ -127,34 +127,49 @@ export async function fetchDailyFertilizerStockSummary(
   });
 
   async function fetchDailyFertilizerStockLines() {
-    const primary = await supabase
-      .from('stock_inventory_lines')
-      .select('dealer_id, product_type, entry_type, submitted_by, invoice_no, supplier, sales, closing_balance, report_date, updated_at, created_at')
-      .eq('category', 'fertilizer')
-      .lte('report_date', reportDate)
-      .order('report_date', { ascending: false, nullsFirst: false })
-      .order('updated_at', { ascending: false, nullsFirst: false })
-      .order('created_at', { ascending: false, nullsFirst: false });
+    const pageSize = 1000;
+    const runPaged = async (
+      columns: string,
+      includeUpdatedOrder: boolean
+    ): Promise<{ data: FertilizerDailyStockLine[] | null; error: { message?: string } | null }> => {
+      const all: FertilizerDailyStockLine[] = [];
+      for (let page = 0; page < 50; page++) {
+        let q = supabase
+          .from('stock_inventory_lines')
+          .select(columns)
+          .eq('category', 'fertilizer')
+          .lte('report_date', reportDate)
+          .order('report_date', { ascending: false, nullsFirst: false });
+        if (includeUpdatedOrder) {
+          q = q.order('updated_at', { ascending: false, nullsFirst: false });
+        }
+        const { data, error } = await q
+          .order('created_at', { ascending: false, nullsFirst: false })
+          .range(page * pageSize, (page + 1) * pageSize - 1);
+        if (error) return { data: null, error };
+        const chunk = (data ?? []) as unknown as FertilizerDailyStockLine[];
+        all.push(...chunk);
+        if (chunk.length < pageSize) break;
+      }
+      return { data: all, error: null };
+    };
 
+    const primary = await runPaged(
+      'dealer_id, product_type, entry_type, submitted_by, invoice_no, supplier, sales, closing_balance, report_date, updated_at, created_at',
+      true
+    );
     if (!primary.error) return primary;
 
-    const compatibility = await supabase
-      .from('stock_inventory_lines')
-      .select('dealer_id, product_type, entry_type, submitted_by, invoice_no, supplier, sales, closing_balance, report_date, created_at')
-      .eq('category', 'fertilizer')
-      .lte('report_date', reportDate)
-      .order('report_date', { ascending: false, nullsFirst: false })
-      .order('created_at', { ascending: false, nullsFirst: false });
-
+    const compatibility = await runPaged(
+      'dealer_id, product_type, entry_type, submitted_by, invoice_no, supplier, sales, closing_balance, report_date, created_at',
+      false
+    );
     if (!compatibility.error) return compatibility;
 
-    return supabase
-      .from('stock_inventory_lines')
-      .select('dealer_id, product_type, sales, closing_balance, report_date, created_at, submitted_by')
-      .eq('category', 'fertilizer')
-      .lte('report_date', reportDate)
-      .order('report_date', { ascending: false, nullsFirst: false })
-      .order('created_at', { ascending: false, nullsFirst: false });
+    return runPaged(
+      'dealer_id, product_type, sales, closing_balance, report_date, created_at, submitted_by',
+      false
+    );
   }
 }
 

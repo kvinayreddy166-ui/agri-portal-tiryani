@@ -1,8 +1,8 @@
 import type { jsPDF as JsPdfInstance } from 'jspdf';
-import { autoTable } from 'jspdf-autotable';
+import type { autoTable as AutoTableFn } from 'jspdf-autotable';
 import { setupPdfUnicodeFonts } from '../../../shared/lib/pdfUnicodeFonts';
 import { isAssistantDirectorOfAgriculture, isAssistantDirectorOfAgricultureT, statutoryDesignationDisplay } from '../../../shared/data/assistantDirectorLocation';
-import { drawJustifiedBodyText } from '../../../shared/lib/pdfText';
+import { drawJustifiedBodyText } from './pdfText';
 import {
   PAGE,
   PDF_FONT,
@@ -73,7 +73,10 @@ export async function generateSeedCoveringLetterPdf(
   laboratoryAddress?: string,
   onDocCreated?: (doc: JsPdfInstance) => void
 ) {
-  const { jsPDF } = await import('jspdf');
+  const [{ jsPDF }, { autoTable }] = await Promise.all([
+    import('jspdf'),
+    import('jspdf-autotable'),
+  ]);
 
   const doc = createCoveringLetterDocument(jsPDF, 'Covering Letter - Seed Samples', 'Covering Letter for Seed Sample Submission');
   onDocCreated?.(doc);
@@ -119,7 +122,7 @@ export async function generateSeedCoveringLetterPdf(
   drawSampleTableHeading(cursor);
   cursor.y += LINE_HEIGHT;
   
-  drawSampleTable(cursor, queue);
+  drawSampleTable(cursor, queue, autoTable);
   cursor.y = (doc as any).lastAutoTable.finalY + 6;
   
   drawClosing(cursor);
@@ -410,7 +413,7 @@ function drawSampleTableHeading(cursor: PdfCursor) {
   doc.text('The details of the samples drawn are as follows :', PAGE.marginLeft, cursor.y);
 }
 
-function drawSampleTable(cursor: PdfCursor, queue: SeedCoveringLetterQueueItem[]) {
+function drawSampleTable(cursor: PdfCursor, queue: SeedCoveringLetterQueueItem[], autoTable: typeof AutoTableFn) {
   const { doc } = cursor;
   
   // Check if this is a cotton covering letter

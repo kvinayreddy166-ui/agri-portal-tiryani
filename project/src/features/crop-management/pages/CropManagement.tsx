@@ -3,7 +3,7 @@ import { BrainCircuit, ClipboardList, Leaf } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../../shared/context/AuthContext';
 import { useLanguage } from '../../../shared/context/LanguageContext';
-import { CropIntelligencePage } from '../../crop-doctor/pages/CropIntelligencePage.jsx';
+import { CropIntelligencePage } from '../../crop-doctor/pages/CropIntelligencePage';
 
 const cropTabs = [
   { id: 'paddy', label: 'Paddy', labelTe: 'వరి', image: '/images/paddy.webp' },

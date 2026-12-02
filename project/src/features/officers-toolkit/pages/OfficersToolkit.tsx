@@ -606,7 +606,7 @@ export function OfficersToolkit({ isAdmin = false, isTestUser = false, isPublic 
       </div>
 
       {/* Floating Saved Records & Storage Button */}
-      {canViewOfficerRecords && activeTab !== 'records' && (
+      {!fixedTab && canViewOfficerRecords && activeTab !== 'records' && (
         <button
           type="button"
           onClick={() => setActiveTab('records')}

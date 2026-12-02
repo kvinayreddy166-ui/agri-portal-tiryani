@@ -105,25 +105,52 @@ const LOCAL_CROP_DOCTOR_IMAGE_URLS: Record<string, string[]> = {
   ],
 };
 
-export async function loadCropProtectionData(): Promise<CropProtectionCrop[]> {
-  try {
-    const { data, error } = await withTimeout(loadSupabaseCropProtectionData(), SUPABASE_LOAD_TIMEOUT_MS);
+const ENABLE_REMOTE_CROP_PROTECTION =
+  import.meta.env.VITE_ENABLE_CROP_PROTECTION_REMOTE === 'true';
 
-    if (error) throw error;
-    const normalized = normalizeSupabaseRows(data || []);
-    if (normalized.length) {
-      cacheCropProtectionData(normalized);
-      return normalizeNeverEmpty(normalized);
-    }
-  } catch (error) {
-    console.warn('Crop protection Supabase data unavailable, using cache/seed:', error);
-  }
+let inflightLoad: Promise<CropProtectionCrop[]> | null = null;
 
+async function resolveLocalCropProtectionData(): Promise<CropProtectionCrop[]> {
   const cached = readCachedCropProtectionData();
   if (cached.length) return normalizeNeverEmpty(cached);
   const seed = await loadSeedData().catch(() => defaultSeedData());
   cacheCropProtectionData(seed);
   return normalizeNeverEmpty(seed);
+}
+
+export async function loadCropProtectionData(options?: { forceRemote?: boolean }): Promise<CropProtectionCrop[]> {
+  if (inflightLoad && !options?.forceRemote) {
+    return inflightLoad;
+  }
+
+  const task = (async () => {
+    if (ENABLE_REMOTE_CROP_PROTECTION || options?.forceRemote) {
+      try {
+        const { data, error } = await withTimeout(loadSupabaseCropProtectionData(), SUPABASE_LOAD_TIMEOUT_MS);
+
+        if (error) throw error;
+        const normalized = normalizeSupabaseRows(data || []);
+        if (normalized.length) {
+          cacheCropProtectionData(normalized);
+          return normalizeNeverEmpty(normalized);
+        }
+      } catch (error) {
+        console.warn('Crop protection Supabase data unavailable, using cache/seed:', error);
+      }
+    }
+
+    return resolveLocalCropProtectionData();
+  })().finally(() => {
+    if (!options?.forceRemote) {
+      inflightLoad = null;
+    }
+  });
+
+  if (!options?.forceRemote) {
+    inflightLoad = task;
+  }
+
+  return task;
 }
 
 async function loadSupabaseCropProtectionData() {

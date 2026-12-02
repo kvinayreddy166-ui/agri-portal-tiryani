@@ -1,5 +1,5 @@
 import { supabase } from '../../../shared/lib/supabase';
-import { isPasswordCompliant, PASSWORD_MIN_LENGTH } from '../../../shared/lib/passwordPolicy';
+import { isPasswordCompliant, PASSWORD_MIN_LENGTH } from '../lib/passwordPolicy';
 
 export interface SendOtpParams {
   email: string;

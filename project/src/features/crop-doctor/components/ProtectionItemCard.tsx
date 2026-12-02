@@ -1,9 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Copy, ImageOff, MessageCircle, ShieldCheck, FileText } from 'lucide-react';
 import type { CropProtectionCrop, CropProtectionItem, LanguageCode } from '../services/cropProtectionService';
 import { advisoryText, hasTelugu, pickLang } from '../services/cropProtectionService';
-import { label } from '../../../shared/services/translationService';
-import { downloadAdvisoryPdf } from '../services/pdfAdvisoryService';
+import { label } from '../services/translationService';
 import { RecommendationPanel } from './RecommendationPanel';
 
 export function ProtectionItemCard({
@@ -31,6 +30,19 @@ export function ProtectionItemCard({
 
   const shareWhatsApp = () => {
     window.open(`https://wa.me/?text=${encodeURIComponent(advisory)}`, '_blank', 'noopener,noreferrer');
+  };
+
+  const [downloadingPdf, setDownloadingPdf] = useState(false);
+
+  const handleDownloadPdf = async () => {
+    if (downloadingPdf) return;
+    setDownloadingPdf(true);
+    try {
+      const { downloadAdvisoryPdf } = await import('../services/pdfAdvisoryService');
+      await downloadAdvisoryPdf(crop, item, language);
+    } finally {
+      setDownloadingPdf(false);
+    }
   };
 
   return (
@@ -110,7 +122,12 @@ export function ProtectionItemCard({
             <button type="button" onClick={shareWhatsApp} className="action-button bg-green-600 text-white">
               <MessageCircle className="h-4 w-4" /> {label('WhatsApp', language)}
             </button>
-            <button type="button" onClick={() => downloadAdvisoryPdf(crop, item, language)} className="action-button bg-emerald-700 text-white">
+            <button
+              type="button"
+              onClick={() => void handleDownloadPdf()}
+              disabled={downloadingPdf}
+              className="action-button bg-emerald-700 text-white disabled:opacity-60"
+            >
               <FileText className="h-4 w-4" /> {label('Download PDF', language)}
             </button>
           </div>

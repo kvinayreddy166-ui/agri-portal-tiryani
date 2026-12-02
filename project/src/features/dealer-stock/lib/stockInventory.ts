@@ -1,5 +1,5 @@
 import { localTodayDate } from '../../../shared/utils/dateUtils';
-import { FERTILIZER_TYPES } from '../../../shared/lib/constants';
+import { FERTILIZER_TYPES } from './fertilizerConstants';
 
 export type StockCategory = 'fertilizer' | 'seed' | 'pesticide';
 

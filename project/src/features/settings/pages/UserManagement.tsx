@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { Users, RefreshCw, Trash2, ShieldAlert, CheckCircle2, PauseCircle, PlayCircle, Download, Search, Bell, Send, X } from 'lucide-react';
 import { supabase } from '../../../shared/lib/supabase';
+import { fetchAllRows } from '../../../shared/lib/pagedFetch';
 import { useAuth } from '../../../shared/context/AuthContext';
 import { useLanguage } from '../../../shared/context/LanguageContext';
 import { Spinner } from '../../../shared/components/ui/Spinner';
@@ -61,12 +62,13 @@ export function UserManagement() {
     if (!isAdminUser) return;
     setLoadingOfficers(true);
     try {
-      const { data, error } = await supabase
-        .from('officer_profiles')
-        .select('*')
-        .order('created_at', { ascending: false });
+      const { data, error } = await fetchAllRows<OfficerRow>({
+        table: 'officer_profiles',
+        columns: 'id, full_name, designation, qualification, hrms_id, district, mandal, division, phone, email, role, status, created_at',
+        order: [{ column: 'created_at', ascending: false }],
+      });
       if (!error && data) {
-        setAdminOfficers((data as OfficerRow[]).filter((o) => o.id !== user?.id));
+        setAdminOfficers(data.filter((o) => o.id !== user?.id));
       }
     } catch (e) {
       console.warn('Failed to load officer profiles:', e);

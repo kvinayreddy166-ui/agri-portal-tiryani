@@ -66,12 +66,14 @@ export function DocxPreview({ file, onClose, onDownload, className = '' }: DocxP
   }, [file]);
 
   const handleDownload = () => {
+    const objectUrl = URL.createObjectURL(file);
     const link = document.createElement('a');
-    link.href = URL.createObjectURL(file);
+    link.href = objectUrl;
     link.download = file.name;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+    window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
     if (onDownload) onDownload();
   };
 

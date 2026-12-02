@@ -1,7 +1,7 @@
 import React, { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.tsx';
-import { ErrorBoundary } from '../shared/components/ErrorBoundary';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { initServiceWorkerLifecycle, installPwaRecovery } from '../shared/lib/pwaRecovery';
 import { installGlobalErrorHandlers } from '../shared/lib/errorDrain';
 import { recordSiteHit } from '../shared/lib/siteHits';

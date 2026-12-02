@@ -11,6 +11,13 @@ function sanitizeKeySegment(value: string | undefined | null): string {
   return cleaned || 'general';
 }
 
+function sanitizeIdSegment(value: string | undefined | null, fallback = 'doc'): string {
+  const cleaned = (value || '')
+    .replace(/[^a-zA-Z0-9_-]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  return cleaned || fallback;
+}
+
 /**
  * Checks R2 bucket connectivity
  */
@@ -111,9 +118,12 @@ export async function uploadDocumentToR2(
   // `officers/{userId}/` prefix.
   const categorySegment = sanitizeKeySegment(category);
   const commoditySegment = sanitizeKeySegment(commodity);
-  const objectKey = year && month
-    ? `officers/${user.id}/${categorySegment}/${commoditySegment}/${year}/${month}/${documentId}.${ext}`
-    : `officers/${user.id}/${documentId}/${sanitizedFilename}`;
+  const documentIdSegment = sanitizeIdSegment(documentId, crypto.randomUUID());
+  const yearSegment = year ? sanitizeKeySegment(year) : '';
+  const monthSegment = month ? sanitizeKeySegment(month) : '';
+  const objectKey = yearSegment && monthSegment
+    ? `officers/${user.id}/${categorySegment}/${commoditySegment}/${yearSegment}/${monthSegment}/${documentIdSegment}.${ext}`
+    : `officers/${user.id}/${documentIdSegment}/${sanitizedFilename}`;
 
   const storedSize = bytes.byteLength;
   const storedSha256 = params.storedSha256 || await computeBufferSha256(bytes);

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { FileText, CheckCircle2, Loader2, AlertTriangle, ScanLine, Layers, Search, UploadCloud, Clock } from 'lucide-react';
 import { PageHeader } from '../../../shared/components/ui/PageHeader';
-import { ModernStatCard } from '../../../shared/components/ui/ModernCard';
+import { ModernStatCard } from '../components/ModernCard';
 import { useAuth } from '../../../shared/context/AuthContext';
 import { useLanguage } from '../../../shared/context/LanguageContext';
 import { KnowledgeNav } from '../components/KnowledgeNav';

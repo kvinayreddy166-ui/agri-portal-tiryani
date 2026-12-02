@@ -22,17 +22,32 @@ export interface DiaryPdfRecord extends DiaryPdfMetadata {
   blob: Blob;
 }
 
+let dbPromise: Promise<IDBDatabase> | null = null;
+
 // Initialize IndexedDB database
 function openDatabase(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
     const request = indexedDB.open(DB_NAME, DB_VERSION);
 
     request.onerror = () => {
+      dbPromise = null;
       reject(new Error('Failed to open IndexedDB database'));
     };
 
+    request.onblocked = () => {
+      console.warn('IndexedDB open blocked by another tab');
+    };
+
     request.onsuccess = () => {
-      resolve(request.result);
+      const db = request.result;
+      db.onclose = () => {
+        dbPromise = null;
+      };
+      db.onversionchange = () => {
+        dbPromise = null;
+        if (typeof db.close === 'function') db.close();
+      };
+      resolve(db);
     };
 
     request.onupgradeneeded = (event) => {
@@ -52,14 +67,11 @@ function openDatabase(): Promise<IDBDatabase> {
   });
 }
 
-// Get or create database instance
-let dbInstance: IDBDatabase | null = null;
-
 async function getDatabase(): Promise<IDBDatabase> {
-  if (!dbInstance) {
-    dbInstance = await openDatabase();
+  if (!dbPromise) {
+    dbPromise = openDatabase();
   }
-  return dbInstance;
+  return dbPromise;
 }
 
 // Generate unique ID for PDF record
@@ -113,16 +125,32 @@ export async function saveDiaryPdf(
     return new Promise((resolve, reject) => {
       const transaction = db.transaction([STORE_NAME], 'readwrite');
       const store = transaction.objectStore(STORE_NAME);
+      const { blob: _, ...metadata } = record;
+      let settled = false;
+      const finish = () => {
+        if (!settled) {
+          settled = true;
+          resolve(metadata);
+        }
+      };
+      const fail = () => {
+        if (!settled) {
+          settled = true;
+          reject(new Error('Failed to save PDF to IndexedDB'));
+        }
+      };
+      if ('oncomplete' in transaction) {
+        transaction.oncomplete = finish;
+        transaction.onerror = fail;
+        transaction.onabort = fail;
+      }
       const request = store.put(record);
 
       request.onsuccess = () => {
-        const { blob: _, ...metadata } = record;
-        resolve(metadata);
+        if (!('oncomplete' in transaction)) finish();
       };
 
-      request.onerror = () => {
-        reject(new Error('Failed to save PDF to IndexedDB'));
-      };
+      request.onerror = fail;
     });
   } catch (error) {
     throw new Error(`Failed to save PDF: ${error instanceof Error ? error.message : 'Unknown error'}`);
@@ -148,7 +176,7 @@ export async function hasDiaryPdf(diaryId: string, month: number, year: number):
         reject(new Error('Failed to check PDF existence'));
       };
     });
-  } catch (error) {
+  } catch {
     return false;
   }
 }
@@ -215,15 +243,31 @@ export async function deleteDiaryPdf(id: string): Promise<boolean> {
     return new Promise((resolve, reject) => {
       const transaction = db.transaction([STORE_NAME], 'readwrite');
       const store = transaction.objectStore(STORE_NAME);
+      let settled = false;
+      const finish = () => {
+        if (!settled) {
+          settled = true;
+          resolve(true);
+        }
+      };
+      const fail = () => {
+        if (!settled) {
+          settled = true;
+          reject(new Error('Failed to delete PDF'));
+        }
+      };
+      if ('oncomplete' in transaction) {
+        transaction.oncomplete = finish;
+        transaction.onerror = fail;
+        transaction.onabort = fail;
+      }
       const request = store.delete(id);
 
       request.onsuccess = () => {
-        resolve(true);
+        if (!('oncomplete' in transaction)) finish();
       };
 
-      request.onerror = () => {
-        reject(new Error('Failed to delete PDF'));
-      };
+      request.onerror = fail;
     });
   } catch (error) {
     console.error('Error deleting PDF:', error);
@@ -239,6 +283,24 @@ export async function renameDiaryPdf(id: string, newFileName: string): Promise<b
     return new Promise((resolve, reject) => {
       const transaction = db.transaction([STORE_NAME], 'readwrite');
       const store = transaction.objectStore(STORE_NAME);
+      let settled = false;
+      const finish = () => {
+        if (!settled) {
+          settled = true;
+          resolve(true);
+        }
+      };
+      const fail = (msg: string) => {
+        if (!settled) {
+          settled = true;
+          reject(new Error(msg));
+        }
+      };
+      if ('oncomplete' in transaction) {
+        transaction.oncomplete = finish;
+        transaction.onerror = () => fail('Failed to rename PDF');
+        transaction.onabort = () => fail('Failed to rename PDF');
+      }
       
       // First get the existing record
       const getRequest = store.get(id);
@@ -246,7 +308,7 @@ export async function renameDiaryPdf(id: string, newFileName: string): Promise<b
       getRequest.onsuccess = () => {
         const record = getRequest.result as DiaryPdfRecord | undefined;
         if (!record) {
-          reject(new Error('PDF not found'));
+          fail('PDF not found');
           return;
         }
 
@@ -260,17 +322,13 @@ export async function renameDiaryPdf(id: string, newFileName: string): Promise<b
         const putRequest = store.put(updatedRecord);
         
         putRequest.onsuccess = () => {
-          resolve(true);
+          if (!('oncomplete' in transaction)) finish();
         };
 
-        putRequest.onerror = () => {
-          reject(new Error('Failed to rename PDF'));
-        };
+        putRequest.onerror = () => fail('Failed to rename PDF');
       };
 
-      getRequest.onerror = () => {
-        reject(new Error('Failed to get PDF for renaming'));
-      };
+      getRequest.onerror = () => fail('Failed to get PDF for renaming');
     });
   } catch (error) {
     console.error('Error renaming PDF:', error);

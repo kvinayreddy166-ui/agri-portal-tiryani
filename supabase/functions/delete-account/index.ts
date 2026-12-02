@@ -52,8 +52,7 @@ serve(async (req) => {
 
     // Allow deleting own account OR admin deleting an officer account
     const isCallerAdmin = callerUser.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase() ||
-                          callerUser.app_metadata?.role === 'admin' ||
-                          callerUser.user_metadata?.role === 'admin';
+                          callerUser.app_metadata?.role === 'admin';
 
     if (callerUser.id !== userId && !isCallerAdmin) {
       return new Response(
@@ -71,49 +70,51 @@ serve(async (req) => {
       // Fallback
     }
 
-    // Attempt RPC first if available
-    try {
-      const { data: rpcData, error: rpcError } = await supabaseAdmin.rpc('delete_officer_account', {
-        p_user_id: userId,
-      });
-      if (!rpcError && rpcData?.success) {
-        return new Response(
-          JSON.stringify({ success: true, message: 'Account deleted successfully via RPC' }),
-          { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-        );
-      }
-    } catch {
-      // Fall through to manual cleanup
-    }
-
     // Manual cascading cleanup of tables referencing auth.users
-    try {
-      await supabaseAdmin.from('dealers').update({ created_by: null }).eq('created_by', userId);
-    } catch (e) {
-      console.warn('Dealers unassign warning:', e);
+    const { error: dealerUnassignErr } = await supabaseAdmin
+      .from('dealers')
+      .update({ created_by: null })
+      .eq('created_by', userId);
+    if (dealerUnassignErr) {
+      console.warn('Dealers unassign warning:', dealerUnassignErr.message);
     }
 
-    try {
-      await supabaseAdmin.from('officer_cases').delete().eq('officer_id', userId);
-      await supabaseAdmin.from('officer_inspections').delete().eq('officer_id', userId);
-      await supabaseAdmin.from('officer_statutory_orders').delete().eq('officer_id', userId);
-      await supabaseAdmin.from('officer_samples').delete().eq('officer_id', userId);
-      await supabaseAdmin.from('officer_document_archive').delete().eq('user_id', userId);
-      await supabaseAdmin.from('sample_targets').delete().eq('created_by', userId);
-      await supabaseAdmin.from('tour_journeys').delete().eq('officer_id', userId);
-      await supabaseAdmin.from('tour_diaries').delete().eq('officer_id', userId);
-      if (targetEmail) {
-        await supabaseAdmin.from('officer_email_otps').delete().eq('email', targetEmail.toLowerCase().trim());
+    const cleanupTables: Array<{ table: string; column: string; value: string }> = [
+      { table: 'officer_cases', column: 'officer_id', value: userId },
+      { table: 'officer_inspections', column: 'officer_id', value: userId },
+      { table: 'officer_statutory_orders', column: 'officer_id', value: userId },
+      { table: 'officer_samples', column: 'officer_id', value: userId },
+      { table: 'officer_document_archive', column: 'user_id', value: userId },
+      { table: 'sample_targets', column: 'created_by', value: userId },
+      { table: 'tour_journeys', column: 'officer_id', value: userId },
+      { table: 'tour_diaries', column: 'officer_id', value: userId },
+    ];
+    if (targetEmail) {
+      cleanupTables.push({
+        table: 'officer_email_otps',
+        column: 'email',
+        value: targetEmail.toLowerCase().trim(),
+      });
+    }
+
+    for (const entry of cleanupTables) {
+      const { error: cleanupErr } = await supabaseAdmin
+        .from(entry.table)
+        .delete()
+        .eq(entry.column, entry.value);
+      if (cleanupErr) {
+        console.warn(`Cleanup warning for ${entry.table}:`, cleanupErr.message);
       }
-    } catch (e) {
-      console.warn('Officer records deletion warning:', e);
     }
 
     // Delete officer profile
-    await supabaseAdmin
+    const { error: profileDeleteErr } = await supabaseAdmin
       .from('officer_profiles')
       .delete()
       .eq('id', userId);
+    if (profileDeleteErr) {
+      throw new Error(`Failed to delete officer profile: ${profileDeleteErr.message}`);
+    }
 
     // Clean up storage objects owned by this user
     try {

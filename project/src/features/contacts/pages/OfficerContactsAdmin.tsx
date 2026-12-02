@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { CheckCircle2, Plus, RefreshCw, Search, Trash2, Upload, Phone, User, Building2 } from 'lucide-react';
 import { supabase } from '../../../shared/lib/supabase';
+import { fetchAllRows } from '../../../shared/lib/pagedFetch';
 import { DivisionPicker } from '../../../shared/components/ui/DivisionPicker';
 import { useConfirmDialog } from '../../../shared/components/ui/useConfirmDialog';
 import { useLanguage } from '../../../shared/context/LanguageContext';
@@ -55,16 +56,12 @@ export function OfficerContactsAdmin() {
   const loadContacts = async () => {
     setLoading(true);
     try {
-      let query = supabase
-        .from('officer_contacts')
-        .select('*')
-        .order('district', { ascending: true });
-
-      if (selectedType) {
-        query = query.eq('officer_type', selectedType);
-      }
-
-      const { data, error } = await query;
+      const { data, error } = await fetchAllRows<OfficerContact>({
+        table: 'officer_contacts',
+        columns: 'id, officer_type, name, district, division, mandal, cluster, phone, email, active, created_at, updated_at',
+        order: [{ column: 'district', ascending: true }],
+        applyFilters: selectedType ? (q) => q.eq('officer_type', selectedType) : undefined,
+      });
       
       if (error) throw error;
       setContacts(data || []);

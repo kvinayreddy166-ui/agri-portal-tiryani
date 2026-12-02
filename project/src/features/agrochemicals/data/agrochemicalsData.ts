@@ -6,7 +6,7 @@
 // 3. IRAC Mode of Action Classification Scheme (2024)
 // Strict No-Hallucination Policy: Fumigants, Public Health & Unregistered Crops strictly quarantined.
 
-import { AgrochemicalItem } from '../types';
+import { AgrochemicalItem } from '../types/index';
 
 export const AGROCHEMICALS_DATA: AgrochemicalItem[] = [
   {

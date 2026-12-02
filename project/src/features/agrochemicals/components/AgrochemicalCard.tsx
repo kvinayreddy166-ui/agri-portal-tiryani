@@ -9,7 +9,7 @@ import {
   Sprout,
   Wheat,
 } from 'lucide-react';
-import { type AgrochemicalItem } from '../types';
+import { type AgrochemicalItem } from '../types/index';
 import { ToxicityBadge } from './ToxicityBadge';
 import { useLanguage } from '../../../../src/shared/context/LanguageContext';
 
@@ -53,6 +53,7 @@ export function AgrochemicalCard({ item, onSelect }: AgrochemicalCardProps) {
   return (
     <article
       onClick={() => onSelect(item)}
+      style={{ contentVisibility: 'auto', containIntrinsicSize: 'auto 320px' }}
       className={`group relative flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md cursor-pointer dark:border-slate-800 dark:bg-slate-900 sm:p-5 ${categoryTheme.accentBorder}`}
     >
       <div>

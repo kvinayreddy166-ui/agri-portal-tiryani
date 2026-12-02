@@ -1,0 +1,1 @@
+{"nodes": [{"id": "$graphify-root$_supabase_migrations_20261203000000_dealer_location_full_address_sql", "label": "20261203000000_dealer_location_full_address.sql", "file_type": "code", "source_file": "supabase/migrations/20261203000000_dealer_location_full_address.sql", "source_location": null}], "edges": []}

@@ -5,7 +5,7 @@
 // detection -> build context with [SOURCE_n] ids -> LLM -> map citations
 // -> save query analytics.
 // =====================================================================
-import { createAdminClient, corsHeaders, EMBEDDING_DIM, errorResponse, json, OLLAMA_BASE_URL, OLLAMA_CHAT_MODEL, OLLAMA_EMBEDDING_MODEL, RAG_FINAL_RESULTS, RAG_VECTOR_RESULTS, RAG_KEYWORD_RESULTS, verifyUser } from '../_shared/knowledge.ts';
+import { buildSafeTsQuery, createAdminClient, corsHeaders, EMBEDDING_DIM, errorResponse, json, OLLAMA_BASE_URL, OLLAMA_CHAT_MODEL, OLLAMA_EMBEDDING_MODEL, RAG_FINAL_RESULTS, RAG_VECTOR_RESULTS, RAG_KEYWORD_RESULTS, verifyUser } from '../_shared/knowledge.ts';
 
 interface SearchFilters {
   category?: string;
@@ -68,15 +68,19 @@ async function hybridSearch(supabase: ReturnType<typeof createAdminClient>, quer
     if (Array.isArray(data)) vectorResults = data as Array<{ id: string; score: number }>;
   }
 
-  const tsquery = query.trim().split(/\s+/).filter(Boolean).map((t) => `${t}:*`).join(' & ');
+  const tsquery = buildSafeTsQuery(query);
   let keywordResults: Array<{ id: string; score: number }> = [];
   if (tsquery) {
-    const { data } = await supabase.rpc('knowledge_keyword_search', {
+    const { data, error: kwError } = await supabase.rpc('knowledge_keyword_search', {
       p_query: tsquery, p_category: filters.category ?? null, p_document_type: filters.document_type ?? null,
       p_authority: filters.authority ?? null, p_department: filters.department ?? null,
       p_year: filters.year ?? null, p_language: filters.language ?? null, p_limit: RAG_KEYWORD_RESULTS,
     });
-    if (Array.isArray(data)) keywordResults = data as Array<{ id: string; score: number }>;
+    if (kwError) {
+      console.warn('knowledge_keyword_search error:', kwError.message);
+    } else if (Array.isArray(data)) {
+      keywordResults = data as Array<{ id: string; score: number }>;
+    }
   }
 
   const allIds = new Set<string>([...vectorResults.map((r) => r.id), ...keywordResults.map((r) => r.id)]);
@@ -87,10 +91,14 @@ async function hybridSearch(supabase: ReturnType<typeof createAdminClient>, quer
   const vecMap = new Map(vectorResults.map((r) => [r.id, r.score / vecMax]));
   const kwMap = new Map(keywordResults.map((r) => [r.id, r.score / kwMax]));
 
+  const activeWeight =
+    (vectorResults.length > 0 ? 0.6 : 0) +
+    (keywordResults.length > 0 ? 0.4 : 0) || 1;
+
   const ranked = [...allIds].map((id) => {
     const v = vecMap.get(id) ?? 0;
     const k = kwMap.get(id) ?? 0;
-    return { id, combinedScore: v * 0.6 + k * 0.4 };
+    return { id, combinedScore: (v * 0.6 + k * 0.4) / activeWeight };
   }).sort((a, b) => b.combinedScore - a.combinedScore).slice(0, RAG_FINAL_RESULTS);
 
   const { data: chunksData } = await supabase

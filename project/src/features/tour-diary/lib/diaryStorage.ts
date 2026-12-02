@@ -32,8 +32,13 @@ export interface DraftRecord {
   officer_id: string;
   officer_name?: string;
   designation?: string;
+  customDesignation?: string;
   district?: string;
+  customDistrict?: string;
   mandal?: string;
+  customMandal?: string;
+  division?: string;
+  customDivision?: string;
   year: number;
   month: number;
   opening_meter: number;
@@ -48,17 +53,32 @@ export interface DraftRecord {
   updatedAt: string;
 }
 
-// Initialize IndexedDB database
+// Get or create cached database promise
+let dbPromise: Promise<IDBDatabase> | null = null;
+
 function openDatabase(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
     const request = indexedDB.open(DB_NAME, DB_VERSION);
 
     request.onerror = () => {
+      dbPromise = null;
       reject(new Error('Failed to open IndexedDB database'));
     };
 
+    request.onblocked = () => {
+      console.warn('IndexedDB open blocked by another tab');
+    };
+
     request.onsuccess = () => {
-      resolve(request.result);
+      const db = request.result;
+      db.onclose = () => {
+        dbPromise = null;
+      };
+      db.onversionchange = () => {
+        dbPromise = null;
+        if (typeof db.close === 'function') db.close();
+      };
+      resolve(db);
     };
 
     request.onupgradeneeded = (event) => {
@@ -102,14 +122,11 @@ function openDatabase(): Promise<IDBDatabase> {
   });
 }
 
-// Get or create database instance
-let dbInstance: IDBDatabase | null = null;
-
 async function getDatabase(): Promise<IDBDatabase> {
-  if (!dbInstance) {
-    dbInstance = await openDatabase();
+  if (!dbPromise) {
+    dbPromise = openDatabase();
   }
-  return dbInstance;
+  return dbPromise;
 }
 
 // Generate unique ID for saved diary
@@ -161,15 +178,31 @@ export async function saveDiary(
     return new Promise((resolve, reject) => {
       const transaction = db.transaction([STORE_NAME], 'readwrite');
       const store = transaction.objectStore(STORE_NAME);
+      let settled = false;
+      const finish = () => {
+        if (!settled) {
+          settled = true;
+          resolve(record);
+        }
+      };
+      const fail = () => {
+        if (!settled) {
+          settled = true;
+          reject(new Error('Failed to save diary to IndexedDB'));
+        }
+      };
+      if ('oncomplete' in transaction) {
+        transaction.oncomplete = finish;
+        transaction.onerror = fail;
+        transaction.onabort = fail;
+      }
       const request = store.put(record);
 
       request.onsuccess = () => {
-        resolve(record);
+        if (!('oncomplete' in transaction)) finish();
       };
 
-      request.onerror = () => {
-        reject(new Error('Failed to save diary to IndexedDB'));
-      };
+      request.onerror = fail;
     });
   } catch (error) {
     throw new Error(`Failed to save diary: ${error instanceof Error ? error.message : 'Unknown error'}`);
@@ -236,15 +269,31 @@ export async function deleteSavedDiary(id: string): Promise<boolean> {
     return new Promise((resolve, reject) => {
       const transaction = db.transaction([STORE_NAME], 'readwrite');
       const store = transaction.objectStore(STORE_NAME);
+      let settled = false;
+      const finish = () => {
+        if (!settled) {
+          settled = true;
+          resolve(true);
+        }
+      };
+      const fail = () => {
+        if (!settled) {
+          settled = true;
+          reject(new Error('Failed to delete saved diary'));
+        }
+      };
+      if ('oncomplete' in transaction) {
+        transaction.oncomplete = finish;
+        transaction.onerror = fail;
+        transaction.onabort = fail;
+      }
       const request = store.delete(id);
 
       request.onsuccess = () => {
-        resolve(true);
+        if (!('oncomplete' in transaction)) finish();
       };
 
-      request.onerror = () => {
-        reject(new Error('Failed to delete saved diary'));
-      };
+      request.onerror = fail;
     });
   } catch (error) {
     console.error('Error deleting saved diary:', error);
@@ -265,7 +314,14 @@ export async function saveDraft(
   journeys: any[],
   dateStatusOverrides: Record<string, any>,
   dateRemarks: Record<string, string>,
-  explicitlySaved = false
+  explicitlySaved = false,
+  extra?: {
+    division?: string;
+    customDesignation?: string;
+    customDistrict?: string;
+    customMandal?: string;
+    customDivision?: string;
+  }
 ): Promise<DraftRecord> {
   try {
     const db = await getDatabase();
@@ -276,6 +332,26 @@ export async function saveDraft(
     return new Promise((resolve, reject) => {
       const transaction = db.transaction([DRAFTS_STORE_NAME], 'readwrite');
       const store = transaction.objectStore(DRAFTS_STORE_NAME);
+      let settled = false;
+      let savedRecord: DraftRecord | null = null;
+      const finish = () => {
+        if (!settled && savedRecord) {
+          settled = true;
+          resolve(savedRecord);
+        }
+      };
+      const fail = (msg: string) => {
+        if (!settled) {
+          settled = true;
+          reject(new Error(msg));
+        }
+      };
+      if ('oncomplete' in transaction) {
+        transaction.oncomplete = finish;
+        transaction.onerror = () => fail('Failed to save draft to IndexedDB');
+        transaction.onabort = () => fail('Failed to save draft to IndexedDB');
+      }
+
       const getRequest = store.get(id);
 
       getRequest.onsuccess = () => {
@@ -285,8 +361,13 @@ export async function saveDraft(
           officer_id: officerId,
           officer_name: officerName || existing?.officer_name,
           designation: designation || existing?.designation,
+          customDesignation: extra?.customDesignation ?? existing?.customDesignation,
           district: district || existing?.district,
+          customDistrict: extra?.customDistrict ?? existing?.customDistrict,
           mandal: mandal || existing?.mandal,
+          customMandal: extra?.customMandal ?? existing?.customMandal,
+          division: extra?.division ?? existing?.division,
+          customDivision: extra?.customDivision ?? existing?.customDivision,
           year,
           month,
           opening_meter: openingMeter,
@@ -300,21 +381,18 @@ export async function saveDraft(
           createdAt: existing?.createdAt || now,
           updatedAt: now
         };
+        savedRecord = record;
 
         const putRequest = store.put(record);
 
         putRequest.onsuccess = () => {
-          resolve(record);
+          if (!('oncomplete' in transaction)) finish();
         };
 
-        putRequest.onerror = () => {
-          reject(new Error('Failed to save draft to IndexedDB'));
-        };
+        putRequest.onerror = () => fail('Failed to save draft to IndexedDB');
       };
 
-      getRequest.onerror = () => {
-        reject(new Error('Failed to check existing draft in IndexedDB'));
-      };
+      getRequest.onerror = () => fail('Failed to check existing draft in IndexedDB');
     });
   } catch (error) {
     throw new Error(`Failed to save draft: ${error instanceof Error ? error.message : 'Unknown error'}`);
@@ -381,15 +459,31 @@ export async function deleteDraft(id: string): Promise<boolean> {
     return new Promise((resolve, reject) => {
       const transaction = db.transaction([DRAFTS_STORE_NAME], 'readwrite');
       const store = transaction.objectStore(DRAFTS_STORE_NAME);
+      let settled = false;
+      const finish = () => {
+        if (!settled) {
+          settled = true;
+          resolve(true);
+        }
+      };
+      const fail = () => {
+        if (!settled) {
+          settled = true;
+          reject(new Error('Failed to delete draft'));
+        }
+      };
+      if ('oncomplete' in transaction) {
+        transaction.oncomplete = finish;
+        transaction.onerror = fail;
+        transaction.onabort = fail;
+      }
       const request = store.delete(id);
 
       request.onsuccess = () => {
-        resolve(true);
+        if (!('oncomplete' in transaction)) finish();
       };
 
-      request.onerror = () => {
-        reject(new Error('Failed to delete draft'));
-      };
+      request.onerror = fail;
     });
   } catch (error) {
     console.error('Error deleting draft:', error);
@@ -405,6 +499,24 @@ export async function renameDraft(id: string, newDisplayName: string): Promise<b
     return new Promise((resolve, reject) => {
       const transaction = db.transaction([DRAFTS_STORE_NAME], 'readwrite');
       const store = transaction.objectStore(DRAFTS_STORE_NAME);
+      let settled = false;
+      const finish = () => {
+        if (!settled) {
+          settled = true;
+          resolve(true);
+        }
+      };
+      const fail = (msg: string) => {
+        if (!settled) {
+          settled = true;
+          reject(new Error(msg));
+        }
+      };
+      if ('oncomplete' in transaction) {
+        transaction.oncomplete = finish;
+        transaction.onerror = () => fail('Failed to rename draft');
+        transaction.onabort = () => fail('Failed to rename draft');
+      }
       
       // First get the existing record
       const getRequest = store.get(id);
@@ -412,7 +524,7 @@ export async function renameDraft(id: string, newDisplayName: string): Promise<b
       getRequest.onsuccess = () => {
         const record = getRequest.result as DraftRecord | undefined;
         if (!record) {
-          reject(new Error('Draft not found'));
+          fail('Draft not found');
           return;
         }
 
@@ -426,17 +538,13 @@ export async function renameDraft(id: string, newDisplayName: string): Promise<b
         const putRequest = store.put(updatedRecord);
         
         putRequest.onsuccess = () => {
-          resolve(true);
+          if (!('oncomplete' in transaction)) finish();
         };
 
-        putRequest.onerror = () => {
-          reject(new Error('Failed to rename draft'));
-        };
+        putRequest.onerror = () => fail('Failed to rename draft');
       };
 
-      getRequest.onerror = () => {
-        reject(new Error('Failed to get draft for renaming'));
-      };
+      getRequest.onerror = () => fail('Failed to get draft for renaming');
     });
   } catch (error) {
     console.error('Error renaming draft:', error);

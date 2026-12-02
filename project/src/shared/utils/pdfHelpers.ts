@@ -120,17 +120,32 @@ export async function validatePdf(file: File): Promise<PdfInfo> {
 
   const arrayBuffer = await file.arrayBuffer();
   try {
-    const PDFDocument = await getPdfLib();
-    const pdfDoc = await PDFDocument.load(copyBuffer(arrayBuffer), { ignoreEncryption: true });
-    const pageCount = pdfDoc.getPageCount();
-    if (pageCount < 1) throw new Error('This PDF does not contain any pages.');
+    const pdfjs = await getPdfJs();
+    const pdf = await pdfjs.getDocument({ data: copyBuffer(arrayBuffer), useWorkerFetch: false, ...PDFJS_DOC_OPTIONS }).promise;
+    try {
+      const pageCount = pdf.numPages;
+      if (pageCount < 1) throw new Error('This PDF does not contain any pages.');
 
-    const text = await extractPdfText(file, 3);
-    const hasText = text.trim().length > 20;
-    return { pageCount, size: file.size, hasText, kind: hasText ? 'text' : 'scanned' };
+      const pageLimit = Math.min(pageCount, 3);
+      const pages: string[] = [];
+      for (let pageNumber = 1; pageNumber <= pageLimit; pageNumber += 1) {
+        const page = await pdf.getPage(pageNumber);
+        const textContent = await page.getTextContent();
+        const pageText = textContent.items
+          .map((item: unknown) => ((item as { str?: string }).str || ''))
+          .join(' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+        if (pageText) pages.push(pageText);
+      }
+      const hasText = pages.join('\n\n').trim().length > 20;
+      return { pageCount, size: file.size, hasText, kind: hasText ? 'text' : 'scanned' };
+    } finally {
+      await (pdf as unknown as { destroy?: () => Promise<void> }).destroy?.();
+    }
   } catch (error) {
     const message = error instanceof Error ? error.message : 'The PDF could not be opened.';
-    throw new Error(message.includes('encrypted') ? 'Password protected PDFs are not supported.' : message);
+    throw new Error(message.toLowerCase().includes('password') || message.toLowerCase().includes('encrypted') ? 'Password protected PDFs are not supported.' : message);
   }
 }
 

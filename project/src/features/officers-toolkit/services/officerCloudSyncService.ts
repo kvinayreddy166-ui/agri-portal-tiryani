@@ -1,4 +1,5 @@
 import { supabase } from '../../../shared/lib/supabase';
+import { fetchAllRows } from '../../../shared/lib/pagedFetch';
 import { safeStorage } from '../../../shared/lib/safeStorage';
 import type {
   StatutoryOrderType,
@@ -434,9 +435,18 @@ export class OfficerCloudSyncService {
     if (officerId && isOnline) {
       try {
         const [ordersRes, inspRes, samplesRes] = await Promise.allSettled([
-          supabase.from('officer_statutory_orders').select('*').order('order_date', { ascending: false }),
-          supabase.from('officer_inspections').select('*').order('inspection_date', { ascending: false }),
-          supabase.from('officer_samples').select('*').order('date_of_sampling', { ascending: false }),
+          fetchAllRows<OfficerStatutoryOrderDbRecord & { id: string }>({
+            table: 'officer_statutory_orders',
+            order: [{ column: 'order_date', ascending: false }],
+          }),
+          fetchAllRows<OfficerInspectionDbRecord & { id: string }>({
+            table: 'officer_inspections',
+            order: [{ column: 'inspection_date', ascending: false }],
+          }),
+          fetchAllRows<OfficerSampleDbRecord & { id: string }>({
+            table: 'officer_samples',
+            order: [{ column: 'date_of_sampling', ascending: false }],
+          }),
         ]);
 
         const fulfilledData = <T,>(res: PromiseSettledResult<unknown>): T[] => {
@@ -699,22 +709,92 @@ export class OfficerCloudSyncService {
     return this.syncSampleMemo(record.commodity, record.details);
   }
 
+  private static readonly PENDING_CLOUD_DELETES_KEY = 'agronix-pending-cloud-deletes';
+
+  private static readPendingCloudDeletes(): Array<{
+    tableName: 'officer_statutory_orders' | 'officer_inspections' | 'officer_samples';
+    id: string;
+    officerId: string | null;
+    recordLink: string;
+  }> {
+    try {
+      const raw = safeStorage.getItem(this.PENDING_CLOUD_DELETES_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  private static writePendingCloudDeletes(
+    items: Array<{
+      tableName: 'officer_statutory_orders' | 'officer_inspections' | 'officer_samples';
+      id: string;
+      officerId: string | null;
+      recordLink: string;
+    }>
+  ): void {
+    try {
+      if (items.length === 0) {
+        safeStorage.removeItem(this.PENDING_CLOUD_DELETES_KEY);
+      } else {
+        safeStorage.setItem(this.PENDING_CLOUD_DELETES_KEY, JSON.stringify(items));
+      }
+    } catch {
+      // ignore
+    }
+  }
+
+  private static enqueuePendingCloudDelete(item: {
+    tableName: 'officer_statutory_orders' | 'officer_inspections' | 'officer_samples';
+    id: string;
+    officerId: string | null;
+    recordLink: string;
+  }): void {
+    const existing = this.readPendingCloudDeletes().filter(
+      (entry) => !(entry.tableName === item.tableName && entry.id === item.id)
+    );
+    existing.push(item);
+    this.writePendingCloudDeletes(existing);
+  }
+
   /**
    * Deletes a record from cloud and/or local storage
    */
   static async deleteRecord(record: UnifiedOfficerRecord): Promise<boolean> {
     const isOnline = typeof navigator !== 'undefined' ? navigator.onLine : true;
-    let cloudDeleted = true;
-    if (record.source === 'cloud' && isOnline) {
-      try {
-        const tableName = record.category === 'order' ? 'officer_statutory_orders'
-          : record.category === 'inspection' ? 'officer_inspections'
-          : 'officer_samples';
+    const tableName = (record.category === 'order' ? 'officer_statutory_orders'
+      : record.category === 'inspection' ? 'officer_inspections'
+      : 'officer_samples') as 'officer_statutory_orders' | 'officer_inspections' | 'officer_samples';
+    const detailId = String((record.details as Record<string, unknown> | undefined)?.id ?? '');
+    const recordLink =
+      record.category === 'order'
+        ? `${record.subType}:${record.referenceNumber}`
+        : record.category === 'sample'
+          ? `sample:${record.referenceNumber}`
+          : `inspection:${detailId || record.id}`;
 
-        const { error } = await supabase.from(tableName).delete().eq('id', record.id);
-        if (error) cloudDeleted = false;
-      } catch {
+    let cloudDeleted = record.source !== 'cloud';
+    if (record.source === 'cloud') {
+      if (isOnline) {
+        try {
+          const { error } = await supabase.from(tableName).delete().eq('id', record.id);
+          cloudDeleted = !error;
+        } catch {
+          cloudDeleted = false;
+        }
+      } else {
         cloudDeleted = false;
+      }
+
+      if (!cloudDeleted) {
+        const queuedOfficerId = record.officerId ?? (await this.getCurrentOfficerId());
+        this.enqueuePendingCloudDelete({
+          tableName,
+          id: record.id,
+          officerId: queuedOfficerId,
+          recordLink,
+        });
       }
     }
 
@@ -722,7 +802,6 @@ export class OfficerCloudSyncService {
     // Match on every identifier a local item can carry — record.id covers cloud
     // rows and local order/draft ids, details.id covers inspection drafts whose
     // unified id is prefixed, and the reference fallbacks mirror the sync chain.
-    const detailId = String((record.details as Record<string, unknown> | undefined)?.id ?? '');
     const allLocalKeys = [
       ...Object.values(OFFICER_LOCAL_STORAGE_KEYS.ORDERS),
       ...Object.values(OFFICER_LOCAL_STORAGE_KEYS.INSPECTIONS),
@@ -765,16 +844,9 @@ export class OfficerCloudSyncService {
       record.category === 'order' ? 'order' : record.category === 'sample' ? 'sample' : 'inspection';
     await this.writeTombstone(tombOfficerId, tombKind, tombRef, record.commodity);
 
-    // Unlink the record from any open enforcement case
+    // Unlink the record from any open enforcement case when online
     const officerId = await this.getCurrentOfficerId();
-    if (officerId) {
-      const detailId = String((record.details as Record<string, unknown> | undefined)?.id ?? '');
-      const recordLink =
-        record.category === 'order'
-          ? `${record.subType}:${record.referenceNumber}`
-          : record.category === 'sample'
-            ? `sample:${record.referenceNumber}`
-            : `inspection:${detailId || record.id}`;
+    if (officerId && isOnline) {
       await this.unlinkCaseRecord(officerId, recordLink);
     }
 
@@ -996,8 +1068,11 @@ export class OfficerCloudSyncService {
     if (this.flushing || now - this.lastFlushAt < 30_000) {
       return { attempted: 0, synced: 0 };
     }
+    const isOnline = typeof navigator !== 'undefined' ? navigator.onLine : true;
+    if (!isOnline) {
+      return { attempted: 0, synced: 0 };
+    }
     this.flushing = true;
-    this.lastFlushAt = now;
 
     let attempted = 0;
     let synced = 0;
@@ -1013,6 +1088,32 @@ export class OfficerCloudSyncService {
     };
 
     try {
+      const officerId = await this.getCurrentOfficerId();
+      if (!officerId) {
+        return { attempted: 0, synced: 0 };
+      }
+      this.lastFlushAt = now;
+
+      // Flush queued cloud deletes before re-syncing local arrays
+      const pendingDeletes = this.readPendingCloudDeletes();
+      if (pendingDeletes.length > 0) {
+        const remaining: typeof pendingDeletes = [];
+        for (const item of pendingDeletes) {
+          attempted += 1;
+          try {
+            const { error } = await supabase.from(item.tableName).delete().eq('id', item.id);
+            if (error) {
+              remaining.push(item);
+            } else {
+              synced += 1;
+              await this.unlinkCaseRecord(item.officerId || officerId, item.recordLink);
+            }
+          } catch {
+            remaining.push(item);
+          }
+        }
+        this.writePendingCloudDeletes(remaining);
+      }
       // Orders — every saved order is eligible (they persist on issue/save)
       for (const [keyName, storageKey] of Object.entries(OFFICER_LOCAL_STORAGE_KEYS.ORDERS)) {
         const items = this.readLocalArray(storageKey);

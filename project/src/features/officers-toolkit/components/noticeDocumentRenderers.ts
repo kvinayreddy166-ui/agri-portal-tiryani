@@ -1,6 +1,6 @@
 import type { FileChild } from 'docx';
 import { setupPdfUnicodeFonts, DOCX_TELUGU_FONT } from '../../../shared/lib/pdfUnicodeFonts';
-import { addEmblemImageWatermark } from '../../../shared/lib/pdfWatermark';
+import { addEmblemImageWatermark } from '../lib/pdfWatermark';
 import { applyDeterministicPdfMetadata } from '../../../shared/lib/pdfDeterministic';
 import { NOTICE_FONT_STACK, type NoticeBlock, type NoticeSegment } from './showCauseNoticeModel';
 

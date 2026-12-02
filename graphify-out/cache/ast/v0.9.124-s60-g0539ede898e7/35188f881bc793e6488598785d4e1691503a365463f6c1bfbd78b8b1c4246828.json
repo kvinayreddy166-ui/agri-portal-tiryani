@@ -1,0 +1,1 @@
+{"nodes": [{"id": "$graphify-root$_supabase_migrations_20261212000000_dealer_name_mgc_uppercase_sql", "label": "20261212000000_dealer_name_mgc_uppercase.sql", "file_type": "code", "source_file": "supabase/migrations/20261212000000_dealer_name_mgc_uppercase.sql", "source_location": null}], "edges": []}

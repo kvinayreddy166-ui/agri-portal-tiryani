@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 
 // Read the JSON file
-const jsonPath = path.resolve('public/AEO CONTACTS.json');
+const jsonPath = path.resolve('scripts/data/AEO CONTACTS.json');
 const jsonData = JSON.parse(fs.readFileSync(jsonPath, 'utf-8'));
 
 // Generate SQL INSERT statements

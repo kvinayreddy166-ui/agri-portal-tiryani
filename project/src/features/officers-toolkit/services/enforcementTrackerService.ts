@@ -1,4 +1,5 @@
 import { supabase } from '../../../shared/lib/supabase';
+import { fetchAllRows } from '../../../shared/lib/pagedFetch';
 import { safeStorage } from '../../../shared/lib/safeStorage';
 import { OFFICER_LOCAL_STORAGE_KEYS, OfficerCloudSyncService } from './officerCloudSyncService';
 import type {
@@ -200,17 +201,17 @@ async function getOfficerId(): Promise<string | null> {
 export class EnforcementTrackerService {
   static async fetchAll(): Promise<EnforcementData> {
     const [casesRes, ordersRes, inspRes, samplesRes] = await Promise.all([
-      supabase.from('officer_cases').select('*').order('opened_date', { ascending: false }),
-      supabase.from('officer_statutory_orders').select('*').order('order_date', { ascending: false }),
-      supabase.from('officer_inspections').select('*').order('inspection_date', { ascending: false }),
-      supabase.from('officer_samples').select('*').order('date_of_sampling', { ascending: false }),
+      fetchAllRows<OfficerCase>({ table: 'officer_cases', order: [{ column: 'opened_date', ascending: false }] }),
+      fetchAllRows<OrderRow>({ table: 'officer_statutory_orders', order: [{ column: 'order_date', ascending: false }] }),
+      fetchAllRows<InspectionRow>({ table: 'officer_inspections', order: [{ column: 'inspection_date', ascending: false }] }),
+      fetchAllRows<SampleRow>({ table: 'officer_samples', order: [{ column: 'date_of_sampling', ascending: false }] }),
     ]);
 
-    const cloudOrders = (ordersRes.data ?? []) as OrderRow[];
+    const cloudOrders = ordersRes.data ?? [];
     const cloudOrderNumbers = new Set(cloudOrders.map((o) => o.order_number).filter(Boolean));
     const localOrders = this.fetchLocalOrders(cloudOrderNumbers);
 
-    const cloudInspections = (inspRes.data ?? []) as InspectionRow[];
+    const cloudInspections = inspRes.data ?? [];
     const cloudInspectionIds = new Set(
       cloudInspections
         .map((i) => {

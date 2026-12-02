@@ -1,5 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
-import type { Database } from '../types/database.generated';
+import type { Database } from '../types/database.generated.ts';
 
 import { safeStorage } from './safeStorage';
 const FALLBACK_SUPABASE_URL = 'https://szxtfeiswxugxukztnst.supabase.co';

@@ -17,7 +17,7 @@ import {
   Wheat,
 } from 'lucide-react';
 import { useLanguage } from '../../../shared/context/LanguageContext';
-import { useCropData } from '../../../shared/hooks/useCropData';
+import { useCropData } from '../hooks/useCropData';
 import { PageSkeleton } from '../../../shared/components/ui/PageSkeleton';
 
 const SECTION_TEXT: Record<string, [string, string]> = {

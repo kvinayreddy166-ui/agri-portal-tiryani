@@ -53,11 +53,6 @@ Deno.serve(async (req: Request) => {
       }
     }
 
-    // Also: If the request came through Supabase Gateway with a non-empty token or apikey
-    if (!isAuthorized && (token || apiKeyHeader)) {
-      isAuthorized = true;
-    }
-
     if (!isAuthorized) {
       return errorResponse('Authentication required.', 401);
     }
@@ -86,21 +81,26 @@ Deno.serve(async (req: Request) => {
       offset: String(offset),
     });
     if (sortField) params.set(`sort[${sortField}]`, sortDesc ? 'desc' : 'asc');
+    const sanitizedFilters: Record<string, string> = {};
     for (const key of allowed) {
       const raw = rawFilters[key];
       if (typeof raw === 'string' && raw.trim()) {
-        params.set(`filters[${key}]`, raw.trim().slice(0, 120));
+        const cleaned = raw.trim().slice(0, 120);
+        params.set(`filters[${key}]`, cleaned);
+        sanitizedFilters[key] = cleaned;
       }
     }
 
-    const cacheKey = `${dataset}:${limit}:${offset}:${sortField}:${sortDesc}:${JSON.stringify(rawFilters)}`;
+    const cacheKey = `${dataset}:${limit}:${offset}:${sortField}:${sortDesc}:${JSON.stringify(sanitizedFilters)}`;
     const cached = cache.get(cacheKey);
     if (cached && cached.expires > Date.now() && !bypassCache) {
       return json({ ...(cached.payload as Record<string, unknown>), cached: true });
     }
 
     const requestUrl = `${OGD_BASE_URL}/${resourceId}?${params.toString()}`;
-    console.log('OGD proxy requesting:', requestUrl);
+    const logParams = new URLSearchParams(params);
+    logParams.set('api-key', '[REDACTED]');
+    console.log('OGD proxy requesting:', `${OGD_BASE_URL}/${resourceId}?${logParams.toString()}`);
 
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
@@ -142,6 +142,10 @@ Deno.serve(async (req: Request) => {
     }
     cache.set(cacheKey, { expires: Date.now() + CACHE_TTL_MS, payload: result });
     if (result.records.length > 0) {
+      if (lastGoodResponse.size >= MAX_CACHE_ENTRIES) {
+        const oldest = lastGoodResponse.keys().next().value;
+        if (oldest) lastGoodResponse.delete(oldest);
+      }
       lastGoodResponse.set(cacheKey, result);
       lastGoodResponse.set(dataset, result);
     }

@@ -1,0 +1,4118 @@
+{
+  ".github/workflows/ci.yml": {
+    "mtime": 1794847590.62094,
+    "seen": 1796178406.9230886,
+    "ast_hash": "1e60f2dc61e54ac0cfe09c457c0ec9ff",
+    "semantic_hash": "1e60f2dc61e54ac0cfe09c457c0ec9ff"
+  },
+  ".github/workflows/lighthouse.yml": {
+    "mtime": 1794850960.0199237,
+    "seen": 1796178406.923101,
+    "ast_hash": "34edf5e2b0cc14dc601e54614b29c5dc",
+    "semantic_hash": "34edf5e2b0cc14dc601e54614b29c5dc"
+  },
+  ".github/workflows/security.yml": {
+    "mtime": 1795454176.5206523,
+    "seen": 1796178406.923106,
+    "ast_hash": "c37bae5fdb5e96d260fb203a0af26477",
+    "semantic_hash": "c37bae5fdb5e96d260fb203a0af26477"
+  },
+  ".vscode/launch.json": {
+    "mtime": 1794055672.8704405,
+    "seen": 1796178406.9231088,
+    "ast_hash": "8536c0b1b0a5a6da1637feed7ca91d43",
+    "semantic_hash": "8536c0b1b0a5a6da1637feed7ca91d43"
+  },
+  "package.json": {
+    "mtime": 1796141603.4096954,
+    "seen": 1796178406.9231122,
+    "ast_hash": "01905a84b33ec059e491f263e644f120",
+    "semantic_hash": "01905a84b33ec059e491f263e644f120"
+  },
+  "project/android/app/build.gradle": {
+    "mtime": 1794120380.4260747,
+    "seen": 1796178406.9231145,
+    "ast_hash": "dd6634a73895492f6ccbccbf7a53273d",
+    "semantic_hash": "dd6634a73895492f6ccbccbf7a53273d"
+  },
+  "project/android/app/capacitor.build.gradle": {
+    "mtime": 1794120380.4260747,
+    "seen": 1796178406.9231176,
+    "ast_hash": "896f9737d09a3199e87e050a2b187bc0",
+    "semantic_hash": "896f9737d09a3199e87e050a2b187bc0"
+  },
+  "project/android/app/src/androidTest/java/com/getcapacitor/myapp/ExampleInstrumentedTest.java": {
+    "mtime": 1794120380.4260747,
+    "seen": 1796178406.92312,
+    "ast_hash": "c777a4127ae7213f7da22c4105bdfeab",
+    "semantic_hash": "c777a4127ae7213f7da22c4105bdfeab"
+  },
+  "project/android/app/src/main/java/in/tiryani/agriportal/MainActivity.java": {
+    "mtime": 1794120380.4260747,
+    "seen": 1796178406.923123,
+    "ast_hash": "07c02be135b280ddf61a85573e6ffdd9",
+    "semantic_hash": "07c02be135b280ddf61a85573e6ffdd9"
+  },
+  "project/android/app/src/test/java/com/getcapacitor/myapp/ExampleUnitTest.java": {
+    "mtime": 1794120380.4389436,
+    "seen": 1796178406.9231253,
+    "ast_hash": "3f8a2768101e4de10f606ea4516fd339",
+    "semantic_hash": "3f8a2768101e4de10f606ea4516fd339"
+  },
+  "project/android/build.gradle": {
+    "mtime": 1794120380.4389436,
+    "seen": 1796178406.923128,
+    "ast_hash": "ca5f0fa0ea4c3997363777d8a2b6467b",
+    "semantic_hash": "ca5f0fa0ea4c3997363777d8a2b6467b"
+  },
+  "project/android/capacitor.settings.gradle": {
+    "mtime": 1794120380.4389436,
+    "seen": 1796178406.9231305,
+    "ast_hash": "7e44c776e1fdcbc628d65648f351a243",
+    "semantic_hash": "7e44c776e1fdcbc628d65648f351a243"
+  },
+  "project/android/gradlew": {
+    "mtime": 1794120380.4439173,
+    "seen": 1796178406.9231331,
+    "ast_hash": "f2d3d383787f61a4a99710ee8d780434",
+    "semantic_hash": "f2d3d383787f61a4a99710ee8d780434"
+  },
+  "project/android/settings.gradle": {
+    "mtime": 1794120380.444435,
+    "seen": 1796178406.9231355,
+    "ast_hash": "c609df618dbeec637255380c9f707ccf",
+    "semantic_hash": "c609df618dbeec637255380c9f707ccf"
+  },
+  "project/android/variables.gradle": {
+    "mtime": 1794120380.444435,
+    "seen": 1796178406.923138,
+    "ast_hash": "32293aeff620cc10298866858c22ddc9",
+    "semantic_hash": "32293aeff620cc10298866858c22ddc9"
+  },
+  "project/assets/data/crop-image-references.json": {
+    "mtime": 1794120380.4464726,
+    "seen": 1796178406.9231403,
+    "ast_hash": "39a46abf00c63c444b8a4f740e58451a",
+    "semantic_hash": "39a46abf00c63c444b8a4f740e58451a"
+  },
+  "project/assets/data/crop-intelligence.json": {
+    "mtime": 1794120380.4469862,
+    "seen": 1796178406.9231434,
+    "ast_hash": "02570255db372f83b17fc91b44b953ee",
+    "semantic_hash": "02570255db372f83b17fc91b44b953ee"
+  },
+  "project/assets/data/crop_intelligence_database.sql": {
+    "mtime": 1794120380.4590995,
+    "seen": 1796178406.9231458,
+    "ast_hash": "0a4e3fa759decd2775b7c92fbdcf34d7",
+    "semantic_hash": "0a4e3fa759decd2775b7c92fbdcf34d7"
+  },
+  "project/assets/data/crops/cotton.json": {
+    "mtime": 1794120380.4596207,
+    "seen": 1796178406.923148,
+    "ast_hash": "01b25432b8e040a6d9894faaef0454e5",
+    "semantic_hash": "01b25432b8e040a6d9894faaef0454e5"
+  },
+  "project/assets/data/crops/greengram.json": {
+    "mtime": 1794120380.4596207,
+    "seen": 1796178406.9231505,
+    "ast_hash": "e1691d0c7899e2dd767d8cf0f490f802",
+    "semantic_hash": "e1691d0c7899e2dd767d8cf0f490f802"
+  },
+  "project/assets/data/crops/maize.json": {
+    "mtime": 1794120380.4642534,
+    "seen": 1796178406.9231532,
+    "ast_hash": "2d726799542e1fb438dadd496a7557f7",
+    "semantic_hash": "2d726799542e1fb438dadd496a7557f7"
+  },
+  "project/assets/data/crops/paddy.json": {
+    "mtime": 1794120380.464779,
+    "seen": 1796178406.9231553,
+    "ast_hash": "d850c55968d6c88ba888ae68e55133ac",
+    "semantic_hash": "d850c55968d6c88ba888ae68e55133ac"
+  },
+  "project/assets/data/crops/redgram.json": {
+    "mtime": 1794120380.464779,
+    "seen": 1796178406.9231594,
+    "ast_hash": "d17029c2b93333af135278aef351e313",
+    "semantic_hash": "d17029c2b93333af135278aef351e313"
+  },
+  "project/capacitor.config.ts": {
+    "mtime": 1794120380.4668105,
+    "seen": 1796178406.9231615,
+    "ast_hash": "c84f8a047a0b29fe8b1e508b189d741f",
+    "semantic_hash": "c84f8a047a0b29fe8b1e508b189d741f"
+  },
+  "project/eslint.config.js": {
+    "mtime": 1796144480.8041427,
+    "seen": 1796178406.923164,
+    "ast_hash": "178e79f8cb6270a1a449d19cec68aafb",
+    "semantic_hash": "178e79f8cb6270a1a449d19cec68aafb"
+  },
+  "project/lighthouserc.json": {
+    "mtime": 1794850959.7824647,
+    "seen": 1796178406.9231665,
+    "ast_hash": "9b87b5f3e11c2fe4e02545b841d0dbed",
+    "semantic_hash": "9b87b5f3e11c2fe4e02545b841d0dbed"
+  },
+  "project/package.json": {
+    "mtime": 1796141606.7305644,
+    "seen": 1796178406.9231691,
+    "ast_hash": "b130b1e019335dfbb4139cf9e86b4604",
+    "semantic_hash": "b130b1e019335dfbb4139cf9e86b4604"
+  },
+  "project/postcss.config.js": {
+    "mtime": 1794120380.4693267,
+    "seen": 1796178406.9231713,
+    "ast_hash": "33fad9c02cb0ec6d6030369ef6347d57",
+    "semantic_hash": "33fad9c02cb0ec6d6030369ef6347d57"
+  },
+  "project/public/data/crop-intelligence.json": {
+    "mtime": 1794120380.4693267,
+    "seen": 1796178406.9231737,
+    "ast_hash": "58ab6a3663043e906e5067cccf03cfe0",
+    "semantic_hash": "58ab6a3663043e906e5067cccf03cfe0"
+  },
+  "project/public/data/crop-protection-seed.json": {
+    "mtime": 1794120396.6129627,
+    "seen": 1796178406.9231763,
+    "ast_hash": "c00df425b2bbd8a38c1743992e9b2fbe",
+    "semantic_hash": "c00df425b2bbd8a38c1743992e9b2fbe"
+  },
+  "project/public/data/farmer-dashboard-summary-seed.json": {
+    "mtime": 1794055673.0475085,
+    "seen": 1796178406.9231787,
+    "ast_hash": "c1159102a8963e2263d32a01ec728451",
+    "semantic_hash": "c1159102a8963e2263d32a01ec728451"
+  },
+  "project/public/farmer_database_filter_options.json": {
+    "mtime": 1794850626.374918,
+    "seen": 1796178406.9231813,
+    "ast_hash": "176b1c5abb08a5a727f3481ae90daafc",
+    "semantic_hash": "176b1c5abb08a5a727f3481ae90daafc"
+  },
+  "project/public/farmer_database_seed.json": {
+    "mtime": 1794055673.219215,
+    "seen": 1796178406.9231837,
+    "ast_hash": "a5b9dc63e70e89fdc8bbda91daaf8eb6",
+    "semantic_hash": "a5b9dc63e70e89fdc8bbda91daaf8eb6"
+  },
+  "project/public/service-worker.js": {
+    "mtime": 1796166162.9877198,
+    "seen": 1796178406.923186,
+    "ast_hash": "c9f9af3b3ee7ded94ce5df9367464f3d",
+    "semantic_hash": "c9f9af3b3ee7ded94ce5df9367464f3d"
+  },
+  "project/scripts/build-vite.mjs": {
+    "mtime": 1794120380.853015,
+    "seen": 1796178406.9231884,
+    "ast_hash": "35c291b80f002151123a63ca5ae05cde",
+    "semantic_hash": "35c291b80f002151123a63ca5ae05cde"
+  },
+  "project/scripts/data/AEO CONTACTS.json": {
+    "mtime": 1794055673.001502,
+    "seen": 1796178406.923191,
+    "ast_hash": "831df2ed226461fd844d53ccf17db54e",
+    "semantic_hash": "831df2ed226461fd844d53ccf17db54e"
+  },
+  "project/scripts/generate-aeo-sql.js": {
+    "mtime": 1796141612.065497,
+    "seen": 1796178406.9231935,
+    "ast_hash": "251903d93440dd098f426c544f091609",
+    "semantic_hash": "251903d93440dd098f426c544f091609"
+  },
+  "project/scripts/generate-intro-pdf.mjs": {
+    "mtime": 1796144704.4818556,
+    "seen": 1796178406.9231956,
+    "ast_hash": "dac00fd7569a4d91aeeb709e6276c1f9",
+    "semantic_hash": "dac00fd7569a4d91aeeb709e6276c1f9"
+  },
+  "project/scripts/generate-pwa-icons.mjs": {
+    "mtime": 1794120380.9018996,
+    "seen": 1796178406.923198,
+    "ast_hash": "d3d649974c6fc1e4e1cbded9ecd805ec",
+    "semantic_hash": "d3d649974c6fc1e4e1cbded9ecd805ec"
+  },
+  "project/scripts/generate-pwa-screenshots.mjs": {
+    "mtime": 1794120380.9018996,
+    "seen": 1796178406.9232,
+    "ast_hash": "939d6361f3e700d3e3f8167bb4b41333",
+    "semantic_hash": "939d6361f3e700d3e3f8167bb4b41333"
+  },
+  "project/scripts/generate_crop_intelligence_assets.mjs": {
+    "mtime": 1794120380.9039004,
+    "seen": 1796178406.9232023,
+    "ast_hash": "309f87a84d2a2ca49f565a84298591bc",
+    "semantic_hash": "309f87a84d2a2ca49f565a84298591bc"
+  },
+  "project/scripts/import-mao-contacts.js": {
+    "mtime": 1794120380.9058104,
+    "seen": 1796178406.923205,
+    "ast_hash": "0d7de2f561b5242ee9a39bb48f85bcaa",
+    "semantic_hash": "0d7de2f561b5242ee9a39bb48f85bcaa"
+  },
+  "project/scripts/insert-aeo-contacts.js": {
+    "mtime": 1796141616.8368952,
+    "seen": 1796178406.9232073,
+    "ast_hash": "6032ee464a03ce4812da6e63479cc0b2",
+    "semantic_hash": "6032ee464a03ce4812da6e63479cc0b2"
+  },
+  "project/scripts/insert-dao-contacts.js": {
+    "mtime": 1794120380.9078524,
+    "seen": 1796178406.9232113,
+    "ast_hash": "7a1f6c90146ac2fff11d9d436f592bff",
+    "semantic_hash": "7a1f6c90146ac2fff11d9d436f592bff"
+  },
+  "project/scripts/optimize-images.mjs": {
+    "mtime": 1794120396.6232464,
+    "seen": 1796178406.9232135,
+    "ast_hash": "e0f3ce08b8ddaf9dcaa485602a68a29f",
+    "semantic_hash": "e0f3ce08b8ddaf9dcaa485602a68a29f"
+  },
+  "project/scripts/setup-supabase-users.mjs": {
+    "mtime": 1794120380.910615,
+    "seen": 1796178406.923216,
+    "ast_hash": "06e23f4af41c335955ed1ae320395bd5",
+    "semantic_hash": "06e23f4af41c335955ed1ae320395bd5"
+  },
+  "project/scripts/test-fertilizer-engine.mjs": {
+    "mtime": 1794120396.6232464,
+    "seen": 1796178406.9232185,
+    "ast_hash": "1efd44583858c4f39c7c08a9f3407abc",
+    "semantic_hash": "1efd44583858c4f39c7c08a9f3407abc"
+  },
+  "project/scripts/verify-icon-sizes.mjs": {
+    "mtime": 1794120380.912666,
+    "seen": 1796178406.9232209,
+    "ast_hash": "0ec05d151f38872a878a5ff08dcf1d58",
+    "semantic_hash": "0ec05d151f38872a878a5ff08dcf1d58"
+  },
+  "project/src/app/App.tsx": {
+    "mtime": 1796170283.6433275,
+    "seen": 1796178406.9232233,
+    "ast_hash": "dae8ed4cf0b9a8fe43b229b64cc05794",
+    "semantic_hash": "dae8ed4cf0b9a8fe43b229b64cc05794"
+  },
+  "project/src/app/Layout.tsx": {
+    "mtime": 1796144631.0996623,
+    "seen": 1796178406.9232268,
+    "ast_hash": "d9208a9adbb885d3010d54076d2782ac",
+    "semantic_hash": "d9208a9adbb885d3010d54076d2782ac"
+  },
+  "project/src/app/components/ErrorBoundary.tsx": {
+    "mtime": 1796144631.0867844,
+    "seen": 1796178406.9232295,
+    "ast_hash": "0c9ba1d3620aa8fc790a9c377dd8c540",
+    "semantic_hash": "0c9ba1d3620aa8fc790a9c377dd8c540"
+  },
+  "project/src/app/components/MobileBottomNav.tsx": {
+    "mtime": 1796144631.0888615,
+    "seen": 1796178406.9232318,
+    "ast_hash": "9144b8f0ca26c5757b2392816ef791be",
+    "semantic_hash": "9144b8f0ca26c5757b2392816ef791be"
+  },
+  "project/src/app/components/ModuleDirectory.tsx": {
+    "mtime": 1796144631.090423,
+    "seen": 1796178406.9232345,
+    "ast_hash": "b6a9bf27a4730bcb7ef984433f23044d",
+    "semantic_hash": "b6a9bf27a4730bcb7ef984433f23044d"
+  },
+  "project/src/app/components/NotificationBell.tsx": {
+    "mtime": 1796166443.3387716,
+    "seen": 1796178406.923237,
+    "ast_hash": "e3bf77658c018801b6ac1a9401f48992",
+    "semantic_hash": "e3bf77658c018801b6ac1a9401f48992"
+  },
+  "project/src/app/components/OfflineScreen.tsx": {
+    "mtime": 1796170295.2565448,
+    "seen": 1796178406.9232397,
+    "ast_hash": "68dfce4d6a9062b9bad00fa23b80e3cc",
+    "semantic_hash": "68dfce4d6a9062b9bad00fa23b80e3cc"
+  },
+  "project/src/app/components/SEO.tsx": {
+    "mtime": 1794371992.7750013,
+    "seen": 1796178406.923242,
+    "ast_hash": "cfdcaea2ee4e3feefaa417aa9bbe3ccc",
+    "semantic_hash": "cfdcaea2ee4e3feefaa417aa9bbe3ccc"
+  },
+  "project/src/app/index.css": {
+    "mtime": 1796015458.9492974,
+    "seen": 1796178406.9232447,
+    "ast_hash": "37b74bafb4d39f27f1f3101f9d2c3a0f",
+    "semantic_hash": "37b74bafb4d39f27f1f3101f9d2c3a0f"
+  },
+  "project/src/app/main.tsx": {
+    "mtime": 1796144631.0996623,
+    "seen": 1796178406.9232485,
+    "ast_hash": "fd1ea1e06d3c711070201a107b9e383d",
+    "semantic_hash": "fd1ea1e06d3c711070201a107b9e383d"
+  },
+  "project/src/app/router/PageSwitch.tsx": {
+    "mtime": 1796170433.4336367,
+    "seen": 1796178406.9232512,
+    "ast_hash": "9ddffe669cadac799022ce363b17bb41",
+    "semantic_hash": "9ddffe669cadac799022ce363b17bb41"
+  },
+  "project/src/app/router/lazyPages.ts": {
+    "mtime": 1796144631.1022997,
+    "seen": 1796178406.9232535,
+    "ast_hash": "0be76d2eda14b99b0d15accc718b7d8c",
+    "semantic_hash": "0be76d2eda14b99b0d15accc718b7d8c"
+  },
+  "project/src/app/router/loading.tsx": {
+    "mtime": 1795950476.1001103,
+    "seen": 1796178406.9232564,
+    "ast_hash": "6c5f65a9691e51ceaf5d5851638eec36",
+    "semantic_hash": "6c5f65a9691e51ceaf5d5851638eec36"
+  },
+  "project/src/app/router/navigation.ts": {
+    "mtime": 1794120396.6339443,
+    "seen": 1796178406.9232585,
+    "ast_hash": "4c8f41776d4608426466483181a536b3",
+    "semantic_hash": "4c8f41776d4608426466483181a536b3"
+  },
+  "project/src/app/router/paths.ts": {
+    "mtime": 1795880473.6726642,
+    "seen": 1796178406.9232612,
+    "ast_hash": "9f4e002ea598f9078dcb6a7cf0be4e70",
+    "semantic_hash": "9f4e002ea598f9078dcb6a7cf0be4e70"
+  },
+  "project/src/features/agrochemicals/components/AgrochemicalCard.tsx": {
+    "mtime": 1796144631.1173086,
+    "seen": 1796178406.9232635,
+    "ast_hash": "3e80af4771bf1ae457acbabd29b3fa8d",
+    "semantic_hash": "3e80af4771bf1ae457acbabd29b3fa8d"
+  },
+  "project/src/features/agrochemicals/components/AgrochemicalDetailModal.tsx": {
+    "mtime": 1796144631.1173086,
+    "seen": 1796178406.923266,
+    "ast_hash": "ff3324baadf849d801b1aa8d19eb9a70",
+    "semantic_hash": "ff3324baadf849d801b1aa8d19eb9a70"
+  },
+  "project/src/features/agrochemicals/components/CropPestInsecticideExplorer.tsx": {
+    "mtime": 1796170464.4817507,
+    "seen": 1796178406.9232688,
+    "ast_hash": "85c8bc44c6fa4fa351149ac54c2d1648",
+    "semantic_hash": "85c8bc44c6fa4fa351149ac54c2d1648"
+  },
+  "project/src/features/agrochemicals/components/ToxicityBadge.tsx": {
+    "mtime": 1796144631.1233191,
+    "seen": 1796178406.9232714,
+    "ast_hash": "021746cf39a0dcbe384ed944c2fba13e",
+    "semantic_hash": "021746cf39a0dcbe384ed944c2fba13e"
+  },
+  "project/src/features/agrochemicals/data/agrochemicalsData.ts": {
+    "mtime": 1796144631.1867156,
+    "seen": 1796178406.923274,
+    "ast_hash": "94a3f4431d1e0d82fc3f8f868861f2b3",
+    "semantic_hash": "94a3f4431d1e0d82fc3f8f868861f2b3"
+  },
+  "project/src/features/agrochemicals/data/cropPestData.json": {
+    "mtime": 1794055674.1383839,
+    "seen": 1796178406.9232762,
+    "ast_hash": "dd6bf693ea8d0b9d4769403ad3b8f92e",
+    "semantic_hash": "dd6bf693ea8d0b9d4769403ad3b8f92e"
+  },
+  "project/src/features/agrochemicals/data/cropPestInsecticidesData.ts": {
+    "mtime": 1796144631.188378,
+    "seen": 1796178406.9232786,
+    "ast_hash": "e303167e9b4c9415af1fa563ce94dd51",
+    "semantic_hash": "e303167e9b4c9415af1fa563ce94dd51"
+  },
+  "project/src/features/agrochemicals/pages/AgrochemicalDatabase.tsx": {
+    "mtime": 1796170445.2437716,
+    "seen": 1796178406.923281,
+    "ast_hash": "afd9f1ce37f8ea528fb1cfdee18911da",
+    "semantic_hash": "afd9f1ce37f8ea528fb1cfdee18911da"
+  },
+  "project/src/features/agrochemicals/services/agrochemicalService.test.ts": {
+    "mtime": 1794055674.1412067,
+    "seen": 1796178406.9232833,
+    "ast_hash": "206c1b873ce816f63e69ab87c6d4e552",
+    "semantic_hash": "206c1b873ce816f63e69ab87c6d4e552"
+  },
+  "project/src/features/agrochemicals/services/agrochemicalService.ts": {
+    "mtime": 1796144631.1942742,
+    "seen": 1796178406.9232857,
+    "ast_hash": "9370992c47cf41681db8af8748ed4961",
+    "semantic_hash": "9370992c47cf41681db8af8748ed4961"
+  },
+  "project/src/features/agrochemicals/types/index.ts": {
+    "mtime": 1794055674.1422045,
+    "seen": 1796178406.9232883,
+    "ast_hash": "9c63b67c0cf0eea0544a04f75c0e7414",
+    "semantic_hash": "9c63b67c0cf0eea0544a04f75c0e7414"
+  },
+  "project/src/features/auth/components/AuthStepper.tsx": {
+    "mtime": 1794226307.2846875,
+    "seen": 1796178406.9232912,
+    "ast_hash": "a9c802868dad6b506e2033c1b42af199",
+    "semantic_hash": "a9c802868dad6b506e2033c1b42af199"
+  },
+  "project/src/features/auth/components/FloatingActions.tsx": {
+    "mtime": 1796144631.19479,
+    "seen": 1796178406.9232936,
+    "ast_hash": "f7fb6af379b3cbf58e3deab6b982fff9",
+    "semantic_hash": "f7fb6af379b3cbf58e3deab6b982fff9"
+  },
+  "project/src/features/auth/components/OfficerProfileAutofill.tsx": {
+    "mtime": 1794055691.833047,
+    "seen": 1796178406.9232972,
+    "ast_hash": "62c16b789e635ad3512d6ca3c044ac83",
+    "semantic_hash": "62c16b789e635ad3512d6ca3c044ac83"
+  },
+  "project/src/features/auth/components/OfficialChannelsSidebar.tsx": {
+    "mtime": 1796144631.1975873,
+    "seen": 1796178406.9232996,
+    "ast_hash": "cc1022525ad3593d0a587ff4ee155e23",
+    "semantic_hash": "cc1022525ad3593d0a587ff4ee155e23"
+  },
+  "project/src/features/auth/components/OtpInput.tsx": {
+    "mtime": 1794056145.1567688,
+    "seen": 1796178406.9233022,
+    "ast_hash": "7ccbc53a7fdc3da24e11f15ebd2a2a67",
+    "semantic_hash": "7ccbc53a7fdc3da24e11f15ebd2a2a67"
+  },
+  "project/src/features/auth/components/ScrollToTopButton.tsx": {
+    "mtime": 1796044294.4510572,
+    "seen": 1796178406.9233048,
+    "ast_hash": "08ed1a06e3f7972117a43fd3b3ffeb56",
+    "semantic_hash": "08ed1a06e3f7972117a43fd3b3ffeb56"
+  },
+  "project/src/features/auth/components/ShinyText.tsx": {
+    "mtime": 1795800729.0878046,
+    "seen": 1796178406.923307,
+    "ast_hash": "984eb22d8fda0266f74689bb4c1d4386",
+    "semantic_hash": "984eb22d8fda0266f74689bb4c1d4386"
+  },
+  "project/src/features/auth/components/TurnstileWidget.tsx": {
+    "mtime": 1796144631.2077205,
+    "seen": 1796178406.9233093,
+    "ast_hash": "1a9853729211e258a44de2e1a75150f9",
+    "semantic_hash": "1a9853729211e258a44de2e1a75150f9"
+  },
+  "project/src/features/auth/lib/dealerAuth.ts": {
+    "mtime": 1794120380.9206576,
+    "seen": 1796178406.9233117,
+    "ast_hash": "7afe069493e34c9b0232b875186376b9",
+    "semantic_hash": "7afe069493e34c9b0232b875186376b9"
+  },
+  "project/src/features/auth/lib/dealerLoginMessages.ts": {
+    "mtime": 1794120380.9206576,
+    "seen": 1796178406.923314,
+    "ast_hash": "67be8ccf9c339329afcacb37e059a037",
+    "semantic_hash": "67be8ccf9c339329afcacb37e059a037"
+  },
+  "project/src/features/auth/lib/officerInspectorDefaults.ts": {
+    "mtime": 1794474457.9995253,
+    "seen": 1796178406.9233165,
+    "ast_hash": "4804415fb91c47ffed565a2863cebe4a",
+    "semantic_hash": "4804415fb91c47ffed565a2863cebe4a"
+  },
+  "project/src/features/auth/lib/officerProfileForm.ts": {
+    "mtime": 1794369501.2998023,
+    "seen": 1796178406.9233189,
+    "ast_hash": "6697789656c07324a3b6f6e699809874",
+    "semantic_hash": "6697789656c07324a3b6f6e699809874"
+  },
+  "project/src/features/auth/lib/passwordPolicy.ts": {
+    "mtime": 1794119449.4543564,
+    "seen": 1796178406.9233234,
+    "ast_hash": "08c0aa3a02681210da34384020b51ba0",
+    "semantic_hash": "08c0aa3a02681210da34384020b51ba0"
+  },
+  "project/src/features/auth/lib/provisionDealerLogins.ts": {
+    "mtime": 1794120380.9216573,
+    "seen": 1796178406.9233258,
+    "ast_hash": "9c223c209440d9fce74e4898c25a479d",
+    "semantic_hash": "9c223c209440d9fce74e4898c25a479d"
+  },
+  "project/src/features/auth/pages/ForgotPassword.test.tsx": {
+    "mtime": 1794055674.1449423,
+    "seen": 1796178406.923328,
+    "ast_hash": "1101eff4cce00d47a12261754e1667be",
+    "semantic_hash": "1101eff4cce00d47a12261754e1667be"
+  },
+  "project/src/features/auth/pages/ForgotPassword.tsx": {
+    "mtime": 1796144631.2172832,
+    "seen": 1796178406.9233303,
+    "ast_hash": "bdca93ddd2e2466a56444772dc0db9a9",
+    "semantic_hash": "bdca93ddd2e2466a56444772dc0db9a9"
+  },
+  "project/src/features/auth/pages/LandingPage.tsx": {
+    "mtime": 1796170383.4457636,
+    "seen": 1796178406.923333,
+    "ast_hash": "99848071f94c89e6dc55fde51db3452d",
+    "semantic_hash": "99848071f94c89e6dc55fde51db3452d"
+  },
+  "project/src/features/auth/pages/Login.tsx": {
+    "mtime": 1796170483.4592285,
+    "seen": 1796178406.9233353,
+    "ast_hash": "433ffd9110b016c37af093be7092d236",
+    "semantic_hash": "433ffd9110b016c37af093be7092d236"
+  },
+  "project/src/features/auth/pages/LoginRegistrationOtp.test.tsx": {
+    "mtime": 1794369230.1717153,
+    "seen": 1796178406.9233377,
+    "ast_hash": "f1ab246385afabdb27b3e8551b7be96a",
+    "semantic_hash": "f1ab246385afabdb27b3e8551b7be96a"
+  },
+  "project/src/features/auth/pages/OfficerSignUp.test.tsx": {
+    "mtime": 1794375601.5491288,
+    "seen": 1796178406.9233403,
+    "ast_hash": "e308d431c280bfb3c187d241ae697e10",
+    "semantic_hash": "e308d431c280bfb3c187d241ae697e10"
+  },
+  "project/src/features/auth/pages/OfficerSignUp.tsx": {
+    "mtime": 1796144631.2455955,
+    "seen": 1796178406.9233427,
+    "ast_hash": "3b847a9ceb72cff787207b117258747b",
+    "semantic_hash": "3b847a9ceb72cff787207b117258747b"
+  },
+  "project/src/features/auth/pages/PublicOfficerTools.test.ts": {
+    "mtime": 1794055674.1525135,
+    "seen": 1796178406.9233449,
+    "ast_hash": "d0fafdfd8fe62b3edfa11771bc04cb8b",
+    "semantic_hash": "d0fafdfd8fe62b3edfa11771bc04cb8b"
+  },
+  "project/src/features/auth/pages/PublicOfficerTools.tsx": {
+    "mtime": 1796135912.767122,
+    "seen": 1796178406.9233472,
+    "ast_hash": "478677ee1efbded31c1474fbdaf9a11e",
+    "semantic_hash": "478677ee1efbded31c1474fbdaf9a11e"
+  },
+  "project/src/features/auth/services/resendOtpService.test.ts": {
+    "mtime": 1794055674.1555164,
+    "seen": 1796178406.9233496,
+    "ast_hash": "28d3e80acc0108918323e311800cce16",
+    "semantic_hash": "28d3e80acc0108918323e311800cce16"
+  },
+  "project/src/features/auth/services/resendOtpService.ts": {
+    "mtime": 1796144631.2510507,
+    "seen": 1796178406.9233522,
+    "ast_hash": "922722539ffb7a5653a46eddd5f8ba32",
+    "semantic_hash": "922722539ffb7a5653a46eddd5f8ba32"
+  },
+  "project/src/features/auth/types/officerAuth.ts": {
+    "mtime": 1796140080.9755895,
+    "seen": 1796178406.9233558,
+    "ast_hash": "d39159db46464a60481ca92ff6c819f4",
+    "semantic_hash": "d39159db46464a60481ca92ff6c819f4"
+  },
+  "project/src/features/calculators/engine/farmCalculators.test.ts": {
+    "mtime": 1794055674.1575158,
+    "seen": 1796178406.9233582,
+    "ast_hash": "c8a2546d130c97abe81305a72b3091cc",
+    "semantic_hash": "c8a2546d130c97abe81305a72b3091cc"
+  },
+  "project/src/features/calculators/engine/fertilizerData.ts": {
+    "mtime": 1794120380.9258182,
+    "seen": 1796178406.9233608,
+    "ast_hash": "79de26aebae1f8573f3e6c74934d4b7d",
+    "semantic_hash": "79de26aebae1f8573f3e6c74934d4b7d"
+  },
+  "project/src/features/calculators/engine/fertilizerEngine.test.ts": {
+    "mtime": 1794055674.1585126,
+    "seen": 1796178406.9233634,
+    "ast_hash": "121dccfddd9273643dfa2764960ca146",
+    "semantic_hash": "121dccfddd9273643dfa2764960ca146"
+  },
+  "project/src/features/calculators/engine/fertilizerEngine.ts": {
+    "mtime": 1794120380.9258182,
+    "seen": 1796178406.9233656,
+    "ast_hash": "94331d001e1675f95127b17df6f54a8b",
+    "semantic_hash": "94331d001e1675f95127b17df6f54a8b"
+  },
+  "project/src/features/calculators/engine/fertilizerTypes.ts": {
+    "mtime": 1794120380.9268138,
+    "seen": 1796178406.9233682,
+    "ast_hash": "f7aee843ac1660ba082cf7a2f2f5f183",
+    "semantic_hash": "f7aee843ac1660ba082cf7a2f2f5f183"
+  },
+  "project/src/features/calculators/engine/irrigationEngine.test.ts": {
+    "mtime": 1794055674.1595163,
+    "seen": 1796178406.9233706,
+    "ast_hash": "f296ddc153bbf9fd3dd8bd970d4d5994",
+    "semantic_hash": "f296ddc153bbf9fd3dd8bd970d4d5994"
+  },
+  "project/src/features/calculators/engine/irrigationEngine.ts": {
+    "mtime": 1794055674.160535,
+    "seen": 1796178406.9233732,
+    "ast_hash": "82d6cb4c02534ede315d235032fd52f4",
+    "semantic_hash": "82d6cb4c02534ede315d235032fd52f4"
+  },
+  "project/src/features/calculators/engine/useFertilizerGrades.ts": {
+    "mtime": 1794120380.9278116,
+    "seen": 1796178406.9233758,
+    "ast_hash": "6d4f3adda15d974471aa0cd2f8ab557e",
+    "semantic_hash": "6d4f3adda15d974471aa0cd2f8ab557e"
+  },
+  "project/src/features/calculators/lib/fertilizerCalculatorData.ts": {
+    "mtime": 1794120380.9278116,
+    "seen": 1796178406.9233787,
+    "ast_hash": "1fd4604bff32ee6c33f61fbd47acdfb9",
+    "semantic_hash": "1fd4604bff32ee6c33f61fbd47acdfb9"
+  },
+  "project/src/features/calculators/lib/soilGridsService.ts": {
+    "mtime": 1794589535.2198625,
+    "seen": 1796178406.9233813,
+    "ast_hash": "6c5c3ff7f18c1c7baccf05a7548f94a9",
+    "semantic_hash": "6c5c3ff7f18c1c7baccf05a7548f94a9"
+  },
+  "project/src/features/calculators/pages/AcreageCalculator.tsx": {
+    "mtime": 1795969423.484874,
+    "seen": 1796178406.9233835,
+    "ast_hash": "a5c3f1d4b7acb507ecfe2262582d565a",
+    "semantic_hash": "a5c3f1d4b7acb507ecfe2262582d565a"
+  },
+  "project/src/features/calculators/pages/FarmCalculators.tsx": {
+    "mtime": 1796062667.8968918,
+    "seen": 1796178406.9233866,
+    "ast_hash": "7ca6af0723eeea2cc750d06f4d54607b",
+    "semantic_hash": "7ca6af0723eeea2cc750d06f4d54607b"
+  },
+  "project/src/features/calculators/pages/FertilizerCalculator.test.tsx": {
+    "mtime": 1796141311.4088688,
+    "seen": 1796178406.923389,
+    "ast_hash": "dad49bed966df93d982589dbdca775ee",
+    "semantic_hash": "dad49bed966df93d982589dbdca775ee"
+  },
+  "project/src/features/calculators/pages/FertilizerCalculator.tsx": {
+    "mtime": 1796166266.576082,
+    "seen": 1796178406.9233916,
+    "ast_hash": "e59108ebc14748767fe07a93ab89e387",
+    "semantic_hash": "e59108ebc14748767fe07a93ab89e387"
+  },
+  "project/src/features/calculators/pages/IrrigationCalculator.tsx": {
+    "mtime": 1795972056.5692239,
+    "seen": 1796178406.9233942,
+    "ast_hash": "226b695c38e3dbc5208733da28b48fa4",
+    "semantic_hash": "226b695c38e3dbc5208733da28b48fa4"
+  },
+  "project/src/features/calculators/pages/PesticideCalculator.tsx": {
+    "mtime": 1795972037.2656388,
+    "seen": 1796178406.9233968,
+    "ast_hash": "cb4d08af2cb3bb087b4e4ab9546060ca",
+    "semantic_hash": "cb4d08af2cb3bb087b4e4ab9546060ca"
+  },
+  "project/src/features/calculators/pages/PlantPopulationCalculator.tsx": {
+    "mtime": 1795972034.048632,
+    "seen": 1796178406.9233994,
+    "ast_hash": "e2e34474fe13bf7b539927d3e11d0269",
+    "semantic_hash": "e2e34474fe13bf7b539927d3e11d0269"
+  },
+  "project/src/features/calculators/pages/ProfitabilityCalculator.tsx": {
+    "mtime": 1795972030.5364988,
+    "seen": 1796178406.9234018,
+    "ast_hash": "5cc8eea52b989a85b6e0deb18ac247b8",
+    "semantic_hash": "5cc8eea52b989a85b6e0deb18ac247b8"
+  },
+  "project/src/features/calculators/pages/SeedRateCalculator.tsx": {
+    "mtime": 1795972026.9266913,
+    "seen": 1796178406.923404,
+    "ast_hash": "7f146961ce78f7572dd040af8232a3f9",
+    "semantic_hash": "7f146961ce78f7572dd040af8232a3f9"
+  },
+  "project/src/features/calculators/pages/SoilHealthMeter.tsx": {
+    "mtime": 1795969481.094347,
+    "seen": 1796178406.9234066,
+    "ast_hash": "dbff02aaf939349251f5091577ed59a5",
+    "semantic_hash": "dbff02aaf939349251f5091577ed59a5"
+  },
+  "project/src/features/contacts/data/aeoDistricts.ts": {
+    "mtime": 1794120381.0827904,
+    "seen": 1796178406.9234097,
+    "ast_hash": "2754bed0677a98d3263abeccf1dfba07",
+    "semantic_hash": "2754bed0677a98d3263abeccf1dfba07"
+  },
+  "project/src/features/contacts/pages/OfficerContacts.tsx": {
+    "mtime": 1796144587.6139314,
+    "seen": 1796178406.923412,
+    "ast_hash": "5ea78e9dd761021bd3f88172e97054a0",
+    "semantic_hash": "5ea78e9dd761021bd3f88172e97054a0"
+  },
+  "project/src/features/contacts/pages/OfficerContactsAdmin.tsx": {
+    "mtime": 1796142167.877749,
+    "seen": 1796178406.9234142,
+    "ast_hash": "4146dd7a4159e386c715459f59321fe4",
+    "semantic_hash": "4146dd7a4159e386c715459f59321fe4"
+  },
+  "project/src/features/crop-doctor/components/CropAiDiagnosisModal.tsx": {
+    "mtime": 1796144631.308237,
+    "seen": 1796178406.9234169,
+    "ast_hash": "56c2c08753d6f83e42c410d914f1c3f3",
+    "semantic_hash": "56c2c08753d6f83e42c410d914f1c3f3"
+  },
+  "project/src/features/crop-doctor/components/CropProtectionAdmin.tsx": {
+    "mtime": 1794055674.1829839,
+    "seen": 1796178406.9234195,
+    "ast_hash": "e6817bb3300d4e7cdcad6618cefacbec",
+    "semantic_hash": "e6817bb3300d4e7cdcad6618cefacbec"
+  },
+  "project/src/features/crop-doctor/components/CropProtectionDashboard.tsx": {
+    "mtime": 1796170335.9188738,
+    "seen": 1796178406.9234219,
+    "ast_hash": "4ce2d96585d56fc374fe641a175a1df4",
+    "semantic_hash": "4ce2d96585d56fc374fe641a175a1df4"
+  },
+  "project/src/features/crop-doctor/components/ProtectionItemCard.tsx": {
+    "mtime": 1796170375.4769516,
+    "seen": 1796178406.9234245,
+    "ast_hash": "9dc63d708a3f652c5160524d971108a9",
+    "semantic_hash": "9dc63d708a3f652c5160524d971108a9"
+  },
+  "project/src/features/crop-doctor/components/RecommendationPanel.tsx": {
+    "mtime": 1796144631.3161898,
+    "seen": 1796178406.9234269,
+    "ast_hash": "0ced075e569128926461d96558d69a78",
+    "semantic_hash": "0ced075e569128926461d96558d69a78"
+  },
+  "project/src/features/crop-doctor/hooks/useCropData.ts": {
+    "mtime": 1796144631.3172102,
+    "seen": 1796178406.923429,
+    "ast_hash": "307a10859609ccbf90844bb731b850c8",
+    "semantic_hash": "307a10859609ccbf90844bb731b850c8"
+  },
+  "project/src/features/crop-doctor/lib/cropIntelligence.ts": {
+    "mtime": 1794120381.1283505,
+    "seen": 1796178406.9234316,
+    "ast_hash": "5a3945c64e115006455d13a2b8024874",
+    "semantic_hash": "5a3945c64e115006455d13a2b8024874"
+  },
+  "project/src/features/crop-doctor/pages/CropAdminDashboard.tsx": {
+    "mtime": 1796144631.319187,
+    "seen": 1796178406.923434,
+    "ast_hash": "fe8010b8a04e613e5d849bb0784efe13",
+    "semantic_hash": "fe8010b8a04e613e5d849bb0784efe13"
+  },
+  "project/src/features/crop-doctor/pages/CropIntelligencePage.tsx": {
+    "mtime": 1796144631.3201897,
+    "seen": 1796178406.9234366,
+    "ast_hash": "20a1c0726fc365445d6e3df16880998f",
+    "semantic_hash": "20a1c0726fc365445d6e3df16880998f"
+  },
+  "project/src/features/crop-doctor/pages/CropProtectionTool.tsx": {
+    "mtime": 1794540682.1528597,
+    "seen": 1796178406.9234388,
+    "ast_hash": "ed96648638a05dab6f45f21a900c6d24",
+    "semantic_hash": "ed96648638a05dab6f45f21a900c6d24"
+  },
+  "project/src/features/crop-doctor/services/cropProtectionService.ts": {
+    "mtime": 1796170317.6153724,
+    "seen": 1796178406.9234414,
+    "ast_hash": "3a49d698e7ab2b8509372388c6bf5c33",
+    "semantic_hash": "3a49d698e7ab2b8509372388c6bf5c33"
+  },
+  "project/src/features/crop-doctor/services/geminiCropDoctorService.ts": {
+    "mtime": 1794854140.865799,
+    "seen": 1796178406.9234443,
+    "ast_hash": "91cfd2a9b04addf9a3e800553bd2f665",
+    "semantic_hash": "91cfd2a9b04addf9a3e800553bd2f665"
+  },
+  "project/src/features/crop-doctor/services/pdfAdvisoryService.ts": {
+    "mtime": 1794120381.1363435,
+    "seen": 1796178406.923447,
+    "ast_hash": "61d92d623c8e210b3d62d1d1057deccb",
+    "semantic_hash": "61d92d623c8e210b3d62d1d1057deccb"
+  },
+  "project/src/features/crop-doctor/services/translationService.ts": {
+    "mtime": 1796144631.3271842,
+    "seen": 1796178406.923449,
+    "ast_hash": "4d4ddd20ac4163e688d32eb9bf9549b1",
+    "semantic_hash": "4d4ddd20ac4163e688d32eb9bf9549b1"
+  },
+  "project/src/features/crop-management/pages/CropManagement.tsx": {
+    "mtime": 1796144615.5755153,
+    "seen": 1796178406.9234574,
+    "ast_hash": "8094752a0930e0c47eb70052b6608ab5",
+    "semantic_hash": "8094752a0930e0c47eb70052b6608ab5"
+  },
+  "project/src/features/crop-management/pages/CropPage.tsx": {
+    "mtime": 1794849197.731317,
+    "seen": 1796178406.9234602,
+    "ast_hash": "d1f43cb2c58e6650a4f84fce1c8bf6ea",
+    "semantic_hash": "d1f43cb2c58e6650a4f84fce1c8bf6ea"
+  },
+  "project/src/features/crop-management/services/cropService.ts": {
+    "mtime": 1794120396.6563172,
+    "seen": 1796178406.9234624,
+    "ast_hash": "2f45bc3db997df11390bbdfd7fcd9ed2",
+    "semantic_hash": "2f45bc3db997df11390bbdfd7fcd9ed2"
+  },
+  "project/src/features/dashboard/components/CategoryDonutChart.tsx": {
+    "mtime": 1795535057.3329725,
+    "seen": 1796178406.923465,
+    "ast_hash": "1a05c8a67fba0357eed887c0af6fef19",
+    "semantic_hash": "1a05c8a67fba0357eed887c0af6fef19"
+  },
+  "project/src/features/dashboard/components/MandiPricesWidget.test.tsx": {
+    "mtime": 1794055674.2029953,
+    "seen": 1796178406.9234676,
+    "ast_hash": "1da029694fcd9f7687b607c96eb2c237",
+    "semantic_hash": "1da029694fcd9f7687b607c96eb2c237"
+  },
+  "project/src/features/dashboard/components/MandiPricesWidget.tsx": {
+    "mtime": 1795406890.5093007,
+    "seen": 1796178406.9234698,
+    "ast_hash": "9bbbf7488afcc1c13c529dc2ce8235bd",
+    "semantic_hash": "9bbbf7488afcc1c13c529dc2ce8235bd"
+  },
+  "project/src/features/dashboard/components/OfficerActivityCharts.tsx": {
+    "mtime": 1796144631.3361845,
+    "seen": 1796178406.9234724,
+    "ast_hash": "daf8792c3ec6ee7e18dbf32762c8bd5f",
+    "semantic_hash": "daf8792c3ec6ee7e18dbf32762c8bd5f"
+  },
+  "project/src/features/dashboard/components/OfficerEnforcementStrip.tsx": {
+    "mtime": 1794725626.1062107,
+    "seen": 1796178406.9234748,
+    "ast_hash": "ce8237e2302be639f9232cb519a2aab5",
+    "semantic_hash": "ce8237e2302be639f9232cb519a2aab5"
+  },
+  "project/src/features/dashboard/components/OfficerTargetsCard.tsx": {
+    "mtime": 1796144631.3381813,
+    "seen": 1796178406.923477,
+    "ast_hash": "6aedbc242902e6daa4ea1ca6d95824c7",
+    "semantic_hash": "6aedbc242902e6daa4ea1ca6d95824c7"
+  },
+  "project/src/features/dashboard/components/StackedBarChart.tsx": {
+    "mtime": 1795535056.4933703,
+    "seen": 1796178406.92348,
+    "ast_hash": "8a628309082844ee69dafcb5a7eee775",
+    "semantic_hash": "8a628309082844ee69dafcb5a7eee775"
+  },
+  "project/src/features/dashboard/components/TargetAllocationModal.tsx": {
+    "mtime": 1796144631.3422,
+    "seen": 1796178406.9234827,
+    "ast_hash": "d9dff900a00cd5a8893673adc98b2edc",
+    "semantic_hash": "d9dff900a00cd5a8893673adc98b2edc"
+  },
+  "project/src/features/dashboard/components/WeatherWidget.test.tsx": {
+    "mtime": 1794055674.2029953,
+    "seen": 1796178406.9234846,
+    "ast_hash": "4d307d9f528f6cff1cdb40c457154ab9",
+    "semantic_hash": "4d307d9f528f6cff1cdb40c457154ab9"
+  },
+  "project/src/features/dashboard/components/WeatherWidget.tsx": {
+    "mtime": 1795110743.0561323,
+    "seen": 1796178406.9234872,
+    "ast_hash": "925ca39e691b5d67c18bf433303ec23b",
+    "semantic_hash": "925ca39e691b5d67c18bf433303ec23b"
+  },
+  "project/src/features/dashboard/hooks/useTargetAllocations.ts": {
+    "mtime": 1796144631.3451865,
+    "seen": 1796178406.9234896,
+    "ast_hash": "15be1f72dfd4b52d80a01a8e9be685ab",
+    "semantic_hash": "15be1f72dfd4b52d80a01a8e9be685ab"
+  },
+  "project/src/features/dashboard/lib/districts.ts": {
+    "mtime": 1794388901.8851876,
+    "seen": 1796178406.9234922,
+    "ast_hash": "272733a6b31aac7277a2b9d233973f69",
+    "semantic_hash": "272733a6b31aac7277a2b9d233973f69"
+  },
+  "project/src/features/dashboard/pages/Analytics.tsx": {
+    "mtime": 1795112338.448941,
+    "seen": 1796178406.9234948,
+    "ast_hash": "6dd01ee3c5357908652caa95f4b5620c",
+    "semantic_hash": "6dd01ee3c5357908652caa95f4b5620c"
+  },
+  "project/src/features/dashboard/pages/Dashboard.tsx": {
+    "mtime": 1796166447.1563256,
+    "seen": 1796178406.9234974,
+    "ast_hash": "e8d9f294bdf450427a6a0cba78c383d7",
+    "semantic_hash": "e8d9f294bdf450427a6a0cba78c383d7"
+  },
+  "project/src/features/dashboard/pages/OfficerDashboardView.test.tsx": {
+    "mtime": 1796141518.0199366,
+    "seen": 1796178406.9234998,
+    "ast_hash": "6a19d0845d4dd4e17ed98ed0e3a02b0e",
+    "semantic_hash": "6a19d0845d4dd4e17ed98ed0e3a02b0e"
+  },
+  "project/src/features/dashboard/services/mandiPrices.test.ts": {
+    "mtime": 1794742905.865672,
+    "seen": 1796178406.9235036,
+    "ast_hash": "192fcb00e9dc1e43b952385ad383ed86",
+    "semantic_hash": "192fcb00e9dc1e43b952385ad383ed86"
+  },
+  "project/src/features/dashboard/services/mandiPrices.ts": {
+    "mtime": 1795406710.818112,
+    "seen": 1796178406.9235063,
+    "ast_hash": "abba02d5585df187de5bbaedc467f9b6",
+    "semantic_hash": "abba02d5585df187de5bbaedc467f9b6"
+  },
+  "project/src/features/dashboard/services/telegramService.ts": {
+    "mtime": 1794589936.5928621,
+    "seen": 1796178406.9235084,
+    "ast_hash": "4c626c1a686b79fa01011594ac40bf08",
+    "semantic_hash": "4c626c1a686b79fa01011594ac40bf08"
+  },
+  "project/src/features/dashboard/services/userLocation.ts": {
+    "mtime": 1796144772.433138,
+    "seen": 1796178406.923511,
+    "ast_hash": "a227f4077670e97872cbe2ea700e3cb1",
+    "semantic_hash": "a227f4077670e97872cbe2ea700e3cb1"
+  },
+  "project/src/features/dashboard/services/weatherService.test.ts": {
+    "mtime": 1794055674.2516897,
+    "seen": 1796178406.9235134,
+    "ast_hash": "763b17ac13d2c1b1444f304a9908ba8e",
+    "semantic_hash": "763b17ac13d2c1b1444f304a9908ba8e"
+  },
+  "project/src/features/dashboard/services/weatherService.ts": {
+    "mtime": 1794055674.2516897,
+    "seen": 1796178406.9235156,
+    "ast_hash": "64f1853327cf171e26c2f6df7a76ffd0",
+    "semantic_hash": "64f1853327cf171e26c2f6df7a76ffd0"
+  },
+  "project/src/features/dealer-stock/components/LazyFertilizerChart.tsx": {
+    "mtime": 1795535078.073374,
+    "seen": 1796178406.9235184,
+    "ast_hash": "02535919ce19edd7289e579c43aec666",
+    "semantic_hash": "02535919ce19edd7289e579c43aec666"
+  },
+  "project/src/features/dealer-stock/components/LazyStockChart.tsx": {
+    "mtime": 1795535142.6892235,
+    "seen": 1796178406.9235208,
+    "ast_hash": "e41b312cc1c2d07929078387d071eb53",
+    "semantic_hash": "e41b312cc1c2d07929078387d071eb53"
+  },
+  "project/src/features/dealer-stock/hooks/useVirtualRows.ts": {
+    "mtime": 1794120381.4437332,
+    "seen": 1796178406.9235232,
+    "ast_hash": "cbf4a8ae601ebfc7ff11cb4241c4b60f",
+    "semantic_hash": "cbf4a8ae601ebfc7ff11cb4241c4b60f"
+  },
+  "project/src/features/dealer-stock/lib/dealerStockAllocation.ts": {
+    "mtime": 1794120381.1522245,
+    "seen": 1796178406.9235253,
+    "ast_hash": "e07ce40708ee30aafe20f86bd1171a56",
+    "semantic_hash": "e07ce40708ee30aafe20f86bd1171a56"
+  },
+  "project/src/features/dealer-stock/lib/excelTotals.ts": {
+    "mtime": 1796144631.3787818,
+    "seen": 1796178406.9235282,
+    "ast_hash": "c0afa52e6a1227ae604872d2ad03e507",
+    "semantic_hash": "c0afa52e6a1227ae604872d2ad03e507"
+  },
+  "project/src/features/dealer-stock/lib/fertilizerConstants.ts": {
+    "mtime": 1794120381.4457324,
+    "seen": 1796178406.9235306,
+    "ast_hash": "7100732d7270cfe6a61e8f219d9e1f0e",
+    "semantic_hash": "7100732d7270cfe6a61e8f219d9e1f0e"
+  },
+  "project/src/features/dealer-stock/lib/fertilizerStock.ts": {
+    "mtime": 1796144631.3887806,
+    "seen": 1796178406.9235327,
+    "ast_hash": "266244fecf599e793cce4fef3e384658",
+    "semantic_hash": "266244fecf599e793cce4fef3e384658"
+  },
+  "project/src/features/dealer-stock/lib/fertilizerUnits.ts": {
+    "mtime": 1794120381.6525578,
+    "seen": 1796178406.9235365,
+    "ast_hash": "ebca60829b393a3e1b5fa577d5641560",
+    "semantic_hash": "ebca60829b393a3e1b5fa577d5641560"
+  },
+  "project/src/features/dealer-stock/lib/stockInventory.ts": {
+    "mtime": 1796144631.3957903,
+    "seen": 1796178406.9235392,
+    "ast_hash": "35e16ace730f01979322e278e8a158ee",
+    "semantic_hash": "35e16ace730f01979322e278e8a158ee"
+  },
+  "project/src/features/dealer-stock/pages/DealerManagement.dataMenu.test.ts": {
+    "mtime": 1795082828.138103,
+    "seen": 1796178406.923542,
+    "ast_hash": "e43d104e2770eca46e98285217d2f75f",
+    "semantic_hash": "e43d104e2770eca46e98285217d2f75f"
+  },
+  "project/src/features/dealer-stock/pages/DealerManagement.tsx": {
+    "mtime": 1795082818.3864033,
+    "seen": 1796178406.9235482,
+    "ast_hash": "10f8ffbdd93717386cce88ca3fc7c187",
+    "semantic_hash": "10f8ffbdd93717386cce88ca3fc7c187"
+  },
+  "project/src/features/dealer-stock/pages/DealerStockPortal.tsx": {
+    "mtime": 1796144631.4041302,
+    "seen": 1796178406.9235504,
+    "ast_hash": "83112d3fe0b62c25bc709a29cf5e35d0",
+    "semantic_hash": "83112d3fe0b62c25bc709a29cf5e35d0"
+  },
+  "project/src/features/dealer-stock/pages/StockAnalytics.tsx": {
+    "mtime": 1796142135.5381148,
+    "seen": 1796178406.923553,
+    "ast_hash": "c96fb39ab819609e3aacc7dfbcdc17a4",
+    "semantic_hash": "c96fb39ab819609e3aacc7dfbcdc17a4"
+  },
+  "project/src/features/dealer-stock/pages/StockInventory.tsx": {
+    "mtime": 1796144631.4127614,
+    "seen": 1796178406.9235566,
+    "ast_hash": "82685e1e552a5b666133d8ef6dbf0795",
+    "semantic_hash": "82685e1e552a5b666133d8ef6dbf0795"
+  },
+  "project/src/features/dealer-stock/pages/StockManagement.tsx": {
+    "mtime": 1796144631.4183366,
+    "seen": 1796178406.923559,
+    "ast_hash": "b313e16d241428993c547911d99a6299",
+    "semantic_hash": "b313e16d241428993c547911d99a6299"
+  },
+  "project/src/features/dealer-stock/pages/StockReceiptsSales.tsx": {
+    "mtime": 1796144631.4203327,
+    "seen": 1796178406.9235616,
+    "ast_hash": "da013efa1dca0588a93fb784136b368a",
+    "semantic_hash": "da013efa1dca0588a93fb784136b368a"
+  },
+  "project/src/features/documents/lib/documentActions.ts": {
+    "mtime": 1795063681.2180946,
+    "seen": 1796178406.9235637,
+    "ast_hash": "bafb81109264dd7c3a565ae2ab5d56ed",
+    "semantic_hash": "bafb81109264dd7c3a565ae2ab5d56ed"
+  },
+  "project/src/features/documents/pages/FileDirectory.tsx": {
+    "mtime": 1794849145.0190787,
+    "seen": 1796178406.923566,
+    "ast_hash": "422e17f63b6718a06a21149936121918",
+    "semantic_hash": "422e17f63b6718a06a21149936121918"
+  },
+  "project/src/features/documents/pages/GosCirculars.tsx": {
+    "mtime": 1794996062.5891547,
+    "seen": 1796178406.9235685,
+    "ast_hash": "f598a06209e0992109f466d32f22015c",
+    "semantic_hash": "f598a06209e0992109f466d32f22015c"
+  },
+  "project/src/features/farmer-database/lib/farmerImport.ts": {
+    "mtime": 1794120381.164222,
+    "seen": 1796178406.9235706,
+    "ast_hash": "163cb2fe2866ec5e94bf9a8606737b54",
+    "semantic_hash": "163cb2fe2866ec5e94bf9a8606737b54"
+  },
+  "project/src/features/farmer-database/pages/ExcelUploads.tsx": {
+    "mtime": 1794996050.282702,
+    "seen": 1796178406.9235733,
+    "ast_hash": "17b5c010a335f6647b3fee5dcd5b7df1",
+    "semantic_hash": "17b5c010a335f6647b3fee5dcd5b7df1"
+  },
+  "project/src/features/farmer-database/pages/FarmerDatabase.tsx": {
+    "mtime": 1794850670.1533425,
+    "seen": 1796178406.9235759,
+    "ast_hash": "1612851f4b7aa2c082181ec799dfefec",
+    "semantic_hash": "1612851f4b7aa2c082181ec799dfefec"
+  },
+  "project/src/features/feedback/pages/Feedback.tsx": {
+    "mtime": 1796144631.435502,
+    "seen": 1796178406.923578,
+    "ast_hash": "2d5d37fab1371ba0fafcbd9bcb242d8f",
+    "semantic_hash": "2d5d37fab1371ba0fafcbd9bcb242d8f"
+  },
+  "project/src/features/feedback/pages/FeedbackAdmin.tsx": {
+    "mtime": 1796144631.4382215,
+    "seen": 1796178406.923581,
+    "ast_hash": "a0a97932d0f54144cad35235e9b408d9",
+    "semantic_hash": "a0a97932d0f54144cad35235e9b408d9"
+  },
+  "project/src/features/feedback/services/feedbackService.ts": {
+    "mtime": 1796144631.4442232,
+    "seen": 1796178406.9235833,
+    "ast_hash": "a374b6fd9d37ce6928716a912c51e49f",
+    "semantic_hash": "a374b6fd9d37ce6928716a912c51e49f"
+  },
+  "project/src/features/feedback/types/index.ts": {
+    "mtime": 1794989897.7604377,
+    "seen": 1796178406.9235857,
+    "ast_hash": "403f9f41f6a9f75f33820f3390d0b5fb",
+    "semantic_hash": "403f9f41f6a9f75f33820f3390d0b5fb"
+  },
+  "project/src/features/knowledge-base/components/KnowledgeNav.tsx": {
+    "mtime": 1795111901.0942397,
+    "seen": 1796178406.923588,
+    "ast_hash": "9488d27f50e2bd5c20ad3364c2b01220",
+    "semantic_hash": "9488d27f50e2bd5c20ad3364c2b01220"
+  },
+  "project/src/features/knowledge-base/components/ModernCard.tsx": {
+    "mtime": 1794147202.1076455,
+    "seen": 1796178406.9235904,
+    "ast_hash": "3b6ed301c73a873718c2f3296df58042",
+    "semantic_hash": "3b6ed301c73a873718c2f3296df58042"
+  },
+  "project/src/features/knowledge-base/hooks/useKnowledgeNav.ts": {
+    "mtime": 1794120381.2337856,
+    "seen": 1796178406.923593,
+    "ast_hash": "3d9238dc0f5b1dec866cc88ddcb322e7",
+    "semantic_hash": "3d9238dc0f5b1dec866cc88ddcb322e7"
+  },
+  "project/src/features/knowledge-base/pages/KnowledgeAnalytics.tsx": {
+    "mtime": 1796144631.4481282,
+    "seen": 1796178406.9235954,
+    "ast_hash": "97f81ba3a9aea5f0aacf157e20595282",
+    "semantic_hash": "97f81ba3a9aea5f0aacf157e20595282"
+  },
+  "project/src/features/knowledge-base/pages/KnowledgeAssistant.tsx": {
+    "mtime": 1795112026.5947533,
+    "seen": 1796178406.9235983,
+    "ast_hash": "b4b78b09b268e703a3060370d91d9b8e",
+    "semantic_hash": "b4b78b09b268e703a3060370d91d9b8e"
+  },
+  "project/src/features/knowledge-base/pages/KnowledgeCategories.tsx": {
+    "mtime": 1796166299.1492264,
+    "seen": 1796178406.923601,
+    "ast_hash": "bd9ee278bd281037f56304d61c5a3727",
+    "semantic_hash": "bd9ee278bd281037f56304d61c5a3727"
+  },
+  "project/src/features/knowledge-base/pages/KnowledgeDashboard.tsx": {
+    "mtime": 1796144631.453125,
+    "seen": 1796178406.9236033,
+    "ast_hash": "a47b61dcb2e4b49c3df9459e825d1079",
+    "semantic_hash": "a47b61dcb2e4b49c3df9459e825d1079"
+  },
+  "project/src/features/knowledge-base/pages/KnowledgeDocumentLibrary.tsx": {
+    "mtime": 1794911073.6022503,
+    "seen": 1796178406.9236057,
+    "ast_hash": "1c24c12cf785af7d6b6d0a2e50aa1442",
+    "semantic_hash": "1c24c12cf785af7d6b6d0a2e50aa1442"
+  },
+  "project/src/features/knowledge-base/pages/KnowledgeDocumentViewer.tsx": {
+    "mtime": 1794120381.2377841,
+    "seen": 1796178406.9236083,
+    "ast_hash": "bb67e1d1981ba55d5011828aa31bbdc0",
+    "semantic_hash": "bb67e1d1981ba55d5011828aa31bbdc0"
+  },
+  "project/src/features/knowledge-base/pages/KnowledgeProcessingQueue.tsx": {
+    "mtime": 1794911073.6022503,
+    "seen": 1796178406.923611,
+    "ast_hash": "ccb08bbfccf5d55b689c989fb7d337f3",
+    "semantic_hash": "ccb08bbfccf5d55b689c989fb7d337f3"
+  },
+  "project/src/features/knowledge-base/pages/KnowledgeSearch.tsx": {
+    "mtime": 1795112095.6361256,
+    "seen": 1796178406.923613,
+    "ast_hash": "843a8a108aded9820fce41882381bce2",
+    "semantic_hash": "843a8a108aded9820fce41882381bce2"
+  },
+  "project/src/features/knowledge-base/pages/KnowledgeSettings.tsx": {
+    "mtime": 1796166306.2962363,
+    "seen": 1796178406.9236155,
+    "ast_hash": "8ab2e50d4c12cb5eb3f0b16dd08c6399",
+    "semantic_hash": "8ab2e50d4c12cb5eb3f0b16dd08c6399"
+  },
+  "project/src/features/knowledge-base/pages/KnowledgeUpload.tsx": {
+    "mtime": 1794833642.32344,
+    "seen": 1796178406.923618,
+    "ast_hash": "fb482e6ffe7b70ccc30143c96d088437",
+    "semantic_hash": "fb482e6ffe7b70ccc30143c96d088437"
+  },
+  "project/src/features/knowledge-base/services/knowledgeService.ts": {
+    "mtime": 1794996074.344864,
+    "seen": 1796178406.9236205,
+    "ast_hash": "acb656390071a876cc5715f04d10ca21",
+    "semantic_hash": "acb656390071a876cc5715f04d10ca21"
+  },
+  "project/src/features/knowledge-base/types/index.ts": {
+    "mtime": 1794120381.243361,
+    "seen": 1796178406.9236226,
+    "ast_hash": "5b9a3ac7db7b4956a7f76dcd629ab9be",
+    "semantic_hash": "5b9a3ac7db7b4956a7f76dcd629ab9be"
+  },
+  "project/src/features/knowledge-base/utils/index.ts": {
+    "mtime": 1794120381.243361,
+    "seen": 1796178406.9236252,
+    "ast_hash": "0e404b3275a627300fb47a2e7aa52f48",
+    "semantic_hash": "0e404b3275a627300fb47a2e7aa52f48"
+  },
+  "project/src/features/legal/pages/Disclaimer.tsx": {
+    "mtime": 1795932418.662828,
+    "seen": 1796178406.9236276,
+    "ast_hash": "5ae54044551277262d2e57c4380e1369",
+    "semantic_hash": "5ae54044551277262d2e57c4380e1369"
+  },
+  "project/src/features/legal/pages/PrivacyPolicy.tsx": {
+    "mtime": 1795932418.655902,
+    "seen": 1796178406.92363,
+    "ast_hash": "04ebb266ef204f15e10a32ce9c1e0d5f",
+    "semantic_hash": "04ebb266ef204f15e10a32ce9c1e0d5f"
+  },
+  "project/src/features/legal/pages/SecurityTrust.tsx": {
+    "mtime": 1795932418.6727784,
+    "seen": 1796178406.9236324,
+    "ast_hash": "4e3cb525409ac38f704a461215ebf07e",
+    "semantic_hash": "4e3cb525409ac38f704a461215ebf07e"
+  },
+  "project/src/features/legal/pages/TermsConditions.tsx": {
+    "mtime": 1795932418.6727784,
+    "seen": 1796178406.9236348,
+    "ast_hash": "ae17388659a7ae18ab3f73469c77d008",
+    "semantic_hash": "ae17388659a7ae18ab3f73469c77d008"
+  },
+  "project/src/features/officers-toolkit/components/DealerProfileDrawer.tsx": {
+    "mtime": 1795609848.0270853,
+    "seen": 1796178406.9236372,
+    "ast_hash": "1d29d5b244901c426974b363c55e0905",
+    "semantic_hash": "1d29d5b244901c426974b363c55e0905"
+  },
+  "project/src/features/officers-toolkit/components/ExportActionsMenu.tsx": {
+    "mtime": 1796144631.5163324,
+    "seen": 1796178406.9236398,
+    "ast_hash": "c4e6a3f5f7443a087502d99c972e27a6",
+    "semantic_hash": "c4e6a3f5f7443a087502d99c972e27a6"
+  },
+  "project/src/features/officers-toolkit/components/FcoExplorer.tsx": {
+    "mtime": 1795114414.1517758,
+    "seen": 1796178406.9236422,
+    "ast_hash": "a90b2025d02d3cb288a2a701cc2f9b14",
+    "semantic_hash": "a90b2025d02d3cb288a2a701cc2f9b14"
+  },
+  "project/src/features/officers-toolkit/components/FcoImplementationModal.tsx": {
+    "mtime": 1794849609.5541315,
+    "seen": 1796178406.9236443,
+    "ast_hash": "560e2ea1dd829962a914ece54c8cba9b",
+    "semantic_hash": "560e2ea1dd829962a914ece54c8cba9b"
+  },
+  "project/src/features/officers-toolkit/components/FertilizerSeizureOrderEntry.tsx": {
+    "mtime": 1796144631.5212,
+    "seen": 1796178406.9236467,
+    "ast_hash": "cee631691e8331963aaeadcf7435aa91",
+    "semantic_hash": "cee631691e8331963aaeadcf7435aa91"
+  },
+  "project/src/features/officers-toolkit/components/FertilizerStopSaleEntry.tsx": {
+    "mtime": 1796144631.5328379,
+    "seen": 1796178406.9236493,
+    "ast_hash": "7f8c9fee59b6566f8fa169d275079559",
+    "semantic_hash": "7f8c9fee59b6566f8fa169d275079559"
+  },
+  "project/src/features/officers-toolkit/components/FertilizerStopSaleRevokeEntry.tsx": {
+    "mtime": 1796144631.5416336,
+    "seen": 1796178406.923652,
+    "ast_hash": "39f7c14c9eb4fbc68d08585a7134159d",
+    "semantic_hash": "39f7c14c9eb4fbc68d08585a7134159d"
+  },
+  "project/src/features/officers-toolkit/components/FieldError.tsx": {
+    "mtime": 1794850281.3953679,
+    "seen": 1796178406.923654,
+    "ast_hash": "39a2bcbcc0d60c422a64d02faa25d2b4",
+    "semantic_hash": "39a2bcbcc0d60c422a64d02faa25d2b4"
+  },
+  "project/src/features/officers-toolkit/components/InsecticideExplorer.tsx": {
+    "mtime": 1795114426.886496,
+    "seen": 1796178406.9236565,
+    "ast_hash": "46a4a4468a790f448c3d0df12c91bc8f",
+    "semantic_hash": "46a4a4468a790f448c3d0df12c91bc8f"
+  },
+  "project/src/features/officers-toolkit/components/OfficerRecordsHub.test.tsx": {
+    "mtime": 1796049202.4608274,
+    "seen": 1796178406.923659,
+    "ast_hash": "eda9743c890c45861306c424ed6472c6",
+    "semantic_hash": "eda9743c890c45861306c424ed6472c6"
+  },
+  "project/src/features/officers-toolkit/components/OfficerRecordsHub.tsx": {
+    "mtime": 1796049136.5260675,
+    "seen": 1796178406.9236612,
+    "ast_hash": "53f0d2354525d73db181f2715f2a82b1",
+    "semantic_hash": "53f0d2354525d73db181f2715f2a82b1"
+  },
+  "project/src/features/officers-toolkit/components/PesticideSeizureOrderEntry.tsx": {
+    "mtime": 1796144631.563534,
+    "seen": 1796178406.9236639,
+    "ast_hash": "d85e195a2d246ed26c6dbf0247363fd6",
+    "semantic_hash": "d85e195a2d246ed26c6dbf0247363fd6"
+  },
+  "project/src/features/officers-toolkit/components/PesticideStopSaleEntry.tsx": {
+    "mtime": 1796144631.5680294,
+    "seen": 1796178406.9236662,
+    "ast_hash": "adffccfe6248bd963af5fe274a678862",
+    "semantic_hash": "adffccfe6248bd963af5fe274a678862"
+  },
+  "project/src/features/officers-toolkit/components/PesticideStopSaleRevokeEntry.tsx": {
+    "mtime": 1796144631.5881257,
+    "seen": 1796178406.9236686,
+    "ast_hash": "ffd786f48ba8afe94edb9b627d5595a4",
+    "semantic_hash": "ffd786f48ba8afe94edb9b627d5595a4"
+  },
+  "project/src/features/officers-toolkit/components/SeedSeizureOrderEntry.tsx": {
+    "mtime": 1796144631.5945435,
+    "seen": 1796178406.9236712,
+    "ast_hash": "167a3b735c73b848dae6736ad9cbd380",
+    "semantic_hash": "167a3b735c73b848dae6736ad9cbd380"
+  },
+  "project/src/features/officers-toolkit/components/SeedStopSaleEntry.tsx": {
+    "mtime": 1796144631.5945435,
+    "seen": 1796178406.9236739,
+    "ast_hash": "3ae28a8e167ffa9022ad0e6e436bae9a",
+    "semantic_hash": "3ae28a8e167ffa9022ad0e6e436bae9a"
+  },
+  "project/src/features/officers-toolkit/components/SeedStopSaleRevokeEntry.tsx": {
+    "mtime": 1796144631.6238115,
+    "seen": 1796178406.9236765,
+    "ast_hash": "1110e823605d3241625ecaf91b8d5c25",
+    "semantic_hash": "1110e823605d3241625ecaf91b8d5c25"
+  },
+  "project/src/features/officers-toolkit/components/SeizureOrderMultiRow.test.ts": {
+    "mtime": 1794369230.4951918,
+    "seen": 1796178406.9236789,
+    "ast_hash": "43ddce330ec5f730352682e707db29c7",
+    "semantic_hash": "43ddce330ec5f730352682e707db29c7"
+  },
+  "project/src/features/officers-toolkit/components/ShowCauseNoticeEntry.tsx": {
+    "mtime": 1796144631.6570983,
+    "seen": 1796178406.9236813,
+    "ast_hash": "900396a904705c8ee1e0a7a33f3b74e9",
+    "semantic_hash": "900396a904705c8ee1e0a7a33f3b74e9"
+  },
+  "project/src/features/officers-toolkit/components/ShowCauseNoticeLineSpacing.test.ts": {
+    "mtime": 1796144631.6570983,
+    "seen": 1796178406.9236841,
+    "ast_hash": "7c49f2547749ec5d9248fa8e1d2ea4fe",
+    "semantic_hash": "7c49f2547749ec5d9248fa8e1d2ea4fe"
+  },
+  "project/src/features/officers-toolkit/components/noticeDocumentRenderers.ts": {
+    "mtime": 1796144631.545818,
+    "seen": 1796178406.9236865,
+    "ast_hash": "a45247ecdce039171d376f9b8a497c8a",
+    "semantic_hash": "a45247ecdce039171d376f9b8a497c8a"
+  },
+  "project/src/features/officers-toolkit/components/showCauseNoticeModel.ts": {
+    "mtime": 1795538480.7177646,
+    "seen": 1796178406.9236887,
+    "ast_hash": "d370d38634e40bd9e04bb17cf77073e2",
+    "semantic_hash": "d370d38634e40bd9e04bb17cf77073e2"
+  },
+  "project/src/features/officers-toolkit/data/actsAndOrdersData.ts": {
+    "mtime": 1794055674.3305848,
+    "seen": 1796178406.9236913,
+    "ast_hash": "7869c0ed9926e42d1cefbf734becb7fa",
+    "semantic_hash": "7869c0ed9926e42d1cefbf734becb7fa"
+  },
+  "project/src/features/officers-toolkit/data/fcoClauses.ts": {
+    "mtime": 1794120396.7470126,
+    "seen": 1796178406.923694,
+    "ast_hash": "a7d3ab4a817fcf84af9bb5a9a55f7950",
+    "semantic_hash": "a7d3ab4a817fcf84af9bb5a9a55f7950"
+  },
+  "project/src/features/officers-toolkit/data/fcoEnforcementMindMap.ts": {
+    "mtime": 1794120381.2555661,
+    "seen": 1796178406.923696,
+    "ast_hash": "bb85c06ee9a57c4e6745118367be4aca",
+    "semantic_hash": "bb85c06ee9a57c4e6745118367be4aca"
+  },
+  "project/src/features/officers-toolkit/data/fcoOffencesData.ts": {
+    "mtime": 1794120381.2555661,
+    "seen": 1796178406.9236984,
+    "ast_hash": "44a670e86e84e0320c2a3bc8ed7a1ab8",
+    "semantic_hash": "44a670e86e84e0320c2a3bc8ed7a1ab8"
+  },
+  "project/src/features/officers-toolkit/data/insecticideActData.ts": {
+    "mtime": 1794055674.3393502,
+    "seen": 1796178406.923701,
+    "ast_hash": "a49c6f3e76febebb1abc39da66e4cf37",
+    "semantic_hash": "a49c6f3e76febebb1abc39da66e4cf37"
+  },
+  "project/src/features/officers-toolkit/data/insecticideEnforcement.ts": {
+    "mtime": 1794055674.3404505,
+    "seen": 1796178406.9237032,
+    "ast_hash": "d68506dbf81a3835b20b23e34bad6031",
+    "semantic_hash": "d68506dbf81a3835b20b23e34bad6031"
+  },
+  "project/src/features/officers-toolkit/data/showCauseViolationData.ts": {
+    "mtime": 1795539410.8792381,
+    "seen": 1796178406.9237056,
+    "ast_hash": "942182d5fb9e78cf4c383d29b20f415e",
+    "semantic_hash": "942182d5fb9e78cf4c383d29b20f415e"
+  },
+  "project/src/features/officers-toolkit/data/stopSaleSeizureData.ts": {
+    "mtime": 1794055674.343592,
+    "seen": 1796178406.923708,
+    "ast_hash": "7b70b01d6f80b698c0a80effd1e8c1d9",
+    "semantic_hash": "7b70b01d6f80b698c0a80effd1e8c1d9"
+  },
+  "project/src/features/officers-toolkit/inspection/excelExport.ts": {
+    "mtime": 1794120396.7482417,
+    "seen": 1796178406.92371,
+    "ast_hash": "544ad69a548cb92e6cf663c0c27a47dc",
+    "semantic_hash": "544ad69a548cb92e6cf663c0c27a47dc"
+  },
+  "project/src/features/officers-toolkit/inspection/persistence.ts": {
+    "mtime": 1794137842.6737742,
+    "seen": 1796178406.9237125,
+    "ast_hash": "f282dd58f800c83fee084d40d4758ce1",
+    "semantic_hash": "f282dd58f800c83fee084d40d4758ce1"
+  },
+  "project/src/features/officers-toolkit/inspection/types.ts": {
+    "mtime": 1794137842.4310598,
+    "seen": 1796178406.923716,
+    "ast_hash": "8e0b167086e4b11454a6f9a9ee0c0120",
+    "semantic_hash": "8e0b167086e4b11454a6f9a9ee0c0120"
+  },
+  "project/src/features/officers-toolkit/inspection/ui.tsx": {
+    "mtime": 1796144631.6696076,
+    "seen": 1796178406.923719,
+    "ast_hash": "83e8c81fca8cf137969cc9da8c795ae7",
+    "semantic_hash": "83e8c81fca8cf137969cc9da8c795ae7"
+  },
+  "project/src/features/officers-toolkit/inspection/useDirtyGuard.ts": {
+    "mtime": 1794120381.301397,
+    "seen": 1796178406.9237213,
+    "ast_hash": "f339b781b3ff566992b21d7350ef49b3",
+    "semantic_hash": "f339b781b3ff566992b21d7350ef49b3"
+  },
+  "project/src/features/officers-toolkit/lib/actsAndOrdersShared.tsx": {
+    "mtime": 1795170426.760356,
+    "seen": 1796178406.9237237,
+    "ast_hash": "dac7ebe5c8df4e4de98548fc0b50c6b6",
+    "semantic_hash": "dac7ebe5c8df4e4de98548fc0b50c6b6"
+  },
+  "project/src/features/officers-toolkit/lib/fileHash.ts": {
+    "mtime": 1795537897.3917632,
+    "seen": 1796178406.923726,
+    "ast_hash": "c4b8675245c68deebf3195622f7ddf39",
+    "semantic_hash": "c4b8675245c68deebf3195622f7ddf39"
+  },
+  "project/src/features/officers-toolkit/lib/pdfWatermark.test.ts": {
+    "mtime": 1794055674.6341572,
+    "seen": 1796178406.9237285,
+    "ast_hash": "20467640419a993d6a70c557cdc838f5",
+    "semantic_hash": "20467640419a993d6a70c557cdc838f5"
+  },
+  "project/src/features/officers-toolkit/lib/pdfWatermark.ts": {
+    "mtime": 1794120396.8026798,
+    "seen": 1796178406.9237309,
+    "ast_hash": "e98dd8439e1aa9e46edfba363dc783fd",
+    "semantic_hash": "e98dd8439e1aa9e46edfba363dc783fd"
+  },
+  "project/src/features/officers-toolkit/pages/ActsAndOrders.tsx": {
+    "mtime": 1796144631.6747737,
+    "seen": 1796178406.923733,
+    "ast_hash": "2465d922dd9e65dcadac9f7ccde8e2ce",
+    "semantic_hash": "2465d922dd9e65dcadac9f7ccde8e2ce"
+  },
+  "project/src/features/officers-toolkit/pages/EnforcementTracker.tsx": {
+    "mtime": 1795609988.7832284,
+    "seen": 1796178406.9237356,
+    "ast_hash": "c4f38d56cae213702d95731713d015a9",
+    "semantic_hash": "c4f38d56cae213702d95731713d015a9"
+  },
+  "project/src/features/officers-toolkit/pages/FertilizerDealerInspection.tsx": {
+    "mtime": 1796144631.6747737,
+    "seen": 1796178406.923738,
+    "ast_hash": "af9255930fad694796283eaddb97ea1c",
+    "semantic_hash": "af9255930fad694796283eaddb97ea1c"
+  },
+  "project/src/features/officers-toolkit/pages/FieldToolsPage.tsx": {
+    "mtime": 1794055674.3536468,
+    "seen": 1796178406.9237404,
+    "ast_hash": "b202217678f3d7755674462b3c63e2c7",
+    "semantic_hash": "b202217678f3d7755674462b3c63e2c7"
+  },
+  "project/src/features/officers-toolkit/pages/GovernmentPortalsPage.tsx": {
+    "mtime": 1794055674.354159,
+    "seen": 1796178406.9237428,
+    "ast_hash": "55cc25cb5ce6e45ea46f9314ef1f7580",
+    "semantic_hash": "55cc25cb5ce6e45ea46f9314ef1f7580"
+  },
+  "project/src/features/officers-toolkit/pages/InsecticideDealerInspection.tsx": {
+    "mtime": 1796144631.6747737,
+    "seen": 1796178406.923745,
+    "ast_hash": "7b89eb9a5f83e3c3dbd1acfbe44f6d93",
+    "semantic_hash": "7b89eb9a5f83e3c3dbd1acfbe44f6d93"
+  },
+  "project/src/features/officers-toolkit/pages/InspectionEnforcementHub.tsx": {
+    "mtime": 1796063638.943269,
+    "seen": 1796178406.9237473,
+    "ast_hash": "162e35f008e51c68e230f8087a93206d",
+    "semantic_hash": "162e35f008e51c68e230f8087a93206d"
+  },
+  "project/src/features/officers-toolkit/pages/OfficersToolkit.tsx": {
+    "mtime": 1796141523.8328626,
+    "seen": 1796178406.92375,
+    "ast_hash": "76afae370a268a9942e75e383534c87f",
+    "semantic_hash": "76afae370a268a9942e75e383534c87f"
+  },
+  "project/src/features/officers-toolkit/pages/OfficersToolkitVisibility.test.tsx": {
+    "mtime": 1796049339.2923396,
+    "seen": 1796178406.9237523,
+    "ast_hash": "d4df39400b55a10fd962664a47cecd49",
+    "semantic_hash": "d4df39400b55a10fd962664a47cecd49"
+  },
+  "project/src/features/officers-toolkit/pages/SeedDealerInspection.tsx": {
+    "mtime": 1796144631.6906106,
+    "seen": 1796178406.9237545,
+    "ast_hash": "927893422318393b1951498a2f1a4565",
+    "semantic_hash": "927893422318393b1951498a2f1a4565"
+  },
+  "project/src/features/officers-toolkit/services/documentCompressionService.test.ts": {
+    "mtime": 1794055674.3601716,
+    "seen": 1796178406.9237568,
+    "ast_hash": "ef582bd62859d59cba265cbfab75017f",
+    "semantic_hash": "ef582bd62859d59cba265cbfab75017f"
+  },
+  "project/src/features/officers-toolkit/services/documentCompressionService.ts": {
+    "mtime": 1794055674.3612003,
+    "seen": 1796178406.9237592,
+    "ast_hash": "bd4754ad3b6f52adbfc9c61a9651db50",
+    "semantic_hash": "bd4754ad3b6f52adbfc9c61a9651db50"
+  },
+  "project/src/features/officers-toolkit/services/documentCryptoService.ts": {
+    "mtime": 1794849042.3990173,
+    "seen": 1796178406.9237616,
+    "ast_hash": "3f1e300333815fb872e3e9405deac590",
+    "semantic_hash": "3f1e300333815fb872e3e9405deac590"
+  },
+  "project/src/features/officers-toolkit/services/enforcementTrackerService.ts": {
+    "mtime": 1796142108.7283287,
+    "seen": 1796178406.923764,
+    "ast_hash": "04b777065f3e9f27319b723247285fc9",
+    "semantic_hash": "04b777065f3e9f27319b723247285fc9"
+  },
+  "project/src/features/officers-toolkit/services/enforcementTrackerStatutorySamples.test.ts": {
+    "mtime": 1794055674.3663888,
+    "seen": 1796178406.9237664,
+    "ast_hash": "c88c6587317663ea6a7ff2b31a6a7688",
+    "semantic_hash": "c88c6587317663ea6a7ff2b31a6a7688"
+  },
+  "project/src/features/officers-toolkit/services/officerCloudSyncService.test.ts": {
+    "mtime": 1794369230.5843186,
+    "seen": 1796178406.9237688,
+    "ast_hash": "f72cf4343e4988274f66f3158fe85bc7",
+    "semantic_hash": "f72cf4343e4988274f66f3158fe85bc7"
+  },
+  "project/src/features/officers-toolkit/services/officerCloudSyncService.ts": {
+    "mtime": 1796142123.6220849,
+    "seen": 1796178406.9237714,
+    "ast_hash": "2699cabf92246adac020270773edd644",
+    "semantic_hash": "2699cabf92246adac020270773edd644"
+  },
+  "project/src/features/officers-toolkit/services/officerDocumentArchiveDb.test.ts": {
+    "mtime": 1794055674.3690917,
+    "seen": 1796178406.9237738,
+    "ast_hash": "990e4abdca80f4d8d129b17626edd472",
+    "semantic_hash": "990e4abdca80f4d8d129b17626edd472"
+  },
+  "project/src/features/officers-toolkit/services/officerDocumentArchiveService.test.ts": {
+    "mtime": 1794207263.700044,
+    "seen": 1796178406.9237761,
+    "ast_hash": "cfe16602ae2b9b49e65176c3be42ad27",
+    "semantic_hash": "cfe16602ae2b9b49e65176c3be42ad27"
+  },
+  "project/src/features/officers-toolkit/services/officerDocumentArchiveService.ts": {
+    "mtime": 1796142131.6294382,
+    "seen": 1796178406.9237788,
+    "ast_hash": "12b958edea9be3d0d7374056ae32d3e9",
+    "semantic_hash": "12b958edea9be3d0d7374056ae32d3e9"
+  },
+  "project/src/features/officers-toolkit/services/officerDocumentQueue.test.ts": {
+    "mtime": 1794055674.3720956,
+    "seen": 1796178406.9237812,
+    "ast_hash": "859ea433d2a2baa62ca39a9cd607a94d",
+    "semantic_hash": "859ea433d2a2baa62ca39a9cd607a94d"
+  },
+  "project/src/features/officers-toolkit/services/officerDocumentQueue.ts": {
+    "mtime": 1796140306.7378163,
+    "seen": 1796178406.9237838,
+    "ast_hash": "78881df4de121131ad0aa4f0b979f75e",
+    "semantic_hash": "78881df4de121131ad0aa4f0b979f75e"
+  },
+  "project/src/features/officers-toolkit/services/officerReportExportService.test.ts": {
+    "mtime": 1794205543.0231423,
+    "seen": 1796178406.923786,
+    "ast_hash": "96708200b7de8a6dbb09b9e13eddf56a",
+    "semantic_hash": "96708200b7de8a6dbb09b9e13eddf56a"
+  },
+  "project/src/features/officers-toolkit/services/officerReportExportService.ts": {
+    "mtime": 1795406088.493148,
+    "seen": 1796178406.9237883,
+    "ast_hash": "b71b3f3f001e891611eabe46d673ce3e",
+    "semantic_hash": "b71b3f3f001e891611eabe46d673ce3e"
+  },
+  "project/src/features/officers-toolkit/types/officerArchiveTypes.ts": {
+    "mtime": 1794055674.4913733,
+    "seen": 1796178406.923791,
+    "ast_hash": "6bc68130fd46caa157dff84cb2b2072b",
+    "semantic_hash": "6bc68130fd46caa157dff84cb2b2072b"
+  },
+  "project/src/features/sampling-hub/components/CoveringLetterExportButton.tsx": {
+    "mtime": 1794068188.7370136,
+    "seen": 1796178406.923793,
+    "ast_hash": "36bc2d926a12803d998d9e3b7711ddee",
+    "semantic_hash": "36bc2d926a12803d998d9e3b7711ddee"
+  },
+  "project/src/features/sampling-hub/components/CoveringLetterModal.tsx": {
+    "mtime": 1796142446.6324768,
+    "seen": 1796178406.9237955,
+    "ast_hash": "3ba60f94451ac0904a4996bea46c2ba5",
+    "semantic_hash": "3ba60f94451ac0904a4996bea46c2ba5"
+  },
+  "project/src/features/sampling-hub/components/FertilizerFormPdfGenerator.tsx": {
+    "mtime": 1796114915.2471092,
+    "seen": 1796178406.923798,
+    "ast_hash": "54e344deaa52963d9b118432bbe788d2",
+    "semantic_hash": "54e344deaa52963d9b118432bbe788d2"
+  },
+  "project/src/features/sampling-hub/components/FertilizerInstructionModal.tsx": {
+    "mtime": 1794849598.634951,
+    "seen": 1796178406.9238002,
+    "ast_hash": "f18172feda26103ae07003463e744e0a",
+    "semantic_hash": "f18172feda26103ae07003463e744e0a"
+  },
+  "project/src/features/sampling-hub/components/FertilizerReanalysis.tsx": {
+    "mtime": 1794733488.720715,
+    "seen": 1796178406.9238026,
+    "ast_hash": "6cacdf5b795f055a728468c7b9852085",
+    "semantic_hash": "6cacdf5b795f055a728468c7b9852085"
+  },
+  "project/src/features/sampling-hub/components/FertilizerStatutoryPdfTool.tsx": {
+    "mtime": 1796144631.7266934,
+    "seen": 1796178406.9238052,
+    "ast_hash": "50ec12ba2202a13ca5b95ba35c0472bd",
+    "semantic_hash": "50ec12ba2202a13ca5b95ba35c0472bd"
+  },
+  "project/src/features/sampling-hub/components/PesticideCoveringLetterModal.tsx": {
+    "mtime": 1796049484.3114395,
+    "seen": 1796178406.9238071,
+    "ast_hash": "115f8ea251deff9d00dfb9798cb191e5",
+    "semantic_hash": "115f8ea251deff9d00dfb9798cb191e5"
+  },
+  "project/src/features/sampling-hub/components/PesticideInstructionModal.tsx": {
+    "mtime": 1794849598.634951,
+    "seen": 1796178406.92381,
+    "ast_hash": "ad7e5266e2198b5fb409817b4bea7e1f",
+    "semantic_hash": "ad7e5266e2198b5fb409817b4bea7e1f"
+  },
+  "project/src/features/sampling-hub/components/PesticideStatutoryPdfTool.tsx": {
+    "mtime": 1796144631.7415662,
+    "seen": 1796178406.9238126,
+    "ast_hash": "fb39b33d11f42c07c3459160878f359b",
+    "semantic_hash": "fb39b33d11f42c07c3459160878f359b"
+  },
+  "project/src/features/sampling-hub/components/SampleTargetSelect.tsx": {
+    "mtime": 1796144631.7456238,
+    "seen": 1796178406.923815,
+    "ast_hash": "f706a254bfb560bb592b132481713204",
+    "semantic_hash": "f706a254bfb560bb592b132481713204"
+  },
+  "project/src/features/sampling-hub/components/SampleTargetsModal.tsx": {
+    "mtime": 1796166229.4595697,
+    "seen": 1796178406.9238174,
+    "ast_hash": "78d129da2ace916297abfdb01222c6e7",
+    "semantic_hash": "78d129da2ace916297abfdb01222c6e7"
+  },
+  "project/src/features/sampling-hub/components/SeedCoveringLetterModal.tsx": {
+    "mtime": 1796142372.3361387,
+    "seen": 1796178406.9238198,
+    "ast_hash": "fe232a2b037199bab49f870447400ca6",
+    "semantic_hash": "fe232a2b037199bab49f870447400ca6"
+  },
+  "project/src/features/sampling-hub/components/SeedInstructionModal.tsx": {
+    "mtime": 1794849598.634951,
+    "seen": 1796178406.9238222,
+    "ast_hash": "a7958d6bc8a78b1f9cb30ed5d7291946",
+    "semantic_hash": "a7958d6bc8a78b1f9cb30ed5d7291946"
+  },
+  "project/src/features/sampling-hub/data/fertilizerForms.ts": {
+    "mtime": 1794055674.5432096,
+    "seen": 1796178406.9238245,
+    "ast_hash": "8134f158d5ccb0b6a7733f389f217eeb",
+    "semantic_hash": "8134f158d5ccb0b6a7733f389f217eeb"
+  },
+  "project/src/features/sampling-hub/data/fertilizerSchedules.ts": {
+    "mtime": 1794055674.543726,
+    "seen": 1796178406.9238272,
+    "ast_hash": "05ffd0cacf3832ec6d8de93bd3e80266",
+    "semantic_hash": "05ffd0cacf3832ec6d8de93bd3e80266"
+  },
+  "project/src/features/sampling-hub/hooks/useCoveringLetterMetadata.ts": {
+    "mtime": 1794122273.6788516,
+    "seen": 1796178406.9238296,
+    "ast_hash": "da6414c58e98fbe1e7acb976326cd16d",
+    "semantic_hash": "da6414c58e98fbe1e7acb976326cd16d"
+  },
+  "project/src/features/sampling-hub/lib/coveringLetterDateLifecycle.test.ts": {
+    "mtime": 1794743630.0573173,
+    "seen": 1796178406.9238322,
+    "ast_hash": "46795493b78521083e8d8c9e968f1ebf",
+    "semantic_hash": "46795493b78521083e8d8c9e968f1ebf"
+  },
+  "project/src/features/sampling-hub/lib/coveringLetterDocx.ts": {
+    "mtime": 1794055674.5467465,
+    "seen": 1796178406.9238346,
+    "ast_hash": "4d7e1463155f47474a6b7353f91ecfdc",
+    "semantic_hash": "4d7e1463155f47474a6b7353f91ecfdc"
+  },
+  "project/src/features/sampling-hub/lib/coveringLetterLayout.test.ts": {
+    "mtime": 1794055674.5467465,
+    "seen": 1796178406.923837,
+    "ast_hash": "3b119472b546338a42e4167c6d0cc0b6",
+    "semantic_hash": "3b119472b546338a42e4167c6d0cc0b6"
+  },
+  "project/src/features/sampling-hub/lib/coveringLetterLayout.ts": {
+    "mtime": 1796166244.6739414,
+    "seen": 1796178406.9238396,
+    "ast_hash": "a3f8be5f8d269cf44b842ae7632b3ea8",
+    "semantic_hash": "a3f8be5f8d269cf44b842ae7632b3ea8"
+  },
+  "project/src/features/sampling-hub/lib/coveringLetterPdf.ts": {
+    "mtime": 1796144631.7543137,
+    "seen": 1796178406.923842,
+    "ast_hash": "11d58054ab05617ca7b64543afe8218a",
+    "semantic_hash": "11d58054ab05617ca7b64543afe8218a"
+  },
+  "project/src/features/sampling-hub/lib/pdfText.ts": {
+    "mtime": 1794120381.6340644,
+    "seen": 1796178406.9238446,
+    "ast_hash": "1b1745fa1b28be18fd47a2678eeef2fb",
+    "semantic_hash": "1b1745fa1b28be18fd47a2678eeef2fb"
+  },
+  "project/src/features/sampling-hub/lib/pesticideCoveringLetterPdf.ts": {
+    "mtime": 1796144631.760522,
+    "seen": 1796178406.923847,
+    "ast_hash": "8d581e404aed4afa08a5aac562728eac",
+    "semantic_hash": "8d581e404aed4afa08a5aac562728eac"
+  },
+  "project/src/features/sampling-hub/lib/reanalysisPdf.ts": {
+    "mtime": 1794848893.3371732,
+    "seen": 1796178406.9238496,
+    "ast_hash": "98cb9c3b9c793015da6c1271d614473f",
+    "semantic_hash": "98cb9c3b9c793015da6c1271d614473f"
+  },
+  "project/src/features/sampling-hub/lib/reanalysisStore.ts": {
+    "mtime": 1794733407.9704099,
+    "seen": 1796178406.923852,
+    "ast_hash": "fb88756e409b07f172a57110c44fbbab",
+    "semantic_hash": "fb88756e409b07f172a57110c44fbbab"
+  },
+  "project/src/features/sampling-hub/lib/seedCoveringLetterPdf.ts": {
+    "mtime": 1796144631.760522,
+    "seen": 1796178406.9238555,
+    "ast_hash": "630af67af8f712c83e0899cdbb57eec4",
+    "semantic_hash": "630af67af8f712c83e0899cdbb57eec4"
+  },
+  "project/src/features/sampling-hub/lib/statutoryFertilizerPdf.ts": {
+    "mtime": 1796166249.0177946,
+    "seen": 1796178406.923858,
+    "ast_hash": "af6975a88d46abaead04268f31e9fcc6",
+    "semantic_hash": "af6975a88d46abaead04268f31e9fcc6"
+  },
+  "project/src/features/sampling-hub/lib/statutoryPesticidePdf.ts": {
+    "mtime": 1796166253.8340707,
+    "seen": 1796178406.9238603,
+    "ast_hash": "6eb0d76862590f42308b6284b36c6ba2",
+    "semantic_hash": "6eb0d76862590f42308b6284b36c6ba2"
+  },
+  "project/src/features/sampling-hub/lib/statutoryRequiredFields.test.ts": {
+    "mtime": 1794055691.833047,
+    "seen": 1796178406.9238625,
+    "ast_hash": "9cd730f0c4c0974b601e6eae711db5ed",
+    "semantic_hash": "9cd730f0c4c0974b601e6eae711db5ed"
+  },
+  "project/src/features/sampling-hub/lib/statutoryRequiredFields.ts": {
+    "mtime": 1794850580.1487389,
+    "seen": 1796178406.9238648,
+    "ast_hash": "498809b109ae2ab26ff8d027b836e1e9",
+    "semantic_hash": "498809b109ae2ab26ff8d027b836e1e9"
+  },
+  "project/src/features/sampling-hub/lib/stockCalc.verify.test.ts": {
+    "mtime": 1795167129.0380237,
+    "seen": 1796178406.9238696,
+    "ast_hash": "e527e129e10840e45af3e88bc1bcb17c",
+    "semantic_hash": "e527e129e10840e45af3e88bc1bcb17c"
+  },
+  "project/src/features/sampling-hub/pages/FormsLibrary.tsx": {
+    "mtime": 1796063515.848814,
+    "seen": 1796178406.923872,
+    "ast_hash": "54549f926090b853cda49a69856a362a",
+    "semantic_hash": "54549f926090b853cda49a69856a362a"
+  },
+  "project/src/features/sampling-hub/pages/LicenseServices.tsx": {
+    "mtime": 1796048928.9407797,
+    "seen": 1796178406.9238749,
+    "ast_hash": "bea5fd21f7da68abb8b0095883f04264",
+    "semantic_hash": "bea5fd21f7da68abb8b0095883f04264"
+  },
+  "project/src/features/sampling-hub/pages/SamplingHub.tsx": {
+    "mtime": 1796135910.6878278,
+    "seen": 1796178406.923877,
+    "ast_hash": "1de2c89c8eaec9cf2f0b32b758faa8c6",
+    "semantic_hash": "1de2c89c8eaec9cf2f0b32b758faa8c6"
+  },
+  "project/src/features/sampling-hub/pages/SeedForms.tsx": {
+    "mtime": 1796166240.3458405,
+    "seen": 1796178406.9238794,
+    "ast_hash": "469fb8ed19a701e335f8cba6a0d5df01",
+    "semantic_hash": "469fb8ed19a701e335f8cba6a0d5df01"
+  },
+  "project/src/features/sampling-hub/services/coveringLetterQueue.ts": {
+    "mtime": 1796142329.9680076,
+    "seen": 1796178406.923882,
+    "ast_hash": "bda5be9c66b7ea920a8d04c1db21a01c",
+    "semantic_hash": "bda5be9c66b7ea920a8d04c1db21a01c"
+  },
+  "project/src/features/schemes/pages/FarmMechanization.tsx": {
+    "mtime": 1795109829.9415202,
+    "seen": 1796178406.9238844,
+    "ast_hash": "78c26b55dcf36c3385ba1fe46755e645",
+    "semantic_hash": "78c26b55dcf36c3385ba1fe46755e645"
+  },
+  "project/src/features/settings/pages/Settings.tsx": {
+    "mtime": 1795110703.954438,
+    "seen": 1796178406.9238865,
+    "ast_hash": "39ea97be07b67668e2d3541ac74c1bf9",
+    "semantic_hash": "39ea97be07b67668e2d3541ac74c1bf9"
+  },
+  "project/src/features/settings/pages/UserManagement.tsx": {
+    "mtime": 1796142175.470397,
+    "seen": 1796178406.923889,
+    "ast_hash": "91c7e5e802cdcd05fe883c665d3b674a",
+    "semantic_hash": "91c7e5e802cdcd05fe883c665d3b674a"
+  },
+  "project/src/features/tour-diary/lib/diaryPdfStorage.ts": {
+    "mtime": 1796166258.6545653,
+    "seen": 1796178406.9238915,
+    "ast_hash": "4b38e5471d6d9c7e69f4028916b264ed",
+    "semantic_hash": "4b38e5471d6d9c7e69f4028916b264ed"
+  },
+  "project/src/features/tour-diary/lib/diaryStorage.ts": {
+    "mtime": 1796140667.3033848,
+    "seen": 1796178406.923894,
+    "ast_hash": "56c6791894a794c456f4253a1c96ac68",
+    "semantic_hash": "56c6791894a794c456f4253a1c96ac68"
+  },
+  "project/src/features/tour-diary/lib/tourDiaryData.test.ts": {
+    "mtime": 1794055674.5762534,
+    "seen": 1796178406.9238966,
+    "ast_hash": "c5e27dac95bf82496f22523124c94f67",
+    "semantic_hash": "c5e27dac95bf82496f22523124c94f67"
+  },
+  "project/src/features/tour-diary/lib/tourDiaryData.ts": {
+    "mtime": 1795082500.5055144,
+    "seen": 1796178406.9238994,
+    "ast_hash": "ad11c3d0dd22b3b7f6fa4b44c5f6e03f",
+    "semantic_hash": "ad11c3d0dd22b3b7f6fa4b44c5f6e03f"
+  },
+  "project/src/features/tour-diary/lib/tourDiaryExcel.ts": {
+    "mtime": 1794055674.5772462,
+    "seen": 1796178406.9239018,
+    "ast_hash": "794bba010857e260a91c1362b72fba78",
+    "semantic_hash": "794bba010857e260a91c1362b72fba78"
+  },
+  "project/src/features/tour-diary/lib/tourDiaryPdf.test.ts": {
+    "mtime": 1794369230.762805,
+    "seen": 1796178406.923904,
+    "ast_hash": "4d73d28b3c85847bdea806addd2725f6",
+    "semantic_hash": "4d73d28b3c85847bdea806addd2725f6"
+  },
+  "project/src/features/tour-diary/lib/tourDiaryPdf.ts": {
+    "mtime": 1796057090.035844,
+    "seen": 1796178406.9239063,
+    "ast_hash": "4a4da0d714e5d5adbea1ff3d16e975b6",
+    "semantic_hash": "4a4da0d714e5d5adbea1ff3d16e975b6"
+  },
+  "project/src/features/tour-diary/pages/TourDiary.tsx": {
+    "mtime": 1796142160.765861,
+    "seen": 1796178406.923909,
+    "ast_hash": "6fd7e752c6b692c2229962ebaaef54e1",
+    "semantic_hash": "6fd7e752c6b692c2229962ebaaef54e1"
+  },
+  "project/src/features/tour-diary/pages/TourDiaryNew.tsx": {
+    "mtime": 1795971696.0553677,
+    "seen": 1796178406.9239116,
+    "ast_hash": "e070e6b6d564e94b08146ee3e37857e5",
+    "semantic_hash": "e070e6b6d564e94b08146ee3e37857e5"
+  },
+  "project/src/features/tour-diary/pages/TourDiaryResume.tsx": {
+    "mtime": 1795971696.0563998,
+    "seen": 1796178406.923914,
+    "ast_hash": "544c46d25d1c6a3ce13a82c3455bbf79",
+    "semantic_hash": "544c46d25d1c6a3ce13a82c3455bbf79"
+  },
+  "project/src/features/tour-diary/types/tourDiaryTypes.ts": {
+    "mtime": 1795079795.3429227,
+    "seen": 1796178406.9239163,
+    "ast_hash": "4001d7502a9262048b73958fb1fa4b6d",
+    "semantic_hash": "4001d7502a9262048b73958fb1fa4b6d"
+  },
+  "project/src/shared/components/DealerPartySelect.tsx": {
+    "mtime": 1794721606.8605149,
+    "seen": 1796178406.9239185,
+    "ast_hash": "d4836feaa6fed07a5f3dba54301d73b1",
+    "semantic_hash": "d4836feaa6fed07a5f3dba54301d73b1"
+  },
+  "project/src/shared/components/charts/SimpleBarChart.tsx": {
+    "mtime": 1796043155.2415886,
+    "seen": 1796178406.9239209,
+    "ast_hash": "b3f82b43ecfc9d3c532658d73153f5b3",
+    "semantic_hash": "b3f82b43ecfc9d3c532658d73153f5b3"
+  },
+  "project/src/shared/components/preview/DocxPreview.tsx": {
+    "mtime": 1796141914.6078,
+    "seen": 1796178406.9239235,
+    "ast_hash": "e564089431742160e1b79b77e75b539e",
+    "semantic_hash": "e564089431742160e1b79b77e75b539e"
+  },
+  "project/src/shared/components/preview/ExcelPreview.tsx": {
+    "mtime": 1796141925.0120642,
+    "seen": 1796178406.9239259,
+    "ast_hash": "3293dbe1ab93a91031012a885a4fa92d",
+    "semantic_hash": "3293dbe1ab93a91031012a885a4fa92d"
+  },
+  "project/src/shared/components/preview/PdfPreview.tsx": {
+    "mtime": 1796141904.2045455,
+    "seen": 1796178406.9239283,
+    "ast_hash": "ab9c94f1cd2093faad819d10198aa2fc",
+    "semantic_hash": "ab9c94f1cd2093faad819d10198aa2fc"
+  },
+  "project/src/shared/components/preview/PptxPreview.tsx": {
+    "mtime": 1794849609.5551317,
+    "seen": 1796178406.923931,
+    "ast_hash": "cbe3831a27ef8f449c9643b67abb9b1b",
+    "semantic_hash": "cbe3831a27ef8f449c9643b67abb9b1b"
+  },
+  "project/src/shared/components/ui/BackButton.tsx": {
+    "mtime": 1795112178.8567147,
+    "seen": 1796178406.9239333,
+    "ast_hash": "ee67ac8f0eb9c5008b61ef69b2b2f007",
+    "semantic_hash": "ee67ac8f0eb9c5008b61ef69b2b2f007"
+  },
+  "project/src/shared/components/ui/ConfirmDialog.tsx": {
+    "mtime": 1794120396.7759311,
+    "seen": 1796178406.9239357,
+    "ast_hash": "034b62fdd3d3a48defd039a845394ee9",
+    "semantic_hash": "034b62fdd3d3a48defd039a845394ee9"
+  },
+  "project/src/shared/components/ui/DateInput.tsx": {
+    "mtime": 1796166270.4472463,
+    "seen": 1796178406.9239383,
+    "ast_hash": "3a1ba11fffda851cd09d293cf9f54800",
+    "semantic_hash": "3a1ba11fffda851cd09d293cf9f54800"
+  },
+  "project/src/shared/components/ui/DesignSystem.tsx": {
+    "mtime": 1795154936.559595,
+    "seen": 1796178406.923941,
+    "ast_hash": "aa9ab82578ee44cd736c48b95c683a24",
+    "semantic_hash": "aa9ab82578ee44cd736c48b95c683a24"
+  },
+  "project/src/shared/components/ui/DivisionPicker.tsx": {
+    "mtime": 1794330311.7736268,
+    "seen": 1796178406.9239433,
+    "ast_hash": "fe40f6c1ab21419f01d7f5e580eb7c92",
+    "semantic_hash": "fe40f6c1ab21419f01d7f5e580eb7c92"
+  },
+  "project/src/shared/components/ui/FileActionButtons.tsx": {
+    "mtime": 1794120396.7759311,
+    "seen": 1796178406.9239454,
+    "ast_hash": "ba9de48c5def49def6e993c0f405c640",
+    "semantic_hash": "ba9de48c5def49def6e993c0f405c640"
+  },
+  "project/src/shared/components/ui/FilePreviewModal.tsx": {
+    "mtime": 1796144631.8053544,
+    "seen": 1796178406.9239478,
+    "ast_hash": "48d60af4adb7fa5a063875658e3fcb23",
+    "semantic_hash": "48d60af4adb7fa5a063875658e3fcb23"
+  },
+  "project/src/shared/components/ui/FileTypeIcon.tsx": {
+    "mtime": 1794120381.4287493,
+    "seen": 1796178406.9239502,
+    "ast_hash": "84cb84fbcf360e4ac1708d2e5925ef65",
+    "semantic_hash": "84cb84fbcf360e4ac1708d2e5925ef65"
+  },
+  "project/src/shared/components/ui/LanguageToggle.tsx": {
+    "mtime": 1794241435.9056442,
+    "seen": 1796178406.9239526,
+    "ast_hash": "6fc7356801540f31ee7d76b7bc43d54f",
+    "semantic_hash": "6fc7356801540f31ee7d76b7bc43d54f"
+  },
+  "project/src/shared/components/ui/MobileDatePicker.tsx": {
+    "mtime": 1794055674.609989,
+    "seen": 1796178406.923955,
+    "ast_hash": "c89de78d44b64f38a24560585743a402",
+    "semantic_hash": "c89de78d44b64f38a24560585743a402"
+  },
+  "project/src/shared/components/ui/ModulePageHeader.tsx": {
+    "mtime": 1794243229.242346,
+    "seen": 1796178406.9239573,
+    "ast_hash": "4f6c3dd61d5d15b9b7faaebdc6f87beb",
+    "semantic_hash": "4f6c3dd61d5d15b9b7faaebdc6f87beb"
+  },
+  "project/src/shared/components/ui/PageHeader.tsx": {
+    "mtime": 1794120396.7869759,
+    "seen": 1796178406.9239597,
+    "ast_hash": "24dee3cbfe30fedcfc6c35916dee6a2b",
+    "semantic_hash": "24dee3cbfe30fedcfc6c35916dee6a2b"
+  },
+  "project/src/shared/components/ui/PageSkeleton.tsx": {
+    "mtime": 1794849232.054763,
+    "seen": 1796178406.9239626,
+    "ast_hash": "0ffe989368507269849517420b6b6a30",
+    "semantic_hash": "0ffe989368507269849517420b6b6a30"
+  },
+  "project/src/shared/components/ui/PortalLogo.tsx": {
+    "mtime": 1794217250.6589332,
+    "seen": 1796178406.923965,
+    "ast_hash": "0b1bb550433ec75349d52a3f6a8533c0",
+    "semantic_hash": "0b1bb550433ec75349d52a3f6a8533c0"
+  },
+  "project/src/shared/components/ui/Spinner.tsx": {
+    "mtime": 1794119784.7588336,
+    "seen": 1796178406.9239676,
+    "ast_hash": "bed2214f3a82fc42d093ac113435e7c4",
+    "semantic_hash": "bed2214f3a82fc42d093ac113435e7c4"
+  },
+  "project/src/shared/components/ui/Toast.tsx": {
+    "mtime": 1795062935.3962474,
+    "seen": 1796178406.923991,
+    "ast_hash": "5b40410000e2a79369e9d475e4ced815",
+    "semantic_hash": "5b40410000e2a79369e9d475e4ced815"
+  },
+  "project/src/shared/components/ui/ToolkitPageHeader.tsx": {
+    "mtime": 1795229123.5716112,
+    "seen": 1796178406.9239936,
+    "ast_hash": "e48ef8b78064128d4ed83fd140d7ee98",
+    "semantic_hash": "e48ef8b78064128d4ed83fd140d7ee98"
+  },
+  "project/src/shared/components/ui/useConfirmDialog.tsx": {
+    "mtime": 1794206259.7460454,
+    "seen": 1796178406.9239962,
+    "ast_hash": "984d4b807bb425dceb4f76fd86970629",
+    "semantic_hash": "984d4b807bb425dceb4f76fd86970629"
+  },
+  "project/src/shared/context/AuthContext.tsx": {
+    "mtime": 1796166217.1789477,
+    "seen": 1796178406.9239984,
+    "ast_hash": "d23befd5078a0a42b097ad5a30c96603",
+    "semantic_hash": "d23befd5078a0a42b097ad5a30c96603"
+  },
+  "project/src/shared/context/LanguageContext.tsx": {
+    "mtime": 1795800764.5570776,
+    "seen": 1796178406.924001,
+    "ast_hash": "484c30c5afd0aabacc7772738a587cd1",
+    "semantic_hash": "484c30c5afd0aabacc7772738a587cd1"
+  },
+  "project/src/shared/context/ThemeContext.tsx": {
+    "mtime": 1796143502.3022368,
+    "seen": 1796178406.9240036,
+    "ast_hash": "ca64da9fdc3ee40d8e13e0f93cc22690",
+    "semantic_hash": "ca64da9fdc3ee40d8e13e0f93cc22690"
+  },
+  "project/src/shared/data/assistantDirectorLocation.ts": {
+    "mtime": 1794120381.4417868,
+    "seen": 1796178406.9240062,
+    "ast_hash": "41871418f7847cc69dafc4c6f2e46d9a",
+    "semantic_hash": "41871418f7847cc69dafc4c6f2e46d9a"
+  },
+  "project/src/shared/data/modules.ts": {
+    "mtime": 1796049160.2105613,
+    "seen": 1796178406.9240084,
+    "ast_hash": "1d65bdd1464846991bb47ea8fb7d833d",
+    "semantic_hash": "1d65bdd1464846991bb47ea8fb7d833d"
+  },
+  "project/src/shared/data/telanganaDistrictMandalData.ts": {
+    "mtime": 1794498993.7557707,
+    "seen": 1796178406.9240108,
+    "ast_hash": "520a7bd3d8b9426dd261d573c1b28e18",
+    "semantic_hash": "520a7bd3d8b9426dd261d573c1b28e18"
+  },
+  "project/src/shared/hooks/useBackButtonOverlay.ts": {
+    "mtime": 1795030067.7033703,
+    "seen": 1796178406.9240131,
+    "ast_hash": "74f5f932d6bffebc42fb2d65b3f83e15",
+    "semantic_hash": "74f5f932d6bffebc42fb2d65b3f83e15"
+  },
+  "project/src/shared/hooks/useDealers.ts": {
+    "mtime": 1794162207.3150709,
+    "seen": 1796178406.9240155,
+    "ast_hash": "b29f0589a38e00d5662dd8bcd03efba1",
+    "semantic_hash": "b29f0589a38e00d5662dd8bcd03efba1"
+  },
+  "project/src/shared/hooks/useIdleAutoClose.ts": {
+    "mtime": 1795030613.4244962,
+    "seen": 1796178406.924018,
+    "ast_hash": "33e025862848ef470895dc3b18f9d250",
+    "semantic_hash": "33e025862848ef470895dc3b18f9d250"
+  },
+  "project/src/shared/hooks/usePersistentState.ts": {
+    "mtime": 1794991570.2306032,
+    "seen": 1796178406.9240205,
+    "ast_hash": "f22f43266aacc3c1ed5e0f0b853b78c9",
+    "semantic_hash": "f22f43266aacc3c1ed5e0f0b853b78c9"
+  },
+  "project/src/shared/hooks/useSampleTargets.ts": {
+    "mtime": 1794163963.5804276,
+    "seen": 1796178406.9240227,
+    "ast_hash": "81c8c7fff6ee0620f6829a45facc791e",
+    "semantic_hash": "81c8c7fff6ee0620f6829a45facc791e"
+  },
+  "project/src/shared/lib/appVersion.ts": {
+    "mtime": 1794120381.4447324,
+    "seen": 1796178406.924025,
+    "ast_hash": "3dcafe9d7c9d36f91142bae9eafe1a8c",
+    "semantic_hash": "3dcafe9d7c9d36f91142bae9eafe1a8c"
+  },
+  "project/src/shared/lib/breadcrumbTrail.ts": {
+    "mtime": 1795170434.6919875,
+    "seen": 1796178406.9240274,
+    "ast_hash": "c6c481a60cf5b814b0aed2e26ea1faed",
+    "semantic_hash": "c6c481a60cf5b814b0aed2e26ea1faed"
+  },
+  "project/src/shared/lib/errorDrain.ts": {
+    "mtime": 1794850166.159692,
+    "seen": 1796178406.9240296,
+    "ast_hash": "237a2ed972029e6039688b2d1f766e81",
+    "semantic_hash": "237a2ed972029e6039688b2d1f766e81"
+  },
+  "project/src/shared/lib/excelParser.ts": {
+    "mtime": 1796142230.844186,
+    "seen": 1796178406.9240322,
+    "ast_hash": "237f88441bbb55862516cb1addad366a",
+    "semantic_hash": "237f88441bbb55862516cb1addad366a"
+  },
+  "project/src/shared/lib/fileBlob.ts": {
+    "mtime": 1794120381.4630437,
+    "seen": 1796178406.9240346,
+    "ast_hash": "c1e4644940073907c27bbd5ab7fa0f18",
+    "semantic_hash": "c1e4644940073907c27bbd5ab7fa0f18"
+  },
+  "project/src/shared/lib/filePreviewUrls.ts": {
+    "mtime": 1794120381.4630437,
+    "seen": 1796178406.9240372,
+    "ast_hash": "35291272e0e5517754b97a9d9da22422",
+    "semantic_hash": "35291272e0e5517754b97a9d9da22422"
+  },
+  "project/src/shared/lib/fileTypes.ts": {
+    "mtime": 1794055674.6300852,
+    "seen": 1796178406.9240394,
+    "ast_hash": "585dd7c36696d3b6345d4e97a4828c36",
+    "semantic_hash": "585dd7c36696d3b6345d4e97a4828c36"
+  },
+  "project/src/shared/lib/installPrompt.ts": {
+    "mtime": 1795022361.6981008,
+    "seen": 1796178406.924042,
+    "ast_hash": "196aae32219a1c13583525e169f2e98f",
+    "semantic_hash": "196aae32219a1c13583525e169f2e98f"
+  },
+  "project/src/shared/lib/modulePrefs.ts": {
+    "mtime": 1794723492.2518783,
+    "seen": 1796178406.9240446,
+    "ast_hash": "1cab4eed12fa9f27e4fec986924af21e",
+    "semantic_hash": "1cab4eed12fa9f27e4fec986924af21e"
+  },
+  "project/src/shared/lib/networkStatus.ts": {
+    "mtime": 1796170287.6091702,
+    "seen": 1796178406.9240468,
+    "ast_hash": "c0e1355e5327f0f965d28d4d5c12995a",
+    "semantic_hash": "c0e1355e5327f0f965d28d4d5c12995a"
+  },
+  "project/src/shared/lib/offlineCache.ts": {
+    "mtime": 1794120381.4991012,
+    "seen": 1796178406.9240491,
+    "ast_hash": "fddbdd54b969181abc1fff95abead423",
+    "semantic_hash": "fddbdd54b969181abc1fff95abead423"
+  },
+  "project/src/shared/lib/pagedFetch.ts": {
+    "mtime": 1794911426.2374494,
+    "seen": 1796178406.9240518,
+    "ast_hash": "eb95e3ec6d69597d606f3078b708ec15",
+    "semantic_hash": "eb95e3ec6d69597d606f3078b708ec15"
+  },
+  "project/src/shared/lib/pdfDeterministic.ts": {
+    "mtime": 1794849262.2099257,
+    "seen": 1796178406.924054,
+    "ast_hash": "0a7391d74fe5124682a25b8eb1ec51a4",
+    "semantic_hash": "0a7391d74fe5124682a25b8eb1ec51a4"
+  },
+  "project/src/shared/lib/pdfUnicodeFonts.ts": {
+    "mtime": 1794120381.6350238,
+    "seen": 1796178406.9240563,
+    "ast_hash": "1ad0a02a6484439ca83f63fb4e191991",
+    "semantic_hash": "1ad0a02a6484439ca83f63fb4e191991"
+  },
+  "project/src/shared/lib/pushNotifications.ts": {
+    "mtime": 1795020837.4712055,
+    "seen": 1796178406.9240644,
+    "ast_hash": "db42f0631a74d2a628bf977f2183f9d0",
+    "semantic_hash": "db42f0631a74d2a628bf977f2183f9d0"
+  },
+  "project/src/shared/lib/pwaRecovery.ts": {
+    "mtime": 1796050329.276086,
+    "seen": 1796178406.9240682,
+    "ast_hash": "078149fbd315daadabf998c550b2b33c",
+    "semantic_hash": "078149fbd315daadabf998c550b2b33c"
+  },
+  "project/src/shared/lib/safeStorage.test.ts": {
+    "mtime": 1794233214.9780052,
+    "seen": 1796178406.9240704,
+    "ast_hash": "2408b7e3de29a9a8a9d6449369f0a1e0",
+    "semantic_hash": "2408b7e3de29a9a8a9d6449369f0a1e0"
+  },
+  "project/src/shared/lib/safeStorage.ts": {
+    "mtime": 1794991570.5921001,
+    "seen": 1796178406.924073,
+    "ast_hash": "6a8b7aeea0fbf07292a99807664467e0",
+    "semantic_hash": "6a8b7aeea0fbf07292a99807664467e0"
+  },
+  "project/src/shared/lib/securityAudit.ts": {
+    "mtime": 1796141307.9565392,
+    "seen": 1796178406.9240754,
+    "ast_hash": "5d4c79110af896c5c0e65b8e8ee59a66",
+    "semantic_hash": "5d4c79110af896c5c0e65b8e8ee59a66"
+  },
+  "project/src/shared/lib/siteHits.ts": {
+    "mtime": 1794120396.8060992,
+    "seen": 1796178406.9240777,
+    "ast_hash": "27be3e477a5080bc8b9110aa370dec6d",
+    "semantic_hash": "27be3e477a5080bc8b9110aa370dec6d"
+  },
+  "project/src/shared/lib/supabase.ts": {
+    "mtime": 1796144631.82619,
+    "seen": 1796178406.9240801,
+    "ast_hash": "b4379191de66bfb16382b06211ff3716",
+    "semantic_hash": "b4379191de66bfb16382b06211ff3716"
+  },
+  "project/src/shared/lib/turnstile.ts": {
+    "mtime": 1794119449.4543564,
+    "seen": 1796178406.9240825,
+    "ast_hash": "e8f1fed9314f295ca8c3a0fa473bf704",
+    "semantic_hash": "e8f1fed9314f295ca8c3a0fa473bf704"
+  },
+  "project/src/shared/lib/uploadFile.ts": {
+    "mtime": 1794996043.2532008,
+    "seen": 1796178406.9240847,
+    "ast_hash": "ccd464f24d68cbcab584895aec537f80",
+    "semantic_hash": "ccd464f24d68cbcab584895aec537f80"
+  },
+  "project/src/shared/styles/design-system.css": {
+    "mtime": 1794120396.811813,
+    "seen": 1796178406.924087,
+    "ast_hash": "eea336e90c5e8df4f5331cc1a983da98",
+    "semantic_hash": "eea336e90c5e8df4f5331cc1a983da98"
+  },
+  "project/src/shared/types/database.generated.ts": {
+    "mtime": 1794910445.729048,
+    "seen": 1796178406.9240897,
+    "ast_hash": "89e688d4cecaf9dde6c3c72f857057a0",
+    "semantic_hash": "89e688d4cecaf9dde6c3c72f857057a0"
+  },
+  "project/src/shared/types/database.ts": {
+    "mtime": 1794848008.815999,
+    "seen": 1796178406.9240918,
+    "ast_hash": "9f45cdc0ad5d59bacf5bd8574b284392",
+    "semantic_hash": "9f45cdc0ad5d59bacf5bd8574b284392"
+  },
+  "project/src/shared/utils/dateUtils.ts": {
+    "mtime": 1794055674.638918,
+    "seen": 1796178406.9240944,
+    "ast_hash": "c0153617fa35ebf99c3ab1127785b291",
+    "semantic_hash": "c0153617fa35ebf99c3ab1127785b291"
+  },
+  "project/src/shared/utils/fileCleanup.ts": {
+    "mtime": 1794120381.6535535,
+    "seen": 1796178406.924097,
+    "ast_hash": "e113c70b675ae1b9ae5fe82378c057f0",
+    "semantic_hash": "e113c70b675ae1b9ae5fe82378c057f0"
+  },
+  "project/src/shared/utils/financialYear.ts": {
+    "mtime": 1794120381.6545663,
+    "seen": 1796178406.9240994,
+    "ast_hash": "8f71dd171d49fabaaf290919832be2f4",
+    "semantic_hash": "8f71dd171d49fabaaf290919832be2f4"
+  },
+  "project/src/shared/utils/pdfHelpers.ts": {
+    "mtime": 1796142595.6038804,
+    "seen": 1796178406.9241018,
+    "ast_hash": "f32484e19a53201470d4dac4e1163818",
+    "semantic_hash": "f32484e19a53201470d4dac4e1163818"
+  },
+  "project/src/shared/utils/styledExcel.ts": {
+    "mtime": 1794055674.6564665,
+    "seen": 1796178406.9241042,
+    "ast_hash": "c2cb05ea4a63ac6009f5572011acaa40",
+    "semantic_hash": "c2cb05ea4a63ac6009f5572011acaa40"
+  },
+  "project/src/shared/utils/textRepair.ts": {
+    "mtime": 1794120381.6565564,
+    "seen": 1796178406.9241076,
+    "ast_hash": "d584c9b9c4a8770a05b775ce0f441959",
+    "semantic_hash": "d584c9b9c4a8770a05b775ce0f441959"
+  },
+  "project/src/vite-env.d.ts": {
+    "mtime": 1794120381.6575599,
+    "seen": 1796178406.9241102,
+    "ast_hash": "d5d9c51c53641935206060cd9235d33a",
+    "semantic_hash": "d5d9c51c53641935206060cd9235d33a"
+  },
+  "project/tailwind.config.js": {
+    "mtime": 1794241345.5138605,
+    "seen": 1796178406.9241123,
+    "ast_hash": "839fd0ce18dbf9c4901a953e9f95de05",
+    "semantic_hash": "839fd0ce18dbf9c4901a953e9f95de05"
+  },
+  "project/tsconfig.app.json": {
+    "mtime": 1794120381.6585681,
+    "seen": 1796178406.924115,
+    "ast_hash": "08fd4009b8e85d877b42699afa00778b",
+    "semantic_hash": "08fd4009b8e85d877b42699afa00778b"
+  },
+  "project/tsconfig.json": {
+    "mtime": 1794120381.6595583,
+    "seen": 1796178406.9241176,
+    "ast_hash": "852c3a5df14a4b43ac28e9554ebedf4a",
+    "semantic_hash": "852c3a5df14a4b43ac28e9554ebedf4a"
+  },
+  "project/tsconfig.node.json": {
+    "mtime": 1794120381.6595583,
+    "seen": 1796178406.92412,
+    "ast_hash": "eac1ea364cce46e7ce5d7420a8a6e4e6",
+    "semantic_hash": "eac1ea364cce46e7ce5d7420a8a6e4e6"
+  },
+  "project/vercel.json": {
+    "mtime": 1795453757.4298677,
+    "seen": 1796178406.924128,
+    "ast_hash": "fea5764429df93ffa01fced7de3449b4",
+    "semantic_hash": "fea5764429df93ffa01fced7de3449b4"
+  },
+  "project/vite.config.js": {
+    "mtime": 1796142974.551308,
+    "seen": 1796178406.9241307,
+    "ast_hash": "1459abd16eb1f55e45ae2cd711cfd3ae",
+    "semantic_hash": "1459abd16eb1f55e45ae2cd711cfd3ae"
+  },
+  "project/vitest.config.ts": {
+    "mtime": 1794750294.9622838,
+    "seen": 1796178406.9241338,
+    "ast_hash": "47c01ac66df7d74547d4d2835422c0b6",
+    "semantic_hash": "47c01ac66df7d74547d4d2835422c0b6"
+  },
+  "supabase/functions/_shared/knowledge.ts": {
+    "mtime": 1796140378.1113641,
+    "seen": 1796178406.9241362,
+    "ast_hash": "873681ca02e2e55e048b2e69a762a184",
+    "semantic_hash": "873681ca02e2e55e048b2e69a762a184"
+  },
+  "supabase/functions/_shared/passwordPolicy.ts": {
+    "mtime": 1794119449.4543564,
+    "seen": 1796178406.9241385,
+    "ast_hash": "79b621e2dee3866c8829fc5ee1abb816",
+    "semantic_hash": "79b621e2dee3866c8829fc5ee1abb816"
+  },
+  "supabase/functions/_shared/turnstile.ts": {
+    "mtime": 1794119449.4543564,
+    "seen": 1796178406.9241414,
+    "ast_hash": "d4df9e8cefbab48553950d713d2101d5",
+    "semantic_hash": "d4df9e8cefbab48553950d713d2101d5"
+  },
+  "supabase/functions/delete-account/index.ts": {
+    "mtime": 1796140129.6026945,
+    "seen": 1796178406.9241436,
+    "ast_hash": "7966e7f9bf51c2331c2af36fb11b4143",
+    "semantic_hash": "7966e7f9bf51c2331c2af36fb11b4143"
+  },
+  "supabase/functions/knowledge-ask/index.ts": {
+    "mtime": 1796140390.0025997,
+    "seen": 1796178406.924146,
+    "ast_hash": "0ba96a27e6424e68da5f5337af6fd591",
+    "semantic_hash": "0ba96a27e6424e68da5f5337af6fd591"
+  },
+  "supabase/functions/knowledge-process/index.ts": {
+    "mtime": 1796140419.3172543,
+    "seen": 1796178406.9241486,
+    "ast_hash": "ff9346ca6aa615917f68d0bbb84f6deb",
+    "semantic_hash": "ff9346ca6aa615917f68d0bbb84f6deb"
+  },
+  "supabase/functions/knowledge-search/index.ts": {
+    "mtime": 1796140385.072358,
+    "seen": 1796178406.9241507,
+    "ast_hash": "655b7c881ccdd6ac1c6122501daefbf4",
+    "semantic_hash": "655b7c881ccdd6ac1c6122501daefbf4"
+  },
+  "supabase/functions/ogd-proxy/index.ts": {
+    "mtime": 1796140144.3055818,
+    "seen": 1796178406.924153,
+    "ast_hash": "d52936232f8f69a5f99848ef6e2d2c38",
+    "semantic_hash": "d52936232f8f69a5f99848ef6e2d2c38"
+  },
+  "supabase/functions/push-notify/index.ts": {
+    "mtime": 1795017229.8531027,
+    "seen": 1796178406.9241557,
+    "ast_hash": "2c7d56fbf7739c7a28151e581108945c",
+    "semantic_hash": "2c7d56fbf7739c7a28151e581108945c"
+  },
+  "supabase/functions/register-officer/index.ts": {
+    "mtime": 1796140075.8422132,
+    "seen": 1796178406.924158,
+    "ast_hash": "f77a7b1b23efe50a7d1f4da93314daa0",
+    "semantic_hash": "f77a7b1b23efe50a7d1f4da93314daa0"
+  },
+  "supabase/functions/reset-password/index.ts": {
+    "mtime": 1796140078.7258127,
+    "seen": 1796178406.9241605,
+    "ast_hash": "01868e57b35107f8e19d4db3eedcf356",
+    "semantic_hash": "01868e57b35107f8e19d4db3eedcf356"
+  },
+  "supabase/functions/send-email-otp/index.ts": {
+    "mtime": 1795453716.2018714,
+    "seen": 1796178406.924163,
+    "ast_hash": "a220c9c8f96798a3507f47d4d42e7a4f",
+    "semantic_hash": "a220c9c8f96798a3507f47d4d42e7a4f"
+  },
+  "supabase/functions/telegram-notify/index.ts": {
+    "mtime": 1794589935.7946715,
+    "seen": 1796178406.9241655,
+    "ast_hash": "3b1a4166a65898280bbedbd3d78942b7",
+    "semantic_hash": "3b1a4166a65898280bbedbd3d78942b7"
+  },
+  "supabase/migrations/20260524151733_initial_schema.sql": {
+    "mtime": 1794055675.147401,
+    "seen": 1796178406.9241676,
+    "ast_hash": "146ad2202d3d942df88d19b2f1ef2e51",
+    "semantic_hash": "146ad2202d3d942df88d19b2f1ef2e51"
+  },
+  "supabase/migrations/20260524152344_create_auth_users_v2.sql": {
+    "mtime": 1794055675.1484156,
+    "seen": 1796178406.9241705,
+    "ast_hash": "bab3e73b91b7a524a4a7a23676ebce8d",
+    "semantic_hash": "bab3e73b91b7a524a4a7a23676ebce8d"
+  },
+  "supabase/migrations/20260525021919_add_dealer_stock_tracking.sql": {
+    "mtime": 1794055675.1494029,
+    "seen": 1796178406.9241729,
+    "ast_hash": "e75e3cbb078740ad69a1d61a45e53874",
+    "semantic_hash": "e75e3cbb078740ad69a1d61a45e53874"
+  },
+  "supabase/migrations/20260525022707_update_fertilizer_units_to_mts.sql": {
+    "mtime": 1794055675.1494029,
+    "seen": 1796178406.9241755,
+    "ast_hash": "3c022adb4df31b6da5b2dba39bb5486c",
+    "semantic_hash": "3c022adb4df31b6da5b2dba39bb5486c"
+  },
+  "supabase/migrations/20260525093000_update_test_login_and_uploads.sql": {
+    "mtime": 1794055675.1503968,
+    "seen": 1796178406.9241781,
+    "ast_hash": "a5b0171d91c6f74b6440107465adfdcd",
+    "semantic_hash": "a5b0171d91c6f74b6440107465adfdcd"
+  },
+  "supabase/migrations/20260525100000_create_quality_control.sql": {
+    "mtime": 1794055675.1513975,
+    "seen": 1796178406.9241807,
+    "ast_hash": "c36f0fa54b9cc97ef07de1903afee20f",
+    "semantic_hash": "c36f0fa54b9cc97ef07de1903afee20f"
+  },
+  "supabase/migrations/20260525113000_fix_deployed_login_and_farm_mechanization.sql": {
+    "mtime": 1794055675.1524074,
+    "seen": 1796178406.9241834,
+    "ast_hash": "d80ec8f0f21fb8639ddaac57c2cf8c51",
+    "semantic_hash": "d80ec8f0f21fb8639ddaac57c2cf8c51"
+  },
+  "supabase/migrations/20260525124500_repair_uploads_and_dealer_stock.sql": {
+    "mtime": 1794055675.1524074,
+    "seen": 1796178406.9241855,
+    "ast_hash": "4c22a6f99e1a159b6ae1c8bf5a329e44",
+    "semantic_hash": "4c22a6f99e1a159b6ae1c8bf5a329e44"
+  },
+  "supabase/migrations/20260527090000_reset_login_and_upload_storage.sql": {
+    "mtime": 1794055675.1534019,
+    "seen": 1796178406.9241881,
+    "ast_hash": "c2d3da6443c4a88783692a7a404d2808",
+    "semantic_hash": "c2d3da6443c4a88783692a7a404d2808"
+  },
+  "supabase/migrations/20260528160000_fix_test_gmail_login_and_storage.sql": {
+    "mtime": 1794055675.154403,
+    "seen": 1796178406.924191,
+    "ast_hash": "d99636935587b2926c86bc4f0a21011d",
+    "semantic_hash": "d99636935587b2926c86bc4f0a21011d"
+  },
+  "supabase/migrations/20260528180000_fix_storage_policies.sql": {
+    "mtime": 1794055675.155401,
+    "seen": 1796178406.9241934,
+    "ast_hash": "be8f285f2eb8f03551f23f0f5cf259ca",
+    "semantic_hash": "be8f285f2eb8f03551f23f0f5cf259ca"
+  },
+  "supabase/migrations/20260528200000_create_gos_circulars.sql": {
+    "mtime": 1794055675.155401,
+    "seen": 1796178406.924196,
+    "ast_hash": "7fd049cb8488900e787d7d4ce10b4cdc",
+    "semantic_hash": "7fd049cb8488900e787d7d4ce10b4cdc"
+  },
+  "supabase/migrations/20260529100000_subsidy_and_dealer_category.sql": {
+    "mtime": 1794055675.1931083,
+    "seen": 1796178406.9241986,
+    "ast_hash": "f0f7576bf420ea39faf8c6ae22f924ca",
+    "semantic_hash": "f0f7576bf420ea39faf8c6ae22f924ca"
+  },
+  "supabase/migrations/20260529130000_create_farmer_grievances.sql": {
+    "mtime": 1794055675.1931083,
+    "seen": 1796178406.924201,
+    "ast_hash": "8002547a29aa6ac9f64ab1da0673db15",
+    "semantic_hash": "8002547a29aa6ac9f64ab1da0673db15"
+  },
+  "supabase/migrations/20260529183000_import_ifms_fertilizer_dealers_and_admin_files.sql": {
+    "mtime": 1794055675.1941245,
+    "seen": 1796178406.9242036,
+    "ast_hash": "b57dea6b54f48eb60b53b418edc91f5c",
+    "semantic_hash": "b57dea6b54f48eb60b53b418edc91f5c"
+  },
+  "supabase/migrations/20260529200000_scheme_beneficiaries_and_rythu_bhima_age.sql": {
+    "mtime": 1794055675.195109,
+    "seen": 1796178406.9242058,
+    "ast_hash": "e7255e4c3e6c2cc207f9aae5a455ca7d",
+    "semantic_hash": "e7255e4c3e6c2cc207f9aae5a455ca7d"
+  },
+  "supabase/migrations/20260530120000_stock_inventory_and_dealer_login.sql": {
+    "mtime": 1794055675.1957035,
+    "seen": 1796178406.9242082,
+    "ast_hash": "ea33029ca94db90996a9ae838d43f501",
+    "semantic_hash": "ea33029ca94db90996a9ae838d43f501"
+  },
+  "supabase/migrations/20260530140000_dealer_login_rpc.sql": {
+    "mtime": 1794055675.1962147,
+    "seen": 1796178406.9242108,
+    "ast_hash": "d8b18fac597f30ee113d0558065c034a",
+    "semantic_hash": "d8b18fac597f30ee113d0558065c034a"
+  },
+  "supabase/migrations/20260530150000_fix_dealer_stock_unique_and_login.sql": {
+    "mtime": 1794055675.1962147,
+    "seen": 1796178406.924213,
+    "ast_hash": "28f1e52fa949e3b3c6c15fa47a713d17",
+    "semantic_hash": "28f1e52fa949e3b3c6c15fa47a713d17"
+  },
+  "supabase/migrations/20260530160000_dealer_provision_login_rpc.sql": {
+    "mtime": 1794055675.1982305,
+    "seen": 1796178406.9242153,
+    "ast_hash": "95e5e77bf45ca238959de6cafaff9faf",
+    "semantic_hash": "95e5e77bf45ca238959de6cafaff9faf"
+  },
+  "supabase/migrations/20260530170000_fix_dealer_auth_schema.sql": {
+    "mtime": 1794055675.1982305,
+    "seen": 1796178406.924218,
+    "ast_hash": "2f599a80d07f1cb5d6864272e80f4e01",
+    "semantic_hash": "2f599a80d07f1cb5d6864272e80f4e01"
+  },
+  "supabase/migrations/20260530180000_fix_dealer_saltgen.sql": {
+    "mtime": 1794055675.1992288,
+    "seen": 1796178406.9242203,
+    "ast_hash": "2d353040fa526ab21670fc46fa3e1b70",
+    "semantic_hash": "2d353040fa526ab21670fc46fa3e1b70"
+  },
+  "supabase/migrations/20260530190000_fix_dealer_provision_ambiguous.sql": {
+    "mtime": 1794055675.200227,
+    "seen": 1796178406.924223,
+    "ast_hash": "e5b60c73c72cdcb524aefb84873e5286",
+    "semantic_hash": "e5b60c73c72cdcb524aefb84873e5286"
+  },
+  "supabase/migrations/20260530200000_daily_stock_entry.sql": {
+    "mtime": 1794055675.200227,
+    "seen": 1796178406.9242256,
+    "ast_hash": "22685ff1c325094f6dd4d6ffcd7423e9",
+    "semantic_hash": "22685ff1c325094f6dd4d6ffcd7423e9"
+  },
+  "supabase/migrations/20260531143000_repair_public_statutory_form_uploads.sql": {
+    "mtime": 1794055675.2012453,
+    "seen": 1796178406.9242282,
+    "ast_hash": "23beacef0bae4a806f9297c01452c75d",
+    "semantic_hash": "23beacef0bae4a806f9297c01452c75d"
+  },
+  "supabase/migrations/20260603120000_public_readonly_dealers_stock.sql": {
+    "mtime": 1794055675.2022297,
+    "seen": 1796178406.9242303,
+    "ast_hash": "509bd40fd4a88740a42e0c33a18366fa",
+    "semantic_hash": "509bd40fd4a88740a42e0c33a18366fa"
+  },
+  "supabase/migrations/20260605090000_dealer_fertilizer_load_tracking.sql": {
+    "mtime": 1794055675.2022297,
+    "seen": 1796178406.9242327,
+    "ast_hash": "e9ed126af25a160a864ad4a123064a2d",
+    "semantic_hash": "e9ed126af25a160a864ad4a123064a2d"
+  },
+  "supabase/migrations/20260606100000_pwa_performance_optimization.sql": {
+    "mtime": 1794055675.203229,
+    "seen": 1796178406.924235,
+    "ast_hash": "7d51069642de9b97bd0ff98040584dfc",
+    "semantic_hash": "7d51069642de9b97bd0ff98040584dfc"
+  },
+  "supabase/migrations/20260606113000_crop_intelligence_admin_tables.sql": {
+    "mtime": 1794055675.2042274,
+    "seen": 1796178406.9242375,
+    "ast_hash": "5ba9cca4eecf2473311984f43795ed81",
+    "semantic_hash": "5ba9cca4eecf2473311984f43795ed81"
+  },
+  "supabase/migrations/20260607163000_requested_performance_indexes.sql": {
+    "mtime": 1794055675.2042274,
+    "seen": 1796178406.9242399,
+    "ast_hash": "edfb5cb899dda097a3c87d0f6a64f8ce",
+    "semantic_hash": "edfb5cb899dda097a3c87d0f6a64f8ce"
+  },
+  "supabase/migrations/20260607170000_site_hits.sql": {
+    "mtime": 1794055675.2052424,
+    "seen": 1796178406.9242423,
+    "ast_hash": "0c405cb0b3810a0b1ce61f4125dd74e4",
+    "semantic_hash": "0c405cb0b3810a0b1ce61f4125dd74e4"
+  },
+  "supabase/migrations/20260612161000_dealer_last_login_tracking.sql": {
+    "mtime": 1794055675.2052424,
+    "seen": 1796178406.9242444,
+    "ast_hash": "77780286810a43fbf4c2474250088499",
+    "semantic_hash": "77780286810a43fbf4c2474250088499"
+  },
+  "supabase/migrations/20260612183000_farmer_database.sql": {
+    "mtime": 1794055675.2062273,
+    "seen": 1796178406.924247,
+    "ast_hash": "535f35d2e98ee785b70803dbed90951d",
+    "semantic_hash": "535f35d2e98ee785b70803dbed90951d"
+  },
+  "supabase/migrations/20260613120000_create_fertilizer_calculator_tables.sql": {
+    "mtime": 1794055675.2072291,
+    "seen": 1796178406.9242494,
+    "ast_hash": "bbab485d1b2e71fe592e89c95bd0f494",
+    "semantic_hash": "bbab485d1b2e71fe592e89c95bd0f494"
+  },
+  "supabase/migrations/20260613223000_public_site_hit_summary.sql": {
+    "mtime": 1794055675.2072291,
+    "seen": 1796178406.9242518,
+    "ast_hash": "52f26482c090682ce24dbfa2d7bc4eb5",
+    "semantic_hash": "52f26482c090682ce24dbfa2d7bc4eb5"
+  },
+  "supabase/migrations/20260614103000_fertilizer_calculator_single_engine.sql": {
+    "mtime": 1794055675.208229,
+    "seen": 1796178406.9242542,
+    "ast_hash": "79e4c87abf56a6a3054b984ee93873dd",
+    "semantic_hash": "79e4c87abf56a6a3054b984ee93873dd"
+  },
+  "supabase/migrations/20260614160000_add_public_fertilizer_grades_access.sql": {
+    "mtime": 1794055675.2092292,
+    "seen": 1796178406.9242573,
+    "ast_hash": "0bcc6d2342353032ec75a5a2a6b17b26",
+    "semantic_hash": "0bcc6d2342353032ec75a5a2a6b17b26"
+  },
+  "supabase/migrations/20260614180000_fix_site_hits_rls.sql": {
+    "mtime": 1794055675.2092292,
+    "seen": 1796178406.9242601,
+    "ast_hash": "6a8f7a2b161972e4ac9ee385951fb047",
+    "semantic_hash": "6a8f7a2b161972e4ac9ee385951fb047"
+  },
+  "supabase/migrations/20260614190000_pest_disease_weed_guide.sql": {
+    "mtime": 1794055675.2102263,
+    "seen": 1796178406.9242628,
+    "ast_hash": "2a38051ed3fbc1da06c36af97f1e0d41",
+    "semantic_hash": "2a38051ed3fbc1da06c36af97f1e0d41"
+  },
+  "supabase/migrations/20260615193000_fix_cotton_split_dose.sql": {
+    "mtime": 1794055675.2122264,
+    "seen": 1796178406.9242651,
+    "ast_hash": "38a07de96c55522b3f4dec3d503b885f",
+    "semantic_hash": "38a07de96c55522b3f4dec3d503b885f"
+  },
+  "supabase/migrations/20260616000000_fix_maize_split_dosages.sql": {
+    "mtime": 1794055675.2122264,
+    "seen": 1796178406.9242675,
+    "ast_hash": "3e21c6829575b0ebf9f134dd178dddd2",
+    "semantic_hash": "3e21c6829575b0ebf9f134dd178dddd2"
+  },
+  "supabase/migrations/20260616065000_remove_phosphorus_notes.sql": {
+    "mtime": 1794055675.2132301,
+    "seen": 1796178406.9242704,
+    "ast_hash": "fe1c7ca4bea44ac8fa9f8ef2640053e7",
+    "semantic_hash": "fe1c7ca4bea44ac8fa9f8ef2640053e7"
+  },
+  "supabase/migrations/20260622090000_crop_protection_guidance.sql": {
+    "mtime": 1794055675.2132301,
+    "seen": 1796178406.9242725,
+    "ast_hash": "f7f574f9e4ed1fb9ba376761987542ac",
+    "semantic_hash": "f7f574f9e4ed1fb9ba376761987542ac"
+  },
+  "supabase/migrations/20260902130000_create_tour_diary_tables.sql": {
+    "mtime": 1794055675.214232,
+    "seen": 1796178406.924275,
+    "ast_hash": "8ec4b736da9570957cd47ffa015d15f2",
+    "semantic_hash": "8ec4b736da9570957cd47ffa015d15f2"
+  },
+  "supabase/migrations/20260913120000_create_knowledge_base.sql": {
+    "mtime": 1794055675.2593062,
+    "seen": 1796178406.9242775,
+    "ast_hash": "db3bb2d2a62c279894ada2ece5ff69ca",
+    "semantic_hash": "db3bb2d2a62c279894ada2ece5ff69ca"
+  },
+  "supabase/migrations/20260913120100_knowledge_rpc.sql": {
+    "mtime": 1794055675.2905774,
+    "seen": 1796178406.9242797,
+    "ast_hash": "3abebf4861f6d5742e97760e0fba2c62",
+    "semantic_hash": "3abebf4861f6d5742e97760e0fba2c62"
+  },
+  "supabase/migrations/20261105000000_create_officer_hub_and_records.sql": {
+    "mtime": 1794055675.2925677,
+    "seen": 1796178406.9242818,
+    "ast_hash": "9d61035dbbd2dcfce0346d12b93e4f1a",
+    "semantic_hash": "9d61035dbbd2dcfce0346d12b93e4f1a"
+  },
+  "supabase/migrations/20261105010000_create_officer_email_otps.sql": {
+    "mtime": 1794055675.2925677,
+    "seen": 1796178406.9242845,
+    "ast_hash": "785083a3ab46f5fb0455b42971095dc5",
+    "semantic_hash": "785083a3ab46f5fb0455b42971095dc5"
+  },
+  "supabase/migrations/20261106000000_enforcement_tracker.sql": {
+    "mtime": 1794055675.2935846,
+    "seen": 1796178406.924287,
+    "ast_hash": "70b52ffd202dde60e76bac0b60b78801",
+    "semantic_hash": "70b52ffd202dde60e76bac0b60b78801"
+  },
+  "supabase/migrations/20261107010000_alter_officer_email_otps_purpose.sql": {
+    "mtime": 1794055675.2935846,
+    "seen": 1796178406.9242895,
+    "ast_hash": "ab6bab601d36bb89702f036352ef73f3",
+    "semantic_hash": "ab6bab601d36bb89702f036352ef73f3"
+  },
+  "supabase/migrations/20261107120000_create_officer_document_archive.sql": {
+    "mtime": 1794055675.2945843,
+    "seen": 1796178406.924292,
+    "ast_hash": "4018405e3f1ac9ec9f42c3de1e873880",
+    "semantic_hash": "4018405e3f1ac9ec9f42c3de1e873880"
+  },
+  "supabase/migrations/20261107130000_extend_officer_document_archive_compression.sql": {
+    "mtime": 1794055675.295585,
+    "seen": 1796178406.9242945,
+    "ast_hash": "96272b9fb2b6de499c62e47e7fc8a341",
+    "semantic_hash": "96272b9fb2b6de499c62e47e7fc8a341"
+  },
+  "supabase/migrations/20261108000000_officer_profile_officer_details.sql": {
+    "mtime": 1794055691.833047,
+    "seen": 1796178406.9242969,
+    "ast_hash": "f787eef5dac74ca87fa01ff9cf5321e2",
+    "semantic_hash": "f787eef5dac74ca87fa01ff9cf5321e2"
+  },
+  "supabase/migrations/20261109000000_gos_circulars_doc_type.sql": {
+    "mtime": 1794066411.2479815,
+    "seen": 1796178406.9242992,
+    "ast_hash": "ece985085d492f6a1d8e605f1fdda7c6",
+    "semantic_hash": "ece985085d492f6a1d8e605f1fdda7c6"
+  },
+  "supabase/migrations/20261110000000_drop_urea_dashboard_tables.sql": {
+    "mtime": 1794124721.8961763,
+    "seen": 1796178406.9243019,
+    "ast_hash": "08f8026d2b19d6d3dd93362bca518636",
+    "semantic_hash": "08f8026d2b19d6d3dd93362bca518636"
+  },
+  "supabase/migrations/20261110010000_drop_orphaned_tables.sql": {
+    "mtime": 1794124971.8001487,
+    "seen": 1796178406.9243042,
+    "ast_hash": "756d44cdb37d34a01e40031c6d864929",
+    "semantic_hash": "756d44cdb37d34a01e40031c6d864929"
+  },
+  "supabase/migrations/20261111000000_officer_records_dedupe.sql": {
+    "mtime": 1794137088.3269694,
+    "seen": 1796178406.9243066,
+    "ast_hash": "f8c69af43edd58b979dad2c9f36c209d",
+    "semantic_hash": "f8c69af43edd58b979dad2c9f36c209d"
+  },
+  "supabase/migrations/20261112000000_officer_uploads_storage_policy.sql": {
+    "mtime": 1794146063.3035488,
+    "seen": 1796178406.924309,
+    "ast_hash": "e266fbc9eb51c6a63d654ef3c6493665",
+    "semantic_hash": "e266fbc9eb51c6a63d654ef3c6493665"
+  },
+  "supabase/migrations/20261113000000_officer_dealer_management.sql": {
+    "mtime": 1794158105.9037278,
+    "seen": 1796178406.9243114,
+    "ast_hash": "a81bb84ed94ce4ff48bda9b2b927c75a",
+    "semantic_hash": "a81bb84ed94ce4ff48bda9b2b927c75a"
+  },
+  "supabase/migrations/20261114000000_officer_dealer_delete.sql": {
+    "mtime": 1794159111.6229157,
+    "seen": 1796178406.9243138,
+    "ast_hash": "6981a0b1ac39f5566663abc8eb945640",
+    "semantic_hash": "6981a0b1ac39f5566663abc8eb945640"
+  },
+  "supabase/migrations/20261115000000_sample_targets.sql": {
+    "mtime": 1794163958.2253602,
+    "seen": 1796178406.9243164,
+    "ast_hash": "1e952a74bd29cff335a19dd44c092780",
+    "semantic_hash": "1e952a74bd29cff335a19dd44c092780"
+  },
+  "supabase/migrations/20261116000000_delete_officer_account_rpc.sql": {
+    "mtime": 1794227191.3564336,
+    "seen": 1796178406.9243188,
+    "ast_hash": "6d9544508ae3b20288edadfda0eb847c",
+    "semantic_hash": "6d9544508ae3b20288edadfda0eb847c"
+  },
+  "supabase/migrations/20261117000000_dno_target_allocations.sql": {
+    "mtime": 1794304737.9297085,
+    "seen": 1796178406.924321,
+    "ast_hash": "37a23cf697055ebb106540e14430e97a",
+    "semantic_hash": "37a23cf697055ebb106540e14430e97a"
+  },
+  "supabase/migrations/20261118000000_migrate_tiryani_officer_data.sql": {
+    "mtime": 1794377254.4219823,
+    "seen": 1796178406.9243236,
+    "ast_hash": "cd76d2348df157ab2c24b651d173a0aa",
+    "semantic_hash": "cd76d2348df157ab2c24b651d173a0aa"
+  },
+  "supabase/migrations/20261119000000_elevated_officer_admin_dealers.sql": {
+    "mtime": 1794378059.5697782,
+    "seen": 1796178406.924326,
+    "ast_hash": "830089648557421e2d84277ed831a219",
+    "semantic_hash": "830089648557421e2d84277ed831a219"
+  },
+  "supabase/migrations/20261120000000_migrate_farmer_database_owner.sql": {
+    "mtime": 1794378965.171262,
+    "seen": 1796178406.9243286,
+    "ast_hash": "424ff9239ee5da19fa1a0440f9e18221",
+    "semantic_hash": "424ff9239ee5da19fa1a0440f9e18221"
+  },
+  "supabase/migrations/20261121000000_dealer_district_mandal.sql": {
+    "mtime": 1794492941.5252926,
+    "seen": 1796178406.9243312,
+    "ast_hash": "9a15e300507b6303cc608842a67cb10c",
+    "semantic_hash": "9a15e300507b6303cc608842a67cb10c"
+  },
+  "supabase/migrations/20261122000000_backfill_dealer_district_mandal.sql": {
+    "mtime": 1794494906.657029,
+    "seen": 1796178406.924334,
+    "ast_hash": "3399e3561390de8b2f36096a97834238",
+    "semantic_hash": "3399e3561390de8b2f36096a97834238"
+  },
+  "supabase/migrations/20261123000000_strip_place_names_from_dealer_address.sql": {
+    "mtime": 1794495294.54514,
+    "seen": 1796178406.9243367,
+    "ast_hash": "54e6c988bf20b41a038daae85f9ac4bd",
+    "semantic_hash": "54e6c988bf20b41a038daae85f9ac4bd"
+  },
+  "supabase/migrations/20261124000000_strip_decorated_place_names.sql": {
+    "mtime": 1794496494.9076066,
+    "seen": 1796178406.9243393,
+    "ast_hash": "f7fa73c9cae7ccb6b431e73c9221260f",
+    "semantic_hash": "f7fa73c9cae7ccb6b431e73c9221260f"
+  },
+  "supabase/migrations/20261125000000_dedupe_dealer_address_segments.sql": {
+    "mtime": 1794496986.4091763,
+    "seen": 1796178406.9243414,
+    "ast_hash": "9671cfbec4942fb66265b4be5e6bd3e9",
+    "semantic_hash": "9671cfbec4942fb66265b4be5e6bd3e9"
+  },
+  "supabase/migrations/20261126000000_default_admin_dealer_location.sql": {
+    "mtime": 1794497610.2466042,
+    "seen": 1796178406.924344,
+    "ast_hash": "5cd15222f92f30180f2fc7511d1a2286",
+    "semantic_hash": "5cd15222f92f30180f2fc7511d1a2286"
+  },
+  "supabase/migrations/20261127000000_fix_dealer_district_from_mandal.sql": {
+    "mtime": 1794499047.9833703,
+    "seen": 1796178406.9243467,
+    "ast_hash": "53becbd74a0c40f22fdfdf49392ea92d",
+    "semantic_hash": "53becbd74a0c40f22fdfdf49392ea92d"
+  },
+  "supabase/migrations/20261128000000_normalize_dealer_mandal.sql": {
+    "mtime": 1794499447.3657854,
+    "seen": 1796178406.9243503,
+    "ast_hash": "425818e83a51ac71f92061fd26d705bc",
+    "semantic_hash": "425818e83a51ac71f92061fd26d705bc"
+  },
+  "supabase/migrations/20261129000000_fix_officer_archive_object_keys.sql": {
+    "mtime": 1794545019.254199,
+    "seen": 1796178406.9243524,
+    "ast_hash": "a2afc4828de81275eb99df73303d97ca",
+    "semantic_hash": "a2afc4828de81275eb99df73303d97ca"
+  },
+  "supabase/migrations/20261130000000_postgres_best_practices_remediation.sql": {
+    "mtime": 1794750051.718503,
+    "seen": 1796178406.924355,
+    "ast_hash": "ce06ee0331c9c7cbd92b1b810a746b3c",
+    "semantic_hash": "ce06ee0331c9c7cbd92b1b810a746b3c"
+  },
+  "supabase/migrations/20261201000000_client_error_drain.sql": {
+    "mtime": 1794850009.928285,
+    "seen": 1796178406.9243577,
+    "ast_hash": "152661cdab5c1dd76ddf2065a437a5ff",
+    "semantic_hash": "152661cdab5c1dd76ddf2065a437a5ff"
+  },
+  "supabase/migrations/20261202000000_import_fertilizer_dealers.sql": {
+    "mtime": 1794913121.2193258,
+    "seen": 1796178406.9243605,
+    "ast_hash": "f8d9d4702f6426200c3fe2c98e0b1870",
+    "semantic_hash": "f8d9d4702f6426200c3fe2c98e0b1870"
+  },
+  "supabase/migrations/20261203000000_dealer_location_full_address.sql": {
+    "mtime": 1794898767.8297963,
+    "seen": 1796178406.924363,
+    "ast_hash": "7093546a743bf5c86eb2a07a5aae0ea0",
+    "semantic_hash": "7093546a743bf5c86eb2a07a5aae0ea0"
+  },
+  "supabase/migrations/20261204000000_dealer_dedupe_and_unique_keys.sql": {
+    "mtime": 1794899270.4069312,
+    "seen": 1796178406.9243655,
+    "ast_hash": "9ecdb95c6ab312366d239f08a2d0fab2",
+    "semantic_hash": "9ecdb95c6ab312366d239f08a2d0fab2"
+  },
+  "supabase/migrations/20261205000000_dealer_jurisdiction_rls.sql": {
+    "mtime": 1794899430.5661764,
+    "seen": 1796178406.924368,
+    "ast_hash": "0c5656610b21a1fbd93f09884bc15bb5",
+    "semantic_hash": "0c5656610b21a1fbd93f09884bc15bb5"
+  },
+  "supabase/migrations/20261206000000_dealer_jurisdiction_update.sql": {
+    "mtime": 1794899788.2957382,
+    "seen": 1796178406.9243703,
+    "ast_hash": "4c597a1d5194f02879554f655527222c",
+    "semantic_hash": "4c597a1d5194f02879554f655527222c"
+  },
+  "supabase/migrations/20261207000000_dealer_name_cleanup.sql": {
+    "mtime": 1794913121.2041745,
+    "seen": 1796178406.9243727,
+    "ast_hash": "b73ad6addb6b9f2431243ecc674d4db4",
+    "semantic_hash": "b73ad6addb6b9f2431243ecc674d4db4"
+  },
+  "supabase/migrations/20261208000000_dealer_name_cleanup_jagdevpur.sql": {
+    "mtime": 1794900279.8915005,
+    "seen": 1796178406.9243753,
+    "ast_hash": "26e66d66a4fc22438e0537bbb4a331fd",
+    "semantic_hash": "26e66d66a4fc22438e0537bbb4a331fd"
+  },
+  "supabase/migrations/20261209000000_officer_jurisdiction_spelling_fixes.sql": {
+    "mtime": 1794904818.8941207,
+    "seen": 1796178406.9243777,
+    "ast_hash": "a983b5f9b18f875c29750bf10ced7b19",
+    "semantic_hash": "a983b5f9b18f875c29750bf10ced7b19"
+  },
+  "supabase/migrations/20261210000000_officer_jurisdiction_sirikonda.sql": {
+    "mtime": 1794904809.9869053,
+    "seen": 1796178406.9243803,
+    "ast_hash": "aa9c22b06d7f60c6b3e91b8cf4c675be",
+    "semantic_hash": "aa9c22b06d7f60c6b3e91b8cf4c675be"
+  },
+  "supabase/migrations/20261211000000_dealer_name_abbreviation_uppercase.sql": {
+    "mtime": 1794904918.012299,
+    "seen": 1796178406.9243827,
+    "ast_hash": "f9da2371bba6c5c802ecdb7f56573ed1",
+    "semantic_hash": "f9da2371bba6c5c802ecdb7f56573ed1"
+  },
+  "supabase/migrations/20261212000000_dealer_name_mgc_uppercase.sql": {
+    "mtime": 1794905341.1269927,
+    "seen": 1796178406.924385,
+    "ast_hash": "44de6744a2b60b4df356352eb5462e79",
+    "semantic_hash": "44de6744a2b60b4df356352eb5462e79"
+  },
+  "supabase/migrations/20261213000000_dealer_name_abbreviation_uppercase_digits.sql": {
+    "mtime": 1794905464.8805125,
+    "seen": 1796178406.9243877,
+    "ast_hash": "814ee8c4d408f38bde1265655132e494",
+    "semantic_hash": "814ee8c4d408f38bde1265655132e494"
+  },
+  "supabase/migrations/20261214000000_lock_officer_jurisdiction_fields.sql": {
+    "mtime": 1794905740.443573,
+    "seen": 1796178406.9243898,
+    "ast_hash": "e89d010f99dabeacf3606f4aa70c991a",
+    "semantic_hash": "e89d010f99dabeacf3606f4aa70c991a"
+  },
+  "supabase/migrations/20261215000000_officer_jurisdiction_jwt_fallback.sql": {
+    "mtime": 1794907617.2798333,
+    "seen": 1796178406.9243922,
+    "ast_hash": "78b858bf173b987d6b943eb49c94c393",
+    "semantic_hash": "78b858bf173b987d6b943eb49c94c393"
+  },
+  "supabase/migrations/20261216000000_optimize_dealers_rls_performance.sql": {
+    "mtime": 1794908807.2116714,
+    "seen": 1796178406.9243946,
+    "ast_hash": "412114bd98231bd0af71f5ccaad6be99",
+    "semantic_hash": "412114bd98231bd0af71f5ccaad6be99"
+  },
+  "supabase/migrations/20261217000000_dealer_directory_aggregates.sql": {
+    "mtime": 1794908971.973238,
+    "seen": 1796178406.9243972,
+    "ast_hash": "067a44af0461287c6f28060c300d157b",
+    "semantic_hash": "067a44af0461287c6f28060c300d157b"
+  },
+  "supabase/migrations/20261218000000_dealer_name_farer_farmer.sql": {
+    "mtime": 1794912139.7495646,
+    "seen": 1796178406.9244003,
+    "ast_hash": "7e2eed6712f7988a576842487562431c",
+    "semantic_hash": "7e2eed6712f7988a576842487562431c"
+  },
+  "supabase/migrations/20261219000000_dealer_name_farer_farmer_fix.sql": {
+    "mtime": 1794912192.1173658,
+    "seen": 1796178406.9244032,
+    "ast_hash": "e6e03dcf07a136d8de83969b342a686e",
+    "semantic_hash": "e6e03dcf07a136d8de83969b342a686e"
+  },
+  "supabase/migrations/20261220000000_dealer_name_co_fpo_cleanup.sql": {
+    "mtime": 1794912451.5343773,
+    "seen": 1796178406.9244058,
+    "ast_hash": "8a778c052123867b72bb9a03d272a473",
+    "semantic_hash": "8a778c052123867b72bb9a03d272a473"
+  },
+  "supabase/migrations/20261221000000_dealer_name_co_selective_revert.sql": {
+    "mtime": 1794912746.4831815,
+    "seen": 1796178406.924408,
+    "ast_hash": "45d6edfad9e582e3351b12a1b31c1d9c",
+    "semantic_hash": "45d6edfad9e582e3351b12a1b31c1d9c"
+  },
+  "supabase/migrations/20261222000000_dealer_name_trdg_company.sql": {
+    "mtime": 1794912771.394654,
+    "seen": 1796178406.9244106,
+    "ast_hash": "384e4d7b843fac1c764e0085fefafcb0",
+    "semantic_hash": "384e4d7b843fac1c764e0085fefafcb0"
+  },
+  "supabase/migrations/20261223000000_dealer_name_truncated_village_fragments.sql": {
+    "mtime": 1794913113.59155,
+    "seen": 1796178406.9244132,
+    "ast_hash": "3f7a1dee5fa6f8c9e19d0fb3501aeee8",
+    "semantic_hash": "3f7a1dee5fa6f8c9e19d0fb3501aeee8"
+  },
+  "supabase/migrations/20261224000000_rename_balaji_dealer.sql": {
+    "mtime": 1794913115.4597309,
+    "seen": 1796178406.9244158,
+    "ast_hash": "1eb85181477d454a1a3c4f317f01309d",
+    "semantic_hash": "1eb85181477d454a1a3c4f317f01309d"
+  },
+  "supabase/migrations/20261225000000_dealer_name_fragment_cleanup_2.sql": {
+    "mtime": 1794913222.888745,
+    "seen": 1796178406.924418,
+    "ast_hash": "827dcdaf3bfddbca1fff2608b4799c00",
+    "semantic_hash": "827dcdaf3bfddbca1fff2608b4799c00"
+  },
+  "supabase/migrations/20261226000000_dealer_name_spelling_fixes.sql": {
+    "mtime": 1794913664.1538837,
+    "seen": 1796178406.9244206,
+    "ast_hash": "41e519c35f4ac5bf6d658282ab4541c0",
+    "semantic_hash": "41e519c35f4ac5bf6d658282ab4541c0"
+  },
+  "supabase/migrations/20261227000000_dealer_name_spelling_fixes_pass2.sql": {
+    "mtime": 1794913768.9569213,
+    "seen": 1796178406.9244232,
+    "ast_hash": "f35d6e9decb6303b5487b3f76d96e681",
+    "semantic_hash": "f35d6e9decb6303b5487b3f76d96e681"
+  },
+  "supabase/migrations/20261228000000_dealer_name_sticides_cleanup.sql": {
+    "mtime": 1794914062.6518323,
+    "seen": 1796178406.9244263,
+    "ast_hash": "d8a3e65dcb78821075dbaa283c3e3623",
+    "semantic_hash": "d8a3e65dcb78821075dbaa283c3e3623"
+  },
+  "supabase/migrations/20261229000000_dealer_name_trailing_space_trim.sql": {
+    "mtime": 1794914080.8824098,
+    "seen": 1796178406.9244287,
+    "ast_hash": "bdc7735156ed8daed63552908c6aa720",
+    "semantic_hash": "bdc7735156ed8daed63552908c6aa720"
+  },
+  "supabase/migrations/20261230000000_dealer_name_fpc_fsc_uppercase.sql": {
+    "mtime": 1794914496.2835796,
+    "seen": 1796178406.9244313,
+    "ast_hash": "54b1f02090b0c888510032cfd32b114b",
+    "semantic_hash": "54b1f02090b0c888510032cfd32b114b"
+  },
+  "supabase/migrations/20261231000000_create_feedback_system.sql": {
+    "mtime": 1794989111.0396988,
+    "seen": 1796178406.924434,
+    "ast_hash": "552c79d7001bb382609480a6220ede2a",
+    "semantic_hash": "552c79d7001bb382609480a6220ede2a"
+  },
+  "supabase/migrations/20261232000000_feedback_advanced.sql": {
+    "mtime": 1794989995.6554053,
+    "seen": 1796178406.9244366,
+    "ast_hash": "7dbdf029a8889b3ec189be8752eebcb4",
+    "semantic_hash": "7dbdf029a8889b3ec189be8752eebcb4"
+  },
+  "supabase/migrations/20261233000000_admin_notifications.sql": {
+    "mtime": 1794992613.5100398,
+    "seen": 1796178406.924439,
+    "ast_hash": "dd006542844379bcb19c78b58bfd5d04",
+    "semantic_hash": "dd006542844379bcb19c78b58bfd5d04"
+  },
+  "supabase/migrations/20261234000000_push_subscriptions.sql": {
+    "mtime": 1795014859.2096517,
+    "seen": 1796178406.9244416,
+    "ast_hash": "a8ba093d9cddf22fd59f626164776bfe",
+    "semantic_hash": "a8ba093d9cddf22fd59f626164776bfe"
+  },
+  "supabase/migrations/20261235000000_notifications_push_trigger.sql": {
+    "mtime": 1795017679.8984892,
+    "seen": 1796178406.924444,
+    "ast_hash": "22daca9f0c993ff9e6b330af6cdfa72b",
+    "semantic_hash": "22daca9f0c993ff9e6b330af6cdfa72b"
+  },
+  "supabase/migrations/20261236000000_feedback_owner_delete.sql": {
+    "mtime": 1795029746.7148328,
+    "seen": 1796178406.9244466,
+    "ast_hash": "10cbc7710ce17b029eead24eca0d2f5f",
+    "semantic_hash": "10cbc7710ce17b029eead24eca0d2f5f"
+  },
+  "supabase/migrations/20261237000000_notifications_delete_own.sql": {
+    "mtime": 1795030281.5412302,
+    "seen": 1796178406.924449,
+    "ast_hash": "b19801faef5328d5a73b5dc90b04f177",
+    "semantic_hash": "b19801faef5328d5a73b5dc90b04f177"
+  },
+  "supabase/migrations/20261238000000_reset_password_otp_consumption_fix.sql": {
+    "mtime": 1795064823.612893,
+    "seen": 1796178406.9244514,
+    "ast_hash": "703b318dfcd7ae5c78dae0ff5394c0c2",
+    "semantic_hash": "703b318dfcd7ae5c78dae0ff5394c0c2"
+  },
+  "supabase/migrations/20261239000000_harden_is_portal_admin.sql": {
+    "mtime": 1795451141.3740888,
+    "seen": 1796178406.924454,
+    "ast_hash": "df3276ac13eb6f62965b3c47053635ec",
+    "semantic_hash": "df3276ac13eb6f62965b3c47053635ec"
+  },
+  "supabase/migrations/20261240000000_security_framework.sql": {
+    "mtime": 1795453623.0920095,
+    "seen": 1796178406.9244561,
+    "ast_hash": "8e35d3652c16ae773351e3711dd52358",
+    "semantic_hash": "8e35d3652c16ae773351e3711dd52358"
+  },
+  "supabase/migrations/20261241000000_officer_record_tombstones.sql": {
+    "mtime": 1795535961.6595066,
+    "seen": 1796178406.9244587,
+    "ast_hash": "849f47cca08f2e1dd2cc5c7035612f26",
+    "semantic_hash": "849f47cca08f2e1dd2cc5c7035612f26"
+  },
+  "supabase/migrations/20261242000000_harden_otp_and_officer_profiles.sql": {
+    "mtime": 1796140073.496028,
+    "seen": 1796178406.9244614,
+    "ast_hash": "3a6d0a51c3081d8f21705e7b5cc87297",
+    "semantic_hash": "3a6d0a51c3081d8f21705e7b5cc87297"
+  },
+  "supabase/scripts/apply_auth_fix.sql": {
+    "mtime": 1794055675.295585,
+    "seen": 1796178406.9244642,
+    "ast_hash": "05686809d15a43393c408fcce71d81b3",
+    "semantic_hash": "05686809d15a43393c408fcce71d81b3"
+  },
+  "supabase/scripts/apply_farm_mechanization.sql": {
+    "mtime": 1794055675.2965822,
+    "seen": 1796178406.9244664,
+    "ast_hash": "16b7092fbb147d893e7b83add12bc076",
+    "semantic_hash": "16b7092fbb147d893e7b83add12bc076"
+  },
+  "supabase/scripts/fix_storage_policies.sql": {
+    "mtime": 1794055675.297583,
+    "seen": 1796178406.9244688,
+    "ast_hash": "f3fc43dd451ff58da6c7e27a2682350c",
+    "semantic_hash": "f3fc43dd451ff58da6c7e27a2682350c"
+  },
+  "supabase/scripts/recreate_test_user.sql": {
+    "mtime": 1794055675.298594,
+    "seen": 1796178406.9244711,
+    "ast_hash": "4f893bf9123ee17536348c29714d4748",
+    "semantic_hash": "4f893bf9123ee17536348c29714d4748"
+  },
+  "vercel.json": {
+    "mtime": 1795453755.942024,
+    "seen": 1796178406.9244735,
+    "ast_hash": "1da35312655421a3c267ae0432ac0e6e",
+    "semantic_hash": "1da35312655421a3c267ae0432ac0e6e"
+  },
+  "workers/agronix-storage-api/package.json": {
+    "mtime": 1794055675.318795,
+    "seen": 1796178406.9244761,
+    "ast_hash": "afea0f5a3678fefe2cd9b5c6a73b062b",
+    "semantic_hash": "afea0f5a3678fefe2cd9b5c6a73b062b"
+  },
+  "workers/agronix-storage-api/src/auth.ts": {
+    "mtime": 1796140217.526575,
+    "seen": 1796178406.9244788,
+    "ast_hash": "155653a46c7501bb111fb83f4b0f6c82",
+    "semantic_hash": "155653a46c7501bb111fb83f4b0f6c82"
+  },
+  "workers/agronix-storage-api/src/index.ts": {
+    "mtime": 1796140214.7149444,
+    "seen": 1796178406.9244814,
+    "ast_hash": "7603312df4d73fdf563d7ec7ddfd73fe",
+    "semantic_hash": "7603312df4d73fdf563d7ec7ddfd73fe"
+  },
+  "workers/agronix-storage-api/src/r2.ts": {
+    "mtime": 1796140223.247198,
+    "seen": 1796178406.9244838,
+    "ast_hash": "85963ce6b1c33c5fbe73802b94685efb",
+    "semantic_hash": "85963ce6b1c33c5fbe73802b94685efb"
+  },
+  "workers/agronix-storage-api/src/types.ts": {
+    "mtime": 1794055691.609115,
+    "seen": 1796178406.9244864,
+    "ast_hash": "15d2d959fa9d5ccbdc9d5f42ee25656b",
+    "semantic_hash": "15d2d959fa9d5ccbdc9d5f42ee25656b"
+  },
+  "workers/agronix-storage-api/test/worker.test.ts": {
+    "mtime": 1796141350.2968047,
+    "seen": 1796178406.9244888,
+    "ast_hash": "6c8990297ee83ed2322bdb0c3871bc70",
+    "semantic_hash": "6c8990297ee83ed2322bdb0c3871bc70"
+  },
+  "workers/agronix-storage-api/tsconfig.json": {
+    "mtime": 1794055675.318795,
+    "seen": 1796178406.924491,
+    "ast_hash": "b6b7844e0482f277df708aa77bbdb5f9",
+    "semantic_hash": "b6b7844e0482f277df708aa77bbdb5f9"
+  },
+  "AGENTS.md": {
+    "mtime": 1794055672.8714528,
+    "seen": 1796178406.9244938,
+    "ast_hash": "79863a7ccc15ab7fa5fce407cdd6b42b",
+    "semantic_hash": "79863a7ccc15ab7fa5fce407cdd6b42b"
+  },
+  "DESIGN.md": {
+    "mtime": 1794055672.8719044,
+    "seen": 1796178406.9244962,
+    "ast_hash": "16dfcdeb2621a95c55e3fa86e571ad62",
+    "semantic_hash": "16dfcdeb2621a95c55e3fa86e571ad62"
+  },
+  "PRODUCT.md": {
+    "mtime": 1794055672.8724222,
+    "seen": 1796178406.9244988,
+    "ast_hash": "d233da93507bb9e5da3c259c0463945b",
+    "semantic_hash": "d233da93507bb9e5da3c259c0463945b"
+  },
+  "README.md": {
+    "mtime": 1794055691.561554,
+    "seen": 1796178406.9245014,
+    "ast_hash": "e724818fadedc95571411279a06c1f02",
+    "semantic_hash": "e724818fadedc95571411279a06c1f02"
+  },
+  "docs/ARCHITECTURE.md": {
+    "mtime": 1794124552.4736097,
+    "seen": 1796178406.9245043,
+    "ast_hash": "36491e1d1bc4620fa8afeae565891002",
+    "semantic_hash": "36491e1d1bc4620fa8afeae565891002"
+  },
+  "docs/BACKUP_RESTORE.md": {
+    "mtime": 1795454750.2136667,
+    "seen": 1796178406.9245071,
+    "ast_hash": "b7557cf196e03a5a3a504c75bb2d9f28",
+    "semantic_hash": "b7557cf196e03a5a3a504c75bb2d9f28"
+  },
+  "docs/CLOUDFLARE_R2_INTEGRATION.md": {
+    "mtime": 1794055672.875726,
+    "seen": 1796178406.9245098,
+    "ast_hash": "6971e13eab9a057b6a704c190c3be56a",
+    "semantic_hash": "6971e13eab9a057b6a704c190c3be56a"
+  },
+  "docs/FILE_INVENTORY.md": {
+    "mtime": 1794055672.876462,
+    "seen": 1796178406.9245121,
+    "ast_hash": "86bef946f0f338b57a532d49a794f675",
+    "semantic_hash": "86bef946f0f338b57a532d49a794f675"
+  },
+  "docs/MODULES.md": {
+    "mtime": 1794055691.561554,
+    "seen": 1796178406.9245148,
+    "ast_hash": "bca62c9e14a2969042317ebfff929022",
+    "semantic_hash": "bca62c9e14a2969042317ebfff929022"
+  },
+  "docs/PROJECT_STRUCTURE.md": {
+    "mtime": 1796144707.0996718,
+    "seen": 1796178406.9245179,
+    "ast_hash": "290b812743b8cb4796649fd4d26a6b01",
+    "semantic_hash": "290b812743b8cb4796649fd4d26a6b01"
+  },
+  "docs/REFACTORING_LOG.md": {
+    "mtime": 1794055672.8781514,
+    "seen": 1796178406.9245203,
+    "ast_hash": "b0036f5e3d8bead4e18cd84522a43aaf",
+    "semantic_hash": "b0036f5e3d8bead4e18cd84522a43aaf"
+  },
+  "docs/SECURITY.md": {
+    "mtime": 1795454749.4114852,
+    "seen": 1796178406.9245255,
+    "ast_hash": "4bc112ee554ae72cdc3d4915abc5997b",
+    "semantic_hash": "4bc112ee554ae72cdc3d4915abc5997b"
+  },
+  "project/index.html": {
+    "mtime": 1796050357.9224067,
+    "seen": 1796178406.9245281,
+    "ast_hash": "d84469862216418ef6fb9b951f96ff0a",
+    "semantic_hash": "d84469862216418ef6fb9b951f96ff0a"
+  },
+  "supabase/migrations/20261243000000_postgres_advisors_remediation.sql": {
+    "mtime": 1796179565.4964116,
+    "seen": 1796179824.182396,
+    "ast_hash": "82ccf1333b9341ae21bc62a0ce53279c",
+    "semantic_hash": ""
+  },
+  "docs/handbook.txt": {
+    "mtime": 1794055672.8807404,
+    "seen": 1796179824.1826532,
+    "ast_hash": "7f95bb58e330dd6002d4572d6adab0ea",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/AEO_List_District_Mandal_Cluster_Wise_ebb19822.md": {
+    "mtime": 1796179712.2896922,
+    "seen": 1796179824.1826618,
+    "ast_hash": "7bf6b027a323f9dfd0c19e173240fba6",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/TOUR DAIRY FORMAT_fd84d7bd.md": {
+    "mtime": 1796179711.2090342,
+    "seen": 1796179824.1826696,
+    "ast_hash": "14f7f7cc10f9769354c5c91635dd935c",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/dealer-import-template-fertilizer_342ed69c.md": {
+    "mtime": 1796179711.847903,
+    "seen": 1796179824.1826773,
+    "ast_hash": "fa2c56b114ae0e4a927731c3fc090a8b",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/dealer-import-template-pesticide_1eade025.md": {
+    "mtime": 1796179711.8705573,
+    "seen": 1796179824.1826844,
+    "ast_hash": "94f6e58f6769708c52aa7323fdd86baa",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/dealer-import-template-seed_a7de7fd0.md": {
+    "mtime": 1796179711.8969579,
+    "seen": 1796179824.1826923,
+    "ast_hash": "4eb8204707f56dbb1309487065b34295",
+    "semantic_hash": ""
+  },
+  "project/public/offline.html": {
+    "mtime": 1794120396.618371,
+    "seen": 1796179824.18271,
+    "ast_hash": "b50858fb335b5909a8f4484a03133edf",
+    "semantic_hash": ""
+  },
+  "project/public/robots.txt": {
+    "mtime": 1794120396.621194,
+    "seen": 1796179824.1827185,
+    "ast_hash": "60c4fef87fb28c7842ad0652e159b644",
+    "semantic_hash": ""
+  },
+  "docs/AGRONIX-Project-Intro.pdf": {
+    "mtime": 1794126208.991282,
+    "seen": 1796179824.182726,
+    "ast_hash": "97d45e3ded5e336c0cf660f16d42bafd",
+    "semantic_hash": ""
+  },
+  "project/public/forms/fertilizer/form_a.pdf": {
+    "mtime": 1794055673.2976704,
+    "seen": 1796179824.1827345,
+    "ast_hash": "913f99e9e4572b2b39b6ca5402df2f1b",
+    "semantic_hash": ""
+  },
+  "project/public/forms/fertilizer/form_a1.pdf": {
+    "mtime": 1794055673.3438942,
+    "seen": 1796179824.182742,
+    "ast_hash": "36867c80af0b294ac4a096036b35023c",
+    "semantic_hash": ""
+  },
+  "project/public/forms/fertilizer/form_a2.pdf": {
+    "mtime": 1794055673.345898,
+    "seen": 1796179824.1827507,
+    "ast_hash": "a60d5f5cf711cdaf7bae8c81d7602493",
+    "semantic_hash": ""
+  },
+  "project/public/forms/fertilizer/form_b.pdf": {
+    "mtime": 1794055673.3469007,
+    "seen": 1796179824.1827586,
+    "ast_hash": "d62a42ae8dcfb53e8a86713e0fc02b76",
+    "semantic_hash": ""
+  },
+  "project/public/forms/fertilizer/form_c.pdf": {
+    "mtime": 1794055673.347897,
+    "seen": 1796179824.1827674,
+    "ast_hash": "81b4946bee7e75249fadcde6be80df94",
+    "semantic_hash": ""
+  },
+  "project/public/forms/fertilizer/form_d.pdf": {
+    "mtime": 1794055673.3541672,
+    "seen": 1796179824.1827762,
+    "ast_hash": "cd6d746f13ca7b7535bc1faecff97e52",
+    "semantic_hash": ""
+  },
+  "project/public/forms/fertilizer/form_e.pdf": {
+    "mtime": 1794055673.3593202,
+    "seen": 1796179824.1827853,
+    "ast_hash": "32bef6e58fd990ef73f3345b8890106a",
+    "semantic_hash": ""
+  },
+  "project/public/forms/fertilizer/form_f.pdf": {
+    "mtime": 1794055673.36132,
+    "seen": 1796179824.1827936,
+    "ast_hash": "e78c7ef187445ae1efba87cb9b2cc357",
+    "semantic_hash": ""
+  },
+  "project/public/forms/fertilizer/form_g.pdf": {
+    "mtime": 1794055673.3854575,
+    "seen": 1796179824.1828015,
+    "ast_hash": "01746f59ab56be751b4fd70496551415",
+    "semantic_hash": ""
+  },
+  "project/public/forms/fertilizer/form_g1.pdf": {
+    "mtime": 1794055673.3864753,
+    "seen": 1796179824.1828098,
+    "ast_hash": "1d0244f9d68cebae8a9f8ecf44e3d2a7",
+    "semantic_hash": ""
+  },
+  "project/public/forms/fertilizer/form_g2.pdf": {
+    "mtime": 1794055673.3864753,
+    "seen": 1796179824.1828184,
+    "ast_hash": "affa60485d3bf18c57c597c4a7911b5c",
+    "semantic_hash": ""
+  },
+  "project/public/forms/fertilizer/form_g3.pdf": {
+    "mtime": 1794055673.3874753,
+    "seen": 1796179824.182827,
+    "ast_hash": "677c1ddbc2a827da80409cd55ebf9373",
+    "semantic_hash": ""
+  },
+  "project/public/forms/fertilizer/form_g4.pdf": {
+    "mtime": 1794055673.3884764,
+    "seen": 1796179824.1828353,
+    "ast_hash": "093517ed15e5c8a01b120cfb305a67c0",
+    "semantic_hash": ""
+  },
+  "project/public/forms/fertilizer/form_g5.pdf": {
+    "mtime": 1794055673.3884764,
+    "seen": 1796179824.1828434,
+    "ast_hash": "75aef756bf12d62ad1cd501d2a42bc40",
+    "semantic_hash": ""
+  },
+  "project/public/forms/fertilizer/form_h.pdf": {
+    "mtime": 1794055673.3894777,
+    "seen": 1796179824.1828516,
+    "ast_hash": "3ff1b829a3c2f521423991770bb7bccc",
+    "semantic_hash": ""
+  },
+  "project/public/forms/fertilizer/form_i.pdf": {
+    "mtime": 1794055673.3909883,
+    "seen": 1796179824.1828604,
+    "ast_hash": "19c7ff1d580df3faa5424232800dbbb5",
+    "semantic_hash": ""
+  },
+  "project/public/forms/fertilizer/form_i1.pdf": {
+    "mtime": 1794055673.3909883,
+    "seen": 1796179824.182872,
+    "ast_hash": "bd8915bd06040104e895e8b96b01bb2f",
+    "semantic_hash": ""
+  },
+  "project/public/forms/fertilizer/form_i2.pdf": {
+    "mtime": 1794055673.3920026,
+    "seen": 1796179824.1828804,
+    "ast_hash": "b046d3845f1a285df0b389e889170c3b",
+    "semantic_hash": ""
+  },
+  "project/public/forms/fertilizer/form_j.pdf": {
+    "mtime": 1794055673.3931973,
+    "seen": 1796179824.1828887,
+    "ast_hash": "70f03b60454de4d33510906f505cba85",
+    "semantic_hash": ""
+  },
+  "project/public/forms/fertilizer/form_j1.pdf": {
+    "mtime": 1794055673.396216,
+    "seen": 1796179824.1828969,
+    "ast_hash": "117a543a64ebd05bafcb65ffda4bbb74",
+    "semantic_hash": ""
+  },
+  "project/public/forms/fertilizer/form_k.pdf": {
+    "mtime": 1794055673.3982224,
+    "seen": 1796179824.1829042,
+    "ast_hash": "978145af8b499008b3196de424705e50",
+    "semantic_hash": ""
+  },
+  "project/public/forms/fertilizer/form_k1.pdf": {
+    "mtime": 1794055673.400216,
+    "seen": 1796179824.1829116,
+    "ast_hash": "88e4057b95345e976b60175517ca872a",
+    "semantic_hash": ""
+  },
+  "project/public/forms/fertilizer/form_l.pdf": {
+    "mtime": 1794055673.402213,
+    "seen": 1796179824.1829193,
+    "ast_hash": "714862a4780552b626a34843ee40a516",
+    "semantic_hash": ""
+  },
+  "project/public/forms/fertilizer/form_l1.pdf": {
+    "mtime": 1794055673.403211,
+    "seen": 1796179824.1829271,
+    "ast_hash": "1e9ae8398d77cca32b861d4d37ee8354",
+    "semantic_hash": ""
+  },
+  "project/public/forms/fertilizer/form_l2.pdf": {
+    "mtime": 1794055673.404218,
+    "seen": 1796179824.1829348,
+    "ast_hash": "54860bd81e1a2ad79fc43e4115402088",
+    "semantic_hash": ""
+  },
+  "project/public/forms/fertilizer/form_l3.pdf": {
+    "mtime": 1794055673.4062173,
+    "seen": 1796179824.1829422,
+    "ast_hash": "324662ac61b055c972782cec81fd2f8c",
+    "semantic_hash": ""
+  },
+  "project/public/forms/fertilizer/form_l4.pdf": {
+    "mtime": 1794055673.4062173,
+    "seen": 1796179824.1829503,
+    "ast_hash": "b82450d44b99018c0a11e274f9e23fc5",
+    "semantic_hash": ""
+  },
+  "project/public/forms/fertilizer/form_m.pdf": {
+    "mtime": 1794055673.4082189,
+    "seen": 1796179824.1829574,
+    "ast_hash": "39adde4a17ede746795e486458c75918",
+    "semantic_hash": ""
+  },
+  "project/public/forms/fertilizer/form_n.pdf": {
+    "mtime": 1794055673.4082189,
+    "seen": 1796179824.1829648,
+    "ast_hash": "cf90b9c029d51750b1ee3592d916583d",
+    "semantic_hash": ""
+  },
+  "project/public/forms/fertilizer/form_o.pdf": {
+    "mtime": 1794055673.410223,
+    "seen": 1796179824.182972,
+    "ast_hash": "5c01f3a4ec86b32b13955dbd20e73512",
+    "semantic_hash": ""
+  },
+  "project/public/forms/fertilizer/form_p.pdf": {
+    "mtime": 1794055673.410223,
+    "seen": 1796179824.1829793,
+    "ast_hash": "07595d86da72d12c33f7f609b367bbeb",
+    "semantic_hash": ""
+  },
+  "project/public/forms/fertilizer/list-of-forms.pdf": {
+    "mtime": 1794055673.446221,
+    "seen": 1796179824.1829867,
+    "ast_hash": "2e9cdb8ef5937e8084f95e8ed59e5435",
+    "semantic_hash": ""
+  },
+  "project/public/forms/insecticide/appendix-a.pdf": {
+    "mtime": 1794055673.4482212,
+    "seen": 1796179824.182994,
+    "ast_hash": "4f76497f77f97cae03624a06c072582f",
+    "semantic_hash": ""
+  },
+  "project/public/forms/insecticide/appendix-b.pdf": {
+    "mtime": 1794055673.4523911,
+    "seen": 1796179824.183001,
+    "ast_hash": "c560b9ab743f7c6d4729b39f7bfe72d5",
+    "semantic_hash": ""
+  },
+  "project/public/forms/insecticide/appendix-c1.pdf": {
+    "mtime": 1794055673.4543943,
+    "seen": 1796179824.1830082,
+    "ast_hash": "2479b345a09a1f4870a1b2cf19d98a19",
+    "semantic_hash": ""
+  },
+  "project/public/forms/insecticide/appendix-c2.pdf": {
+    "mtime": 1794055673.5439968,
+    "seen": 1796179824.1830156,
+    "ast_hash": "feb0fe7dae0205ec469ad54bb6b6d337",
+    "semantic_hash": ""
+  },
+  "project/public/forms/insecticide/appendix-d1.pdf": {
+    "mtime": 1794055673.5910687,
+    "seen": 1796179824.1830232,
+    "ast_hash": "30634dfeb619a14dc0b41cb57db8e7e8",
+    "semantic_hash": ""
+  },
+  "project/public/forms/insecticide/appendix-d2.pdf": {
+    "mtime": 1794055673.5936613,
+    "seen": 1796179824.1830313,
+    "ast_hash": "0634087f9fffe8e44b051ac5559dc98c",
+    "semantic_hash": ""
+  },
+  "project/public/forms/insecticide/appendix-e.pdf": {
+    "mtime": 1794055673.5958219,
+    "seen": 1796179824.1830378,
+    "ast_hash": "9d7fe31c9aed2bcb5baea46c773cdd04",
+    "semantic_hash": ""
+  },
+  "project/public/forms/insecticide/form-i.pdf": {
+    "mtime": 1794055673.5978303,
+    "seen": 1796179824.1830447,
+    "ast_hash": "d05261593bf8bc53bf2d3d4a842cd79c",
+    "semantic_hash": ""
+  },
+  "project/public/forms/insecticide/form-ii.pdf": {
+    "mtime": 1794055673.6016853,
+    "seen": 1796179824.1830518,
+    "ast_hash": "d2b461239760f2e90f7415fd15458f64",
+    "semantic_hash": ""
+  },
+  "project/public/forms/insecticide/form-iii.pdf": {
+    "mtime": 1794055673.6027267,
+    "seen": 1796179824.183059,
+    "ast_hash": "9aecfd78ec676b4245693b4ec60f2077",
+    "semantic_hash": ""
+  },
+  "project/public/forms/insecticide/form-iv.pdf": {
+    "mtime": 1794055673.6047294,
+    "seen": 1796179824.1830661,
+    "ast_hash": "f48f11e4bd28f98e9962815b61b2b176",
+    "semantic_hash": ""
+  },
+  "project/public/forms/insecticide/form-va.pdf": {
+    "mtime": 1794055673.6057236,
+    "seen": 1796179824.183073,
+    "ast_hash": "06cc7e42ead7e8933d4ba2b28e237db7",
+    "semantic_hash": ""
+  },
+  "project/public/forms/insecticide/form-vb.pdf": {
+    "mtime": 1794055673.606724,
+    "seen": 1796179824.1830807,
+    "ast_hash": "907f47d00969f0be4699fea54fd89367",
+    "semantic_hash": ""
+  },
+  "project/public/forms/insecticide/form-vc.pdf": {
+    "mtime": 1794055673.6077378,
+    "seen": 1796179824.1830878,
+    "ast_hash": "545b18dbc5e5a779586425848f7ef974",
+    "semantic_hash": ""
+  },
+  "project/public/forms/insecticide/form-vd.pdf": {
+    "mtime": 1794055673.6077378,
+    "seen": 1796179824.1830962,
+    "ast_hash": "1de6f401e4ad605f00572774c0c736f7",
+    "semantic_hash": ""
+  },
+  "project/public/forms/insecticide/form-ve.pdf": {
+    "mtime": 1794055673.6116648,
+    "seen": 1796179824.183104,
+    "ast_hash": "1953577fce9a3df5377dc4f153d4be27",
+    "semantic_hash": ""
+  },
+  "project/android/app/src/main/res/drawable-land-hdpi/splash.png": {
+    "mtime": 1794055672.8919725,
+    "seen": 1796179824.1831124,
+    "ast_hash": "f7a80786dd355bd39014e58027aa6e19",
+    "semantic_hash": ""
+  },
+  "project/android/app/src/main/res/drawable-land-mdpi/splash.png": {
+    "mtime": 1794055672.8919725,
+    "seen": 1796179824.1831198,
+    "ast_hash": "acc976d4a36479233371a53021525c0c",
+    "semantic_hash": ""
+  },
+  "project/android/app/src/main/res/drawable-land-xhdpi/splash.png": {
+    "mtime": 1794055672.8919725,
+    "seen": 1796179824.1831284,
+    "ast_hash": "b8c72969bc1f78aab71a76035360d4af",
+    "semantic_hash": ""
+  },
+  "project/android/app/src/main/res/drawable-land-xxhdpi/splash.png": {
+    "mtime": 1794055672.8964956,
+    "seen": 1796179824.1831365,
+    "ast_hash": "f87e988387b07d843905f38b084929fb",
+    "semantic_hash": ""
+  },
+  "project/android/app/src/main/res/drawable-land-xxxhdpi/splash.png": {
+    "mtime": 1794055672.8964956,
+    "seen": 1796179824.1831443,
+    "ast_hash": "055a69553b16b0bf5f72094a2e459fc7",
+    "semantic_hash": ""
+  },
+  "project/android/app/src/main/res/drawable-port-hdpi/splash.png": {
+    "mtime": 1794055672.8964956,
+    "seen": 1796179824.1831532,
+    "ast_hash": "5eb10d16c81338abe8bbc033d49638a8",
+    "semantic_hash": ""
+  },
+  "project/android/app/src/main/res/drawable-port-mdpi/splash.png": {
+    "mtime": 1794055672.8964956,
+    "seen": 1796179824.1831615,
+    "ast_hash": "d855a76a5070c8e6fcfd83a27549bdce",
+    "semantic_hash": ""
+  },
+  "project/android/app/src/main/res/drawable-port-xhdpi/splash.png": {
+    "mtime": 1794055672.9006033,
+    "seen": 1796179824.1831698,
+    "ast_hash": "df100b2a36bdb98b711cca58941728de",
+    "semantic_hash": ""
+  },
+  "project/android/app/src/main/res/drawable-port-xxhdpi/splash.png": {
+    "mtime": 1794055672.9011705,
+    "seen": 1796179824.1831784,
+    "ast_hash": "2c1b668364e815256f67b71dcdfa4d6e",
+    "semantic_hash": ""
+  },
+  "project/android/app/src/main/res/drawable-port-xxxhdpi/splash.png": {
+    "mtime": 1794055672.9011705,
+    "seen": 1796179824.1831872,
+    "ast_hash": "b5b1b22b59abe686c1df0d74a423d034",
+    "semantic_hash": ""
+  },
+  "project/android/app/src/main/res/drawable/splash.png": {
+    "mtime": 1794055672.904986,
+    "seen": 1796179824.1831954,
+    "ast_hash": "acc976d4a36479233371a53021525c0c",
+    "semantic_hash": ""
+  },
+  "project/android/app/src/main/res/mipmap-hdpi/ic_launcher.png": {
+    "mtime": 1794055672.9076574,
+    "seen": 1796179824.1832032,
+    "ast_hash": "8437a76311ca6a8409338669044f3e5b",
+    "semantic_hash": ""
+  },
+  "project/android/app/src/main/res/mipmap-hdpi/ic_launcher_foreground.png": {
+    "mtime": 1794055672.9076574,
+    "seen": 1796179824.183212,
+    "ast_hash": "f47717f2770a1c2d046e643e6bef08b2",
+    "semantic_hash": ""
+  },
+  "project/android/app/src/main/res/mipmap-hdpi/ic_launcher_round.png": {
+    "mtime": 1794055672.9091837,
+    "seen": 1796179824.1832206,
+    "ast_hash": "3cae0c66a90c84afd0312424d18743c2",
+    "semantic_hash": ""
+  },
+  "project/android/app/src/main/res/mipmap-mdpi/ic_launcher.png": {
+    "mtime": 1794055672.9091837,
+    "seen": 1796179824.183229,
+    "ast_hash": "4937f2b71d94d194f90180c26a414e94",
+    "semantic_hash": ""
+  },
+  "project/android/app/src/main/res/mipmap-mdpi/ic_launcher_foreground.png": {
+    "mtime": 1794055672.9102988,
+    "seen": 1796179824.183238,
+    "ast_hash": "32977b31fafaf535c1d63974aab4648d",
+    "semantic_hash": ""
+  },
+  "project/android/app/src/main/res/mipmap-mdpi/ic_launcher_round.png": {
+    "mtime": 1794055672.9102988,
+    "seen": 1796179824.1832464,
+    "ast_hash": "d1279eba9ffcc83834814366528ed133",
+    "semantic_hash": ""
+  },
+  "project/android/app/src/main/res/mipmap-xhdpi/ic_launcher.png": {
+    "mtime": 1794055672.9114726,
+    "seen": 1796179824.1832554,
+    "ast_hash": "4a7e5ffc9e5382d8436f387658c35f31",
+    "semantic_hash": ""
+  },
+  "project/android/app/src/main/res/mipmap-xhdpi/ic_launcher_foreground.png": {
+    "mtime": 1794055672.9114726,
+    "seen": 1796179824.1832643,
+    "ast_hash": "fa9606ab8b820951c07a527476cd13e0",
+    "semantic_hash": ""
+  },
+  "project/android/app/src/main/res/mipmap-xhdpi/ic_launcher_round.png": {
+    "mtime": 1794055672.913488,
+    "seen": 1796179824.1832716,
+    "ast_hash": "b7b278f586ac6e3194b51cb5e6ab12e5",
+    "semantic_hash": ""
+  },
+  "project/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png": {
+    "mtime": 1794055672.9142137,
+    "seen": 1796179824.1832795,
+    "ast_hash": "7c4971308cc80bf19499436fc3208151",
+    "semantic_hash": ""
+  },
+  "project/android/app/src/main/res/mipmap-xxhdpi/ic_launcher_foreground.png": {
+    "mtime": 1794055672.9150836,
+    "seen": 1796179824.1832867,
+    "ast_hash": "c7c4dac070a923214e255d6d7c20f5f5",
+    "semantic_hash": ""
+  },
+  "project/android/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png": {
+    "mtime": 1794055672.9150836,
+    "seen": 1796179824.183295,
+    "ast_hash": "a3a0400242557735285d835c4b4850e0",
+    "semantic_hash": ""
+  },
+  "project/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png": {
+    "mtime": 1794055672.9177532,
+    "seen": 1796179824.1833026,
+    "ast_hash": "eab2ad350767175b78d20111c1cc6cf4",
+    "semantic_hash": ""
+  },
+  "project/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png": {
+    "mtime": 1794055672.9228234,
+    "seen": 1796179824.1833105,
+    "ast_hash": "f8701805c844fcfde810a000a39fd44e",
+    "semantic_hash": ""
+  },
+  "project/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png": {
+    "mtime": 1794055672.9238238,
+    "seen": 1796179824.1833193,
+    "ast_hash": "8929f72c6e3de40ad63b1abf204572ed",
+    "semantic_hash": ""
+  },
+  "project/assets/reference/crop-doctor-mobile.png": {
+    "mtime": 1794055672.969649,
+    "seen": 1796179824.1833265,
+    "ast_hash": "fbcadd6be0c16ef61390382422c63f85",
+    "semantic_hash": ""
+  },
+  "project/assets/reference/crop-doctor-paddy-cdp.png": {
+    "mtime": 1794055672.9737668,
+    "seen": 1796179824.1833334,
+    "ast_hash": "3d8d2d0f8833a126182bb7c72d29c0d4",
+    "semantic_hash": ""
+  },
+  "project/public/agronix-social-preview.jpg": {
+    "mtime": 1794055673.0194347,
+    "seen": 1796179824.1833417,
+    "ast_hash": "a1f83af60f3032622fa89482f01d4c53",
+    "semantic_hash": ""
+  },
+  "project/public/developer-profile.jpg": {
+    "mtime": 1794400483.9160094,
+    "seen": 1796179824.1833491,
+    "ast_hash": "e27da2b843f75d8c00c45995ae665c04",
+    "semantic_hash": ""
+  },
+  "project/public/favicon.png": {
+    "mtime": 1794055673.2216542,
+    "seen": 1796179824.183356,
+    "ast_hash": "b92599e31a5b50353bb409cfa1825d86",
+    "semantic_hash": ""
+  },
+  "project/public/icons/apple-touch-icon.png": {
+    "mtime": 1794055673.6121776,
+    "seen": 1796179824.183363,
+    "ast_hash": "39c3550bbfe27c5f57db3096bf51fa5c",
+    "semantic_hash": ""
+  },
+  "project/public/icons/icon-192x192.png": {
+    "mtime": 1794055673.613196,
+    "seen": 1796179824.1833706,
+    "ast_hash": "b92599e31a5b50353bb409cfa1825d86",
+    "semantic_hash": ""
+  },
+  "project/public/icons/icon-512x512.png": {
+    "mtime": 1794055673.6158366,
+    "seen": 1796179824.1833775,
+    "ast_hash": "d5edad6e19d277629732d352735c41af",
+    "semantic_hash": ""
+  },
+  "project/public/icons/icon-maskable-192x192.png": {
+    "mtime": 1794055673.6168525,
+    "seen": 1796179824.1833851,
+    "ast_hash": "5fd87a3eb7b3625154ba1dd2d93e8f36",
+    "semantic_hash": ""
+  },
+  "project/public/icons/icon-maskable-512x512.png": {
+    "mtime": 1794055673.6178486,
+    "seen": 1796179824.1833928,
+    "ast_hash": "aea3efde0c0dbd1745c355bf98589a6b",
+    "semantic_hash": ""
+  },
+  "project/public/images/Cotton Seed sample drawl procedure .webp": {
+    "mtime": 1794055673.6218536,
+    "seen": 1796179824.183401,
+    "ast_hash": "1d61828b12514223f07e1e169cfd72fb",
+    "semantic_hash": ""
+  },
+  "project/public/images/Fertilizer Drawal Procedure.webp": {
+    "mtime": 1794055673.6248505,
+    "seen": 1796179824.18341,
+    "ast_hash": "8346ea7a9056e61c79563508c6d4fb83",
+    "semantic_hash": ""
+  },
+  "project/public/images/Insecticide Sample Drawal Procedure.jpg": {
+    "mtime": 1794055673.663102,
+    "seen": 1796179824.1834166,
+    "ast_hash": "9ad292990099ff17a2a456ac2ac3159a",
+    "semantic_hash": ""
+  },
+  "project/public/images/Insecticide Sample Drawal Procedure.webp": {
+    "mtime": 1794055673.7028108,
+    "seen": 1796179824.183424,
+    "ast_hash": "038abbc52eb63e930000814ed7869a63",
+    "semantic_hash": ""
+  },
+  "project/public/images/agri-emblem.svg": {
+    "mtime": 1794120380.5355742,
+    "seen": 1796179824.1834314,
+    "ast_hash": "135292c862a114e67e60d7ced591c41c",
+    "semantic_hash": ""
+  },
+  "project/public/images/agronix-logo-original.jpeg": {
+    "mtime": 1794055673.732406,
+    "seen": 1796179824.1834383,
+    "ast_hash": "d5866aca78e0530c7351854865b33215",
+    "semantic_hash": ""
+  },
+  "project/public/images/agronix-logo-original.webp": {
+    "mtime": 1794055673.7334104,
+    "seen": 1796179824.1834455,
+    "ast_hash": "43a95cada69d9846ad6e7880ed06d347",
+    "semantic_hash": ""
+  },
+  "project/public/images/cotton.webp": {
+    "mtime": 1794055673.7344115,
+    "seen": 1796179824.1834524,
+    "ast_hash": "d5f2bb9e5ec488b4faf47829ec72ccf0",
+    "semantic_hash": ""
+  },
+  "project/public/images/crop-doctor/paddy-bph-adult-female.webp": {
+    "mtime": 1794055673.7344115,
+    "seen": 1796179824.1834595,
+    "ast_hash": "42eb89e778f4ad0884a7dc974c0e774a",
+    "semantic_hash": ""
+  },
+  "project/public/images/crop-doctor/paddy-bph-affected-tillers.webp": {
+    "mtime": 1794055673.736413,
+    "seen": 1796179824.1834667,
+    "ast_hash": "3dcab9985f9657877c2388c83ae142c8",
+    "semantic_hash": ""
+  },
+  "project/public/images/crop-doctor/paddy-bph-nymphs-adults-base.webp": {
+    "mtime": 1794055673.736413,
+    "seen": 1796179824.1834757,
+    "ast_hash": "74314237c3467a7635c99ec9db8f2a52",
+    "semantic_hash": ""
+  },
+  "project/public/images/crop-doctor/paddy-bph-winged-adult.webp": {
+    "mtime": 1794055673.7374086,
+    "seen": 1796179824.1834838,
+    "ast_hash": "133f8bd9fbc0bb30791fb0b38cbc751e",
+    "semantic_hash": ""
+  },
+  "project/public/images/crop-doctor/paddy-brown-plant-hopper.webp": {
+    "mtime": 1794055673.7394085,
+    "seen": 1796179824.1834931,
+    "ast_hash": "6ad3c1c6f638f0101006666bf32f425e",
+    "semantic_hash": ""
+  },
+  "project/public/images/crop-doctor/paddy-gall-midge.webp": {
+    "mtime": 1794055673.7404132,
+    "seen": 1796179824.1835012,
+    "ast_hash": "9363e1db8db36e21d09ed52cbfd0cb17",
+    "semantic_hash": ""
+  },
+  "project/public/images/crop-doctor/paddy-leaf-folder.webp": {
+    "mtime": 1794055673.7414165,
+    "seen": 1796179824.18351,
+    "ast_hash": "1d3c077cd9d83a45350940a7c4ac435d",
+    "semantic_hash": ""
+  },
+  "project/public/images/crop-doctor/paddy-stem-borer-dead-heart.webp": {
+    "mtime": 1794055673.7424212,
+    "seen": 1796179824.1835182,
+    "ast_hash": "fee429a422c33812089e2f9934435afc",
+    "semantic_hash": ""
+  },
+  "project/public/images/crop-doctor/paddy-stem-borer-eggs.webp": {
+    "mtime": 1794055673.743419,
+    "seen": 1796179824.183528,
+    "ast_hash": "6aef4cc181e92a52258040cbaa0dc8dc",
+    "semantic_hash": ""
+  },
+  "project/public/images/crop-doctor/paddy-stem-borer-larva.webp": {
+    "mtime": 1794055673.744411,
+    "seen": 1796179824.1835365,
+    "ast_hash": "109fb8879fb0db25635dcfa50ee088f1",
+    "semantic_hash": ""
+  },
+  "project/public/images/crop-doctor/paddy-stem-borer-white-ear.webp": {
+    "mtime": 1794055673.744411,
+    "seen": 1796179824.1835442,
+    "ast_hash": "d27be112889bbb672f5fa391b0af5238",
+    "semantic_hash": ""
+  },
+  "project/public/images/crop-doctor/paddy-thrips.webp": {
+    "mtime": 1794055673.745412,
+    "seen": 1796179824.1835515,
+    "ast_hash": "2bbb873035b3fa69973e5c048d277b2b",
+    "semantic_hash": ""
+  },
+  "project/public/images/crop-doctor/paddy-yellow-stem-borer.webp": {
+    "mtime": 1794055673.745412,
+    "seen": 1796179824.18356,
+    "ast_hash": "f5d404b89d6c669311eec4f9d170bc50",
+    "semantic_hash": ""
+  },
+  "project/public/images/fco-implementation-structure.webp": {
+    "mtime": 1794055673.7489927,
+    "seen": 1796179824.1835685,
+    "ast_hash": "b781e915a410f0deba258e309cea5fd1",
+    "semantic_hash": ""
+  },
+  "project/public/images/greengram.webp": {
+    "mtime": 1794055673.7489927,
+    "seen": 1796179824.1835763,
+    "ast_hash": "fc0043f056dd6b9d164547ce3c6f465d",
+    "semantic_hash": ""
+  },
+  "project/public/images/groundnut.webp": {
+    "mtime": 1794055673.7489927,
+    "seen": 1796179824.183585,
+    "ast_hash": "c37b7e10ac61c167f0cb1584cb4f9de3",
+    "semantic_hash": ""
+  },
+  "project/public/images/insecticide-implementation-structure.webp": {
+    "mtime": 1794055673.7559311,
+    "seen": 1796179824.1835928,
+    "ast_hash": "e210e5eb6c4d30f15b7b7d110eff2361",
+    "semantic_hash": ""
+  },
+  "project/public/images/maize.webp": {
+    "mtime": 1794055673.7559311,
+    "seen": 1796179824.1836007,
+    "ast_hash": "c52418fc92c66fa88fde6ea006e7823f",
+    "semantic_hash": ""
+  },
+  "project/public/images/oilseeds.webp": {
+    "mtime": 1794055673.7559311,
+    "seen": 1796179824.183609,
+    "ast_hash": "5c46c14787efadf8c80a041620b242b8",
+    "semantic_hash": ""
+  },
+  "project/public/images/paddy.webp": {
+    "mtime": 1794055673.7559311,
+    "seen": 1796179824.1836183,
+    "ast_hash": "611303ef02307faccb1ec6525e44986e",
+    "semantic_hash": ""
+  },
+  "project/public/images/pulses.webp": {
+    "mtime": 1794055673.7559311,
+    "seen": 1796179824.183627,
+    "ast_hash": "835a2e5bde4882fd74da467f70908db0",
+    "semantic_hash": ""
+  },
+  "project/public/images/rice.webp": {
+    "mtime": 1794055673.7559311,
+    "seen": 1796179824.183636,
+    "ast_hash": "611303ef02307faccb1ec6525e44986e",
+    "semantic_hash": ""
+  },
+  "project/public/images/seizure-steps.webp": {
+    "mtime": 1794055673.7559311,
+    "seen": 1796179824.183644,
+    "ast_hash": "68865cc8df3f3104db8b8c6d3e481e25",
+    "semantic_hash": ""
+  },
+  "project/public/images/sesamum.webp": {
+    "mtime": 1794055673.7559311,
+    "seen": 1796179824.1836526,
+    "ast_hash": "c8817eb5a90f271f51e5b5a428309f29",
+    "semantic_hash": ""
+  },
+  "project/public/images/telangana-govt_emblem.webp": {
+    "mtime": 1794055673.7559311,
+    "seen": 1796179824.1836607,
+    "ast_hash": "b1a5c17d047dc298cb14b3def19033b1",
+    "semantic_hash": ""
+  },
+  "project/public/screenshots/desktop-dashboard.png": {
+    "mtime": 1794055673.9781446,
+    "seen": 1796179824.1836693,
+    "ast_hash": "94fff06ab761ec4defeba35204d77f86",
+    "semantic_hash": ""
+  },
+  "project/public/screenshots/desktop.png": {
+    "mtime": 1794055673.9781446,
+    "seen": 1796179824.1836782,
+    "ast_hash": "47459452cae53c0a38387e3d00d182f1",
+    "semantic_hash": ""
+  },
+  "project/public/screenshots/mobile-home.png": {
+    "mtime": 1794055673.9781446,
+    "seen": 1796179824.1836865,
+    "ast_hash": "45465d0ff5865f1f64c28f7a9252d10b",
+    "semantic_hash": ""
+  },
+  "project/public/screenshots/mobile.png": {
+    "mtime": 1794055673.9781446,
+    "seen": 1796179824.1836944,
+    "ast_hash": "a136b98104e9edd555c4b8260b3add6f",
+    "semantic_hash": ""
+  },
+  "package-lock.json": {
+    "mtime": 1787127037.8891919,
+    "seen": 1796179824.1837838,
+    "ast_hash": "10319ce4579df78b38c9c5a19480eea4",
+    "semantic_hash": ""
+  },
+  "project/package-lock.json": {
+    "mtime": 1794852782.8351734,
+    "seen": 1796179824.1837938,
+    "ast_hash": "cce0fab9e2a831c54a20fdcf517f4270",
+    "semantic_hash": ""
+  },
+  "workers/agronix-storage-api/package-lock.json": {
+    "mtime": 1794055675.3179023,
+    "seen": 1796179824.1838014,
+    "ast_hash": "d3b64674e46f747cd76b7439433b9bf1",
+    "semantic_hash": ""
+  }
+}

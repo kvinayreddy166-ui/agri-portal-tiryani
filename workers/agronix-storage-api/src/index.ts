@@ -2,6 +2,8 @@ import { authenticateRequest, isUserAuthorizedForPath } from './auth';
 import { deleteDocumentFromR2, getDocumentFromR2, probeR2Health, uploadDocumentToR2 } from './r2';
 import type { AuthenticatedUser, Env } from './types';
 
+const MAX_UPLOAD_BYTES = 50 * 1024 * 1024; // 50 MiB limit for Worker memory safety
+
 /**
  * Cloudflare Worker entrypoint for agronix-storage-api
  */
@@ -39,6 +41,11 @@ export default {
         const user = await authenticateRequest(request, env);
         if (!user) {
           return jsonResponse({ error: 'Unauthorized: Valid Supabase JWT required' }, 401, corsHeaders);
+        }
+
+        const declaredLength = Number(request.headers.get('content-length') || '0');
+        if (Number.isFinite(declaredLength) && declaredLength > MAX_UPLOAD_BYTES) {
+          return jsonResponse({ error: 'File exceeds maximum 50 MB upload limit' }, 413, corsHeaders);
         }
 
         const contentType = request.headers.get('content-type') || '';
@@ -101,6 +108,9 @@ export default {
 
         if (bytes.byteLength === 0) {
           return jsonResponse({ error: 'Cannot upload empty file' }, 400, corsHeaders);
+        }
+        if (bytes.byteLength > MAX_UPLOAD_BYTES) {
+          return jsonResponse({ error: 'File exceeds maximum 50 MB upload limit' }, 413, corsHeaders);
         }
 
         const uploadResult = await uploadDocumentToR2(env, user, {
@@ -278,23 +288,48 @@ export default {
  * Returns CORS headers for allowed origins
  */
 function getCorsHeaders(origin: string, allowedOriginsConfig?: string): HeadersInit {
-  const defaultAllowed = ['https://agronix.vercel.app', 'http://localhost:5173', 'http://localhost:4173'];
-  const allowedList = allowedOriginsConfig ? allowedOriginsConfig.split(',').map((s) => s.trim()) : defaultAllowed;
+  const defaultAllowed = [
+    'https://agronix.vercel.app',
+    'https://www.tiryaniagriportal.in',
+    'https://tiryaniagriportal.in',
+    'http://localhost:5173',
+    'http://localhost:4173',
+  ];
+  const allowedList = allowedOriginsConfig
+    ? allowedOriginsConfig.split(',').map((s) => s.trim()).filter(Boolean)
+    : defaultAllowed;
 
-  // Allow any localhost / 127.0.0.1 origin on any port for local development
-  // and preview proxies (e.g. http://127.0.0.1:51888).
+  // Allow localhost / 127.0.0.1 origins on any port for local development & Capacitor.
   const isLocalOrigin = /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(origin);
+  const isCapacitorOrigin = origin === 'capacitor://localhost' || origin === 'https://localhost';
+  const isProjectVercelOrigin = /^https:\/\/(agronix|agri-portal-tiryani)(-[a-z0-9-]+)?\.vercel\.app$/.test(origin);
+  const isCustomDomain = /^https:\/\/(www\.)?tiryaniagriportal\.in$/.test(origin);
 
-  const isAllowed = allowedList.includes(origin) || allowedList.includes('*') || origin.endsWith('.vercel.app') || isLocalOrigin;
-  const allowOrigin = isAllowed ? origin : allowedList[0] || '*';
+  const isExplicitlyAllowed =
+    Boolean(origin) &&
+    (allowedList.includes(origin) ||
+      isLocalOrigin ||
+      isCapacitorOrigin ||
+      isProjectVercelOrigin ||
+      isCustomDomain);
+  const wildcardConfigured = allowedList.includes('*');
+  const allowOrigin = isExplicitlyAllowed
+    ? origin
+    : wildcardConfigured
+      ? (origin || '*')
+      : allowedList[0] || 'https://agronix.vercel.app';
 
-  return {
+  const headers: Record<string, string> = {
     'Access-Control-Allow-Origin': allowOrigin,
     'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type, Authorization, x-filename, x-document-id, x-document-number, x-document-category, x-commodity, x-source-module, x-original-size, x-compression-status, x-compression-method, x-original-sha256, x-stored-sha256, x-year, x-month',
     'Access-Control-Expose-Headers': 'Content-Disposition, Content-Type, x-original-sha256, x-restored-original, x-compression-method',
-    'Access-Control-Allow-Credentials': 'true',
+    'Vary': 'Origin',
   };
+  if (isExplicitlyAllowed) {
+    headers['Access-Control-Allow-Credentials'] = 'true';
+  }
+  return headers;
 }
 
 function appendCorsHeaders(target: Headers, corsHeaders: HeadersInit): void {

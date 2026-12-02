@@ -8,6 +8,7 @@ import { useAuth } from '../../../shared/context/AuthContext';
 import { useLanguage } from '../../../shared/context/LanguageContext';
 import { AEO_DISTRICTS } from '../data/aeoDistricts';
 import { supabase } from '../../../shared/lib/supabase';
+import { fetchAllRows } from '../../../shared/lib/pagedFetch';
 
 type OfficerType = 'AEO' | 'MAO' | 'ADA' | 'DAO';
 
@@ -315,12 +316,12 @@ export function OfficerContacts() {
         districts = [...AEO_DISTRICTS].sort();
       } else {
         // For other officer types, fetch from database
-        const { data: districtsData } = await supabase
-          .from('officer_contacts')
-          .select('district')
-          .eq('officer_type', activeTab)
-          .limit(1000);
-        districts = Array.from(new Set(districtsData?.map(d => d.district) || [])).sort();
+        const { data: districtsData } = await fetchAllRows<{ district?: string }>({
+          table: 'officer_contacts',
+          columns: 'district',
+          applyFilters: (q) => q.eq('officer_type', activeTab),
+        });
+        districts = Array.from(new Set(districtsData.map((d) => d.district).filter((v): v is string => Boolean(v)))).sort();
       }
       let divisions: string[] = [];
       let mandals: string[] = [];
@@ -328,49 +329,50 @@ export function OfficerContacts() {
 
       // Load divisions if district is selected
       if (selectedDistrict) {
-        const { data: divisionsData } = await supabase
-          .from('officer_contacts')
-          .select('division')
-          .eq('officer_type', activeTab)
-          .eq('district', selectedDistrict)
-          .eq('active', true)
-          .not('division', 'is', null);
+        const { data: divisionsData } = await fetchAllRows<{ division?: string }>({
+          table: 'officer_contacts',
+          columns: 'division',
+          applyFilters: (q) =>
+            q
+              .eq('officer_type', activeTab)
+              .eq('district', selectedDistrict)
+              .eq('active', true)
+              .not('division', 'is', null),
+        });
 
-        divisions = Array.from(new Set((divisionsData || []).map(d => d.division).filter((v): v is string => !!v))).sort();
+        divisions = Array.from(new Set(divisionsData.map((d) => d.division).filter((v): v is string => !!v))).sort();
 
         // Load mandals based on district and division
-        let mandalQuery = supabase
-          .from('officer_contacts')
-          .select('mandal')
-          .eq('officer_type', activeTab)
-          .eq('district', selectedDistrict)
-          .eq('active', true)
-          .not('mandal', 'is', null);
-
-        if (selectedDivision) {
-          mandalQuery = mandalQuery.eq('division', selectedDivision);
-        }
-
-        const { data: mandalsData } = await mandalQuery;
-        mandals = Array.from(new Set((mandalsData || []).map(d => d.mandal).filter((v): v is string => !!v))).sort();
+        const { data: mandalsData } = await fetchAllRows<{ mandal?: string }>({
+          table: 'officer_contacts',
+          columns: 'mandal',
+          applyFilters: (q) => {
+            const query = q
+              .eq('officer_type', activeTab)
+              .eq('district', selectedDistrict)
+              .eq('active', true)
+              .not('mandal', 'is', null);
+            return selectedDivision ? query.eq('division', selectedDivision) : query;
+          },
+        });
+        mandals = Array.from(new Set(mandalsData.map((d) => d.mandal).filter((v): v is string => !!v))).sort();
 
         // Load clusters if mandal is selected
         if (selectedMandal) {
-          let clusterQuery = supabase
-            .from('officer_contacts')
-            .select('cluster')
-            .eq('officer_type', activeTab)
-            .eq('district', selectedDistrict)
-            .eq('mandal', selectedMandal)
-            .eq('active', true)
-            .not('cluster', 'is', null);
-
-          if (selectedDivision) {
-            clusterQuery = clusterQuery.eq('division', selectedDivision);
-          }
-
-          const { data: clustersData } = await clusterQuery;
-          clusters = Array.from(new Set((clustersData || []).map(d => d.cluster).filter((v): v is string => !!v))).sort();
+          const { data: clustersData } = await fetchAllRows<{ cluster?: string }>({
+            table: 'officer_contacts',
+            columns: 'cluster',
+            applyFilters: (q) => {
+              const query = q
+                .eq('officer_type', activeTab)
+                .eq('district', selectedDistrict)
+                .eq('mandal', selectedMandal)
+                .eq('active', true)
+                .not('cluster', 'is', null);
+              return selectedDivision ? query.eq('division', selectedDivision) : query;
+            },
+          });
+          clusters = Array.from(new Set(clustersData.map((d) => d.cluster).filter((v): v is string => !!v))).sort();
         }
       }
 

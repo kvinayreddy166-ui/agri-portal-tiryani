@@ -1,7 +1,7 @@
 import React, { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { BarChart3, Loader2, Target, TrendingUp } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { supabase } from '../../../shared/lib/supabase';
+import { fetchAllRows } from '../../../shared/lib/pagedFetch';
 import { useAuth } from '../../../shared/context/AuthContext';
 import { useLanguage } from '../../../shared/context/LanguageContext';
 import {
@@ -9,11 +9,11 @@ import {
   type EnforcementData,
 } from '../../officers-toolkit/services/enforcementTrackerService';
 import { currentFinancialYear, dateInFinancialYear } from '../../../shared/utils/financialYear';
-import type { TargetAllocation } from '../../../shared/hooks/useTargetAllocations';
+import type { TargetAllocation } from '../hooks/useTargetAllocations';
 import type { SampleCommodity } from '../../../shared/hooks/useSampleTargets';
 
 const LazyStackedBarChart = lazy(() =>
-  import('../../../shared/components/charts/StackedBarChart').then((module) => ({
+  import('./StackedBarChart').then((module) => ({
     default: module.StackedBarChart,
   }))
 );
@@ -56,16 +56,17 @@ export function OfficerActivityCharts() {
     setLoadError(false);
     Promise.all([
       EnforcementTrackerService.fetchAll(),
-      supabase
-        .from('officer_target_allocations')
-        .select(ALLOCATION_COLUMNS)
-        .order('financial_year', { ascending: false })
-        .order('created_at', { ascending: false })
-        .limit(2000)
-        .then(({ data: rows, error }) => {
-          if (error) throw error;
-          return (rows || []) as TargetAllocation[];
-        }),
+      fetchAllRows<TargetAllocation>({
+        table: 'officer_target_allocations',
+        columns: ALLOCATION_COLUMNS,
+        order: [
+          { column: 'financial_year', ascending: false },
+          { column: 'created_at', ascending: false },
+        ],
+      }).then(({ data: rows, error }) => {
+        if (error) throw error;
+        return rows;
+      }),
     ])
       .then(([enforcement, allocs]) => {
         if (cancelled) return;

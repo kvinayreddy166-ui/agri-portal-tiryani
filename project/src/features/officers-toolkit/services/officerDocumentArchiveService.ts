@@ -1,4 +1,5 @@
 import { supabase, isAdmin } from '../../../shared/lib/supabase';
+import { fetchAllRows } from '../../../shared/lib/pagedFetch';
 import { compressForArchive, restoreArchivedDocument } from './documentCompressionService';
 import { computeCanonicalContentHash } from './documentCryptoService';
 import { OfficerDocumentQueue, type QueuedDocument } from './officerDocumentQueue';
@@ -626,16 +627,14 @@ export class OfficerDocumentArchiveService {
       // their own.
       if (isOnline) {
         try {
-          let query = supabase
-            .from('officer_document_archive')
-            .select('*');
-          if (!viewerIsAdmin) {
-            query = query.eq('user_id', user.id);
-          }
-          const { data, error } = await query.order('created_at', { ascending: false });
+          const { data, error } = await fetchAllRows<OfficerDocumentArchiveRecord>({
+            table: 'officer_document_archive',
+            applyFilters: viewerIsAdmin ? undefined : (q) => q.eq('user_id', user.id),
+            order: [{ column: 'created_at', ascending: false }],
+          });
 
           if (!error && data) {
-            (data as unknown as OfficerDocumentArchiveRecord[]).forEach((row) => {
+            data.forEach((row) => {
               records.push(row);
             });
           }
@@ -1555,14 +1554,9 @@ export class OfficerDocumentArchiveService {
       return { uploaded: false, error: lastError };
     }
 
-    // Claim the document for the authenticated officer and persist the local copy
-    doc.userId = user.id;
-    doc.objectKey = objectKey;
-    doc.uploadStatus = 'saved_to_cloud';
-    doc.lastError = undefined;
-    await OfficerDocumentQueue.enqueue(doc);
-
-    // Upsert canonical metadata into Supabase
+    // Upsert canonical metadata into Supabase BEFORE marking saved_to_cloud locally
+    let metadataSynced = false;
+    let metadataError = '';
     try {
       const row = {
         id: doc.id,
@@ -1593,14 +1587,35 @@ export class OfficerDocumentArchiveService {
       };
 
       const table = supabase.from('officer_document_archive') as unknown as OfficerDocumentArchiveTable;
-      if (typeof table.upsert === 'function') {
-        await table.upsert(row, { onConflict: 'id' });
+      const { error: dbError } =
+        typeof table.upsert === 'function'
+          ? await table.upsert(row, { onConflict: 'id' })
+          : await table.insert(row);
+      if (dbError) {
+        metadataError = dbError.message || 'Metadata sync failed';
+        console.warn('Failed to upsert document metadata after cloud upload:', metadataError);
       } else {
-        await table.insert(row);
+        metadataSynced = true;
       }
     } catch (err) {
+      metadataError = err instanceof Error ? err.message : String(err);
       console.warn('Failed to upsert document metadata after cloud upload:', err);
     }
+
+    if (!metadataSynced) {
+      doc.userId = user.id;
+      doc.objectKey = objectKey;
+      await OfficerDocumentQueue.enqueue(doc);
+      await OfficerDocumentQueue.updateStatus(doc.id, 'pending_retry', metadataError || 'Metadata sync failed');
+      return { uploaded: false, error: metadataError || 'Metadata sync failed' };
+    }
+
+    // Claim the document for the authenticated officer and persist the local copy
+    doc.userId = user.id;
+    doc.objectKey = objectKey;
+    doc.uploadStatus = 'saved_to_cloud';
+    doc.lastError = undefined;
+    await OfficerDocumentQueue.enqueue(doc);
 
     // Update safeStorage record (also claims anonymous/guest records)
     try {

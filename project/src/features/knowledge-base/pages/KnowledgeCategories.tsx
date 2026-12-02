@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Tags, Loader2, Plus, Trash2, Pencil, X } from 'lucide-react';
 import { PageHeader } from '../../../shared/components/ui/PageHeader';
 import { ToastContainer, useToast } from '../../../shared/components/ui/Toast';
@@ -11,6 +11,8 @@ import type { KnowledgeCategory } from '../types/index';
 export function KnowledgeCategories() {
   const { isAdminUser } = useAuth();
   const toast = useToast();
+  const toastRef = useRef(toast);
+  toastRef.current = toast;
   const { askConfirm, confirmDialog } = useConfirmDialog();
   const [categories, setCategories] = useState<KnowledgeCategory[]>([]);
   const [loading, setLoading] = useState(true);
@@ -19,18 +21,18 @@ export function KnowledgeCategories() {
   const [description, setDescription] = useState('');
   const [saving, setSaving] = useState(false);
 
-  const load = async () => {
+  const load = useCallback(async () => {
     setLoading(true);
     try {
       setCategories(await fetchCategories());
     } catch (e) {
-      toast.showReset('Load failed', (e as Error).message);
+      toastRef.current.showReset('Load failed', (e as Error).message);
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
-  useEffect(() => { load(); }, []);
+  useEffect(() => { void load(); }, [load]);
 
   const startNew = () => { setEditing({ id: '', name: '', slug: '', description: '' } as KnowledgeCategory); setName(''); setDescription(''); };
   const startEdit = (c: KnowledgeCategory) => { setEditing(c); setName(c.name); setDescription(c.description ?? ''); };

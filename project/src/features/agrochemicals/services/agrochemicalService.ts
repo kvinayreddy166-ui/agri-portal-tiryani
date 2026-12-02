@@ -4,7 +4,7 @@ import {
   type AgrochemicalFilterOptions,
   type CropPestInsecticideEntry,
   type CropPestFilterOptions,
-} from '../types';
+} from '../types/index';
 
 /**
  * Filter agrochemical items based on search query, category, and initial letter.

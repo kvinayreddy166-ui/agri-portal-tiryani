@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Settings, Loader2, Plus, Trash2, Lightbulb } from 'lucide-react';
 import { PageHeader } from '../../../shared/components/ui/PageHeader';
 import { ToastContainer, useToast } from '../../../shared/components/ui/Toast';
@@ -10,17 +10,19 @@ import type { SuggestedQuestion } from '../types/index';
 export function KnowledgeSettings() {
   const { isAdminUser } = useAuth();
   const toast = useToast();
+  const toastRef = useRef(toast);
+  toastRef.current = toast;
   const [questions, setQuestions] = useState<SuggestedQuestion[]>([]);
   const [loading, setLoading] = useState(true);
   const [newQ, setNewQ] = useState('');
   const [newCat, setNewCat] = useState('');
 
-  const load = async () => {
+  const load = useCallback(async () => {
     setLoading(true);
-    try { setQuestions(await fetchAllSuggestedQuestions()); } catch (e) { toast.showReset('Load failed', (e as Error).message); } finally { setLoading(false); }
-  };
+    try { setQuestions(await fetchAllSuggestedQuestions()); } catch (e) { toastRef.current.showReset('Load failed', (e as Error).message); } finally { setLoading(false); }
+  }, []);
 
-  useEffect(() => { load(); }, []);
+  useEffect(() => { void load(); }, [load]);
 
   const add = async () => {
     if (!newQ.trim()) return;

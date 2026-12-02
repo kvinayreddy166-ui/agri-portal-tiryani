@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useRef, useState, ReactNode, useCallback } from 'react';
+import React, { createContext, useContext, useEffect, useMemo, useRef, useState, ReactNode, useCallback } from 'react';
 import { User, Session } from '@supabase/supabase-js';
 import { supabase, isAdmin, isTestUser, isDealerUser, isOfficerUser, isElevatedOfficerUser, getDealerIdFromUser, clearPersistedSupabaseAuth } from '../lib/supabase';
 import { safeStorage, setStorageActiveUser } from '../lib/safeStorage';
@@ -112,7 +112,8 @@ function getInitialCachedProfile(): OfficerProfile | null {
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-    const initial = useRef(getInitialPersistedSession()).current;
+  const [initial] = useState(getInitialPersistedSession);
+  const initialRef = useRef(initial);
   const [user, setUser] = useState<User | null>(() => initial.user);
   const [session, setSession] = useState<Session | null>(() => initial.session);
   const [loading, setLoading] = useState(() => !initial.user);
@@ -214,7 +215,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (sess) {
         applySession(sess, setSession, setUser, setIsAdminUser, setIsElevatedOfficerUserFlag, setIsTestUserFlag, setIsDealerUserFlag, setDealerId, setDealerName);
         void fetchOfficerProfile(sess.user);
-      } else if (!initial.session) {
+      } else if (!initialRef.current.session) {
         applySession(null, setSession, setUser, setIsAdminUser, setIsElevatedOfficerUserFlag, setIsTestUserFlag, setIsDealerUserFlag, setDealerId, setDealerName);
         void fetchOfficerProfile(null);
       }
@@ -287,7 +288,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, [user, fetchOfficerProfile]);
 
-  const signIn = async (email: string, password: string, captchaToken?: string) => {
+  const signIn = useCallback(async (email: string, password: string, captchaToken?: string) => {
     const normalizedEmail = email.trim().toLowerCase();
 
     if (!normalizedEmail || !password) {
@@ -347,9 +348,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       console.error('Auth signIn exception:', error);
       return { error: error as Error };
     }
-  };
+  }, [fetchOfficerProfile, isSuspendedOfficer]);
 
-  const signInOfficerOtp = async (email: string, captchaToken?: string) => {
+  const signInOfficerOtp = useCallback(async (email: string, captchaToken?: string) => {
     const normalizedEmail = email.trim().toLowerCase();
     if (!normalizedEmail || !normalizedEmail.includes('@')) {
       return { error: new Error('Please enter a valid official email address.') };
@@ -376,9 +377,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } catch (err) {
       return { error: err as Error };
     }
-  };
+  }, []);
 
-  const verifyOfficerOtp = async (email: string, token: string) => {
+  const verifyOfficerOtp = useCallback(async (email: string, token: string) => {
     const normalizedEmail = email.trim().toLowerCase();
     const cleanedToken = token.trim();
     if (!normalizedEmail || !cleanedToken) {
@@ -423,9 +424,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } catch (err) {
       return { error: err as Error };
     }
-  };
+  }, [fetchOfficerProfile, isSuspendedOfficer]);
 
-  const registerOfficer = async (data: OfficerRegistrationData, captchaToken?: string) => {
+  const registerOfficer = useCallback(async (data: OfficerRegistrationData, captchaToken?: string) => {
     const normalizedEmail = data.email.trim().toLowerCase();
     if (!normalizedEmail || !data.full_name || !data.designation || !data.district || !data.mandal || !data.phone) {
       return { error: new Error('Please fill in all mandatory officer registration fields.') };
@@ -445,6 +446,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           mandal: data.mandal.trim(),
           division: data.division?.trim() || '',
           phone: data.phone.trim(),
+          otp: data.otp?.trim() || '',
           captchaToken,
         },
       });
@@ -472,15 +474,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } catch (err) {
       return { error: err as Error };
     }
-  };
+  }, []);
 
-  const refreshOfficerProfile = async () => {
+  const refreshOfficerProfile = useCallback(async () => {
     if (user) {
       await fetchOfficerProfile(user);
     }
-  };
+  }, [user, fetchOfficerProfile]);
 
-  const signInDealer = async (phone: string, password: string, captchaToken?: string) => {
+  const signInDealer = useCallback(async (phone: string, password: string, captchaToken?: string) => {
     const digits = normalizePhone(phone);
     if (!digits || digits.length < 10) {
       return { error: new Error('Enter a valid 10-digit phone number registered in Dealers Directory.') };
@@ -617,9 +619,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } catch (err) {
       return { error: err as Error };
     }
-  };
+  }, []);
 
-  const signOut = async () => {
+  const signOut = useCallback(async () => {
     void logSecurityEvent({
       module: 'auth',
       action: 'LOGOUT',
@@ -655,33 +657,57 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } finally {
       clearPersistedSupabaseAuth();
     }
-  };
+  }, [user]);
+
+  const contextValue = useMemo<AuthContextType>(
+    () => ({
+      user,
+      session,
+      loading,
+      authChecked,
+      appReady,
+      isAdminUser,
+      isElevatedOfficerUser: isElevatedOfficerUserFlag,
+      isTestUser: isTestUserFlag,
+      isDealerUser: isDealerUserFlag,
+      isOfficerUser: isOfficerUserFlag,
+      officerProfile,
+      dealerId,
+      dealerName,
+      signIn,
+      signInOfficerOtp,
+      verifyOfficerOtp,
+      registerOfficer,
+      refreshOfficerProfile,
+      signInDealer,
+      signOut,
+    }),
+    [
+      user,
+      session,
+      loading,
+      authChecked,
+      appReady,
+      isAdminUser,
+      isElevatedOfficerUserFlag,
+      isTestUserFlag,
+      isDealerUserFlag,
+      isOfficerUserFlag,
+      officerProfile,
+      dealerId,
+      dealerName,
+      signIn,
+      signInOfficerOtp,
+      verifyOfficerOtp,
+      registerOfficer,
+      refreshOfficerProfile,
+      signInDealer,
+      signOut,
+    ]
+  );
 
   return (
-    <AuthContext.Provider
-      value={{
-        user,
-        session,
-        loading,
-        authChecked,
-        appReady,
-        isAdminUser,
-        isElevatedOfficerUser: isElevatedOfficerUserFlag,
-        isTestUser: isTestUserFlag,
-        isDealerUser: isDealerUserFlag,
-        isOfficerUser: isOfficerUserFlag,
-        officerProfile,
-        dealerId,
-        dealerName,
-        signIn,
-        signInOfficerOtp,
-        verifyOfficerOtp,
-        registerOfficer,
-        refreshOfficerProfile,
-        signInDealer,
-        signOut,
-      }}
-    >
+    <AuthContext.Provider value={contextValue}>
       {children}
     </AuthContext.Provider>
   );

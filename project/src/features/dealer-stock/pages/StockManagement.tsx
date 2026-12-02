@@ -3,12 +3,12 @@ import { BarChart3, ChevronDown, ClipboardList, FileSpreadsheet, Package, Plus, 
 import { supabase } from '../../../shared/lib/supabase';
 import { useAuth } from '../../../shared/context/AuthContext';
 import { Dealer, DealerStockAllocation } from '../../../shared/types/database';
-import { FERTILIZER_TYPES } from '../../../shared/lib/constants';
+import { FERTILIZER_TYPES } from '../lib/fertilizerConstants';
 import { syncFertilizerStockTable } from '../lib/fertilizerStock';
 import { upsertDealerStockAllocation } from '../lib/dealerStockAllocation';
-import { useVirtualRows } from '../../../shared/hooks/useVirtualRows';
+import { useVirtualRows } from '../hooks/useVirtualRows';
 import { IconButton } from '../../../shared/components/ui/DesignSystem';
-import { appendSheetWithTotals, appendSummarySheet, totalValue, type ExcelRow } from '../../../shared/utils/excelTotals';
+import { appendSheetWithTotals, appendSummarySheet, totalValue, type ExcelRow } from '../lib/excelTotals';
 import { createExcelWorkbook, saveStyledWorkbook } from '../../../shared/utils/styledExcel';
 import { Spinner } from '../../../shared/components/ui/Spinner';
 import { PageSkeleton } from '../../../shared/components/ui/PageSkeleton';

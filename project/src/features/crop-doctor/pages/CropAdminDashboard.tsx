@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { CheckCircle2, FileSpreadsheet, ImagePlus, Plus, RefreshCw, Search, Trash2, X } from 'lucide-react';
-import { useCropData } from '../../../shared/hooks/useCropData';
+import { useCropData } from '../hooks/useCropData';
 import {
   createCropRecord,
   deleteCropRecord,

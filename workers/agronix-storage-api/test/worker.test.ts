@@ -1,17 +1,35 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import worker from '../src/index';
-import type { Env } from '../src/types';
+import type { Env, HealthResponse, UploadResponse } from '../src/types';
+
+const TEST_JWT_SECRET = 'test-jwt-secret-for-worker-tests';
+
+function toBase64Url(bytes: Uint8Array): string {
+  let binary = '';
+  for (let i = 0; i < bytes.length; i++) {
+    binary += String.fromCharCode(bytes[i]);
+  }
+  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+async function createTestJwt(payload: Record<string, unknown>, secret = TEST_JWT_SECRET): Promise<string> {
+  const encoder = new TextEncoder();
+  const header = { alg: 'HS256', typ: 'JWT' };
+  const signingInput = `${toBase64Url(encoder.encode(JSON.stringify(header)))}.${toBase64Url(encoder.encode(JSON.stringify(payload)))}`;
+  const key = await crypto.subtle.importKey(
+    'raw',
+    encoder.encode(secret),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign']
+  );
+  const sig = await crypto.subtle.sign('HMAC', key, encoder.encode(signingInput));
+  return `${signingInput}.${toBase64Url(new Uint8Array(sig))}`;
+}
 
 describe('agronix-storage-api Worker', () => {
   let mockEnv: Env;
   let mockBucketStorage: Map<string, { body: ArrayBuffer; customMetadata: Record<string, string>; httpMetadata: Record<string, string> }>;
-
-  // Helper to generate a dummy JWT
-  function createTestJwt(payload: Record<string, unknown>): string {
-    const header = { alg: 'none', typ: 'JWT' };
-    const b64 = (obj: unknown) => Buffer.from(JSON.stringify(obj)).toString('base64url');
-    return `${b64(header)}.${b64(payload)}.fake-sig`;
-  }
 
   const officerA = { sub: 'officer-a-111', email: 'officer.a@telangana.gov.in', exp: Math.floor(Date.now() / 1000) + 3600 };
   const officerB = { sub: 'officer-b-222', email: 'officer.b@telangana.gov.in', exp: Math.floor(Date.now() / 1000) + 3600 };
@@ -54,6 +72,7 @@ describe('agronix-storage-api Worker', () => {
       OFFICER_RECORDS_BUCKET: mockBucket as R2Bucket,
       ALLOWED_ORIGINS: '*',
       ADMIN_EMAIL: 'k.vinayreddy166@gmail.com',
+      SUPABASE_JWT_SECRET: TEST_JWT_SECRET,
     };
   });
 
@@ -75,7 +94,7 @@ describe('agronix-storage-api Worker', () => {
       const req = new Request('http://localhost/health');
       const res = await worker.fetch(req, mockEnv);
       expect(res.status).toBe(503);
-      const data = await res.json();
+      const data = (await res.json()) as HealthResponse;
       expect(data.status).toBe('unhealthy');
       expect(data.connected).toBe(false);
       expect(data.error).toContain('R2 network failure');
@@ -87,12 +106,12 @@ describe('agronix-storage-api Worker', () => {
       const req = new Request('http://localhost/api/documents/upload', { method: 'POST' });
       const res = await worker.fetch(req, mockEnv);
       expect(res.status).toBe(401);
-      const data = await res.json();
+      const data = (await res.json()) as { error: string };
       expect(data.error).toContain('Unauthorized');
     });
 
     it('rejects expired JWT with 401', async () => {
-      const token = createTestJwt(expiredUser);
+      const token = await createTestJwt(expiredUser);
       const req = new Request('http://localhost/api/documents/upload', {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}` },
@@ -129,7 +148,7 @@ describe('agronix-storage-api Worker', () => {
     });
 
     it('allows Officer A to download Officer A documents', async () => {
-      const token = createTestJwt(officerA);
+      const token = await createTestJwt(officerA);
       const req = new Request(`http://localhost/api/documents/download?key=${encodeURIComponent(officerAKey)}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
@@ -139,18 +158,18 @@ describe('agronix-storage-api Worker', () => {
     });
 
     it('blocks Officer A from accessing Officer B documents with 403 Forbidden', async () => {
-      const token = createTestJwt(officerA);
+      const token = await createTestJwt(officerA);
       const req = new Request(`http://localhost/api/documents/download?key=${encodeURIComponent(officerBKey)}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const res = await worker.fetch(req, mockEnv);
       expect(res.status).toBe(403);
-      const data = await res.json();
+      const data = (await res.json()) as { error: string };
       expect(data.error).toContain('Forbidden');
     });
 
     it('blocks Officer A from deleting Officer B documents with 403 Forbidden', async () => {
-      const token = createTestJwt(officerA);
+      const token = await createTestJwt(officerA);
       const req = new Request(`http://localhost/api/documents?key=${encodeURIComponent(officerBKey)}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` },
@@ -160,7 +179,7 @@ describe('agronix-storage-api Worker', () => {
     });
 
     it('allows Portal Admin to access any officer documents', async () => {
-      const token = createTestJwt(admin);
+      const token = await createTestJwt(admin);
       const req = new Request(`http://localhost/api/documents/download?key=${encodeURIComponent(officerBKey)}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
@@ -171,7 +190,7 @@ describe('agronix-storage-api Worker', () => {
 
   describe('Document Upload & Preview', () => {
     it('uploads a document to the correct officer tenant path in R2', async () => {
-      const token = createTestJwt(officerA);
+      const token = await createTestJwt(officerA);
       const content = new TextEncoder().encode('Test PDF content for Agronix');
       const req = new Request('http://localhost/api/documents/upload', {
         method: 'POST',
@@ -190,7 +209,7 @@ describe('agronix-storage-api Worker', () => {
 
       const res = await worker.fetch(req, mockEnv);
       expect(res.status).toBe(200);
-      const data = await res.json();
+      const data = (await res.json()) as UploadResponse;
       expect(data.success).toBe(true);
       expect(data.objectKey).toBe('officers/officer-a-111/doc-12345/order_101.pdf');
       expect(data.storedSize).toBe(content.byteLength);
@@ -203,12 +222,12 @@ describe('agronix-storage-api Worker', () => {
     it('previews a document inline with proper Content-Disposition and Cache-Control', async () => {
       const key = 'officers/officer-a-111/doc-99/preview.pdf';
       mockBucketStorage.set(key, {
-        body: new TextEncoder().encode('PDF Preview').buffer,
+        body: new TextEncoder().encode('PDF Preview').slice().buffer,
         customMetadata: { userId: officerA.sub },
         httpMetadata: { contentType: 'application/pdf' },
       });
 
-      const token = createTestJwt(officerA);
+      const token = await createTestJwt(officerA);
       const req = new Request(`http://localhost/api/documents/preview?key=${encodeURIComponent(key)}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
@@ -234,7 +253,7 @@ describe('agronix-storage-api Worker', () => {
       const compressedRes = new Response(compressedStream);
       const compressedBuffer = await compressedRes.arrayBuffer();
 
-      const token = createTestJwt(officerA);
+      const token = await createTestJwt(officerA);
       const req = new Request('http://localhost/api/documents/upload', {
         method: 'POST',
         headers: {
@@ -255,7 +274,7 @@ describe('agronix-storage-api Worker', () => {
 
       const uploadRes = await worker.fetch(req, mockEnv);
       expect(uploadRes.status).toBe(200);
-      const uploadData = await uploadRes.json();
+      const uploadData = (await uploadRes.json()) as UploadResponse;
       expect(uploadData.objectKey).toBe('officers/officer-a-111/order/general/2026/11/doc-uuid-999.pdf');
       expect(uploadData.compressionMethod).toBe('gzip');
 

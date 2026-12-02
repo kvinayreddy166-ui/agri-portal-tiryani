@@ -1030,7 +1030,7 @@ async function drawWatermark(doc: JsPdfInstance) {
         try {
           const gState = (doc as any).GState({ opacity: 0.14 });
           doc.setGState(gState);
-        } catch (e) {
+        } catch {
           // GState not supported, continue without opacity
         }
         
@@ -1040,7 +1040,7 @@ async function drawWatermark(doc: JsPdfInstance) {
         // Reset opacity if GState was used
         try {
           doc.setGState((doc as any).GState({ opacity: 1.0 }));
-        } catch (e) {
+        } catch {
           // GState not supported, ignore
         }
         

@@ -2,7 +2,7 @@ import { jsPDF } from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import fs from 'node:fs';
 
-const out = 'G:/agri-portal-tiryani/AGRONIX-Project-Intro.pdf';
+const out = new URL('../../docs/AGRONIX-Project-Intro.pdf', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 const doc = new jsPDF({ unit: 'pt', format: 'a4' });
 const W = doc.internal.pageSize.getWidth();
 const H = doc.internal.pageSize.getHeight();

@@ -4,7 +4,7 @@ import { ChevronDown, FileDown, FileSpreadsheet, FileText, Plus, Printer, Trash2
 import type { Column, Status, StatusField } from './types';
 import { ActionButton as SharedActionButton } from '../../../shared/components/ui/DesignSystem';
 import { DateClearButton } from '../../../shared/components/ui/DateInput';
-import { FIELD_ERROR_CLASSES, FieldErrorMessage } from '../../../shared/components/ui/fieldError';
+import { FIELD_ERROR_CLASSES, FieldErrorMessage } from '../components/FieldError';
 
 export type InspectionTone = 'emerald' | 'sky' | 'amber';
 

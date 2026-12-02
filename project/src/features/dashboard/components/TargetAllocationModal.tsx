@@ -9,7 +9,7 @@ import { OFFICER_DISTRICT_TO_MANDAL_KEY } from '../../auth/lib/officerProfileFor
 import {
   listAllocationOfficers,
   type AllocationOfficer,
-} from '../../../shared/hooks/useTargetAllocations';
+} from '../hooks/useTargetAllocations';
 import type { SampleCommodity } from '../../../shared/hooks/useSampleTargets';
 
 const COMMODITIES: { id: SampleCommodity; label: string; telugu: string }[] = [

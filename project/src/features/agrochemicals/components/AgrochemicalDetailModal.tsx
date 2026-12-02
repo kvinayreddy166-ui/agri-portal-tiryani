@@ -11,7 +11,7 @@ import {
   X,
   Zap,
 } from 'lucide-react';
-import { type AgrochemicalItem } from '../types';
+import { type AgrochemicalItem } from '../types/index';
 import { ToxicityBadge } from './ToxicityBadge';
 import { buildWhatsAppAdvisory } from '../services/agrochemicalService';
 import { useLanguage } from '../../../../src/shared/context/LanguageContext';

@@ -190,14 +190,15 @@ describe('Dashboard — Officer vs Admin view isolation', () => {
     expect(html).toContain('Tour Diary');
     expect(html).toContain('Officer Contacts');
     expect(html).toContain('Smart Sampling');
-    expect(html).toContain('Inspection &amp; Enforcement');
+    expect(html).toContain('Inspection &amp; Compliance');
 
     // Admin-only items not present for officer login
     expect(html).not.toContain('Command Center');
     expect(html).not.toContain('Office Records');
     expect(html).not.toContain('Document Repository');
     expect(html).toContain('Dealers Directory');
-    expect(html).not.toContain('Quality Control');
+    expect(html).not.toContain('User Management');
+    expect(html).not.toContain('Dealer Management');
     expect(html).not.toContain('Farmer Database');
     expect(html).not.toContain('Reports');
     expect(html).not.toContain('Farm Mechanization');

@@ -1,6 +1,6 @@
 import React from 'react';
 import { ShieldAlert, ShieldCheck, AlertTriangle } from 'lucide-react';
-import { type ToxicityBand } from '../types';
+import { type ToxicityBand } from '../types/index';
 
 interface ToxicityBadgeProps {
   band: ToxicityBand;

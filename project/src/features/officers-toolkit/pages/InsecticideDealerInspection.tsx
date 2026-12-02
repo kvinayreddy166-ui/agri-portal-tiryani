@@ -7,7 +7,7 @@ import { ActionButton as SharedActionButton } from '../../../shared/components/u
 import { DateClearButton } from '../../../shared/components/ui/DateInput';
 import { ConfirmDialog } from '../../../shared/components/ui/ConfirmDialog';
 import { useConfirmDialog } from '../../../shared/components/ui/useConfirmDialog';
-import { addEmblemImageWatermark } from '../../../shared/lib/pdfWatermark';
+import { addEmblemImageWatermark } from '../lib/pdfWatermark';
 import { setupPdfUnicodeFonts } from '../../../shared/lib/pdfUnicodeFonts';
 import { applyDeterministicPdfMetadata } from '../../../shared/lib/pdfDeterministic';
 import { ActionButton, ExportMenu, Field, InspectionSummaryBar, InspectionTheme, Modal, RowTable, Section, StatusButtons, StatusInput, useInputClass } from '../inspection/ui';

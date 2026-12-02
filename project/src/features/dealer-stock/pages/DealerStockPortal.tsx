@@ -15,11 +15,11 @@ import {
 } from '../lib/stockInventory';
 import { supabase } from '../../../shared/lib/supabase';
 import { addTableSheet, createExcelWorkbook, saveStyledWorkbook, type ExcelCellValue } from '../../../shared/utils/styledExcel';
-import { bagsToMt, formatBags, formatMt, mtToBags } from '../../../shared/utils/fertilizerUnits';
+import { bagsToMt, formatBags, formatMt, mtToBags } from '../lib/fertilizerUnits';
 import { currentFinancialYear } from '../../../shared/utils/financialYear';
 import { IconButton } from '../../../shared/components/ui/DesignSystem';
 import { DateClearButton } from '../../../shared/components/ui/DateInput';
-import { appendSummarySheet, totalValue } from '../../../shared/utils/excelTotals';
+import { appendSummarySheet, totalValue } from '../lib/excelTotals';
 import { ToastContainer, notifyToast, useToast, useToastBridge } from '../../../shared/components/ui/Toast';
 import { useConfirmDialog } from '../../../shared/components/ui/useConfirmDialog';
 
@@ -396,19 +396,30 @@ export function DealerStockPortal() {
     if (!dealerId) return;
     setLoading(true);
 
-    const fetchRows = (columns: string, includeUpdatedOrder: boolean) => {
-      let query = supabase
-        .from('stock_inventory_lines')
-        .select(columns)
-        .eq('dealer_id', dealerId)
-        .eq('category', category)
-        .order('report_date', { ascending: false });
+    const fetchRows = async (columns: string, includeUpdatedOrder: boolean) => {
+      const pageSize = 1000;
+      const all: StockInventoryLine[] = [];
+      for (let page = 0; page < 50; page++) {
+        let query = supabase
+          .from('stock_inventory_lines')
+          .select(columns)
+          .eq('dealer_id', dealerId)
+          .eq('category', category)
+          .order('report_date', { ascending: false });
 
-      if (includeUpdatedOrder) {
-        query = query.order('updated_at', { ascending: false, nullsFirst: false });
+        if (includeUpdatedOrder) {
+          query = query.order('updated_at', { ascending: false, nullsFirst: false });
+        }
+
+        const { data, error } = await query
+          .order('created_at', { ascending: false, nullsFirst: false })
+          .range(page * pageSize, (page + 1) * pageSize - 1);
+        if (error) return { data: null, error };
+        const chunk = (data || []) as unknown as StockInventoryLine[];
+        all.push(...chunk);
+        if (chunk.length < pageSize) break;
       }
-
-      return query.order('created_at', { ascending: false, nullsFirst: false });
+      return { data: all, error: null };
     };
 
     const attempts = [
@@ -443,8 +454,7 @@ export function DealerStockPortal() {
     setReceiptForm(emptyReceipt(category));
     setDailyRows([emptyDaily(category)]);
     setUnit(CATEGORY_UNITS[category][0]);
-    void loadRecords();
-  }, [category]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [category]);
 
   useEffect(() => {
     void loadRecords();
@@ -1245,11 +1255,25 @@ function previousDailyClosing(records: StockInventoryLine[], category: StockCate
 }
 
 function buildSummary(dailyRows: StockInventoryLine[], receiptRows: StockInventoryLine[]) {
-  const opening = dailyRows.reduce((sum, row) => sum + Number(row.opening_balance || 0), 0);
+  // Use each product's earliest date opening_balance instead of summing carried-forward openings across every day
+  const earliestByProduct = new Map<string, { date: string; rows: StockInventoryLine[] }>();
+  for (const row of dailyRows) {
+    const key = displayProduct(row).toLowerCase();
+    const date = row.report_date || '';
+    const existing = earliestByProduct.get(key);
+    if (!existing || date < existing.date) {
+      earliestByProduct.set(key, { date, rows: [row] });
+    } else if (date === existing.date) {
+      existing.rows.push(row);
+    }
+  }
+  const earliestRows = Array.from(earliestByProduct.values()).flatMap((entry) => entry.rows);
+
+  const opening = earliestRows.reduce((sum, row) => sum + Number(row.opening_balance || 0), 0);
   const receipts = receiptRows.reduce((sum, row) => sum + Number(row.receipts || 0), 0) + dailyRows.reduce((sum, row) => sum + Number(row.receipts || 0), 0);
   const sales = dailyRows.reduce((sum, row) => sum + Number(row.sales || 0), 0);
   const stock = opening + receipts - sales;
-  const openingBags = dailyRows.reduce((sum, row) => sum + mtToBags(Number(row.opening_balance || 0), row.product_type), 0);
+  const openingBags = earliestRows.reduce((sum, row) => sum + mtToBags(Number(row.opening_balance || 0), row.product_type), 0);
   const receiptBags =
     receiptRows.reduce((sum, row) => sum + mtToBags(Number(row.receipts || 0), row.product_type), 0) +
     dailyRows.reduce((sum, row) => sum + mtToBags(Number(row.receipts || 0), row.product_type), 0);
@@ -1276,9 +1300,21 @@ function buildProductStats(dailyRows: StockInventoryLine[], receiptRows: StockIn
     current.stockBags += mtToBags(receipts, row.product_type);
   });
 
+  const earliestDateByProduct = new Map<string, string>();
+  for (const row of dailyRows) {
+    const product = displayProduct(row);
+    const date = row.report_date || '';
+    const existing = earliestDateByProduct.get(product);
+    if (existing === undefined || date < existing) {
+      earliestDateByProduct.set(product, date);
+    }
+  }
+
   dailyRows.forEach((row) => {
+    const product = displayProduct(row);
     const current = ensure(row);
-    const opening = Number(row.opening_balance || 0);
+    const isEarliest = (row.report_date || '') === earliestDateByProduct.get(product);
+    const opening = isEarliest ? Number(row.opening_balance || 0) : 0;
     const receipts = Number(row.receipts || 0);
     const sales = Number(row.sales || 0);
     current.receipts += receipts;

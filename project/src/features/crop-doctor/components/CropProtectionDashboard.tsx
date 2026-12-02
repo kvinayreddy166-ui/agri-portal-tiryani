@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useId, useMemo, useState } from 'react';
 import { AlertTriangle, Camera, RefreshCw, Search, Sparkles, Sprout, Stethoscope } from 'lucide-react';
 import { ModulePageHeader } from '../../../shared/components/ui/ModulePageHeader';
 import { useNavigate } from 'react-router-dom';
@@ -6,12 +6,17 @@ import { useAuth } from '../../../shared/context/AuthContext';
 import { useLanguage } from '../../../shared/context/LanguageContext';
 import type { CropProtectionCategory, CropProtectionCrop, CropProtectionItem } from '../services/cropProtectionService';
 import { buildGeneralIpmItem, pickLang } from '../services/cropProtectionService';
-import { label } from '../../../shared/services/translationService';
+import { label } from '../services/translationService';
 import { ProtectionItemCard } from './ProtectionItemCard';
-import { CropProtectionAdmin } from './CropProtectionAdmin';
 import { BackButton } from '../../../shared/components/ui/BackButton';
 import { LanguageToggle } from '../../../shared/components/ui/LanguageToggle';
-import { CropAiDiagnosisModal } from './CropAiDiagnosisModal';
+
+const CropProtectionAdmin = lazy(() =>
+  import('./CropProtectionAdmin').then((m) => ({ default: m.CropProtectionAdmin }))
+);
+const CropAiDiagnosisModal = lazy(() =>
+  import('./CropAiDiagnosisModal').then((m) => ({ default: m.CropAiDiagnosisModal }))
+);
 
 const categories: Array<{
   key: CropProtectionCategory;
@@ -42,6 +47,8 @@ export function CropProtectionDashboard({
   const [search, setSearch] = useState('');
   const [activeTab, setActiveTab] = useState<'guidance' | 'admin'>('guidance');
   const [isAiDiagnosisOpen, setIsAiDiagnosisOpen] = useState(false);
+  const searchInputId = useId();
+  const categorySelectId = useId();
 
   useEffect(() => {
     if (!crops.length) return;
@@ -149,6 +156,10 @@ export function CropProtectionDashboard({
         <div className="relative flex-1">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-emerald-600 dark:text-emerald-300" />
           <input
+            id={searchInputId}
+            name="crop-doctor-search"
+            type="search"
+            aria-label={label('Search crop, pest or disease', language)}
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             placeholder={label('Search crop, pest or disease', language)}
@@ -216,7 +227,14 @@ export function CropProtectionDashboard({
             {isAdminUser && <TabButton active={activeTab === 'admin'} onClick={() => setActiveTab('admin')}>{label('Admin Data Editor', language)}</TabButton>}
           </div>
           {activeTab === 'guidance' && (
-            <select value={category} onChange={(event) => setCategory(event.target.value as CropProtectionCategory)} className="filter-select max-w-xs">
+            <select
+              id={categorySelectId}
+              name="crop-doctor-category"
+              aria-label={label('Protection category', language)}
+              value={category}
+              onChange={(event) => setCategory(event.target.value as CropProtectionCategory)}
+              className="filter-select max-w-xs"
+            >
               {categories.map((item) => <option key={item.key} value={item.key}>{label(item.label, language)}</option>)}
             </select>
           )}
@@ -252,20 +270,28 @@ export function CropProtectionDashboard({
           ))}
         </section>
       )}
-      {activeTab === 'admin' && <CropProtectionAdmin crops={crops} isAdmin={isAdminUser} onSaved={onRefresh} />}
+      {activeTab === 'admin' && (
+        <Suspense fallback={<LoadingSkeleton />}>
+          <CropProtectionAdmin crops={crops} isAdmin={isAdminUser} onSaved={onRefresh} />
+        </Suspense>
+      )}
 
-      <CropAiDiagnosisModal
-        isOpen={isAiDiagnosisOpen}
-        onClose={() => setIsAiDiagnosisOpen(false)}
-        defaultCropKey={selectedCrop.crop_key}
-        crops={crops}
-        language={language}
-        onSelectMatchedItem={(cropKey, item) => {
-          setSelectedCropKey(cropKey);
-          setCategory(item.category);
-          setSearch(item.name_en);
-        }}
-      />
+      {isAiDiagnosisOpen && (
+        <Suspense fallback={null}>
+          <CropAiDiagnosisModal
+            isOpen={isAiDiagnosisOpen}
+            onClose={() => setIsAiDiagnosisOpen(false)}
+            defaultCropKey={selectedCrop.crop_key}
+            crops={crops}
+            language={language}
+            onSelectMatchedItem={(cropKey, item) => {
+              setSelectedCropKey(cropKey);
+              setCategory(item.category);
+              setSearch(item.name_en);
+            }}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

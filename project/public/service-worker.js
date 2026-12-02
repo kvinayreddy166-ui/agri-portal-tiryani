@@ -1,7 +1,7 @@
-const RESCUE_SW_VERSION = 'agronix-rescue-sw-v19';
+const RESCUE_SW_VERSION = 'agronix-rescue-sw-v20';
 const RECOVERY_URL = '/?refresh=sw-missing-asset&reason=missing-asset';
-const STATIC_CACHE_NAME = 'agronix-static-v19';
-const RUNTIME_CACHE_NAME = 'agronix-runtime-v19';
+const STATIC_CACHE_NAME = 'agronix-static-v20';
+const RUNTIME_CACHE_NAME = 'agronix-runtime-v20';
 
 // Get recovery URL that preserves current path for public routes
 function getRecoveryUrl(request) {
@@ -21,7 +21,8 @@ const STATIC_ASSETS = [
   '/images/agronix-logo-original.webp',
   '/icons/icon-192x192.png?v=agronix-v2',
   '/icons/icon-512x512.png?v=agronix-v2',
-  '/images/agri-emblem-192.webp',
+  '/images/telangana-govt_emblem.webp',
+  '/images/agri-emblem.svg',
   '/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2',
   '/fonts/atkinson-hyperlegible-next-latin-800-normal.woff2',
   '/fonts/space-grotesk-latin-wght-normal.woff2',
@@ -125,7 +126,7 @@ function offlineFallbackHtml() {
 .logo{width:112px;height:112px;border-radius:999px;object-fit:cover;background:#fff;box-shadow:0 12px 28px rgba(15,23,42,.14);animation:breathe 4.5s ease-in-out infinite}
 .msg{margin:28px 0 0;font-size:1.35rem;font-weight:900;line-height:1.35;color:#020617}
 @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:translateY(-2px) scale(1.025)}}</style></head>
-<body><div><img class="logo" src="/images/agronix-logo-original.jpeg" alt="Agronix" width="112" height="112"/>
+<body><div><img class="logo" src="/images/agronix-logo-original.webp" alt="Agronix" width="112" height="112"/>
 <p class="msg">AGRONIX is offline<br/>Please reconnect and reopen the app</p></div></body></html>`;
 }
 

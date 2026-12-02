@@ -3,6 +3,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../../shared/context/AuthContext';
 import { useLanguage } from '../../../shared/context/LanguageContext';
 import { supabase } from '../../../shared/lib/supabase';
+import { fetchAllRows } from '../../../shared/lib/pagedFetch';
 import { Plus, FileText, Table, Edit, Trash2, ChevronLeft, ChevronRight, ChevronDown, AlertCircle, AlertTriangle, CheckCircle, Info, Eye, NotebookPen, MoreVertical, X, ClipboardList, Download, Printer, Play, Save } from 'lucide-react';
 import { ModulePageHeader } from '../../../shared/components/ui/ModulePageHeader';
 import { ActionButton } from '../../../shared/components/ui/DesignSystem';
@@ -546,9 +547,13 @@ export function TourDiary({
           id: draft.id,
           officerName: draft.officer_name || '',
           designation: draft.designation || '',
+          customDesignation: draft.customDesignation || '',
           district: draft.district || '',
+          customDistrict: draft.customDistrict || '',
           mandal: draft.mandal || '',
-          division: '',
+          customMandal: draft.customMandal || '',
+          division: draft.division || '',
+          customDivision: draft.customDivision || '',
           year: draft.year,
           month: draft.month,
           openingMeter: draft.opening_meter,
@@ -622,12 +627,14 @@ export function TourDiary({
   const loadCompletedDiaries = useCallback(async () => {
     if (!user) return;
     try {
-      const { data, error } = await supabase
-        .from('tour_diaries')
-        .select('*')
-        .eq('officer_id', user.id)
-        .order('year', { ascending: false })
-        .order('month', { ascending: false });
+      const { data, error } = await fetchAllRows<any>({
+        table: 'tour_diaries',
+        applyFilters: (q) => q.eq('officer_id', user.id),
+        order: [
+          { column: 'year', ascending: false },
+          { column: 'month', ascending: false },
+        ],
+      });
       
       if (error) throw error;
       setCompletedDiaries(data || []);
@@ -744,7 +751,8 @@ export function TourDiary({
         mandal: draft.mandal,
         division: draft.division,
         journeys: backwardCompatibleJourneys,
-        dateStatusOverrides: draft.dateStatusOverrides || {}
+        dateStatusOverrides: draft.dateStatusOverrides || {},
+        dateRemarks: draft.dateRemarks || {}
       }));
       setHasUnsavedChanges(false);
       setShowDraftPicker(false);
@@ -790,9 +798,13 @@ export function TourDiary({
             id: record.id,
             officerName: record.officer_name || '',
             designation: record.designation || '',
+            customDesignation: record.customDesignation || '',
             district: record.district || '',
+            customDistrict: record.customDistrict || '',
             mandal: record.mandal || '',
-            division: '',
+            customMandal: record.customMandal || '',
+            division: record.division || '',
+            customDivision: record.customDivision || '',
             year: record.year,
             month: record.month,
             openingMeter: record.opening_meter,
@@ -842,7 +854,8 @@ export function TourDiary({
       mandal,
       division,
       journeys,
-      dateStatusOverrides
+      dateStatusOverrides,
+      dateRemarks
     });
     
     const hasContent =
@@ -903,13 +916,31 @@ export function TourDiary({
         journeys,
         dateStatusOverrides,
         dateRemarks,
-        explicitlySaved
+        explicitlySaved,
+        {
+          division: division || existing?.division || '',
+          customDesignation: customDesignation || existing?.customDesignation || '',
+          customDistrict: customDistrict || existing?.customDistrict || '',
+          customMandal: customMandal || existing?.customMandal || '',
+          customDivision: customDivision || existing?.customDivision || '',
+        }
       );
       setLastSaved(new Date());
+      setLastSavedState(JSON.stringify({
+        officerName,
+        designation,
+        district,
+        mandal,
+        division,
+        journeys,
+        dateStatusOverrides,
+        dateRemarks
+      }));
+      setHasUnsavedChanges(false);
     } catch (error) {
       console.error('Error autosaving draft:', error);
     }
-  }, [officerName, officerInfo, designation, customDesignation, district, customDistrict, mandal, customMandal, currentYear, currentMonth, tourDiary, journeys, dateStatusOverrides, dateRemarks, user, hasUnsavedChanges]);
+  }, [officerName, officerInfo, designation, customDesignation, district, customDistrict, mandal, customMandal, division, customDivision, currentYear, currentMonth, tourDiary, journeys, dateStatusOverrides, dateRemarks, user, hasUnsavedChanges]);
 
   // Trigger autosave when hasUnsavedChanges becomes true
   useEffect(() => {
@@ -1150,7 +1181,8 @@ export function TourDiary({
         journeys,
         dateStatusOverrides,
         dateRemarks,
-        true
+        true,
+        { division, customDesignation, customDistrict, customMandal, customDivision }
       );
 
       // The work is now persisted as an explicit draft - clear the in-progress
@@ -1167,7 +1199,8 @@ export function TourDiary({
         mandal,
         division,
         journeys,
-        dateStatusOverrides
+        dateStatusOverrides,
+        dateRemarks
       }));
       setHasUnsavedChanges(false);
 
@@ -1862,6 +1895,25 @@ export function TourDiary({
     });
     if (!proceed) return;
 
+    if (tourDiary && user?.id && UUID_RE.test(tourDiary.id) && UUID_RE.test(journeyId)) {
+      try {
+        const { error } = await supabase
+          .from('tour_journeys')
+          .delete()
+          .eq('id', journeyId)
+          .eq('officer_id', user.id);
+        if (error) {
+          console.error('Error deleting journey from Supabase:', error);
+          showToast('Failed to delete journey from server. Please try again.', 'error');
+          return;
+        }
+      } catch (err) {
+        console.error('Error deleting journey:', err);
+        showToast('Failed to delete journey from server. Please try again.', 'error');
+        return;
+      }
+    }
+
     // Remove journey from local state
     setJourneys(prev => prev.filter(j => j.id !== journeyId));
 
@@ -1897,7 +1949,14 @@ export function TourDiary({
           journeys,
           dateStatusOverrides,
           dateRemarks,
-          existing?.explicitly_saved === true
+          existing?.explicitly_saved === true,
+          {
+            division: division || existing?.division || '',
+            customDesignation: customDesignation || existing?.customDesignation || '',
+            customDistrict: customDistrict || existing?.customDistrict || '',
+            customMandal: customMandal || existing?.customMandal || '',
+            customDivision: customDivision || existing?.customDivision || '',
+          }
         );
       }
     }
@@ -1920,9 +1979,13 @@ export function TourDiary({
           id: direct.id,
           officerName: direct.officer_name || effectiveOfficerName,
           designation: direct.designation || designation,
+          customDesignation: direct.customDesignation || '',
           district: direct.district || district,
+          customDistrict: direct.customDistrict || '',
           mandal: direct.mandal || mandal,
-          division: division || '',
+          customMandal: direct.customMandal || '',
+          division: direct.division || division || '',
+          customDivision: direct.customDivision || '',
           year: direct.year,
           month: direct.month,
           openingMeter: direct.opening_meter,
@@ -1951,7 +2014,8 @@ export function TourDiary({
         mandal: targetDraft.mandal || mandal,
         division: targetDraft.division || division,
         journeys: raw,
-        dateStatusOverrides: targetDraft.dateStatusOverrides || {}
+        dateStatusOverrides: targetDraft.dateStatusOverrides || {},
+        dateRemarks: targetDraft.dateRemarks || {}
       }));
     } else {
       setJourneys([]);
@@ -1964,11 +2028,12 @@ export function TourDiary({
         mandal,
         division,
         journeys: [],
-        dateStatusOverrides: {}
+        dateStatusOverrides: {},
+        dateRemarks: {}
       }));
     }
     setHasUnsavedChanges(false);
-  }, [currentYear, currentMonth, hasUnsavedChanges, officerName, officerInfo, user, designation, customDesignation, district, customDistrict, mandal, customMandal, division, journeys, dateStatusOverrides, dateRemarks, tourDiary, allDrafts]);
+  }, [currentYear, currentMonth, hasUnsavedChanges, officerName, officerInfo, user, designation, customDesignation, district, customDistrict, mandal, customMandal, division, customDivision, journeys, dateStatusOverrides, dateRemarks, tourDiary, allDrafts]);
 
   // Navigate months
   function navigateMonth(direction: 'prev' | 'next') {

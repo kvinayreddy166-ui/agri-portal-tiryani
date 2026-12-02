@@ -1,4 +1,5 @@
 import { supabase } from './supabase';
+import { fetchAllRows } from './pagedFetch';
 import { fetchFileBuffer } from './fileBlob';
 import {
   normalizeDistrictName,
@@ -197,10 +198,15 @@ export async function parseExcelAndImportDealers(
     }
   }
 
-  const { data: existing } = await supabase
-    .from('dealers')
-    .select('id, license_number, ifms_id')
-    .eq('dealer_category', category);
+  const { data: existing } = await fetchAllRows<{
+    id: string;
+    license_number: string | null;
+    ifms_id: string | null;
+  }>({
+    table: 'dealers',
+    columns: 'id, license_number, ifms_id',
+    applyFilters: (q) => q.eq('dealer_category', category),
+  });
 
   const idByIfms = new Map<string, string>();
   const idByLicense = new Map<string, string>();
@@ -262,8 +268,9 @@ export async function parseExcelAndImportDealers(
 
   let updated = 0;
   const updateEntries = [...toUpdate.entries()];
-  for (let i = 0; i < updateEntries.length; i += 100) {
-    const chunk = updateEntries.slice(i, i + 100);
+  const nowIso = new Date().toISOString();
+  for (let i = 0; i < updateEntries.length; i += 20) {
+    const chunk = updateEntries.slice(i, i + 20);
     const results = await Promise.all(
       chunk.map(([id, dealer]) =>
         supabase
@@ -278,7 +285,7 @@ export async function parseExcelAndImportDealers(
             location: dealer.location,
             ...(dealer.district !== undefined ? { district: dealer.district } : {}),
             ...(dealer.mandal !== undefined ? { mandal: dealer.mandal } : {}),
-            updated_at: new Date().toISOString(),
+            updated_at: nowIso,
           })
           .eq('id', id)
       )
@@ -289,21 +296,24 @@ export async function parseExcelAndImportDealers(
     }
   }
 
+  let imported = 0;
   if (toInsert.length > 0) {
-    const { error } = await supabase.from('dealers').insert(
-      toInsert.map((dealer) => ({
+    for (let i = 0; i < toInsert.length; i += 200) {
+      const chunk = toInsert.slice(i, i + 200).map((dealer) => ({
         ...dealer,
         created_by: attribution.created_by ?? null,
         created_by_name: attribution.created_by_name ?? null,
-      }))
-    );
-    if (error) {
-      errors.push(error.message);
-      return { imported: 0, updated, errors };
+      }));
+      const { error } = await supabase.from('dealers').insert(chunk);
+      if (error) {
+        errors.push(error.message);
+        return { imported, updated, errors };
+      }
+      imported += chunk.length;
     }
   }
 
-  return { imported: toInsert.length, updated, errors };
+  return { imported, updated, errors };
 }
 
 export interface ExcelPreviewData {

@@ -20,7 +20,7 @@ import { PortalLogo } from '../../../shared/components/ui/PortalLogo';
 import { ResendOtpService } from '../services/resendOtpService';
 import { AuthStepper } from '../components/AuthStepper';
 import { OtpInput } from '../components/OtpInput';
-import { isPasswordCompliant, PASSWORD_RULES, passwordPolicyErrorMessage } from '../../../shared/lib/passwordPolicy';
+import { isPasswordCompliant, PASSWORD_RULES, passwordPolicyErrorMessage } from '../lib/passwordPolicy';
 
 type ResetStep = 'email' | 'otp' | 'password' | 'completed';
 

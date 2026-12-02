@@ -11,7 +11,7 @@ import {
   type FeedbackStatus,
   type FeedbackTicket,
   type SubmitFeedbackInput,
-} from '../types';
+} from '../types/index';
 
 // The feedback tables are new and not yet in the generated Database types —
 // use an untyped handle (same pattern as client_errors in errorDrain.ts).

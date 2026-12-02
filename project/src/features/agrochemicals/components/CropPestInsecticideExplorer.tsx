@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useId, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   Bug,
@@ -11,7 +11,7 @@ import {
   Wheat,
   X,
 } from 'lucide-react';
-import { type AgrochemicalItem, type CropPestInsecticideEntry, type ToxicityBand } from '../types';
+import { type AgrochemicalItem, type CropPestInsecticideEntry, type ToxicityBand } from '../types/index';
 import { CROP_PEST_INSECTICIDES_DATA } from '../data/cropPestInsecticidesData';
 import {
   getCropList,
@@ -57,8 +57,13 @@ export function CropPestInsecticideExplorer({
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedIrac, setSelectedIrac] = useState<string>('all');
   const [selectedToxicity, setSelectedToxicity] = useState<ToxicityBand | 'all'>('all');
-  const [visibleCount, setVisibleCount] = useState(50);
-  const PAGE_SIZE = 50;
+  const [visibleCount, setVisibleCount] = useState(24);
+  const PAGE_SIZE = 24;
+  const cropSelectId = useId();
+  const pestSelectId = useId();
+  const searchInputId = useId();
+  const iracSelectId = useId();
+  const toxicitySelectId = useId();
 
   // Master crop list
   const cropList = useMemo(() => getCropList(CROP_PEST_INSECTICIDES_DATA), []);
@@ -167,7 +172,7 @@ export function CropPestInsecticideExplorer({
         {/* Step 1: Crop Selection */}
         <div className="space-y-2">
           <div>
-            <label className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5 mb-1.5">
+            <label htmlFor={cropSelectId} className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5 mb-1.5">
               <Wheat className="h-3.5 w-3.5 text-rose-600 shrink-0" />
               <span>{t('Select Crop', 'పంటను ఎంచుకోండి')}</span>
             </label>
@@ -175,6 +180,8 @@ export function CropPestInsecticideExplorer({
             {/* Full 68 Crops Dropdown */}
             <div className="relative">
               <select
+                id={cropSelectId}
+                name="crop-pest-crop"
                 value={selectedCrop}
                 onChange={(e) => handleCropChange(e.target.value)}
                 className="appearance-none w-full rounded-xl border border-slate-300 bg-slate-50 py-1.5 pl-3 pr-8 text-xs font-bold text-slate-800 shadow-2xs focus:border-rose-500 focus:outline-none focus:ring-1 focus:ring-rose-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
@@ -217,7 +224,7 @@ export function CropPestInsecticideExplorer({
         {pestList.length > 0 && (
           <div className="pt-2.5 border-t border-slate-100 dark:border-slate-800 space-y-2">
             <div>
-              <label className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5 mb-1.5">
+              <label htmlFor={pestSelectId} className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5 mb-1.5">
                 <Bug className="h-3.5 w-3.5 text-rose-600 shrink-0" />
                 <span>{t('Select Pest', 'పురుగును ఎంచుకోండి')}</span>
               </label>
@@ -225,6 +232,8 @@ export function CropPestInsecticideExplorer({
               {/* Full Pests Dropdown */}
               <div className="relative">
                 <select
+                  id={pestSelectId}
+                  name="crop-pest-pest"
                   value={selectedPest}
                   onChange={(e) => setSelectedPest(e.target.value)}
                   className="appearance-none w-full rounded-xl border border-slate-300 bg-slate-50 py-1.5 pl-3 pr-8 text-xs font-bold text-slate-800 shadow-2xs focus:border-rose-500 focus:outline-none focus:ring-1 focus:ring-rose-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
@@ -287,7 +296,10 @@ export function CropPestInsecticideExplorer({
           <div className="relative">
             <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
             <input
-              type="text"
+              id={searchInputId}
+              name="crop-pest-search"
+              type="search"
+              aria-label={t('Search chemical or brand', 'రసాయనం లేదా బ్రాండ్ వెతకండి')}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={t('Search chemical or brand...', 'రసాయనం లేదా బ్రాండ్ వెతకండి...')}
@@ -307,6 +319,9 @@ export function CropPestInsecticideExplorer({
           {/* IRAC Resistance Filter */}
           <div className="relative">
             <select
+              id={iracSelectId}
+              name="crop-pest-irac"
+              aria-label={t('Filter by IRAC Resistance Group', 'IRAC నిరోధకత గ్రూప్ ద్వారా ఫిల్టర్ చేయండి')}
               value={selectedIrac}
               onChange={(e) => setSelectedIrac(e.target.value)}
               className="appearance-none w-full rounded-xl border border-slate-300 bg-slate-50 py-1.5 pl-2.5 pr-8 text-xs font-semibold text-slate-800 focus:border-rose-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
@@ -324,6 +339,9 @@ export function CropPestInsecticideExplorer({
           {/* Toxicity Band Filter */}
           <div className="relative">
             <select
+              id={toxicitySelectId}
+              name="crop-pest-toxicity"
+              aria-label={t('Filter by Toxicity Band', 'విష తీవ్రత స్థాయి ద్వారా ఫిల్టర్ చేయండి')}
               value={selectedToxicity}
               onChange={(e) => setSelectedToxicity(e.target.value as ToxicityBand | 'all')}
               className="appearance-none w-full rounded-xl border border-slate-300 bg-slate-50 py-1.5 pl-2.5 pr-8 text-xs font-semibold text-slate-800 focus:border-rose-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
@@ -382,6 +400,7 @@ export function CropPestInsecticideExplorer({
           {visibleEntries.map((entry) => (
             <article
               key={entry.id}
+              style={{ contentVisibility: 'auto', containIntrinsicSize: 'auto 340px' }}
               className="group relative flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm transition hover:border-rose-400 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-rose-600"
             >
               <div>

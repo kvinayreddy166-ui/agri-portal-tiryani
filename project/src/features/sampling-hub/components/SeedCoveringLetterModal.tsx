@@ -10,60 +10,10 @@ import { safeStorage } from '../../../shared/lib/safeStorage';
 import { useAuth } from '../../../shared/context/AuthContext';
 import { OfficerCloudSyncService } from '../../officers-toolkit/services/officerCloudSyncService';
 import { OfficerDocumentArchiveService } from '../../officers-toolkit/services/officerDocumentArchiveService';
-import { buildSampleProductBadges } from '../services/coveringLetterQueue';
+import { buildSampleProductBadges, incrementSerialNumber } from '../services/coveringLetterQueue';
 import { validateCoveringLetterQueue, coveringLetterMetadataRefs, missingRequiredFieldRefs, revealField, revealFirstMissingField, type CoveringLetterFieldSpec } from '../lib/statutoryRequiredFields';
 const SEED_COVERING_LETTER_QUEUE_KEY = 'tiryani-seed-covering-letter-queue';
 const SEED_COVERING_LETTER_DETAILS_KEY = 'tiryani-seed-covering-letter-details';
-
-function incrementSerialNumber(letterNumber: string): string {
-  if (!letterNumber) return letterNumber;
-  
-  // Pattern 0: Alphanumeric serial at the beginning (e.g., "C1/MAO/TRN/FRT-QC/2026-27/01" to "C2/...")
-  const alphaStartMatch = letterNumber.match(/^([A-Za-z])(\d+)(\/.*)$/);
-  if (alphaStartMatch) {
-    const letter = alphaStartMatch[1];
-    const serial = alphaStartMatch[2];
-    const rest = alphaStartMatch[3];
-    const serialNum = parseInt(serial, 10);
-    const incremented = (serialNum + 1).toString().padStart(serial.length, '0');
-    return `${letter}${incremented}${rest}`;
-  }
-  
-  // Pattern 1: Serial at the beginning (e.g., "001/MAO/TRN/FRT-QC/2026-27")
-  // Must be checked after alphanumeric pattern to avoid conflict
-  const startMatch = letterNumber.match(/^(\d+)(\/.*)$/);
-  if (startMatch) {
-    const serial = startMatch[1];
-    const rest = startMatch[2];
-    const serialNum = parseInt(serial, 10);
-    const incremented = (serialNum + 1).toString().padStart(serial.length, '0');
-    return `${incremented}${rest}`;
-  }
-  
-  // Pattern 2: Serial at the end (e.g., "MAO/TRN/FRT-QC/2026-27/01")
-  const endMatch = letterNumber.match(/^(.*)\/(\d+)$/);
-  if (endMatch) {
-    const prefix = endMatch[1];
-    const serial = endMatch[2];
-    const serialNum = parseInt(serial, 10);
-    const incremented = (serialNum + 1).toString().padStart(serial.length, '0');
-    return `${prefix}/${incremented}`;
-  }
-  
-  // Pattern 3: Serial in middle (e.g., "MAO/TRN/FRT-QC/01/2026-27")
-  // Only match if prefix doesn't start with digits (to avoid conflict with Pattern 1)
-  const middleMatch = letterNumber.match(/^([^\d]+)\/(\d+)\/(.*)$/);
-  if (middleMatch) {
-    const prefix = middleMatch[1];
-    const serial = middleMatch[2];
-    const suffix = middleMatch[3];
-    const serialNum = parseInt(serial, 10);
-    const incremented = (serialNum + 1).toString().padStart(serial.length, '0');
-    return `${prefix}/${incremented}/${suffix}`;
-  }
-  
-  return letterNumber;
-}
 
 type SeedCoveringLetterQueueItem = {
   sampleCode: string;

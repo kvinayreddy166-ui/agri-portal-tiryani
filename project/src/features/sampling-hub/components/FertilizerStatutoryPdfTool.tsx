@@ -15,7 +15,7 @@ import {
   initialFertilizerPdfValues,
   resolveFertilizerTypeGrade,
 } from '../lib/statutoryFertilizerPdf';
-import { FertilizerInstructionModal } from '../../../shared/components/ui/FertilizerInstructionModal';
+import { FertilizerInstructionModal } from './FertilizerInstructionModal';
 import { ToastContainer, useToast } from '../../../shared/components/ui/Toast';
 import { ConfirmDialog } from '../../../shared/components/ui/ConfirmDialog';
 import { DateClearButton } from '../../../shared/components/ui/DateInput';
@@ -40,7 +40,7 @@ import { validateAllModuleFields } from '../lib/statutoryRequiredFields';
 import { useDealers, dealerAddressLine } from '../../../shared/hooks/useDealers';
 import { DealerPartySelect } from '../../../shared/components/DealerPartySelect';
 import { useSampleTargets } from '../../../shared/hooks/useSampleTargets';
-import { SampleTargetSelect } from '../../../shared/components/SampleTargetSelect';
+import { SampleTargetSelect } from './SampleTargetSelect';
 import type { Dealer } from '../../../shared/types/database';
 
 type FieldConfig = {
@@ -1567,8 +1567,8 @@ export function FertilizerStatutoryPdfTool({ onClose }: { onClose: () => void })
         onConfirm={() => { const action = confirmAction?.action; setConfirmAction(null); action?.(); }}
         onCancel={() => setConfirmAction(null)}
       />
-      <div className="fixed inset-0 z-[50] flex items-center justify-center bg-slate-950/70 p-2 backdrop-blur-sm sm:p-4">
-        <section className="flex max-h-[94vh] w-full max-w-7xl flex-col overflow-hidden rounded-2xl bg-white dark:bg-slate-900 shadow-2xl">
+      <div className="fixed inset-0 z-[90] flex items-center justify-center bg-slate-950/70 p-2 backdrop-blur-sm sm:p-4">
+        <section className="flex h-full max-h-none w-full max-w-7xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl dark:bg-slate-900 sm:h-auto sm:max-h-[94vh]">
           <header className="relative flex shrink-0 flex-wrap items-start justify-between gap-3 border-b border-emerald-800/30 bg-gradient-to-r from-emerald-700 via-emerald-800 to-teal-900 px-4 py-4 text-white sm:px-6 sm:py-5">
             <div className="relative flex min-w-0 flex-1 items-start gap-3">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white shadow-lg ring-1 ring-white/25 backdrop-blur-xs">
@@ -1626,7 +1626,7 @@ export function FertilizerStatutoryPdfTool({ onClose }: { onClose: () => void })
                   <button
                     type="button"
                     onClick={saveDraft}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-700 bg-emerald-700 px-3 py-1.5 text-[11px] font-black text-white shadow-sm transition hover:bg-emerald-800"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#16A34A] bg-[#24A85C] px-3 py-1.5 text-[11px] font-black text-white shadow-sm transition hover:border-[#15803D] hover:bg-[#16A34A]"
                     title="Save draft"
                   >
                     <Save className="h-3.5 w-3.5" />
@@ -1656,7 +1656,7 @@ export function FertilizerStatutoryPdfTool({ onClose }: { onClose: () => void })
                   <button
                     type="button"
                     onClick={saveDraft}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-700 bg-emerald-700 px-3 py-2 text-xs font-black text-white shadow-sm transition hover:bg-emerald-800"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#16A34A] bg-[#24A85C] px-3 py-2 text-xs font-black text-white shadow-sm transition hover:border-[#15803D] hover:bg-[#16A34A]"
                     title="Save draft"
                   >
                     <Save className="h-3.5 w-3.5" />
@@ -2001,7 +2001,7 @@ export function FertilizerStatutoryPdfTool({ onClose }: { onClose: () => void })
                     onClick={() => {
                       setShowCoveringLetterModal(true);
                     }}
-                    className="group relative w-full sm:w-auto sm:min-w-[300px] sm:max-w-md inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-xl bg-gradient-to-r from-emerald-700 via-emerald-800 to-teal-900 px-6 py-3 text-sm font-bold text-white shadow-md shadow-emerald-950/15 ring-1 ring-white/15 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg hover:shadow-emerald-950/25 hover:from-emerald-600 hover:via-emerald-700 hover:to-teal-800 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 min-h-[44px]"
+                    className="group relative w-full sm:w-auto sm:min-w-[300px] sm:max-w-md inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-xl bg-gradient-to-r from-[#24A85C] to-[#16A34A] px-6 py-3 text-sm font-bold text-white shadow-md shadow-green-600/20 ring-1 ring-white/15 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg hover:shadow-green-600/30 hover:from-[#16A34A] hover:to-[#15803D] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#24A85C] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 min-h-[44px]"
                   >
                     <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/15 ring-1 ring-white/20 transition-colors group-hover:bg-white/25">
                       <FileText className="h-4 w-4" />
@@ -2462,7 +2462,7 @@ function FertilizerPdfAction({
           onClick={onDownload}
           disabled={busy}
           className={`inline-flex items-center justify-center gap-1 rounded-md px-2 py-1.5 text-xs font-black disabled:opacity-60 ${
-            primary ? 'bg-emerald-700 text-white hover:bg-emerald-800' : 'bg-slate-900 text-white hover:bg-slate-800'
+            primary ? 'bg-[#24A85C] text-white hover:bg-[#16A34A]' : 'bg-slate-900 text-white hover:bg-slate-800'
           }`}
         >
           <FileText className="h-3.5 w-3.5" />

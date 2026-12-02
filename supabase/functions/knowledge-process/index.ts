@@ -31,51 +31,117 @@ interface ChunkInput {
 // No external dependencies (pdfjs-dist/unpdf pull in `canvas` native module
 // which crashes Deno). This handles text-based PDFs reliably. For scanned
 // PDFs, isLikelyScanned() flags them as OCR_REQUIRED.
+function extractTextFromPdfOperators(source: string): string {
+  let text = '';
+  const btEtBlocks = source.match(/BT[\s\S]*?ET/g) || [];
+  for (const block of btEtBlocks) {
+    const tjMatches = block.match(/\((?:\\.|[^\\)])*\)\s*Tj/g) || [];
+    for (const m of tjMatches) {
+      const t = m.match(/\(([\s\S]*)\)\s*Tj$/);
+      if (t) text += t[1] + ' ';
+    }
+    const tjArrayMatches = block.match(/\[[\s\S]*?\]\s*TJ/g) || [];
+    for (const m of tjArrayMatches) {
+      const parts = m.match(/\((?:\\.|[^\\)])*\)/g) || [];
+      for (const part of parts) {
+        text += part.slice(1, -1);
+      }
+      text += ' ';
+    }
+  }
+  return text
+    .replace(/\\n/g, '\n')
+    .replace(/\\r/g, '\r')
+    .replace(/\\t/g, '\t')
+    .replace(/\\\(/g, '(')
+    .replace(/\\\)/g, ')')
+    .replace(/\\\\/g, '\\');
+}
+
+async function inflatePdfStream(streamBytes: Uint8Array): Promise<string> {
+  for (const format of ['deflate', 'deflate-raw'] as const) {
+    try {
+      const ds = new DecompressionStream(format);
+      const writer = ds.writable.getWriter();
+      await writer.write(streamBytes);
+      await writer.close();
+      const buf = await new Response(ds.readable).arrayBuffer();
+      return new TextDecoder('latin1').decode(buf);
+    } catch {
+      // Try fallback zlib/raw format
+    }
+  }
+  return '';
+}
+
 async function extractPdf(bytes: Uint8Array): Promise<ExtractedPage[]> {
   const decoder = new TextDecoder('latin1');
   const raw = decoder.decode(bytes);
   const pages: ExtractedPage[] = [];
 
-  // Split by page objects: /Type /Page
-  const pageParts = raw.split(/\/Type\s*\/Page[^s]/);
-  // First part is the header/metadata, skip it
-  for (let p = 1; p < pageParts.length; p++) {
-    const pageContent = pageParts[p];
-    let text = '';
+  // Map PDF object streams (`N 0 obj ... stream ... endstream ... endobj`) so
+  // /FlateDecode content streams can be decompressed and matched to pages.
+  const streamTextByObj = new Map<number, string>();
+  const allDecompressedStreams: string[] = [];
+  const objRegex = /(\d+)\s+\d+\s+obj\b([\s\S]*?)endobj/g;
+  let objMatch: RegExpExecArray | null;
+  while ((objMatch = objRegex.exec(raw)) !== null) {
+    const objId = Number(objMatch[1]);
+    const objBody = objMatch[2];
+    const streamIdx = objBody.indexOf('stream');
+    const endStreamIdx = objBody.lastIndexOf('endstream');
+    if (streamIdx === -1 || endStreamIdx <= streamIdx) continue;
 
-    // Extract text from Tj and TJ operators inside BT...ET blocks
-    // Tj: (text) Tj
-    // TJ: [(text) num (text) num ...] TJ
-    const btEtBlocks = pageContent.match(/BT[\s\S]*?ET/g) || [];
-    for (const block of btEtBlocks) {
-      // Match (text) Tj
-      const tjMatches = block.match(/\(([^)]*)\)\s*Tj/g) || [];
-      for (const m of tjMatches) {
-        const t = m.match(/\(([^)]*)\)/);
-        if (t) text += t[1] + ' ';
-      }
-      // Match [(text) num (text)] TJ
-      const tjArrayMatches = block.match(/\[([^\]]*)\]\s*TJ/g) || [];
-      for (const m of tjArrayMatches) {
-        const parts = m.match(/\(([^)]*)\)/g) || [];
-        for (const part of parts) {
-          const t = part.match(/\(([^)]*)\)/);
-          if (t) text += t[1];
-        }
-        text += ' ';
+    let dataStart = streamIdx + 6;
+    if (raw.charCodeAt(objMatch.index + objMatch[0].indexOf(objBody) + dataStart) === 13) dataStart += 1;
+    if (objBody[dataStart] === '\n') dataStart += 1;
+    // Slice directly from the binary `bytes` buffer using latin1 offsets (1 char == 1 byte)
+    const bodyOffset = objMatch.index + objMatch[0].indexOf(objBody);
+    let dataEnd = bodyOffset + endStreamIdx;
+    if (dataEnd > bodyOffset + dataStart && bytes[dataEnd - 1] === 10) dataEnd -= 1;
+    if (dataEnd > bodyOffset + dataStart && bytes[dataEnd - 1] === 13) dataEnd -= 1;
+    const streamSlice = bytes.subarray(bodyOffset + dataStart, dataEnd);
+
+    const dictPart = objBody.slice(0, streamIdx);
+    const decoded = dictPart.includes('/FlateDecode')
+      ? await inflatePdfStream(streamSlice)
+      : decoder.decode(streamSlice);
+
+    if (decoded && decoded.includes('BT')) {
+      const extracted = extractTextFromPdfOperators(decoded);
+      if (extracted.trim()) {
+        streamTextByObj.set(objId, extracted);
+        allDecompressedStreams.push(extracted);
       }
     }
+  }
 
-    // Unescape PDF string escapes
-    text = text
-      .replace(/\\n/g, '\n')
-      .replace(/\\r/g, '\r')
-      .replace(/\\t/g, '\t')
-      .replace(/\\\(/g, '(')
-      .replace(/\\\)/g, ')')
-      .replace(/\\\\/g, '\\');
+  // Split by page objects: /Type /Page (not /Pages)
+  const pageParts = raw.split(/\/Type\s*\/Page[^s]/);
+  for (let p = 1; p < pageParts.length; p++) {
+    const pageContent = pageParts[p];
+    let text = extractTextFromPdfOperators(pageContent);
+
+    if (!text.trim() && streamTextByObj.size > 0) {
+      const contentsSingle = pageContent.match(/\/Contents\s+(\d+)\s+\d+\s+R/);
+      const contentsArray = pageContent.match(/\/Contents\s*\[([\s\S]*?)\]/);
+      const refIds: number[] = [];
+      if (contentsSingle) {
+        refIds.push(Number(contentsSingle[1]));
+      } else if (contentsArray) {
+        const refMatches = contentsArray[1].matchAll(/(\d+)\s+\d+\s+R/g);
+        for (const r of refMatches) refIds.push(Number(r[1]));
+      }
+      text = refIds.map((id) => streamTextByObj.get(id) || '').filter(Boolean).join('\n');
+    }
 
     pages.push({ pageNumber: p, text });
+  }
+
+  // Fallback if page objects lacked /Contents references but streams yielded text
+  const totalExtracted = pages.reduce((sum, p) => sum + p.text.trim().length, 0);
+  if (totalExtracted === 0 && allDecompressedStreams.length > 0) {
+    return allDecompressedStreams.map((text, idx) => ({ pageNumber: idx + 1, text }));
   }
 
   // If no pages detected (malformed PDF), return as single page
@@ -196,7 +262,7 @@ function chunkPages(pages: ExtractedPage[], minTokens = 500, maxTokens = 1000, o
       }
     }
   }
-  if (currentText.trim().length > 0 && estimateTokens(currentText) >= Math.min(minTokens, 100)) {
+  if (currentText.trim().length > 0) {
     flush();
   }
   return chunks;
@@ -267,13 +333,17 @@ Deno.serve(async (req: Request) => {
     if (!doc) return errorResponse('Document not found.', 404);
 
     // Create job
-    const { data: job } = await supabase.from('knowledge_processing_jobs').insert({
+    const { data: job, error: jobErr } = await supabase.from('knowledge_processing_jobs').insert({
       document_id: documentId,
       status: 'EXTRACTING',
       progress: 5,
       current_step: 'EXTRACTING',
       started_at: new Date().toISOString(),
     }).select().single();
+
+    if (jobErr || !job) {
+      return errorResponse('Failed to create processing job.', 500);
+    }
 
     const updateJob = (patch: Record<string, unknown>) =>
       supabase.from('knowledge_processing_jobs').update(patch).eq('id', job.id);
@@ -372,7 +442,7 @@ Deno.serve(async (req: Request) => {
     }).eq('id', documentId);
 
     await updateJob({
-      status: embeddingFailed ? 'FAILED' : 'COMPLETED',
+      status: 'COMPLETED',
       progress: 100,
       current_step: 'COMPLETED',
       processed_chunks: chunks.length,

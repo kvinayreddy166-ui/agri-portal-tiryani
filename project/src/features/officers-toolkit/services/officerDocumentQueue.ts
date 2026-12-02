@@ -70,7 +70,17 @@ export class OfficerDocumentQueue {
           }
         };
 
-        request.onsuccess = () => resolve(request.result);
+        request.onsuccess = () => {
+          const db = request.result;
+          db.onclose = () => {
+            this.dbPromise = null;
+          };
+          db.onversionchange = () => {
+            this.dbPromise = null;
+            if (typeof db.close === 'function') db.close();
+          };
+          resolve(db);
+        };
         request.onerror = () => {
           this.dbPromise = null;
           reject(request.error);
@@ -90,12 +100,32 @@ export class OfficerDocumentQueue {
       return new Promise((resolve, reject) => {
         const tx = db.transaction(STORE_NAME, 'readwrite');
         const store = tx.objectStore(STORE_NAME);
+        let settled = false;
+        const finish = () => {
+          if (!settled) {
+            settled = true;
+            resolve();
+          }
+        };
+        const fail = (err: unknown) => {
+          if (!settled) {
+            settled = true;
+            reject(err);
+          }
+        };
+        if ('oncomplete' in tx) {
+          tx.oncomplete = finish;
+          tx.onerror = () => fail(tx.error);
+          tx.onabort = () => fail(tx.error || new Error('IndexedDB transaction aborted'));
+        }
         const req = store.put({
           ...doc,
           updatedAt: new Date().toISOString(),
         });
-        req.onsuccess = () => resolve();
-        req.onerror = () => reject(req.error);
+        req.onsuccess = () => {
+          if (!('oncomplete' in tx)) finish();
+        };
+        req.onerror = () => fail(req.error);
       });
     } catch (err) {
       console.warn('Failed to enqueue document into IndexedDB:', err);
@@ -142,6 +172,24 @@ export class OfficerDocumentQueue {
       return new Promise((resolve, reject) => {
         const tx = db.transaction(STORE_NAME, 'readwrite');
         const store = tx.objectStore(STORE_NAME);
+        let settled = false;
+        const finish = () => {
+          if (!settled) {
+            settled = true;
+            resolve();
+          }
+        };
+        const fail = (err: unknown) => {
+          if (!settled) {
+            settled = true;
+            reject(err);
+          }
+        };
+        if ('oncomplete' in tx) {
+          tx.oncomplete = finish;
+          tx.onerror = () => fail(tx.error);
+          tx.onabort = () => fail(tx.error || new Error('IndexedDB transaction aborted'));
+        }
         const getReq = store.get(id);
 
         getReq.onsuccess = () => {
@@ -151,11 +199,16 @@ export class OfficerDocumentQueue {
             doc.retryCount = (doc.retryCount || 0) + 1;
             if (lastError !== undefined) doc.lastError = lastError;
             doc.updatedAt = new Date().toISOString();
-            store.put(doc);
+            const putReq = store.put(doc);
+            putReq.onsuccess = () => {
+              if (!('oncomplete' in tx)) finish();
+            };
+            putReq.onerror = () => fail(putReq.error);
+          } else if (!('oncomplete' in tx)) {
+            finish();
           }
-          resolve();
         };
-        getReq.onerror = () => reject(getReq.error);
+        getReq.onerror = () => fail(getReq.error);
       });
     } catch (err) {
       console.warn('Failed to update queued document status:', err);

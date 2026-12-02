@@ -351,9 +351,11 @@ interface PublicPageSwitchProps {
 
 function PublicToolkitPage({ children, hideLogo = false }: { children: React.ReactNode; hideLogo?: boolean }) {
   return (
-    <SafeSuspense fallback={<PageLoader hideLogo={hideLogo} />}>
-      {children}
-    </SafeSuspense>
+    <main>
+      <SafeSuspense fallback={<PageLoader hideLogo={hideLogo} />}>
+        {children}
+      </SafeSuspense>
+    </main>
   );
 }
 
@@ -369,18 +371,10 @@ export function PublicPageSwitch({ currentPage, onPublicShellHome }: PublicPageS
       );
     case 'register':
     case 'officer-register':
-      return (
-        <SafeSuspense fallback={<PageLoader />}>
-          <OfficerSignUp />
-        </SafeSuspense>
-      );
+      return <PublicToolkitPage><OfficerSignUp /></PublicToolkitPage>;
     case 'forgot-password':
     case 'reset-password':
-      return (
-        <SafeSuspense fallback={<PageLoader />}>
-          <ForgotPassword />
-        </SafeSuspense>
-      );
+      return <PublicToolkitPage><ForgotPassword /></PublicToolkitPage>;
     case 'dealers':
       return (
         <PublicReadOnlyShell title="Dealers Directory" onHome={onPublicShellHome}>
@@ -388,18 +382,10 @@ export function PublicPageSwitch({ currentPage, onPublicShellHome }: PublicPageS
         </PublicReadOnlyShell>
       );
     case 'officer-toolkit':
-      return (
-        <SafeSuspense fallback={<PageLoader />}>
-          <OfficersToolkit isAdmin={false} isTestUser={false} isPublic={true} />
-        </SafeSuspense>
-      );
+      return <PublicToolkitPage><OfficersToolkit isAdmin={false} isTestUser={false} isPublic={true} /></PublicToolkitPage>;
     case 'forms':
     case 'forms-library':
-      return (
-        <SafeSuspense fallback={<PageLoader />}>
-          <PublicOfficerTools />
-        </SafeSuspense>
-      );
+      return <PublicToolkitPage><PublicOfficerTools /></PublicToolkitPage>;
     case 'license-services':
       return <PublicToolkitPage><LicenseServices /></PublicToolkitPage>;
     case 'agrochemicals':
@@ -443,29 +429,13 @@ export function PublicPageSwitch({ currentPage, onPublicShellHome }: PublicPageS
     case 'inspection-enforcement':
       return <PublicToolkitPage><InspectionEnforcementHub /></PublicToolkitPage>;
     case 'disclaimer':
-      return (
-        <SafeSuspense fallback={<PageLoader />}>
-          <Disclaimer />
-        </SafeSuspense>
-      );
+      return <PublicToolkitPage><Disclaimer /></PublicToolkitPage>;
     case 'privacy-policy':
-      return (
-        <SafeSuspense fallback={<PageLoader />}>
-          <PrivacyPolicy />
-        </SafeSuspense>
-      );
+      return <PublicToolkitPage><PrivacyPolicy /></PublicToolkitPage>;
     case 'terms-conditions':
-      return (
-        <SafeSuspense fallback={<PageLoader />}>
-          <TermsConditions />
-        </SafeSuspense>
-      );
+      return <PublicToolkitPage><TermsConditions /></PublicToolkitPage>;
     case 'security-trust':
-      return (
-        <SafeSuspense fallback={<PageLoader />}>
-          <SecurityTrust />
-        </SafeSuspense>
-      );
+      return <PublicToolkitPage><SecurityTrust /></PublicToolkitPage>;
     default:
       return null;
   }

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { X, Download, ExternalLink, FileSpreadsheet, Loader2, RefreshCw } from 'lucide-react';
 import { resolveFileIdentity } from '../../lib/fileTypes';
 import {
@@ -9,10 +9,11 @@ import {
   isGoogleDriveUrl,
 } from '../../lib/filePreviewUrls';
 import { downloadFileFromUrl, fetchBlobUrl, revokeBlobUrl } from '../../lib/fileBlob';
-import { PdfPreview } from '../pdf/PdfPreview';
-import { DocxPreview } from '../preview/DocxPreview';
-import { ExcelPreview } from '../preview/ExcelPreview';
-import { PptxPreview } from '../preview/PptxPreview';
+
+const PdfPreview = lazy(() => import('../preview/PdfPreview').then((m) => ({ default: m.PdfPreview })));
+const DocxPreview = lazy(() => import('../preview/DocxPreview').then((m) => ({ default: m.DocxPreview })));
+const ExcelPreview = lazy(() => import('../preview/ExcelPreview').then((m) => ({ default: m.ExcelPreview })));
+const PptxPreview = lazy(() => import('../preview/PptxPreview').then((m) => ({ default: m.PptxPreview })));
 
 interface FilePreviewModalProps {
   fileUrl: string;
@@ -299,40 +300,51 @@ export function FilePreviewModal({ fileUrl, fileName, fileType, hideOpenInNewTab
             />
           )}
 
-          {!loading && showPdfPreview && pdfFile && (
-            <PdfPreview
-              file={pdfFile}
-              onClose={onClose}
-              onDownload={handleDownload}
-              className="flex-1"
-            />
-          )}
+          {!loading && (showPdfPreview || showDocxPreview || showExcelPreview || showPptxPreview) && (
+            <Suspense
+              fallback={
+                <div className="flex flex-1 items-center justify-center p-8 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                  <Loader2 className="mr-2 h-5 w-5 animate-spin text-emerald-600" />
+                  Loading document viewer...
+                </div>
+              }
+            >
+              {showPdfPreview && pdfFile && (
+                <PdfPreview
+                  file={pdfFile}
+                  onClose={onClose}
+                  onDownload={handleDownload}
+                  className="flex-1"
+                />
+              )}
 
-          {!loading && showDocxPreview && docxFile && (
-            <DocxPreview
-              file={docxFile}
-              onClose={onClose}
-              onDownload={handleDownload}
-              className="flex-1"
-            />
-          )}
+              {showDocxPreview && docxFile && (
+                <DocxPreview
+                  file={docxFile}
+                  onClose={onClose}
+                  onDownload={handleDownload}
+                  className="flex-1"
+                />
+              )}
 
-          {!loading && showExcelPreview && excelFile && (
-            <ExcelPreview
-              file={excelFile}
-              onClose={onClose}
-              onDownload={handleDownload}
-              className="flex-1"
-            />
-          )}
+              {showExcelPreview && excelFile && (
+                <ExcelPreview
+                  file={excelFile}
+                  onClose={onClose}
+                  onDownload={handleDownload}
+                  className="flex-1"
+                />
+              )}
 
-          {!loading && showPptxPreview && pptxFile && (
-            <PptxPreview
-              file={pptxFile}
-              onClose={onClose}
-              onDownload={handleDownload}
-              className="flex-1"
-            />
+              {showPptxPreview && pptxFile && (
+                <PptxPreview
+                  file={pptxFile}
+                  onClose={onClose}
+                  onDownload={handleDownload}
+                  className="flex-1"
+                />
+              )}
+            </Suspense>
           )}
 
           {!loading && showEmbed && (

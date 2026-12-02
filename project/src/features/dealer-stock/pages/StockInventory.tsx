@@ -2,12 +2,13 @@ import { localTodayDate } from '../../../shared/utils/dateUtils';
 import React, { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { BarChart3, ChevronDown, FileSpreadsheet, FolderOpen, RefreshCw, Search, Trash2 } from 'lucide-react';
 import { supabase } from '../../../shared/lib/supabase';
+import { fetchAllRows } from '../../../shared/lib/pagedFetch';
 import { useAuth } from '../../../shared/context/AuthContext';
 import { useLanguage } from '../../../shared/context/LanguageContext';
-import { FERTILIZER_TYPES } from '../../../shared/lib/constants';
+import { FERTILIZER_TYPES } from '../lib/fertilizerConstants';
 import { cachedSupabaseRows } from '../../../shared/lib/offlineCache';
 import { IconButton } from '../../../shared/components/ui/DesignSystem';
-import { totalValue } from '../../../shared/utils/excelTotals';
+import { totalValue } from '../lib/excelTotals';
 import { addTableSheet, createExcelWorkbook, saveStyledWorkbook, type ExcelCellValue } from '../../../shared/utils/styledExcel';
 import {
   STOCK_CATEGORIES,
@@ -106,21 +107,23 @@ export function StockInventory() {
       const fyBounds = financialYearBounds(financialYear);
       const periodStart = fromDate || (toDate ? fyBounds.start : viewMode === 'day' ? reportDate : `${reportMonth}-01`);
       const periodEnd = toDate || (fromDate ? fyBounds.end : viewMode === 'day' ? reportDate : monthEndDate(reportMonth));
-      let query = supabase
-        .from('stock_inventory_lines')
-        .select('id, dealer_id, category, serial_no, product_type, opening_balance, receipts, total, sales, closing_balance, report_date, report_month, dealers(dealer_name)')
-        .order('report_date', { ascending: false })
-        .order('dealers(dealer_name)', { ascending: true })
-        .order('serial_no')
-        .gte('report_date', periodStart)
-        .lte('report_date', periodEnd)
-        .range(0, 999);
-
-      query = query.eq('category', category);
-
       const data = await cachedSupabaseRows<InventoryRow>(
-        `stock-inventory:${category}:${viewMode}:${periodStart}:${periodEnd}:v3`,
-        () => query,
+        `stock-inventory:${category}:${viewMode}:${periodStart}:${periodEnd}:v4`,
+        () =>
+          fetchAllRows<InventoryRow>({
+            table: 'stock_inventory_lines',
+            columns:
+              'id, dealer_id, category, serial_no, product_type, opening_balance, receipts, total, sales, closing_balance, report_date, report_month, dealers(dealer_name)',
+            order: [
+              { column: 'report_date', ascending: false },
+              { column: 'serial_no', ascending: true },
+            ],
+            applyFilters: (q) =>
+              q
+                .eq('category', category)
+                .gte('report_date', periodStart)
+                .lte('report_date', periodEnd),
+          }),
         []
       );
       setRows(data);
@@ -213,12 +216,38 @@ export function StockInventory() {
 
     return products.map((product) => {
       const lines = dealerFilteredRows.filter((row) => row.category === category && row.product_type === product);
-      return {
-        product,
-        total: lines.reduce((sum, row) => sum + chartQuantity(row, row.total), 0),
-        sales: lines.reduce((sum, row) => sum + chartQuantity(row, row.sales), 0),
-        closing: lines.reduce((sum, row) => sum + chartQuantity(row, row.closing_balance), 0),
-      };
+      // Group by dealer so multi-day views don't multiply standing opening/closing balances by number of days
+      const byDealer = new Map<string, InventoryRow[]>();
+      for (const row of lines) {
+        const list = byDealer.get(row.dealer_id) || [];
+        list.push(row);
+        byDealer.set(row.dealer_id, list);
+      }
+
+      let total = 0;
+      let sales = 0;
+      let closing = 0;
+      for (const dealerLines of byDealer.values()) {
+        let earliestDate = dealerLines[0].report_date || '';
+        let latestDate = dealerLines[0].report_date || '';
+        for (const row of dealerLines) {
+          const d = row.report_date || '';
+          if (d < earliestDate) earliestDate = d;
+          if (d > latestDate) latestDate = d;
+          sales += chartQuantity(row, row.sales);
+        }
+        const openingOnEarliest = dealerLines
+          .filter((r) => (r.report_date || '') === earliestDate)
+          .reduce((sum, r) => sum + chartQuantity(r, r.opening_balance), 0);
+        const receiptsInRange = dealerLines.reduce((sum, r) => sum + chartQuantity(r, r.receipts), 0);
+        const closingOnLatest = dealerLines
+          .filter((r) => (r.report_date || '') === latestDate)
+          .reduce((sum, r) => sum + chartQuantity(r, r.closing_balance), 0);
+        total += openingOnEarliest + receiptsInRange;
+        closing += closingOnLatest;
+      }
+
+      return { product, total, sales, closing };
     });
   }, [category, chartQuantity, dealerFilteredRows, fertilizerFilter]);
 

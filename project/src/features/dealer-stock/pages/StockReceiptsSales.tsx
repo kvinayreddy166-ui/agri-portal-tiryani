@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { FileSpreadsheet, Filter, Search } from 'lucide-react';
-import { supabase } from '../../../shared/lib/supabase';
+import { fetchAllRows } from '../../../shared/lib/pagedFetch';
 import {
   FINANCIAL_YEARS,
   StockCategory,
@@ -9,7 +9,7 @@ import {
   financialYearRange,
 } from '../lib/stockInventory';
 import { IconButton } from '../../../shared/components/ui/DesignSystem';
-import { appendSheetWithTotals, appendSummarySheet, totalValue } from '../../../shared/utils/excelTotals';
+import { appendSheetWithTotals, appendSummarySheet, totalValue } from '../lib/excelTotals';
 import { createExcelWorkbook, saveStyledWorkbook } from '../../../shared/utils/styledExcel';
 import { Spinner } from '../../../shared/components/ui/Spinner';
 import { ToastContainer, useToast } from '../../../shared/components/ui/Toast';
@@ -45,26 +45,27 @@ export default function StockReceiptsSales() {
   const [dataLoaded, setDataLoaded] = useState(false);
 
   const fetchData = useCallback(async () => {
-    if (dataLoaded) return;
     const range = financialYearRange(financialYear);
     setLoading(true);
-    const { data, error } = await supabase
-      .from('stock_inventory_lines')
-      .select('*, dealers(id, dealer_name, ifms_id)')
-      .gte('report_date', range.start)
-      .lte('report_date', range.end)
-      .order('report_date', { ascending: false })
-      .order('created_at', { ascending: false });
+    const { data, error } = await fetchAllRows<AdminStockRecord>({
+      table: 'stock_inventory_lines',
+      columns: '*, dealers(id, dealer_name, ifms_id)',
+      order: [
+        { column: 'report_date', ascending: false },
+        { column: 'created_at', ascending: false },
+      ],
+      applyFilters: (q) => q.gte('report_date', range.start).lte('report_date', range.end),
+    });
 
     if (error) {
       console.error(error);
       setRecords([]);
     } else {
-      setRecords((data || []) as AdminStockRecord[]);
+      setRecords(data || []);
     }
     setDataLoaded(true);
     setLoading(false);
-  }, [financialYear, dataLoaded]);
+  }, [financialYear]);
 
   useEffect(() => {
     void fetchData();
@@ -99,32 +100,57 @@ export default function StockReceiptsSales() {
     });
   }, [category, entryType, fromDate, records, searchTerm, toDate]);
 
+  const latestClosingRecords = useMemo(() => {
+    const latestByKey = new Map<string, AdminStockRecord>();
+    for (const row of filteredRecords) {
+      const dealerKey = row.dealer_id || row.firm_name || 'unknown';
+      const productKey = `${row.category}:${(row.product_type || '').trim().toLowerCase()}`;
+      const key = `${dealerKey}::${productKey}`;
+      const existing = latestByKey.get(key);
+      if (!existing || (row.report_date || '') > (existing.report_date || '')) {
+        latestByKey.set(key, row);
+      }
+    }
+    return Array.from(latestByKey.values());
+  }, [filteredRecords]);
+
   const summary = useMemo(() => {
-    const opening = filteredRecords.reduce((sum, row) => sum + Number(row.opening_balance || 0), 0);
+    const earliestByKey = new Map<string, AdminStockRecord>();
+    for (const row of filteredRecords) {
+      const dealerKey = row.dealer_id || row.firm_name || 'unknown';
+      const productKey = `${row.category}:${(row.product_type || '').trim().toLowerCase()}`;
+      const key = `${dealerKey}::${productKey}`;
+      const existing = earliestByKey.get(key);
+      if (!existing || (row.report_date || '') < (existing.report_date || '')) {
+        earliestByKey.set(key, row);
+      }
+    }
+    const opening = Array.from(earliestByKey.values()).reduce((sum, row) => sum + Number(row.opening_balance || 0), 0);
     const received = filteredRecords.reduce((sum, row) => sum + Number(row.receipts || 0), 0);
     const sold = filteredRecords.reduce((sum, row) => sum + Number(row.sales || 0), 0);
+    const closing = latestClosingRecords.reduce((sum, row) => sum + Number(row.closing_balance || 0), 0);
     const dealerCount = new Set(filteredRecords.map((row) => row.dealer_id).filter(Boolean)).size;
     const productCount = new Set(filteredRecords.map((row) => `${row.category}-${row.product_type}`).filter(Boolean)).size;
     return {
       opening,
       received,
       sold,
-      closing: opening + received - sold,
+      closing,
       entries: filteredRecords.length,
       dealers: dealerCount,
       products: productCount,
     };
-  }, [filteredRecords]);
+  }, [filteredRecords, latestClosingRecords]);
 
   const categoryChart = useMemo(() => {
     if (!dataLoaded) return [];
     const map = new Map<string, number>();
-    filteredRecords.forEach((record) => {
+    latestClosingRecords.forEach((record) => {
       const label = categoryLabels[record.category];
       map.set(label, (map.get(label) || 0) + Number(record.closing_balance || 0));
     });
     return [...map.entries()].map(([label, value]) => ({ label, value })).sort((a, b) => b.value - a.value);
-  }, [filteredRecords, dataLoaded]);
+  }, [latestClosingRecords, dataLoaded]);
 
   const movementChart = useMemo(() => {
     if (!dataLoaded) return [];
@@ -148,12 +174,12 @@ export default function StockReceiptsSales() {
   const dealerChart = useMemo(() => {
     if (!dataLoaded) return [];
     const map = new Map<string, number>();
-    filteredRecords.forEach((record) => {
+    latestClosingRecords.forEach((record) => {
       const key = record.firm_name || record.dealers?.dealer_name || 'Unknown dealer';
       map.set(key, (map.get(key) || 0) + Number(record.closing_balance || 0));
     });
     return [...map.entries()].map(([label, value]) => ({ label, value })).sort((a, b) => b.value - a.value).slice(0, 8);
-  }, [filteredRecords, dataLoaded]);
+  }, [latestClosingRecords, dataLoaded]);
 
   const exportToExcel = async () => {
     if (!filteredRecords.length) {

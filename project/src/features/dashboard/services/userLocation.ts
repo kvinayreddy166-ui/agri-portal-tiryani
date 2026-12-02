@@ -124,8 +124,7 @@ let pendingDetection: Promise<UserLocation> | null = null;
 export function detectUserLocation(forceFresh = false): Promise<UserLocation> {
   if (pendingDetection && !forceFresh) return pendingDetection;
 
-  let detection!: Promise<UserLocation>;
-  detection = (async (): Promise<UserLocation> => {
+  const detection: Promise<UserLocation> = (async (): Promise<UserLocation> => {
     try {
       const pos = await requestPosition(forceFresh);
       const { latitude: lat, longitude: lon } = pos.coords;
@@ -161,10 +160,10 @@ export function detectUserLocation(forceFresh = false): Promise<UserLocation> {
       const error: UserLocation['error'] =
         code === 1 ? 'denied' : code === 2 ? 'unavailable' : code === 3 ? 'timeout' : 'unsupported';
       return { ...getDefaultUserLocation(), error };
-    } finally {
-      if (pendingDetection === detection) pendingDetection = null;
     }
-  })();
+  })().finally(() => {
+    if (pendingDetection === detection) pendingDetection = null;
+  });
 
   if (!forceFresh) pendingDetection = detection;
   return detection;

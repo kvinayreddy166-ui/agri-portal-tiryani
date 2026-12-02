@@ -26,7 +26,6 @@ export default defineConfig({
       '@supabase/storage-js',
       '@supabase/functions-js',
     ],
-    exclude: ['@tensorflow/tfjs'],
   },
   build: {
     modulePreload: {
@@ -34,7 +33,7 @@ export default defineConfig({
       resolveDependencies: (_filename, deps) =>
         deps.filter((dep) => {
           // Never preload heavy secondary libraries on initial load to keep main thread fast
-          if (/(vendor-pdf|vendor-doc|vendor-chart|vendor-xlsx|vendor-tensorflow|vendor-purify|data-agrochemicals|data-statutory|office|html2canvas|purify|exceljs)/.test(dep)) {
+          if (/(vendor-pdf|vendor-doc|vendor-docx|vendor-mammoth|vendor-html2canvas|vendor-chart|vendor-xlsx|vendor-exceljs|vendor-purify|data-agrochemicals|data-crop-pests|data-statutory|office|html2canvas|purify|exceljs)/.test(dep)) {
             return false;
           }
           if (/page-(?!dashboard)/.test(dep)) {
@@ -64,11 +63,14 @@ export default defineConfig({
           if (id.includes('pdfjs-dist') || id.includes('pdf-lib')) {
             return 'vendor-pdfview';
           }
-          if (id.includes('jspdf') || id.includes('fontkit') || id.includes('canvg') || id.includes('harfbuzzjs')) {
+          if (id.includes('jspdf') || id.includes('fontkit') || id.includes('canvg')) {
             return 'vendor-pdfgen';
           }
-          // Group Excel libraries separately
-          if (id.includes('xlsx') || id.includes('exceljs')) {
+          // Split Excel libraries so export-only and viewer/parser don't co-bundle
+          if (id.includes('exceljs')) {
+            return 'vendor-exceljs';
+          }
+          if (id.includes('xlsx')) {
             return 'vendor-xlsx';
           }
           // Group React & routing libraries
@@ -78,6 +80,10 @@ export default defineConfig({
           // Group Lucide icons together to eliminate 80+ micro-chunks
           if (id.includes('lucide-react')) {
             return 'vendor-icons';
+          }
+          // Split crop-pest encyclopedia dataset from chemical database dataset
+          if (id.includes('cropPestData')) {
+            return 'data-crop-pests';
           }
           // Group heavy static datasets into dedicated on-demand data chunks
           if (id.includes('features/agrochemicals/data') || id.includes('features\\agrochemicals\\data')) {
@@ -94,13 +100,16 @@ export default defineConfig({
           if (id.includes('@supabase')) {
             return 'vendor-supabase';
           }
-          // Group TensorFlow separately (lazy loaded)
-          if (id.includes('@tensorflow')) {
-            return 'vendor-tensorflow';
+          // Split document processing libraries by purpose (export vs preview vs rasterize)
+          // Match exact package directory for `docx` so mammoth's internal `lib/docx/*` stays in `vendor-mammoth`.
+          if (/node_modules[\/\\]mammoth[\/\\]/.test(id)) {
+            return 'vendor-mammoth';
           }
-          // Group document processing libraries
-          if (id.includes('docx') || id.includes('html2canvas') || id.includes('mammoth')) {
-            return 'vendor-docs';
+          if (/node_modules[\/\\]docx[\/\\]/.test(id)) {
+            return 'vendor-docx';
+          }
+          if (/node_modules[\/\\]html2canvas[\/\\]/.test(id)) {
+            return 'vendor-html2canvas';
           }
           return undefined;
         },

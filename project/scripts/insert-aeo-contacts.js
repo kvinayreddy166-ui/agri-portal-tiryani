@@ -9,7 +9,7 @@ const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS
 const supabase = createClient(supabaseUrl, supabaseKey);
 
 // Read the JSON file
-const jsonPath = path.resolve('public/AEO CONTACTS.json');
+const jsonPath = path.resolve('scripts/data/AEO CONTACTS.json');
 const jsonData = JSON.parse(fs.readFileSync(jsonPath, 'utf-8'));
 
 console.log(`Loaded ${jsonData.length} AEO contacts from JSON file`);

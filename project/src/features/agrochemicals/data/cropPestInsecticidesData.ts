@@ -2,7 +2,7 @@
 // Normalized for optimal bundle size and zero hydration lag
 // Preserving IRAC Mode of Action, Toxicity Classifications, Popular Market Brands & Field Dosages
 
-import { CropPestInsecticideEntry, ToxicityBand } from '../types';
+import { CropPestInsecticideEntry, ToxicityBand } from '../types/index';
 
 interface InsecticideMeta {
   insecticide: string;

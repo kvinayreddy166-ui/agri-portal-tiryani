@@ -1,0 +1,1 @@
+{"nodes": [{"id": "$graphify-root$_supabase_migrations_20261237000000_notifications_delete_own_sql", "label": "20261237000000_notifications_delete_own.sql", "file_type": "code", "source_file": "supabase/migrations/20261237000000_notifications_delete_own.sql", "source_location": null}], "edges": []}
