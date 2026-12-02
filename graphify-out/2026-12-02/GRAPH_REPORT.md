@@ -1,23 +1,23 @@
 # Graph Report - agri-portal-tiryani  (2026-12-02)
 
 ## Corpus Check
-- 558 files · ~1,451,387 words
+- 558 files · ~1,451,514 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 231 file(s) not represented in the graph (top: .bcmap 168, .ttf 12, .xml 11)
 - WARNING: 231 of 915 files seen (25%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
 
 ## Summary
-- 5473 nodes · 14670 edges · 278 communities (180 shown, 98 thin omitted)
+- 5475 nodes · 14677 edges · 287 communities (192 shown, 95 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 66 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `ef3f85c7`
+- Built from commit: `c3a095cb`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- PlantPopulationCalculator.tsx
+- Spinner
 - crop_intelligence_database.sql
 - useAuth
 - NotificationBell.tsx
@@ -32,7 +32,7 @@
 - PesticideStopSaleEntry
 - react
 - Officer Records Cloud Archive Hub
-- weatherService.ts
+- SeedForms
 - StockManagement.tsx
 - 20260606113000_crop_intelligence_admin_tables.sql
 - Tour Diary Types
@@ -51,7 +51,7 @@
 - Irrigation Drip & Sprinkler Engine
 - Seed Statutory Forms & PDFs
 - Feedback Ticket System Schema
-- mtToBags
+- supabase.ts
 - SeedCoveringLetterModal
 - Officer Document Archive Service
 - PesticideStatutoryPdfTool
@@ -61,11 +61,11 @@
 - public
 - Core Supabase Public Tables
 - Public Officer Toolkit Wrapper
-- MobileBottomNav.tsx
+- Layout.tsx
 - Statutory Fertilizer Pdf
 - public.dealers
 - Create Officer Hub
-- react
+- supabase
 - ShowCauseNoticeEntry
 - safeStorage.test.ts
 - Gemini Crop Doctor
@@ -79,17 +79,17 @@
 - LanguageContext.tsx
 - Officer Cloud Sync
 - Generate Pwa Icons
-- FieldConfig
-- SamplingHub.tsx
+- FertilizerDealerInspection.tsx
+- FertilizerDealerInspection
 - Create Officer Email
 - Calculators: Fertilizer Data
 - FertilizerStopSaleEntry
-- PesticideSeizureOrderEntry
+- PesticideSeizureOrderEntry.tsx
 - Officers Toolkit: Insecticide Explorer
-- Calculators: Pesticide Calculator
-- FertilizerSeizureOrderEntry
 - SeedDealerInspection.tsx
-- ShowCauseNoticeEntry.tsx
+- FertilizerSeizureOrderEntry
+- InsecticideDealerInspection.tsx
+- PesticideStatutoryPdfTool.tsx
 - jspdf
 - SeedStopSaleRevokeEntry
 - statutoryRequiredFields.ts
@@ -97,7 +97,7 @@
 - Sampling Hub: Reanalysis Store
 - Mobile Date Picker
 - Officer Inspector Defaults
-- DivisionPickerProps
+- Login.tsx
 - Protection Item Card
 - Officers Toolkit: Fco Explorer
 - Cloudflare R2 Integration
@@ -107,10 +107,11 @@
 - FertilizerStatutoryPdfTool.tsx
 - Package.Json: Package
 - enforcementTrackerService.ts
-- userLocation.ts
+- setupPdfUnicodeFonts
 - Inspection Enforcement Hub
+- farmerImport.ts
 - Sampling Hub: License Services
-- errorDrain.ts
+- SeedDealerInspection
 - Crop Protection Service
 - Calculators: Fertilizer Calculator (2)
 - Dealer Stock: Fertilizer Stock
@@ -139,13 +140,16 @@
 - ModernCard.tsx
 - Shared: File Cleanup
 - Pest Disease Weed
-- styledExcel.ts
+- documentActions.ts
 - Generate Crop Intelligence
+- dealerAuth.ts
 - Calculators: Fertilizer Engine
+- InsecticideDealerInspection
+- persistence.ts
 - calculateStockAfterSampling
 - public.officer_profiles
 - LicenseServices.tsx
-- SeedCoveringLetterModal.tsx
+- SamplingHub.tsx
 - TourDiary.tsx
 - Tsconfig.Node.Json: Tsconfig.Node
 - EnforcementTracker.tsx
@@ -155,6 +159,8 @@
 - Document Compression Service
 - Scripts: Optimize Images
 - GosCirculars.tsx
+- OfficerActivityCharts.tsx
+- database.ts
 - Diary Pdf Storage
 - 20260612183000 Farmer Database.Sql: Farmer Da
 - Agents.Md: Agents
@@ -163,9 +169,12 @@
 - Example Instrumented Test
 - Package.Json: Package (2)
 - ShinyText.tsx
+- exportFiltered
 - 20260524151733 Initial Schema.Sql: Initial Sc
 - Create Officer Document
+- addEmblemImageWatermark
 - Acts And Orders (3)
+- excelExport.ts
 - Workers: Tsconfig
 - Docs: Modules
 - Readme.Md: Readme
@@ -191,6 +200,8 @@
 - CropProtectionDashboard.tsx
 - Vercel.Json: Vercel (2)
 - useToast
+- repairTeluguText
+- LazyFertilizerChart.tsx
 - DealerProfileDrawer
 - 20260607170000 Site Hits.Sql: Site Hits
 - Client Error Drain
@@ -217,11 +228,9 @@
 - TOUR DAIRY FORMAT_fd84d7bd.md
 - FcoClauseAccordion
 - actsAndOrdersData.ts
-- OfflineScreen.tsx
 - ExcelUploads
 - FertilizerFormPdfGenerator.tsx
 - vite.config.js
-- .buildSamplePipeline
 - @capacitor/cli
 
 ## God Nodes (most connected - your core abstractions)
@@ -259,11 +268,11 @@
 - **Knowledge Base Hybrid RAG Pipeline** — agents_knowledge_base_rag, agents_knowledge_process, agents_knowledge_search, agents_knowledge_ask, agents_ollama_server, agents_postgres_pgvector, agents_supabase_storage_kb [EXTRACTED 1.00]
 - **Statutory Agricultural Enforcement & Sampling Ecosystem** — docs_modules_officers_toolkit, docs_modules_sampling_hub, readme_fco_1985, readme_seeds_act_1966, readme_insecticides_act_1968, readme_legal_typography_engine [EXTRACTED 1.00]
 
-## Communities (278 total, 98 thin omitted)
+## Communities (287 total, 95 thin omitted)
 
-### Community 0 - "PlantPopulationCalculator.tsx"
-Cohesion: 0.07
-Nodes (31): AcreageCalculator(), AcreageMode, calculateAcreageResult(), calculateAcreCentPasteTotal(), calculateAcreValues(), calculateTotalCents(), formatNumber(), getAcreageGuide() (+23 more)
+### Community 0 - "Spinner"
+Cohesion: 0.09
+Nodes (25): GlobalAppLoader(), LandingPageSkeleton(), LazyLoadBoundary, LazyLoadBoundaryProps, LazyLoadBoundaryState, PageLoader(), PublicReadOnlyShell(), SafeSuspense() (+17 more)
 
 ### Community 1 - "crop_intelligence_database.sql"
 Cohesion: 0.14
@@ -271,31 +280,31 @@ Nodes (25): crop_advisories_crop_id_idx, crop_deficiencies_crop_id_idx, crop_dis
 
 ### Community 2 - "useAuth"
 Cohesion: 0.05
-Nodes (96): items, KnowledgeNav(), KnowledgeNavProps, NavItem, ModernStatCard(), KNOWLEDGE_PATHS, KnowledgePage, useKnowledgeNav() (+88 more)
+Nodes (94): OfficerProfileAutofill(), FileDirectory(), items, KnowledgeNav(), KnowledgeNavProps, NavItem, ModernStatCard(), KNOWLEDGE_PATHS (+86 more)
 
 ### Community 3 - "NotificationBell.tsx"
-Cohesion: 0.14
-Nodes (25): NotificationBell(), handleClearAll(), handleClick(), handleMarkAll(), handlePushToggle(), timeAgo(), clearAllNotifications(), getUnreadNotificationCount() (+17 more)
+Cohesion: 0.13
+Nodes (26): NotificationBell(), handleClearAll(), handleClick(), handleMarkAll(), handlePushToggle(), timeAgo(), clearAllNotifications(), getUnreadNotificationCount() (+18 more)
 
 ### Community 4 - "Crop Doctor Admin & Hooks"
-Cohesion: 0.05
-Nodes (85): useCropData(), CROP_OPTIONS, CropAdminDashboard(), handleDrop(), openEditor(), remove(), removeImage(), save() (+77 more)
+Cohesion: 0.06
+Nodes (79): useCropData(), CROP_OPTIONS, CropAdminDashboard(), openEditor(), remove(), removeImage(), save(), startAdd() (+71 more)
 
 ### Community 5 - "Fertilizer Unit Conversion Logic"
-Cohesion: 0.07
-Nodes (60): computeStockRow(), BarLine(), CATEGORY_LABELS, CategoryTabs, COLORS, DailyEntryCard(), addRow(), updateRow() (+52 more)
+Cohesion: 0.05
+Nodes (83): bagsPerMt(), bagsToMt(), DEFAULT_BAGS_PER_MT, formatBags(), formatFertilizerDual(), formatMt(), mtToBags(), UREA_BAGS_PER_MT (+75 more)
 
 ### Community 6 - "mandiPrices.ts"
-Cohesion: 0.13
-Nodes (32): arrivalToIso(), formatDateLabel(), MandiPricesWidget(), handlePillClick(), handleSavePrice(), handleShareWhatsApp(), isPillActive(), ALL_ANDHRA_PRADESH_DISTRICTS (+24 more)
+Cohesion: 0.06
+Nodes (73): classifyTexture(), fetchSoilGridsEstimate(), gkgToPct(), meanForLayer(), SoilGridsEstimate, SoilGridsLayer, arrivalToIso(), formatDateLabel() (+65 more)
 
 ### Community 7 - "FileDirectory.tsx"
-Cohesion: 0.09
-Nodes (37): ExcelFileRow, FarmFileRow, FileDirectory(), FormFileRow, ListPagination(), QualityFileRow, StorageItem, SubsidyFileRow (+29 more)
+Cohesion: 0.11
+Nodes (24): ExcelFileRow, FarmFileRow, FormFileRow, ListPagination(), QualityFileRow, StorageItem, SubsidyFileRow, UnifiedFile (+16 more)
 
 ### Community 8 - "Farmer Import & Aadhaar Masking"
-Cohesion: 0.06
-Nodes (76): buildFarmerImportRow(), farmerIdentityKey(), FarmerImportRow, farmerTemplateRows(), maskAadhaar(), normalizeCode(), normalizeDigits(), normalText() (+68 more)
+Cohesion: 0.08
+Nodes (46): FarmerImportRow, farmerTemplateRows(), addUreaRequirement(), bagsToMt(), buildUreaRequirementAnalytics(), cancelIdleWork(), CHART_TONES, ChartCard() (+38 more)
 
 ### Community 9 - "Supabase Edge Functions & Push"
 Cohesion: 0.05
@@ -303,55 +312,55 @@ Nodes (49): ALLOWED_MIME_TYPES, callGeminiDiagnosis(), extractTextFromInteractio
 
 ### Community 10 - "Sampling Covering Letter PDF"
 Cohesion: 0.07
-Nodes (78): exportOffencesPdf(), buildPdf(), buildPdf(), buildPdf(), createCoveringLetterDocument(), displayValue(), drawBranding(), drawCoveringClosing() (+70 more)
+Nodes (71): createCoveringLetterDocument(), displayValue(), drawBranding(), drawCoveringClosing(), drawCoveringSignature(), drawSalutation(), drawSeparator(), drawWatermark() (+63 more)
 
 ### Community 11 - "Lazy-Loaded Route Page Registry"
 Cohesion: 0.09
 Nodes (68): AcreageCalculator, ActsAndOrders, AgrochemicalDatabase, Analytics, CropAdminDashboard, CropManagement, CropPage, CropProtectionTool (+60 more)
 
 ### Community 12 - "PesticideStopSaleEntry"
-Cohesion: 0.12
-Nodes (22): emptyProduct(), makeInitialForm(), PesticideStopSaleEntry(), addProduct(), applyDealerPick(), bindIssuedPdfHash(), downloadPdf(), downloadWord() (+14 more)
+Cohesion: 0.09
+Nodes (32): emptyProduct(), formatStopDays(), makeInitialForm(), numToWords(), ONES, PesticideStopSaleEntry(), addProduct(), applyDealerPick() (+24 more)
 
 ### Community 13 - "react"
 Cohesion: 0.09
-Nodes (26): AuthStepper(), AuthStepperProps, OtpInput(), OtpInputProps, OFFICER_DESIGNATION_OPTIONS, OFFICER_DISTRICT_TO_MANDAL_KEY, OFFICER_DISTRICTS, officerShowsDivision() (+18 more)
+Nodes (28): AuthStepper(), AuthStepperProps, OtpInput(), OtpInputProps, OFFICER_DESIGNATION_OPTIONS, OFFICER_DISTRICT_TO_MANDAL_KEY, OFFICER_DISTRICTS, officerShowsDivision() (+20 more)
 
 ### Community 14 - "Officer Records Cloud Archive Hub"
 Cohesion: 0.06
 Nodes (38): collectLocationValues(), COMMODITY_BADGE_STYLES, COMMODITY_LABELS, districtMatchesFilter(), DocumentCommodity, financialYearLabelFromTime(), findRecordAddress(), findRecordField() (+30 more)
 
-### Community 15 - "weatherService.ts"
-Cohesion: 0.19
-Nodes (20): clearOpenWeatherApiKey(), DailyForecastItem, DEFAULT_WEATHER_LOCATION, fetchOpenMeteoData(), fetchOpenWeatherData(), formatUnixTimeIST(), getOfflineFallbackWeatherData(), getOpenWeatherApiKey() (+12 more)
+### Community 15 - "SeedForms"
+Cohesion: 0.09
+Nodes (25): archiveStatusNote(), Card(), downloadSeedDoc(), Input(), loadSeedDrafts(), openBlankSeedPdfTab(), openSeedDocInTab(), PdfAction() (+17 more)
 
 ### Community 16 - "StockManagement.tsx"
-Cohesion: 0.09
-Nodes (30): FertilizerChart(), FertilizerChartProps, usePrefersReducedMotion(), useVirtualRows(), VirtualRowOptions, upsertDealerStockAllocation(), appendSheetWithTotals(), appendSummarySheet() (+22 more)
+Cohesion: 0.07
+Nodes (45): exceljs@^4.4.0, downloadExcel(), useVirtualRows(), VirtualRowOptions, appendSheetWithTotals(), appendSummarySheet(), buildTotalsRow(), ExcelCell (+37 more)
 
 ### Community 17 - "20260606113000_crop_intelligence_admin_tables.sql"
 Cohesion: 0.14
 Nodes (26): crop_advisories_crop_id_idx, crop_deficiencies_crop_id_idx, crop_diseases_crop_id_idx, crop_faqs_crop_id_idx, crop_fertilizers_crop_id_idx, crop_images_crop_id_idx, crop_intelligence_slug_idx, crop_irrigation_crop_id_idx (+18 more)
 
 ### Community 18 - "Tour Diary Types"
-Cohesion: 0.10
-Nodes (23): DRAFT_VERSION, groupHolidaysByDate(), HOLIDAYS_2026, HOLIDAYS_2027, isTuesday(), JOURNEY_MODES, MONTHS, PURPOSES (+15 more)
+Cohesion: 0.08
+Nodes (37): RFC-4122, DRAFT_VERSION, formatTime(), groupHolidaysByDate(), HOLIDAYS_2026, HOLIDAYS_2027, isSecondSaturday(), JOURNEY_MODES (+29 more)
 
 ### Community 19 - "StockInventory.tsx"
-Cohesion: 0.09
-Nodes (34): StockChart(), StockChartProps, usePrefersReducedMotion(), FERTILIZER_TYPES, FertilizerType, CATEGORY_UNITS, currentReportDate, emptyInventoryRow() (+26 more)
+Cohesion: 0.10
+Nodes (32): StockChart(), StockChartProps, usePrefersReducedMotion(), FERTILIZER_TYPES, FertilizerType, CATEGORY_UNITS, currentReportDate, emptyInventoryRow() (+24 more)
 
 ### Community 20 - "Tour Diary"
 Cohesion: 0.08
-Nodes (26): displayDateToHolidayDate(), formatDate(), getDayName(), getHolidayTypeLabel(), AccessibleModal(), DiaryDialog(), generateJourneyId(), TourDiary() (+18 more)
+Nodes (27): displayDateToHolidayDate(), formatDate(), getDayName(), getHolidayTypeLabel(), isSunday(), AccessibleModal(), DiaryDialog(), generateJourneyId() (+19 more)
 
 ### Community 21 - "renderNoticePdfDocument"
-Cohesion: 0.13
-Nodes (18): arrayBufferToBase64(), buildNoticeWordDocument(), escapeHtml(), loadNoticeFonts(), noticeBlocksHtml(), NoticeDocFont, noticeDocumentHtml(), renderNoticePdfDocument() (+10 more)
+Cohesion: 0.12
+Nodes (21): arrayBufferToBase64(), buildNoticeWordDocument(), escapeHtml(), loadNoticeFonts(), noticeBlocksHtml(), NoticeDocFont, noticeDocumentHtml(), renderNoticePdfDocument() (+13 more)
 
 ### Community 22 - "PesticideStopSaleRevokeEntry"
-Cohesion: 0.13
-Nodes (20): emptyProduct(), makeFormFromOrder(), PesticideStopSaleRevokeEntry(), addProduct(), applyDealerPick(), bindIssuedPdfHash(), downloadPdf(), downloadWord() (+12 more)
+Cohesion: 0.12
+Nodes (26): emptyProduct(), makeFormFromOrder(), makeInitialForm(), PesticideStopSaleRevokeEntry(), addProduct(), applyDealerPick(), bindIssuedPdfHash(), downloadPdf() (+18 more)
 
 ### Community 23 - "coveringLetterDocx.ts"
 Cohesion: 0.09
@@ -359,67 +368,67 @@ Nodes (22): CoveringLetterRecorder, createCoveringLetterRecorder(), attach(), bu
 
 ### Community 24 - "Dashboard"
 Cohesion: 0.11
-Nodes (30): groupDistrictCounts(), normalizeDistrictName(), buildFarmerDashboardStats(), Dashboard, DashboardEmptyState(), DashboardShortcutTab(), dealerCategoryLabel(), DealerSummaryRow (+22 more)
+Nodes (29): groupDistrictCounts(), normalizeDistrictName(), buildFarmerDashboardStats(), Dashboard, DashboardEmptyState(), DashboardShortcutTab(), dealerCategoryLabel(), DealerSummaryRow (+21 more)
 
 ### Community 25 - "Agrochemicals: Agrochemical Service"
 Cohesion: 0.08
 Nodes (49): AgrochemicalCard(), AgrochemicalCardProps, AgrochemicalDetailModal(), copyAdvisory(), shareWhatsApp(), AgrochemicalDetailModalProps, WhatsAppIcon(), CropPestInsecticideExplorer() (+41 more)
 
 ### Community 26 - "AuthContext.tsx"
-Cohesion: 0.04
-Nodes (74): DEALER_DEFAULT_PASSWORD, DEALER_LEGACY_PASSWORD, dealerEmailFromPhone(), findDealerByPhone(), isValidDealerPassword(), normalizePhone(), dealerLoginNotConfiguredError(), isDealerRpcMissing() (+66 more)
+Cohesion: 0.15
+Nodes (26): isValidDealerPassword(), dealerLoginNotConfiguredError(), isDealerRpcMissing(), applySession(), AuthContext, AuthProvider(), getInitialCachedProfile(), getInitialPersistedSession() (+18 more)
 
 ### Community 27 - "App Shell Routing & Providers"
-Cohesion: 0.09
-Nodes (40): react-helmet-async@^3.0.0, App(), AppContent(), FULL_SCREEN_PAGE_KEYS, LanguageScope(), languageSectionFromPath(), OfflineScreen, OrganizationSchema() (+32 more)
+Cohesion: 0.08
+Nodes (43): react-helmet-async@^3.0.0, App(), AppContent(), FULL_SCREEN_PAGE_KEYS, LanguageScope(), languageSectionFromPath(), OfflineScreen, OfflineScreen (+35 more)
 
 ### Community 28 - "Dealer Stock Analytics Dashboard"
 Cohesion: 0.10
-Nodes (44): AdminFilters, BlueNumber(), buildIdleRows(), buildLastByDealer(), buildLatestByDealerProduct(), buildLicenseCounters(), buildLicenseRows(), buildNilStockRows() (+36 more)
+Nodes (43): AdminFilters, BlueNumber(), buildIdleRows(), buildLastByDealer(), buildLatestByDealerProduct(), buildLicenseCounters(), buildLicenseRows(), buildNilStockRows() (+35 more)
 
 ### Community 29 - "Fertilizer Statutory PDF Tools"
-Cohesion: 0.12
-Nodes (30): buildStats(), canvasToBlob(), clamp(), ColorMode, CompressionLevel, CompressionOptions, CompressionStats, compressPdf() (+22 more)
+Cohesion: 0.11
+Nodes (31): buildStats(), canvasToBlob(), clamp(), ColorMode, CompressionLevel, CompressionOptions, CompressionStats, compressPdf() (+23 more)
 
 ### Community 30 - "Frontend Tooling & Capacitor Config"
 Cohesion: 0.07
 Nodes (39): devDependencies, autoprefixer@^10.4.18, @capacitor/android@^8.4.1, @capacitor/core@^8.4.1, eslint@^9.9.1, @eslint/js@^9.9.1, eslint-plugin-react-hooks@^5.1.0-rc.0, eslint-plugin-react-refresh@^0.4.11 (+31 more)
 
 ### Community 31 - "Irrigation Drip & Sprinkler Engine"
-Cohesion: 0.10
-Nodes (30): AreaUnit, calculateDripIrrigation(), calculateSprinklerIrrigation(), DRIP_CROP_PRESETS, DripIrrigationInput, DripIrrigationResult, DripPreset, formatHoursMinutes() (+22 more)
+Cohesion: 0.09
+Nodes (31): AreaUnit, calculateDripIrrigation(), calculateSprinklerIrrigation(), DRIP_CROP_PRESETS, DripIrrigationInput, DripIrrigationResult, DripPreset, formatHoursMinutes() (+23 more)
 
 ### Community 32 - "Seed Statutory Forms & PDFs"
-Cohesion: 0.06
-Nodes (67): SeedInstructionModal(), SeedInstructionModalProps, archiveStatusNote(), blank(), buildSeedPdf(), Card(), classOptions, cottonSlipQuantity() (+59 more)
+Cohesion: 0.12
+Nodes (43): SeedInstructionModal(), SeedInstructionModalProps, blank(), buildSeedPdf(), classOptions, cottonSlipQuantity(), cropOptions, cropQuantityMapping (+35 more)
 
 ### Community 33 - "Feedback Ticket System Schema"
 Cohesion: 0.09
 Nodes (39): feedback_assign_ticket_number_trigger, feedback_log_response_activity_trigger, feedback_log_ticket_activity_trigger, feedback_sync_vote_count_trigger, handle_updated_at_feedback, idx_feedback_activity_created, idx_feedback_activity_feedback, idx_feedback_category (+31 more)
 
-### Community 34 - "mtToBags"
-Cohesion: 0.16
-Nodes (23): bagsPerMt(), bagsToMt(), DEFAULT_BAGS_PER_MT, formatBags(), formatFertilizerDual(), formatMt(), mtToBags(), UREA_BAGS_PER_MT (+15 more)
+### Community 34 - "supabase.ts"
+Cohesion: 0.07
+Nodes (20): upsertDealerStockAllocation(), mockLocalStorage, mockStorage, ADMIN_USER_ID, AuthUserLike, ELEVATED_OFFICER_EMAIL, envSupabaseAnonKey, envSupabaseUrl (+12 more)
 
 ### Community 35 - "SeedCoveringLetterModal"
 Cohesion: 0.07
-Nodes (14): CoveringLetterModal(), checkValidation(), handleAddManually(), handleDownload(), handlePreview(), validateSampleCodes(), SeedCoveringLetterModal(), handleAddSample() (+6 more)
+Nodes (15): CoveringLetterModal(), checkValidation(), handleAddManually(), handleDownload(), handlePreview(), validateSampleCodes(), validateSampleCodes(), SeedCoveringLetterModal() (+7 more)
 
 ### Community 36 - "Officer Document Archive Service"
 Cohesion: 0.14
 Nodes (10): buildArchiveObjectKey(), normalizeFileFormat(), OfficerDocumentArchiveService, buildQueuedDoc(), downloadFromKey(), resolveArchiveCommodity(), sanitizeArchivePathSegment(), triggerBrowserDownload() (+2 more)
 
 ### Community 37 - "PesticideStatutoryPdfTool"
-Cohesion: 0.08
-Nodes (29): archiveStatusNote(), downloadDoc(), FieldSection(), loadDrafts(), PesticidePdfAction(), PesticideStatutoryPdfTool(), applyDealerPick(), completeDownload() (+21 more)
+Cohesion: 0.09
+Nodes (20): PesticideInstructionModal(), PesticideInstructionModalProps, archiveStatusNote(), downloadDoc(), FieldSection(), loadDrafts(), PesticidePdfAction(), PesticideStatutoryPdfTool() (+12 more)
 
 ### Community 38 - "PesticideCoveringLetterModal.tsx"
-Cohesion: 0.07
-Nodes (27): CoveringLetterExportButton(), CoveringLetterExportButtonProps, CoveringLetterExportFormat, CoveringLetterDetails, CoveringLetterMetadata, CoveringLetterModalProps, CoveringLetterQueueItem, DealerDetails (+19 more)
+Cohesion: 0.06
+Nodes (38): CoveringLetterExportButton(), CoveringLetterExportButtonProps, CoveringLetterExportFormat, CoveringLetterDetails, CoveringLetterMetadata, validateMetadata(), CoveringLetterModalProps, CoveringLetterQueueItem (+30 more)
 
 ### Community 39 - "Dashboard Analytics PDF Reports"
 Cohesion: 0.11
-Nodes (36): addFooter(), Analytics(), downloadExcel(), downloadPdf(), buildReportRows(), CATEGORY_OPTIONS, dateInRange(), DealerRow (+28 more)
+Nodes (35): addFooter(), Analytics(), downloadPdf(), buildReportRows(), CATEGORY_OPTIONS, dateInRange(), DealerRow, fetchDealerRows() (+27 more)
 
 ### Community 40 - "Knowledge Base Vector DB Schema"
 Cohesion: 0.10
@@ -437,13 +446,13 @@ Nodes (24): idx_dealer_stock_allocation_dealer_updated, idx_dealer_stock_allocat
 Cohesion: 0.10
 Nodes (27): calculateAcreValues(), classifyPublicForm(), comparePublicForms(), FertilizerCalculator, FertilizerStatutoryPdfTool, fetchPublicFormsFromDatabase(), getPublicFormWorkflowRank(), isNetworkError() (+19 more)
 
-### Community 44 - "MobileBottomNav.tsx"
-Cohesion: 0.25
-Nodes (8): activeTabFor(), DEALER_PAGES, ENFORCEMENT_PAGES, ENFORCEMENT_VIEWS, MobileBottomNav(), MobileBottomNavProps, SAMPLING_PAGES, TabId
+### Community 44 - "Layout.tsx"
+Cohesion: 0.11
+Nodes (14): activeTabFor(), DEALER_PAGES, ENFORCEMENT_PAGES, ENFORCEMENT_VIEWS, MobileBottomNav(), MobileBottomNavProps, SAMPLING_PAGES, TabId (+6 more)
 
 ### Community 45 - "Statutory Fertilizer Pdf"
-Cohesion: 0.09
-Nodes (47): addressBlock(), boldText(), buildFormJDealerAddress(), createAllFertilizerPdfBlobUrl(), createDocument(), createFertilizerPdfBlobUrl(), drawDealerReceipt(), drawForm() (+39 more)
+Cohesion: 0.11
+Nodes (42): addressBlock(), boldText(), buildFormJDealerAddress(), drawDealerReceipt(), drawForm(), drawFormJ(), drawFormK(), drawFormP() (+34 more)
 
 ### Community 46 - "public.dealers"
 Cohesion: 0.07
@@ -453,25 +462,25 @@ Nodes (25): idx_dealers_category_name, idx_dealers_last_login_at, public.record_
 Cohesion: 0.10
 Nodes (26): handle_updated_at_officer_inspections, handle_updated_at_officer_profiles, handle_updated_at_officer_samples, handle_updated_at_officer_statutory_orders, idx_officer_inspections_officer_date, idx_officer_inspections_type, idx_officer_samples_date, idx_officer_samples_officer (+18 more)
 
-### Community 48 - "react"
-Cohesion: 0.08
-Nodes (32): OfficerProfileAutofill(), COMMODITIES, LazyStackedBarChart, MONTHS_SHORT, OfficerActivityCharts(), allocationLabel(), COMMODITY_LABELS, OfficerTargetsCard() (+24 more)
+### Community 48 - "supabase"
+Cohesion: 0.18
+Nodes (15): allocationLabel(), COMMODITY_LABELS, OfficerTargetsCard(), COMMODITIES, TargetAllocationModal(), parseCodes(), save(), AllocationOfficer (+7 more)
 
 ### Community 49 - "ShowCauseNoticeEntry"
-Cohesion: 0.05
-Nodes (65): buildSeizureModel(), buildStopSaleModel(), formatStopDays(), numToWords(), buildRevokeModel(), buildSeizureModel(), buildStopSaleModel(), formatStopDays() (+57 more)
+Cohesion: 0.07
+Nodes (53): makeInitialForm(), makeInitialForm(), ShowCauseNoticeEntry(), applyDealerPick(), bindIssuedPdfHash(), buildNoticePdfDoc(), changeCategory(), downloadPdf() (+45 more)
 
 ### Community 50 - "safeStorage.test.ts"
-Cohesion: 0.36
-Nodes (7): handleDeleteAccount(), clearUserStorage(), getStorageActiveUser(), isUserIsolatedKey(), resolveScopedStorageKey(), mockLocalStorage, mockStorage
+Cohesion: 0.24
+Nodes (11): handleDeleteAccount(), clearUserStorage(), getStorageActiveUser(), GLOBAL_APP_KEYS, isUserIsolatedKey(), memoryFallback, resolveScopedStorageKey(), safeSessionStorage (+3 more)
 
 ### Community 51 - "Gemini Crop Doctor"
 Cohesion: 0.11
-Nodes (28): CropAiDiagnosisModal(), handleAnalyze(), handleCopyAdvisory(), handleFileSelect(), handleRunDemoDiagnosis(), handleSaveKey(), handleShareWhatsApp(), formatAdvisoryForShare() (+20 more)
+Nodes (30): CropAiDiagnosisModal(), handleAnalyze(), handleCopyAdvisory(), handleFileSelect(), handleRunDemoDiagnosis(), handleSaveKey(), handleShareWhatsApp(), CropAiDiagnosisModalProps (+22 more)
 
 ### Community 52 - "SeedSeizureOrderEntry.tsx"
-Cohesion: 0.13
-Nodes (22): emptyProduct(), makeInitialForm(), normalizeProducts(), readFormDraft(), readSavedOrders(), SeedSeizureOrderEntry(), addProduct(), applyDealerPick() (+14 more)
+Cohesion: 0.06
+Nodes (38): ExportActionsMenu(), emptyProduct(), normalizeProducts(), readFormDraft(), readSavedOrders(), SavedSeedSeizureOrder, SeedSeizureFormState, SeedSeizureOrderEntry() (+30 more)
 
 ### Community 53 - "Workers: R2"
 Cohesion: 0.14
@@ -482,84 +491,88 @@ Cohesion: 0.08
 Nodes (30): runs-on, steps, jobs, dependency-audit, secret-scan, semgrep, name, on (+22 more)
 
 ### Community 55 - "Feedback: Feedback Service"
-Cohesion: 0.08
-Nodes (50): CATEGORY_ICONS, CategoryBadge(), Feedback(), closeDetail(), handleDelete(), handleSubmit(), handleVote(), openDetail() (+42 more)
+Cohesion: 0.09
+Nodes (40): CATEGORY_ICONS, CategoryBadge(), Feedback(), closeDetail(), handleDelete(), handleSubmit(), handleVote(), openDetail() (+32 more)
 
 ### Community 56 - "Add Dealer Stock"
 Cohesion: 0.10
 Nodes (17): dealers, dealer_stock_allocation, idx_dealer_stock_dealer_id, idx_dealer_stock_fertilizer, dealer_stock_allocation, idx_dealer_stock_dealer_id, idx_dealer_stock_fertilizer, idx_dealers_category (+9 more)
 
 ### Community 57 - "statutoryPesticidePdf.ts"
-Cohesion: 0.09
-Nodes (55): ActiveIngredient, address(), addressBlock(), buildDealerAddress(), centeredSealLine(), centeredTitle(), createDocument(), dealerLocation() (+47 more)
+Cohesion: 0.08
+Nodes (59): loadDraft(), ActiveIngredient, address(), addressBlock(), buildDealerAddress(), centeredSealLine(), centeredTitle(), dealerLocation() (+51 more)
 
 ### Community 58 - "Calculators: Fertilizer Calculator"
-Cohesion: 0.10
-Nodes (27): AdminCropEditor(), AdminGradeEditor(), AdminSelect(), AGRONOMIC_NOTES_EN, AGRONOMIC_NOTES_TE, compositionToText(), createFertilizerReportElement(), CropInputOptions (+19 more)
+Cohesion: 0.11
+Nodes (22): DEFAULT_SPLIT, AdminCropEditor(), AdminGradeEditor(), AdminSelect(), AGRONOMIC_NOTES_EN, AGRONOMIC_NOTES_TE, compositionToText(), createFertilizerReportElement() (+14 more)
 
 ### Community 59 - "LanguageContext.tsx"
 Cohesion: 0.05
-Nodes (52): Channel, ChannelButton(), OfficialChannelsSidebar(), OfficialChannelsSidebarProps, ScrollToTopButton(), TurnstileWidget, TurnstileWidgetHandle, TurnstileWidgetProps (+44 more)
+Nodes (56): FieldToolsPage, DISTRICT_TO_MANDAL_KEY, FloatingActions(), handleInstallApp(), TELANGANA_DISTRICTS, Channel, ChannelButton(), OfficialChannelsSidebar() (+48 more)
 
 ### Community 61 - "Generate Pwa Icons"
 Cohesion: 0.08
 Nodes (21): sharp@^0.34.5, jsonData, jsonPath, outputPath, values, __dirname, __filename, iconsDir (+13 more)
 
-### Community 63 - "SamplingHub.tsx"
-Cohesion: 0.17
-Nodes (13): DISTRICT_TO_MANDAL_KEY, FloatingActions(), handleInstallApp(), TELANGANA_DISTRICTS, getHistoryState(), stripOverlayState(), useBackButtonOverlay(), BeforeInstallPromptEvent (+5 more)
+### Community 62 - "FertilizerDealerInspection.tsx"
+Cohesion: 0.08
+Nodes (22): confirmDiscardIfDirty(), useDirtyGuard(), DESIGNATION_OPTIONS, DetentionRow, DiscrepancyRow, DraftRecord, emptySample(), emptyStockRow() (+14 more)
+
+### Community 63 - "FertilizerDealerInspection"
+Cohesion: 0.12
+Nodes (19): persistDraftRecords(), formatDate(), ExportMenu(), buildRows(), FertilizerDealerInspection(), applyDealerPick(), deleteDraft(), generateExcel() (+11 more)
 
 ### Community 64 - "Create Officer Email"
 Cohesion: 0.12
 Nodes (13): idx_officer_otps_lookup, public.officer_email_otps, public.save_officer_email_otp(), public.verify_officer_email_otp(), idx_push_subscriptions_user_id, public.cleanup_stale_push_subscriptions(), public.push_subscriptions, notifications_dispatch_push_trigger (+5 more)
 
 ### Community 65 - "Calculators: Fertilizer Data"
-Cohesion: 0.09
-Nodes (24): BASAL_SPLIT, COTTON_HYBRID_SPLIT, COTTON_NORMAL_SPLIT, DEFAULT_GRADES, DEFAULT_RECOMMENDATIONS, DEFAULT_SPLIT, GROUNDNUT_SPLIT, KNOWN_NUTRIENTS (+16 more)
+Cohesion: 0.11
+Nodes (20): BASAL_SPLIT, COTTON_HYBRID_SPLIT, COTTON_NORMAL_SPLIT, DEFAULT_RECOMMENDATIONS, GROUNDNUT_SPLIT, KNOWN_NUTRIENTS, MAIZE_SPLIT, NUTRIENT_LABELS (+12 more)
 
 ### Community 66 - "FertilizerStopSaleEntry"
-Cohesion: 0.11
-Nodes (23): emptyProduct(), FertilizerStopSaleEntry(), addProduct(), applyDealerPick(), bindIssuedPdfHash(), downloadPdf(), downloadWord(), editSavedOrder() (+15 more)
+Cohesion: 0.06
+Nodes (43): today(), allFertilizerTypeGradeOptions, emptyProduct(), FertilizerStopSaleEntry(), addProduct(), applyDealerPick(), bindIssuedPdfHash(), downloadPdf() (+35 more)
 
-### Community 67 - "PesticideSeizureOrderEntry"
-Cohesion: 0.13
-Nodes (22): emptyProduct(), makeInitialForm(), normalizeProducts(), PesticideSeizureOrderEntry(), addProduct(), applyDealerPick(), bindIssuedPdfHash(), downloadPdf() (+14 more)
+### Community 67 - "PesticideSeizureOrderEntry.tsx"
+Cohesion: 0.08
+Nodes (44): buildSeizureModel(), buildStopSaleModel(), buildRevokeModel(), FIELD_ERROR_CLASSES, FieldErrorMessage(), buildSeizureModel(), emptyProduct(), makeInitialForm() (+36 more)
 
 ### Community 68 - "Officers Toolkit: Insecticide Explorer"
 Cohesion: 0.10
 Nodes (17): clauseSearchText(), InsecticideExplorer(), pickSearchTerm(), saveRecent(), InsecticideExplorerSection, readRecentSearches(), ResultGroup(), ResultKind (+9 more)
 
-### Community 69 - "Calculators: Pesticide Calculator"
-Cohesion: 0.11
-Nodes (21): AiDoseUnit, AreaUnit, buildShareText(), calculatePesticide(), emptyForm, formatNumber(), formatTotalProduct(), getUnitLabels() (+13 more)
+### Community 69 - "SeedDealerInspection.tsx"
+Cohesion: 0.09
+Nodes (20): ActionButton(), CheckRow(), InspectionSummaryBar(), Section(), SummaryChip(), useInspectionTone(), useToneStyles(), SeedDealerInspection (+12 more)
 
 ### Community 70 - "FertilizerSeizureOrderEntry"
 Cohesion: 0.11
-Nodes (24): emptyProduct(), FertilizerSeizureOrderEntry(), addProduct(), applyDealerPick(), bindIssuedPdfHash(), downloadPdf(), downloadWord(), editSavedOrder() (+16 more)
+Nodes (25): emptyProduct(), FertilizerSeizureOrderEntry(), addProduct(), applyDealerPick(), bindIssuedPdfHash(), downloadPdf(), downloadWord(), editSavedOrder() (+17 more)
 
-### Community 71 - "SeedDealerInspection.tsx"
-Cohesion: 0.03
-Nodes (144): charsFor(), exportInspectionExcel(), InspectionExcelOptions, MAIN_WIDTHS, sheetNameFor(), wrappedLines(), DraftsExportFile, exportDraftsFile() (+136 more)
+### Community 71 - "InsecticideDealerInspection.tsx"
+Cohesion: 0.11
+Nodes (21): Column, listOrNil(), PdfSubTable, Status, StatusField, statusLabel(), statusText(), toggleText() (+13 more)
 
-### Community 72 - "ShowCauseNoticeEntry.tsx"
-Cohesion: 0.06
-Nodes (106): ExportActionsMenu(), FertSeizureFormState, FertSeizureProductRow, makeInitialForm(), SavedFertSeizureOrder, today(), allFertilizerTypeGradeOptions, FertStopSaleProductRow (+98 more)
+### Community 72 - "PesticideStatutoryPdfTool.tsx"
+Cohesion: 0.10
+Nodes (28): TextInput(), PdfInput(), FieldConfig, fieldSections, formulationTypeOptions, packingOptions, PdfInput(), SavedPesticideDraft (+20 more)
 
 ### Community 73 - "jspdf"
-Cohesion: 0.24
+Cohesion: 0.20
 Nodes (6): UnifiedOfficerRecord, ExtractedReportRow, LAB_STATUS_LABELS, labStatusLabel(), OfficerReportExportService, ReportExportOptions
 
 ### Community 74 - "SeedStopSaleRevokeEntry"
-Cohesion: 0.13
-Nodes (20): emptyProduct(), makeFormFromOrder(), readSavedOrders(), SeedStopSaleRevokeEntry(), addProduct(), applyDealerPick(), bindIssuedPdfHash(), downloadPdf() (+12 more)
+Cohesion: 0.10
+Nodes (29): emptyProduct(), makeFormFromOrder(), makeInitialForm(), readFormDraft(), readSavedOrders(), SavedSeedRevokeOrder, SeedRevokeFormState, SeedRevokeProductRow (+21 more)
 
 ### Community 75 - "statutoryRequiredFields.ts"
 Cohesion: 0.19
 Nodes (15): clearAllInvalidMarks(), clearFieldInvalid(), CoveringLetterFieldSpec, EmptyModuleField, emptyModuleFields(), INVALID_RING_CLASSES, isFieldVisible(), missingCoveringLetterMetadata() (+7 more)
 
 ### Community 76 - "SeedStopSaleEntry"
-Cohesion: 0.13
-Nodes (22): emptyProduct(), makeInitialForm(), readFormDraft(), readSavedOrders(), SeedStopSaleEntry(), addProduct(), applyDealerPick(), bindIssuedPdfHash() (+14 more)
+Cohesion: 0.09
+Nodes (35): emptyProduct(), formatStopDays(), makeInitialForm(), numToWords(), ONES, readFormDraft(), readSavedOrders(), SavedSeedStopSaleOrder (+27 more)
 
 ### Community 77 - "Sampling Hub: Reanalysis Store"
 Cohesion: 0.16
@@ -570,12 +583,16 @@ Cohesion: 0.14
 Nodes (20): DateInput(), handleOpen(), DateInputProps, ActivePickerState, ChromiumDatePickerCard(), handleApplyManual(), handleManualInputChange(), handleManualKeyDown() (+12 more)
 
 ### Community 79 - "Officer Inspector Defaults"
-Cohesion: 0.16
-Nodes (22): applyOfficerProfileDefaults(), buildOfficerInspectorPatch(), canonicalDistrictKey(), COVERING_LETTER_DETAIL_KEYS, DISTRICT_ALIASES, fillEmptyFields(), INSPECTION_FORM_KEYS, inspectorDesignationForProfile() (+14 more)
+Cohesion: 0.18
+Nodes (20): applyOfficerProfileDefaults(), buildOfficerInspectorPatch(), canonicalDistrictKey(), COVERING_LETTER_DETAIL_KEYS, DISTRICT_ALIASES, fillEmptyFields(), INSPECTION_FORM_KEYS, inspectorDesignationForProfile() (+12 more)
+
+### Community 80 - "Login.tsx"
+Cohesion: 0.17
+Nodes (18): TurnstileWidget, TurnstileWidgetHandle, TurnstileWidgetProps, translateDealerLoginError(), Login(), handleOfficerPasswordSignIn(), handleSubmit(), requireCaptcha() (+10 more)
 
 ### Community 81 - "Protection Item Card"
-Cohesion: 0.18
-Nodes (17): CropAiDiagnosisModalProps, categoryLabel(), InfoBlock(), ProtectionItemCard(), handleDownloadPdf(), controlOrder, RecommendationPanel(), advisoryText() (+9 more)
+Cohesion: 0.21
+Nodes (14): categoryLabel(), InfoBlock(), ProtectionItemCard(), handleDownloadPdf(), controlOrder, RecommendationPanel(), advisoryText(), controlLabel() (+6 more)
 
 ### Community 82 - "Officers Toolkit: Fco Explorer"
 Cohesion: 0.11
@@ -590,48 +607,52 @@ Cohesion: 0.24
 Nodes (8): recharts@^3.8.1, CategoryDonutChart, DonutDatum, PALETTE, usePrefersReducedMotion(), SimpleBarChart, usePrefersReducedMotion(), recharts
 
 ### Community 85 - "Crop Management: Crop Page"
-Cohesion: 0.11
-Nodes (23): CropIntelligence, cropIntelligence, CropRisk, getCropIntelligence(), buildFallbackRecord(), clearCropPageCache(), cropImages, CropIntelligenceRecord (+15 more)
+Cohesion: 0.12
+Nodes (21): CropIntelligence, cropIntelligence, CropRisk, getCropIntelligence(), buildFallbackRecord(), clearCropPageCache(), cropImages, CropIntelligenceRecord (+13 more)
 
 ### Community 86 - "SeedRateCalculator.tsx"
 Cohesion: 0.12
-Nodes (18): AreaUnit, buildShareText(), calculateSeedRate(), emptyForm, formatDecimal(), formatWhole(), getRequiredPlants(), initialForm (+10 more)
+Nodes (19): SeedRateCalculator, AreaUnit, buildShareText(), calculateSeedRate(), emptyForm, formatDecimal(), formatWhole(), getRequiredPlants() (+11 more)
 
 ### Community 87 - "FertilizerStatutoryPdfTool.tsx"
 Cohesion: 0.05
-Nodes (60): FertilizerInstructionModal(), FertilizerInstructionModalProps, archiveStatusNote(), bagSourceOptions, buildDealerNameAddress(), compositionDisplayOptions, compositionFields, designationOptions (+52 more)
+Nodes (61): FertilizerInstructionModal(), FertilizerInstructionModalProps, archiveStatusNote(), bagSourceOptions, buildDealerNameAddress(), compositionDisplayOptions, compositionFields, designationOptions (+53 more)
 
 ### Community 88 - "Package.Json: Package"
 Cohesion: 0.09
 Nodes (23): dependencies, docx@^9.7.1, fontkit@^2.0.4, html2canvas@^1.4.1, jspdf@^4.2.1, jspdf-autotable@^5.0.8, lucide-react@^0.344.0, mammoth@^1.12.0 (+15 more)
 
 ### Community 89 - "enforcementTrackerService.ts"
-Cohesion: 0.12
-Nodes (22): LabStatus, OfficerDesignation, OfficerInspectionDbRecord, OfficerProfile, OfficerRegistrationData, OfficerSampleDbRecord, OfficerStatutoryOrderDbRecord, StatutoryCommodity (+14 more)
+Cohesion: 0.10
+Nodes (30): LabStatus, OfficerDesignation, OfficerInspectionDbRecord, OfficerProfile, OfficerRegistrationData, OfficerSampleDbRecord, OfficerStatutoryOrderDbRecord, StatutoryCommodity (+22 more)
 
-### Community 90 - "userLocation.ts"
-Cohesion: 0.28
-Nodes (14): WeatherConditionIcon(), WeatherWidget(), handleDetectLocation(), cleanPlace(), detectUserLocation(), getDefaultUserLocation(), getStoredUserLocation(), requestPosition() (+6 more)
+### Community 90 - "setupPdfUnicodeFonts"
+Cohesion: 0.18
+Nodes (22): downloadAdvisoryPdf(), exportOffencesPdf(), buildPdf(), buildPdf(), buildPdf(), createAllFertilizerPdfBlobUrl(), createDocument(), createFertilizerPdfBlobUrl() (+14 more)
 
 ### Community 91 - "Inspection Enforcement Hub"
-Cohesion: 0.11
-Nodes (24): FertStopSaleFormState, SavedFertStopSaleOrder, SavedPestStopSaleOrder, StopSaleFormState, cardThemes, chipClasses, FertilizerReanalysis, FertilizerSeizureOrderEntry (+16 more)
+Cohesion: 0.13
+Nodes (21): cardThemes, chipClasses, FertilizerReanalysis, FertilizerSeizureOrderEntry, FertilizerStopSaleEntry, FertilizerStopSaleRevokeEntry, HubCardKey, InspectionEnforcementHub() (+13 more)
+
+### Community 92 - "farmerImport.ts"
+Cohesion: 0.21
+Nodes (19): buildFarmerImportRow(), farmerIdentityKey(), maskAadhaar(), normalizeCode(), normalizeDigits(), normalText(), numberValue(), parseFarmerWorkbook() (+11 more)
 
 ### Community 93 - "Sampling Hub: License Services"
 Cohesion: 0.12
 Nodes (11): LicenseServices(), appTypeLabel(), buildWhatsAppMessage(), getAmount(), getChallanCode(), getChallanCodeOnly(), getChallanHeads(), handleCopy() (+3 more)
 
-### Community 94 - "errorDrain.ts"
-Cohesion: 0.14
-Nodes (19): APP_BUILD_LABEL, APP_BUILD_TIMESTAMP, APP_VERSION, getCachedAppVersion(), hasNewAppVersion(), Window, ClientErrorInput, clientErrorsTable() (+11 more)
+### Community 94 - "SeedDealerInspection"
+Cohesion: 0.19
+Nodes (15): buildRows(), emptySample(), initialForm(), migrateForm(), Preview(), SeedDealerInspection(), applyDealerPick(), generateExcel() (+7 more)
 
 ### Community 95 - "Crop Protection Service"
-Cohesion: 0.12
-Nodes (29): CropProtectionAdmin(), save(), saveCropLabels(), cacheCropProtectionData(), clearCropProtectionCache(), ControlType, CropProtectionCategory, CropProtectionRecommendation (+21 more)
+Cohesion: 0.14
+Nodes (23): cacheCropProtectionData(), clearCropProtectionCache(), ControlType, CropProtectionRecommendation, cropProtectionTable(), defaultSeedData(), loadCropProtectionData(), loadSeedData() (+15 more)
 
 ### Community 96 - "Calculators: Fertilizer Calculator (2)"
 Cohesion: 0.13
-Nodes (16): FertilizerCalculator(), deleteCrop(), deleteGrade(), refreshSavedCalculations(), resetCalculator(), saveCalculation(), saveGrade(), getAcres() (+8 more)
+Nodes (17): DEFAULT_GRADES, GradeRow, loadFertilizerGrades(), useFertilizerGrades(), FertilizerCalculator(), deleteGrade(), refreshSavedCalculations(), resetCalculator() (+9 more)
 
 ### Community 97 - "Dealer Stock: Fertilizer Stock"
 Cohesion: 0.14
@@ -646,12 +667,12 @@ Cohesion: 0.10
 Nodes (35): fcoClauseCards, FcoTabId, insecticideModuleCards, BOOKMARK_KEY, FcoAccent, fcoAccentThemes, fcoCardSearchText(), fcoClauseLocationByNo (+27 more)
 
 ### Community 100 - "Sampling Hub: Fertilizer Reanalysis"
-Cohesion: 0.18
-Nodes (18): FertilizerReanalysis(), downloadCombined(), downloadPdf(), flash(), handleUpload(), loadCurrentForm(), loadDraftIntoCase(), newCase() (+10 more)
+Cohesion: 0.20
+Nodes (17): FertilizerReanalysis(), downloadCombined(), downloadPdf(), flash(), handleUpload(), loadCurrentForm(), loadDraftIntoCase(), newCase() (+9 more)
 
 ### Community 101 - "Pesticide Covering Letter"
 Cohesion: 0.13
-Nodes (13): PesticideCoveringLetterModal(), confirmClearQueue(), getTechnicalNameDisplay(), handleAddManually(), handleDownload(), handlePreview(), handleTechnicalNameChange(), handleTechnicalNameFocus() (+5 more)
+Nodes (12): PesticideCoveringLetterModal(), confirmClearQueue(), getTechnicalNameDisplay(), handleAddManually(), handleDownload(), handlePreview(), handleTechnicalNameChange(), handleTechnicalNameFocus() (+4 more)
 
 ### Community 102 - "Sampling Hub: Reanalysis Pdf"
 Cohesion: 0.23
@@ -666,24 +687,24 @@ Cohesion: 0.11
 Nodes (18): runs-on, steps, jobs, build, name, on, pull_request, push (+10 more)
 
 ### Community 105 - "OfficerContacts.tsx"
-Cohesion: 0.15
-Nodes (17): AEO_DISTRICTS, CacheEntry, contactsCache, dropdownCache, DropdownOptions, getCacheKey(), getDropdownCacheKey(), OfficerContact (+9 more)
+Cohesion: 0.10
+Nodes (23): AEO_DISTRICTS, CacheEntry, contactsCache, dropdownCache, DropdownOptions, getCacheKey(), getDropdownCacheKey(), OfficerContact (+15 more)
 
 ### Community 107 - "Shared: Excel Parser"
-Cohesion: 0.21
-Nodes (18): handleExcelImport(), normalizeDistrictName(), canonicalMandalInDistrict(), DealerImportJurisdiction, ExcelPreviewData, fetchExcelPreviewFromUrl(), normalizeHeader(), parseDate() (+10 more)
+Cohesion: 0.18
+Nodes (18): TELANGANA_DISTRICT_MANDAL_MAPPING, canonicalMandalInDistrict(), DealerImportJurisdiction, ExcelPreviewData, fetchExcelPreviewFromUrl(), normalizeHeader(), parseDate(), ParsedDealerRow (+10 more)
 
 ### Community 108 - "Feedback: Feedback Admin"
-Cohesion: 0.14
-Nodes (24): FeedbackAdmin(), closeDetail(), handleAssign(), handleDelete(), handleDuplicateChange(), handlePriorityChange(), handleSendResponse(), handleStatusChange() (+16 more)
+Cohesion: 0.11
+Nodes (35): StatusBadge(), CATEGORY_ICONS, FeedbackAdmin(), closeDetail(), handleAssign(), handleDelete(), handleDuplicateChange(), handleExport() (+27 more)
 
 ### Community 109 - "FertilizerStopSaleRevokeEntry"
-Cohesion: 0.12
-Nodes (23): emptyProduct(), FertilizerStopSaleRevokeEntry(), addProduct(), applyDealerPick(), bindIssuedPdfHash(), downloadPdf(), downloadWord(), editSavedOrder() (+15 more)
+Cohesion: 0.11
+Nodes (28): allFertilizerTypeGradeOptions, emptyProduct(), FertilizerStopSaleRevokeEntry(), addProduct(), applyDealerPick(), bindIssuedPdfHash(), downloadPdf(), downloadWord() (+20 more)
 
 ### Community 110 - "File Preview Modal"
-Cohesion: 0.09
-Nodes (26): DocxPreview(), DocxPreviewProps, ExcelPreview(), ExcelPreviewProps, SheetData, PptxPreview(), PptxPreviewProps, SlideData (+18 more)
+Cohesion: 0.19
+Nodes (17): DocxPreviewProps, PdfPreviewProps, DocxPreview, EmbedViewer, ExcelPreview, FilePreviewModal(), FilePreviewModalProps, PdfPreview (+9 more)
 
 ### Community 111 - "Tsconfig.App.Json: Tsconfig.App"
 Cohesion: 0.11
@@ -702,8 +723,8 @@ Cohesion: 0.13
 Nodes (16): bullets(), doc, EMERALD, EMERALD_DARK, ensure(), GOLD, GREY, H (+8 more)
 
 ### Community 115 - "Calculators: Fertilizer Calculator (3)"
-Cohesion: 0.16
-Nodes (14): areaUnitLabel(), buildFertilizerReportHtml(), buildWhatsAppText(), copyResult(), shareWhatsApp(), formatFertilizerRows(), formatSelectedArea(), stripWhatsAppMarkdown() (+6 more)
+Cohesion: 0.17
+Nodes (13): round(), areaUnitLabel(), buildFertilizerReportHtml(), buildWhatsAppText(), copyResult(), shareWhatsApp(), formatFertilizerRows(), formatSelectedArea() (+5 more)
 
 ### Community 116 - "Acts And Orders (2)"
 Cohesion: 0.09
@@ -726,24 +747,36 @@ Cohesion: 0.40
 Nodes (5): IconCard(), IconCardProps, ModernCard(), ModernCardProps, StatCardProps
 
 ### Community 121 - "Shared: File Cleanup"
-Cohesion: 0.16
-Nodes (9): PdfPreview(), handleDownload(), PdfPreviewProps, cleanupObjectUrl(), downloadBlob(), formatFileSize(), makeSafeFileName(), validateFileSize() (+1 more)
+Cohesion: 0.15
+Nodes (8): PdfPreview(), handleDownload(), cleanupObjectUrl(), downloadBlob(), formatFileSize(), makeSafeFileName(), validateFileSize(), renderPdfPage()
 
 ### Community 122 - "Pest Disease Weed"
 Cohesion: 0.23
 Nodes (16): idx_chemical_recommendations_pest_id, idx_disease_chemical_recommendations_disease_id, idx_diseases_crop_id, idx_insect_pests_crop_id, idx_pest_guide_search_analytics_created_at, idx_pest_guide_search_analytics_search_term, idx_weed_management_crop_id, idx_weeds_crop_id (+8 more)
 
-### Community 123 - "styledExcel.ts"
-Cohesion: 0.10
-Nodes (25): exceljs@^4.4.0, handleTemplateDownload(), anchorDownload(), BlobPreviewResult, downloadBlobFile(), isMobileDevice(), isStandalonePwa(), openBlobPreview() (+17 more)
+### Community 123 - "documentActions.ts"
+Cohesion: 0.26
+Nodes (9): handleTemplateDownload(), anchorDownload(), BlobPreviewResult, downloadBlobFile(), isMobileDevice(), isStandalonePwa(), openBlobPreview(), savePdfDocument() (+1 more)
 
 ### Community 124 - "Generate Crop Intelligence"
 Cohesion: 0.20
 Nodes (15): arr(), createSql(), cropJson(), crops, data, dirs, fertilizerAdvisories(), img (+7 more)
 
+### Community 125 - "dealerAuth.ts"
+Cohesion: 0.16
+Nodes (15): DEALER_DEFAULT_PASSWORD, DEALER_LEGACY_PASSWORD, dealerEmailFromPhone(), findDealerByPhone(), normalizePhone(), parseSingleResult(), provisionAllDealerLogins(), ProvisionAllDealersResult (+7 more)
+
 ### Community 126 - "Calculators: Fertilizer Engine"
-Cohesion: 0.30
-Nodes (14): calculateFertilizers(), addQuantity(), emptyNutrients(), gradeComposition(), normalizeComposition(), normalizeNutrientKey(), numberValue(), nutrientLabel() (+6 more)
+Cohesion: 0.36
+Nodes (12): calculateFertilizers(), addQuantity(), emptyNutrients(), gradeComposition(), normalizeComposition(), normalizeNutrientKey(), numberValue(), nutrientLabel() (+4 more)
+
+### Community 127 - "InsecticideDealerInspection"
+Cohesion: 0.19
+Nodes (12): emptyStatus(), Field(), RowTable(), StatusButtons(), StatusInput(), useInputClass(), initialForm(), InsecticideDealerInspection() (+4 more)
+
+### Community 128 - "persistence.ts"
+Cohesion: 0.16
+Nodes (12): DraftsExportFile, exportDraftsFile(), INSPECTION_SCHEMA_VERSION, isVersioned(), loadPersistedDrafts(), loadPersistedForm(), savePersistedForm(), VersionedPayload (+4 more)
 
 ### Community 129 - "calculateStockAfterSampling"
 Cohesion: 0.21
@@ -754,24 +787,24 @@ Cohesion: 0.07
 Nodes (28): idx_officer_profiles_district_mandal, idx_officer_profiles_email, idx_officer_profiles_phone, public.officer_profiles, idx_dealers_created_by, public.dealer_created_by_officer(), public.is_officer_user(), handle_updated_at_officer_target_allocations (+20 more)
 
 ### Community 131 - "LicenseServices.tsx"
-Cohesion: 0.08
-Nodes (29): ApplicationType, AreaType, CATEGORY_SELECTED_STYLES, DealerType, DISTRICT_DDO_CODES, DIVISION_DDO_CODES, FERTILIZER_AMENDMENT_TYPES, FertilizerAmendmentType (+21 more)
+Cohesion: 0.12
+Nodes (15): ApplicationType, AreaType, CATEGORY_SELECTED_STYLES, DealerType, DISTRICT_DDO_CODES, DIVISION_DDO_CODES, FERTILIZER_AMENDMENT_TYPES, FertilizerAmendmentType (+7 more)
 
-### Community 132 - "SeedCoveringLetterModal.tsx"
-Cohesion: 0.21
-Nodes (11): validateMetadata(), validateMetadata(), OfficerDetails, SeedCoveringLetterDetails, SeedCoveringLetterMetadata, validateMetadata(), SeedCoveringLetterModalProps, SeedCoveringLetterQueueItem (+3 more)
+### Community 132 - "SamplingHub.tsx"
+Cohesion: 0.22
+Nodes (9): SampleTargetsModal(), addCodes(), parseCodes(), CATEGORY_SELECTED_STYLES, FertilizerStatutoryPdfTool, PesticideStatutoryPdfTool, SAMPLE_CATEGORIES, SamplingHub() (+1 more)
 
 ### Community 133 - "TourDiary.tsx"
-Cohesion: 0.10
-Nodes (30): RFC-4122, deleteDraft(), deleteSavedDiary(), DraftRecord, generateDiaryId(), getAllDrafts(), getAllSavedDiaries(), getDatabase() (+22 more)
+Cohesion: 0.20
+Nodes (17): deleteDraft(), deleteSavedDiary(), DraftRecord, generateDiaryId(), getAllDrafts(), getAllSavedDiaries(), getDatabase(), getDraft() (+9 more)
 
 ### Community 134 - "Tsconfig.Node.Json: Tsconfig.Node"
 Cohesion: 0.12
 Nodes (15): compilerOptions, allowImportingTsExtensions, isolatedModules, lib, module, moduleDetection, moduleResolution, noEmit (+7 more)
 
 ### Community 135 - "EnforcementTracker.tsx"
-Cohesion: 0.13
-Nodes (12): COMMODITY_LABELS, EnforcementTracker(), financialYearLabel(), LAB_STATUS_LABELS, LAB_STATUS_ORDER, LAB_STATUS_STYLES, ORDER_TAB_TYPES, RISK_META (+4 more)
+Cohesion: 0.12
+Nodes (7): EnforcementTracker(), financialYearLabel(), yearFilterMatches(), yearOptionSort(), daysBetween(), daysUntil(), pipelineProductLabel()
 
 ### Community 136 - "Public: Service Worker"
 Cohesion: 0.18
@@ -794,8 +827,16 @@ Cohesion: 0.18
 Nodes (5): imageDir, main(), processDirectory(), root, root
 
 ### Community 141 - "GosCirculars.tsx"
-Cohesion: 0.16
-Nodes (15): DocKind, docKind(), emptyForm, FileKindIcon(), formatBytes(), GosCirculars(), fetchDocuments(), handleAdd() (+7 more)
+Cohesion: 0.11
+Nodes (30): handleDrop(), uploadImage(), uploadCropImage(), DocKind, docKind(), emptyForm, FileKindIcon(), formatBytes() (+22 more)
+
+### Community 142 - "OfficerActivityCharts.tsx"
+Cohesion: 0.24
+Nodes (10): COMMODITIES, LazyStackedBarChart, MONTHS_SHORT, OfficerActivityCharts(), PALETTE, StackedBarChart, StackedBarTooltip(), TooltipPayloadItem (+2 more)
+
+### Community 143 - "database.ts"
+Cohesion: 0.18
+Nodes (10): Crop, CropData, ExcelUpload, FarmMechanizationDocument, MandalOverview, Scheme, SchemeBeneficiary, Settings (+2 more)
 
 ### Community 144 - "Diary Pdf Storage"
 Cohesion: 0.26
@@ -810,12 +851,12 @@ Cohesion: 0.22
 Nodes (11): Edge Function: knowledge-ask, Knowledge Base (RAG) Module, Edge Function: knowledge-process, Edge Function: knowledge-search, Ollama Server (bge-m3 & llama3.2), PostgreSQL 17 + pgvector + FTS, Supabase Storage (knowledge-documents), Supabase Backend (Auth, Postgres 17, Storage, Edge Functions) (+3 more)
 
 ### Community 147 - "tourDiaryPdf.ts"
-Cohesion: 0.25
-Nodes (7): TOUR_DIARY_COLUMN_COUNT, generateTourDiaryPdf(), GenerateTourDiaryPdfOptions, splitTitleSegments(), TitleSegment, TitleToken, SpecialDateStatus
+Cohesion: 0.22
+Nodes (9): getDaysInMonth(), TOUR_DIARY_COLUMN_COUNT, generateTourDiaryPdf(), GenerateTourDiaryPdfOptions, splitTitleSegments(), TitleSegment, TitleToken, setAllDaysExpanded() (+1 more)
 
 ### Community 148 - "OfficerEnforcementStrip.tsx"
-Cohesion: 0.21
-Nodes (13): fireDeadlineNotification(), OfficerEnforcementStrip(), enableAlerts(), sendSummaryToTelegram(), toggleAlerts(), readMuted(), requestNotificationPermission(), safeGet() (+5 more)
+Cohesion: 0.25
+Nodes (12): fireDeadlineNotification(), OfficerEnforcementStrip(), enableAlerts(), sendSummaryToTelegram(), toggleAlerts(), readMuted(), requestNotificationPermission(), safeGet() (+4 more)
 
 ### Community 150 - "Package.Json: Package (2)"
 Cohesion: 0.17
@@ -825,6 +866,10 @@ Nodes (12): scripts, android:add, android:apk, android:sync, build, dev, lint, o
 Cohesion: 0.18
 Nodes (11): blend(), clamp(), Easing, EASINGS, FALLOFF, parseColor(), Settings, ShinyText() (+3 more)
 
+### Community 152 - "exportFiltered"
+Cohesion: 0.24
+Nodes (10): addSet(), buildAnalytics(), buildFarmerSummary(), extentToGuntas(), exportFiltered(), formatExtent(), groupFarmerRows(), guntasToExtent() (+2 more)
+
 ### Community 153 - "20260524151733 Initial Schema.Sql: Initial Sc"
 Cohesion: 0.20
 Nodes (10): crop_data, crops, excel_uploads, fertilizer_stock, forms_downloads, schemes, settings, site_content (+2 more)
@@ -833,9 +878,17 @@ Nodes (10): crop_data, crops, excel_uploads, fertilizer_stock, forms_downloads, 
 Cohesion: 0.29
 Nodes (10): handle_updated_at_officer_document_archive, idx_officer_doc_archive_category, idx_officer_doc_archive_created, idx_officer_doc_archive_doc_num, idx_officer_doc_archive_user, idx_officer_doc_archive_user_hash, public.officer_document_archive, idx_officer_doc_archive_comp_method (+2 more)
 
+### Community 155 - "addEmblemImageWatermark"
+Cohesion: 0.31
+Nodes (8): addEmblemImageWatermark(), addGovernmentEmblemWatermark(), loadEmblemDataUrl(), generatePdf(), issueInspection(), openPreview(), printPreview(), validate()
+
 ### Community 156 - "Acts And Orders (3)"
 Cohesion: 0.20
 Nodes (9): collectMindMapNodeIds(), EnforcementDutiesPanel(), exportOffencesExcel(), FcoOffencesSection(), handleExport(), filterFcoOffences(), MindMapBranchCard(), MindMapNodeRow() (+1 more)
+
+### Community 157 - "excelExport.ts"
+Cohesion: 0.31
+Nodes (6): charsFor(), exportInspectionExcel(), InspectionExcelOptions, MAIN_WIDTHS, sheetNameFor(), wrappedLines()
 
 ### Community 158 - "Workers: Tsconfig"
 Cohesion: 0.18
@@ -858,12 +911,12 @@ Cohesion: 0.25
 Nodes (7): AGRONIX Design System (Modern GovTech Enterprise), Restrained Agricultural GovTech Color Strategy, Enterprise Component & Responsive Specifications, Bilingual Typography System, AGRONIX Product Specification, Bilingual EN/TE & WCAG AA Accessibility, AGRONIX User Personas (MAO, AEO, Dealers, Farmers)
 
 ### Community 163 - "Layout.tsx"
-Cohesion: 0.11
-Nodes (23): ModuleDirectory(), handlePin(), renderCard(), ModuleDirectoryProps, BreadcrumbItem, getPageMeta(), Layout(), LayoutProps (+15 more)
+Cohesion: 0.20
+Nodes (18): ModuleDirectory(), handlePin(), renderCard(), ModuleDirectoryProps, ADMIN_HIDDEN, ELEVATED_OFFICER_HIDDEN, getVisibleModuleItems(), MODULE_MENU_ITEMS (+10 more)
 
 ### Community 164 - "Calculators: Fertilizer Calculator (4)"
-Cohesion: 0.36
-Nodes (8): saveCrop(), isMissingColumnError(), isMissingConflictTargetError(), saveCropRecommendationRecord(), writePayload(), saveFertilizerGradeRecord(), writePayload(), supabaseErrorMessage()
+Cohesion: 0.21
+Nodes (13): deleteCrop(), saveCrop(), isMissingColumnError(), isMissingConflictTargetError(), loadCropRecommendations(), mergeRecommendationIntoList(), mergeRecommendationsWithDefaults(), recommendationMergeKey() (+5 more)
 
 ### Community 165 - "Create Fertilizer Calculator"
 Cohesion: 0.39
@@ -894,8 +947,8 @@ Cohesion: 0.21
 Nodes (9): OFFICER_TYPES, OfficerContact, OfficerContactsAdmin(), handleImport(), loadContacts(), remove(), save(), OfficerType (+1 more)
 
 ### Community 172 - "PortalLogo"
-Cohesion: 0.08
-Nodes (27): ErrorBoundary, Props, State, recordInitialSiteHit(), rootEl, scheduleHit(), Window, GlobalAppLoader() (+19 more)
+Cohesion: 0.07
+Nodes (36): ErrorBoundary, Props, State, recordInitialSiteHit(), rootEl, scheduleHit(), Window, APP_BUILD_LABEL (+28 more)
 
 ### Community 173 - "Package.Json: Package (4)"
 Cohesion: 0.47
@@ -903,7 +956,7 @@ Nodes (5): dependencies, @supabase/supabase-js@^2.106.2, xlsx@^0.18.5, @supabase
 
 ### Community 174 - "ModulePageHeader"
 Cohesion: 0.03
-Nodes (77): FieldToolsPage, classifyTexture(), fetchSoilGridsEstimate(), gkgToPct(), meanForLayer(), SoilGridsEstimate, SoilGridsLayer, CalculatorComponent (+69 more)
+Nodes (89): AcreageCalculator(), AcreageMode, calculateAcreageResult(), calculateAcreCentPasteTotal(), calculateAcreValues(), calculateTotalCents(), formatNumber(), getAcreageGuide() (+81 more)
 
 ### Community 175 - "coveringLetterQueue.ts"
 Cohesion: 0.19
@@ -918,20 +971,28 @@ Cohesion: 0.50
 Nodes (4): findUserByEmail(), headers, upsertUser(), USERS
 
 ### Community 179 - "generatePDF"
-Cohesion: 0.24
-Nodes (20): getDaysInMonth(), isSecondSaturday(), isSunday(), resolveSpecialDateStatus(), calculateMonthlySummary(), generateExcel(), generatePDF(), generateTourDiaryData() (+12 more)
+Cohesion: 0.27
+Nodes (17): isTuesday(), formatOptionalNumber(), calculateMonthlySummary(), generateExcel(), generatePDF(), generateTourDiaryData(), getDateLeaveType(), getHeaderDesignation() (+9 more)
 
 ### Community 180 - "CropProtectionDashboard.tsx"
-Cohesion: 0.33
-Nodes (9): categories, CropAiDiagnosisModal, CropProtectionAdmin, CropProtectionDashboard(), LoadingSkeleton(), TabButton(), CropProtectionTool(), buildGeneralIpmItem() (+1 more)
+Cohesion: 0.20
+Nodes (15): CropProtectionAdmin(), save(), saveCropLabels(), categories, CropAiDiagnosisModal, CropProtectionAdmin, CropProtectionDashboard(), LoadingSkeleton() (+7 more)
 
 ### Community 181 - "Vercel.Json: Vercel (2)"
 Cohesion: 0.40
 Nodes (4): buildCommand, headers, outputDirectory, rewrites
 
 ### Community 182 - "useToast"
-Cohesion: 0.13
-Nodes (17): UserManagement(), deleteOfficerAccount(), executeBulkDelete(), handleAdminDeleteOfficer(), handleSendNotification(), useToast(), removeToast(), showDeleted() (+9 more)
+Cohesion: 0.06
+Nodes (40): DEALER_DATA_MENU_PANEL_CLASS, DealerCategory, dealerDataMenuWrapperClass(), DealerManagement(), handleExcelImport(), handleExportExcel(), openLoginSetup(), DisplayRow() (+32 more)
+
+### Community 184 - "repairTeluguText"
+Cohesion: 0.48
+Nodes (6): repairOnce(), repairTeluguRecord(), repairTeluguText(), scoreText(), toWindows1252Bytes(), WINDOWS_1252_BYTE_BY_CODE_POINT
+
+### Community 185 - "LazyFertilizerChart.tsx"
+Cohesion: 0.50
+Nodes (4): FertilizerChart(), FertilizerChartProps, usePrefersReducedMotion(), LazyFertilizerChart
 
 ### Community 186 - "DealerProfileDrawer"
 Cohesion: 0.15
@@ -961,10 +1022,6 @@ Nodes (10): FcoCardDetailPage(), FcoClauseAccordion(), copyClause(), shareClause
 Cohesion: 0.11
 Nodes (20): LegalCategory, legalReadyReckonerEntries, LegalReadyReckonerEntry, LegalReferenceType, NestedLegalReference, VerificationStatus, allShowCauseViolations, fertiliserViolationGroups (+12 more)
 
-### Community 286 - "OfflineScreen.tsx"
-Cohesion: 0.53
-Nodes (4): OfflineScreen, checkNetworkOnline(), PROBE_URLS, runProbe()
-
 ### Community 287 - "ExcelUploads"
 Cohesion: 0.39
 Nodes (6): ExcelUploads(), fetchUploads(), handleDelete(), handleDrop(), handleRename(), handleUploadBatch()
@@ -984,22 +1041,22 @@ Nodes (3): config, @capacitor/cli@^8.4.1, @capacitor/cli
 ## Knowledge Gaps
 - **35 isolated node(s):** `RFC-4122`, `RFC-1952`, `Authentication & Roles Module (features/auth)`, `Subsidy Cell & Schemes Module (features/schemes)`, `Agronomic Calculators Module (features/calculators)` (+30 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1577 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **98 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **95 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `react` to `PlantPopulationCalculator.tsx`, `useAuth`, `NotificationBell.tsx`, `Crop Doctor Admin & Hooks`, `Fertilizer Unit Conversion Logic`, `mandiPrices.ts`, `FileDirectory.tsx`, `Farmer Import & Aadhaar Masking`, `EnforcementTracker.tsx`, `SeedCoveringLetterModal.tsx`, `Lazy-Loaded Route Page Registry`, `FormsLibrary`, `react`, `GosCirculars.tsx`, `Officer Records Cloud Archive Hub`, `StockManagement.tsx`, `StockInventory.tsx`, `OfficerEnforcementStrip.tsx`, `LicenseServices.tsx`, `ShinyText.tsx`, `Dashboard`, `Agrochemicals: Agrochemical Service`, `AuthContext.tsx`, `App Shell Routing & Providers`, `Dealer Stock Analytics Dashboard`, `Frontend Tooling & Capacitor Config`, `OfflineScreen.tsx`, `Irrigation Drip & Sprinkler Engine`, `FertilizerFormPdfGenerator.tsx`, `Seed Statutory Forms & PDFs`, `Layout.tsx`, `TourDiary.tsx`, `PesticideCoveringLetterModal.tsx`, `Dashboard Analytics PDF Reports`, `Public Officer Toolkit Wrapper`, `PortalLogo`, `MobileBottomNav.tsx`, `ModulePageHeader`, `Officer Contacts Admin`, `Gemini Crop Doctor`, `CropProtectionDashboard.tsx`, `Feedback: Feedback Service`, `Calculators: Fertilizer Calculator`, `LanguageContext.tsx`, `DealerProfileDrawer`, `SamplingHub.tsx`, `Calculators: Fertilizer Data`, `Officers Toolkit: Insecticide Explorer`, `Calculators: Pesticide Calculator`, `SeedDealerInspection.tsx`, `ShowCauseNoticeEntry.tsx`, `Sampling Hub: Reanalysis Store`, `Mobile Date Picker`, `Protection Item Card`, `Officers Toolkit: Fco Explorer`, `StackedBarChart.tsx`, `Crop Management: Crop Page`, `SeedRateCalculator.tsx`, `FertilizerStatutoryPdfTool.tsx`, `Package.Json: Package`, `userLocation.ts`, `Inspection Enforcement Hub`, `Crop Protection Service`, `Acts And Orders`, `OfficerContacts.tsx`, `File Preview Modal`, `Acts And Orders (2)`, `ModernCard.tsx`, `Shared: File Cleanup`?**
-  _High betweenness centrality (0.114) - this node is a cross-community bridge._
+- **Why does `react` connect `LanguageContext.tsx` to `Spinner`, `useAuth`, `NotificationBell.tsx`, `Crop Doctor Admin & Hooks`, `Fertilizer Unit Conversion Logic`, `mandiPrices.ts`, `FileDirectory.tsx`, `Farmer Import & Aadhaar Masking`, `Lazy-Loaded Route Page Registry`, `PesticideStopSaleEntry`, `react`, `Officer Records Cloud Archive Hub`, `StockManagement.tsx`, `Tour Diary Types`, `StockInventory.tsx`, `PesticideStopSaleRevokeEntry`, `Dashboard`, `Agrochemicals: Agrochemical Service`, `AuthContext.tsx`, `App Shell Routing & Providers`, `Dealer Stock Analytics Dashboard`, `Frontend Tooling & Capacitor Config`, `Irrigation Drip & Sprinkler Engine`, `Seed Statutory Forms & PDFs`, `PesticideStatutoryPdfTool`, `PesticideCoveringLetterModal.tsx`, `Dashboard Analytics PDF Reports`, `Public Officer Toolkit Wrapper`, `Layout.tsx`, `supabase`, `ShowCauseNoticeEntry`, `Gemini Crop Doctor`, `SeedSeizureOrderEntry.tsx`, `Feedback: Feedback Service`, `Calculators: Fertilizer Calculator`, `FertilizerDealerInspection.tsx`, `FertilizerStopSaleEntry`, `PesticideSeizureOrderEntry.tsx`, `Officers Toolkit: Insecticide Explorer`, `SeedDealerInspection.tsx`, `FertilizerSeizureOrderEntry`, `InsecticideDealerInspection.tsx`, `PesticideStatutoryPdfTool.tsx`, `SeedStopSaleRevokeEntry`, `SeedStopSaleEntry`, `Sampling Hub: Reanalysis Store`, `Mobile Date Picker`, `Login.tsx`, `Protection Item Card`, `Officers Toolkit: Fco Explorer`, `StackedBarChart.tsx`, `Crop Management: Crop Page`, `SeedRateCalculator.tsx`, `FertilizerStatutoryPdfTool.tsx`, `Package.Json: Package`, `enforcementTrackerService.ts`, `Inspection Enforcement Hub`, `Calculators: Fertilizer Calculator (2)`, `Acts And Orders`, `OfficerContacts.tsx`, `Feedback: Feedback Admin`, `FertilizerStopSaleRevokeEntry`, `File Preview Modal`, `Acts And Orders (2)`, `ModernCard.tsx`, `LicenseServices.tsx`, `SamplingHub.tsx`, `FormsLibrary`, `GosCirculars.tsx`, `OfficerActivityCharts.tsx`, `OfficerEnforcementStrip.tsx`, `ShinyText.tsx`, `Layout.tsx`, `Officer Contacts Admin`, `PortalLogo`, `ModulePageHeader`, `CropProtectionDashboard.tsx`, `useToast`, `LazyFertilizerChart.tsx`, `DealerProfileDrawer`, `FertilizerFormPdfGenerator.tsx`?**
+  _High betweenness centrality (0.119) - this node is a cross-community bridge._
 - **What connects `RFC-4122`, `RFC-1952`, `Authentication & Roles Module (features/auth)` to the rest of the system?**
   _35 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `PlantPopulationCalculator.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.07200929152148665 - nodes in this community are weakly interconnected._
-- **Why does `useAuth()` connect `useAuth` to `PlantPopulationCalculator.tsx`, `NotificationBell.tsx`, `Crop Doctor Admin & Hooks`, `Fertilizer Unit Conversion Logic`, `mandiPrices.ts`, `FileDirectory.tsx`, `Farmer Import & Aadhaar Masking`, `EnforcementTracker.tsx`, `SeedCoveringLetterModal.tsx`, `FormsLibrary`, `LicenseServices.tsx`, `react`, `GosCirculars.tsx`, `Officer Records Cloud Archive Hub`, `StockManagement.tsx`, `StockInventory.tsx`, `OfficerEnforcementStrip.tsx`, `Tour Diary`, `Dashboard`, `Agrochemicals: Agrochemical Service`, `AuthContext.tsx`, `App Shell Routing & Providers`, `Dealer Stock Analytics Dashboard`, `FcoClauseAccordion`, `TourDiary.tsx`, `Irrigation Drip & Sprinkler Engine`, `ExcelUploads`, `Seed Statutory Forms & PDFs`, `Layout.tsx`, `SeedCoveringLetterModal`, `PesticideStatutoryPdfTool`, `PesticideCoveringLetterModal.tsx`, `Dashboard Analytics PDF Reports`, `ModulePageHeader`, `react`, `ShowCauseNoticeEntry`, `CropProtectionDashboard.tsx`, `useToast`, `Feedback: Feedback Service`, `Calculators: Fertilizer Calculator`, `LanguageContext.tsx`, `Calculators: Pesticide Calculator`, `ShowCauseNoticeEntry.tsx`, `Sampling Hub: Reanalysis Store`, `Crop Management: Crop Page`, `SeedRateCalculator.tsx`, `FertilizerStatutoryPdfTool.tsx`, `Inspection Enforcement Hub`, `Sampling Hub: License Services`, `Calculators: Fertilizer Calculator (2)`, `Acts And Orders`, `Sampling Hub: Fertilizer Reanalysis`, `Pesticide Covering Letter`, `OfficerContacts.tsx`, `Feedback: Feedback Admin`, `Acts And Orders (2)`?**
-  _High betweenness centrality (0.072) - this node is a cross-community bridge._
+- **Should `Spinner` be split into smaller, more focused modules?**
+  _Cohesion score 0.08558558558558559 - nodes in this community are weakly interconnected._
+- **Why does `useAuth()` connect `useAuth` to `NotificationBell.tsx`, `SamplingHub.tsx`, `Fertilizer Unit Conversion Logic`, `mandiPrices.ts`, `FileDirectory.tsx`, `Farmer Import & Aadhaar Masking`, `EnforcementTracker.tsx`, `FormsLibrary`, `LicenseServices.tsx`, `react`, `OfficerActivityCharts.tsx`, `GosCirculars.tsx`, `StockManagement.tsx`, `Officer Records Cloud Archive Hub`, `SeedForms`, `StockInventory.tsx`, `OfficerEnforcementStrip.tsx`, `Tour Diary Types`, `Tour Diary`, `Dashboard`, `Agrochemicals: Agrochemical Service`, `AuthContext.tsx`, `App Shell Routing & Providers`, `Dealer Stock Analytics Dashboard`, `FcoClauseAccordion`, `Irrigation Drip & Sprinkler Engine`, `ExcelUploads`, `Seed Statutory Forms & PDFs`, `SeedCoveringLetterModal`, `PesticideStatutoryPdfTool`, `PesticideCoveringLetterModal.tsx`, `Dashboard Analytics PDF Reports`, `Layout.tsx`, `ModulePageHeader`, `supabase`, `ShowCauseNoticeEntry`, `CropProtectionDashboard.tsx`, `useToast`, `Feedback: Feedback Service`, `Calculators: Fertilizer Calculator`, `LanguageContext.tsx`, `PesticideStatutoryPdfTool.tsx`, `SeedStopSaleRevokeEntry`, `Sampling Hub: Reanalysis Store`, `Login.tsx`, `Crop Management: Crop Page`, `SeedRateCalculator.tsx`, `FertilizerStatutoryPdfTool.tsx`, `enforcementTrackerService.ts`, `Inspection Enforcement Hub`, `Sampling Hub: License Services`, `Calculators: Fertilizer Calculator (2)`, `Acts And Orders`, `Sampling Hub: Fertilizer Reanalysis`, `Pesticide Covering Letter`, `OfficerContacts.tsx`, `Feedback: Feedback Admin`, `Acts And Orders (2)`?**
+  _High betweenness centrality (0.089) - this node is a cross-community bridge._
 - **Should `crop_intelligence_database.sql` be split into smaller, more focused modules?**
   _Cohesion score 0.1396011396011396 - nodes in this community are weakly interconnected._
-- **Why does `lucide-react` connect `useAuth` to `PlantPopulationCalculator.tsx`, `NotificationBell.tsx`, `Crop Doctor Admin & Hooks`, `Fertilizer Unit Conversion Logic`, `mandiPrices.ts`, `FileDirectory.tsx`, `Farmer Import & Aadhaar Masking`, `EnforcementTracker.tsx`, `SeedCoveringLetterModal.tsx`, `FormsLibrary`, `LicenseServices.tsx`, `react`, `GosCirculars.tsx`, `Officer Records Cloud Archive Hub`, `StockManagement.tsx`, `StockInventory.tsx`, `OfficerEnforcementStrip.tsx`, `Dashboard`, `Agrochemicals: Agrochemical Service`, `AuthContext.tsx`, `Dealer Stock Analytics Dashboard`, `Frontend Tooling & Capacitor Config`, `Irrigation Drip & Sprinkler Engine`, `OfflineScreen.tsx`, `FertilizerFormPdfGenerator.tsx`, `Seed Statutory Forms & PDFs`, `Layout.tsx`, `TourDiary.tsx`, `PesticideCoveringLetterModal.tsx`, `Dashboard Analytics PDF Reports`, `Public Officer Toolkit Wrapper`, `MobileBottomNav.tsx`, `Officer Contacts Admin`, `ModulePageHeader`, `react`, `Gemini Crop Doctor`, `CropProtectionDashboard.tsx`, `Feedback: Feedback Service`, `Calculators: Fertilizer Calculator`, `LanguageContext.tsx`, `DealerProfileDrawer`, `SamplingHub.tsx`, `Officers Toolkit: Insecticide Explorer`, `Calculators: Pesticide Calculator`, `SeedDealerInspection.tsx`, `ShowCauseNoticeEntry.tsx`, `Sampling Hub: Reanalysis Store`, `Mobile Date Picker`, `Protection Item Card`, `Officers Toolkit: Fco Explorer`, `Crop Management: Crop Page`, `SeedRateCalculator.tsx`, `FertilizerStatutoryPdfTool.tsx`, `Package.Json: Package`, `userLocation.ts`, `Inspection Enforcement Hub`, `Crop Protection Service`, `Acts And Orders`, `OfficerContacts.tsx`, `File Preview Modal`, `Acts And Orders (2)`, `Shared: File Cleanup`?**
-  _High betweenness centrality (0.066) - this node is a cross-community bridge._
+- **Why does `lucide-react` connect `LanguageContext.tsx` to `Spinner`, `useAuth`, `NotificationBell.tsx`, `Crop Doctor Admin & Hooks`, `Fertilizer Unit Conversion Logic`, `mandiPrices.ts`, `FileDirectory.tsx`, `Farmer Import & Aadhaar Masking`, `LicenseServices.tsx`, `FormsLibrary`, `SamplingHub.tsx`, `PesticideStopSaleEntry`, `react`, `OfficerActivityCharts.tsx`, `GosCirculars.tsx`, `StockManagement.tsx`, `Officer Records Cloud Archive Hub`, `Tour Diary Types`, `StockInventory.tsx`, `OfficerEnforcementStrip.tsx`, `PesticideStopSaleRevokeEntry`, `Dashboard`, `Agrochemicals: Agrochemical Service`, `App Shell Routing & Providers`, `Dealer Stock Analytics Dashboard`, `Frontend Tooling & Capacitor Config`, `Irrigation Drip & Sprinkler Engine`, `Seed Statutory Forms & PDFs`, `FertilizerFormPdfGenerator.tsx`, `Layout.tsx`, `PesticideStatutoryPdfTool`, `PesticideCoveringLetterModal.tsx`, `Dashboard Analytics PDF Reports`, `Public Officer Toolkit Wrapper`, `Layout.tsx`, `Officer Contacts Admin`, `ModulePageHeader`, `supabase`, `ShowCauseNoticeEntry`, `Gemini Crop Doctor`, `CropProtectionDashboard.tsx`, `SeedSeizureOrderEntry.tsx`, `useToast`, `Feedback: Feedback Service`, `Calculators: Fertilizer Calculator`, `DealerProfileDrawer`, `FertilizerDealerInspection.tsx`, `FertilizerStopSaleEntry`, `PesticideSeizureOrderEntry.tsx`, `Officers Toolkit: Insecticide Explorer`, `SeedDealerInspection.tsx`, `FertilizerSeizureOrderEntry`, `InsecticideDealerInspection.tsx`, `PesticideStatutoryPdfTool.tsx`, `SeedStopSaleRevokeEntry`, `SeedStopSaleEntry`, `Sampling Hub: Reanalysis Store`, `Mobile Date Picker`, `Login.tsx`, `Protection Item Card`, `Officers Toolkit: Fco Explorer`, `Crop Management: Crop Page`, `SeedRateCalculator.tsx`, `FertilizerStatutoryPdfTool.tsx`, `Package.Json: Package`, `enforcementTrackerService.ts`, `Inspection Enforcement Hub`, `Acts And Orders`, `OfficerContacts.tsx`, `Feedback: Feedback Admin`, `FertilizerStopSaleRevokeEntry`, `File Preview Modal`, `Acts And Orders (2)`?**
+  _High betweenness centrality (0.068) - this node is a cross-community bridge._
 - **Should `useAuth` be split into smaller, more focused modules?**
-  _Cohesion score 0.049862258953168044 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.049724517906336085 - nodes in this community are weakly interconnected._

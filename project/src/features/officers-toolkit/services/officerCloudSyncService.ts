@@ -237,6 +237,24 @@ export class OfficerCloudSyncService {
     }
   }
 
+  /** Removes a deletion tombstone when an officer explicitly re-issues a record. */
+  private static async clearTombstone(
+    officerId: string,
+    kind: 'order' | 'inspection' | 'sample',
+    ref: string
+  ): Promise<void> {
+    if (!officerId || !ref) return;
+    try {
+      await this.tombstoneTable()
+        .delete()
+        .eq('officer_id', officerId)
+        .eq('record_kind', kind)
+        .eq('record_ref', ref);
+    } catch {
+      // best-effort
+    }
+  }
+
   /**
    * Saves or updates a statutory order both locally and to Supabase
    */
@@ -244,7 +262,7 @@ export class OfficerCloudSyncService {
     orderType: StatutoryOrderType,
     commodity: StatutoryCommodity,
     data: Record<string, unknown>,
-    overrides?: { orderNumber?: string; orderDate?: string }
+    overrides?: { orderNumber?: string; orderDate?: string; respectTombstone?: boolean }
   ): Promise<SyncResult> {
     const officerId = await this.getCurrentOfficerId();
     const id = (data.id as string) || `ord-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
@@ -262,8 +280,12 @@ export class OfficerCloudSyncService {
 
     if (officerId && isOnline) {
       try {
-        if (await this.isTombstoned(officerId, 'order', orderNumber)) {
-          return { success: true, syncedToCloud: true, id };
+        if (overrides?.respectTombstone) {
+          if (await this.isTombstoned(officerId, 'order', orderNumber)) {
+            return { success: true, syncedToCloud: true, id };
+          }
+        } else {
+          await this.clearTombstone(officerId, 'order', orderNumber);
         }
         const payload: OfficerStatutoryOrderDbRecord = {
           officer_id: officerId,
@@ -316,7 +338,8 @@ export class OfficerCloudSyncService {
    */
   static async syncInspection(
     commodity: StatutoryCommodity,
-    data: Record<string, unknown>
+    data: Record<string, unknown>,
+    options?: { respectTombstone?: boolean }
   ): Promise<SyncResult> {
     const officerId = await this.getCurrentOfficerId();
     const id = (data.id as string) || `insp-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
@@ -334,8 +357,12 @@ export class OfficerCloudSyncService {
 
     if (officerId && isOnline) {
       try {
-        if (await this.isTombstoned(officerId, 'inspection', id)) {
-          return { success: true, syncedToCloud: true, id };
+        if (options?.respectTombstone) {
+          if (await this.isTombstoned(officerId, 'inspection', id)) {
+            return { success: true, syncedToCloud: true, id };
+          }
+        } else {
+          await this.clearTombstone(officerId, 'inspection', id);
         }
         // Dedupe by (officer_id, findings_json->>'id'): drafts carry a stable
         // id, so re-saving the same draft updates the existing row instead of
@@ -430,7 +457,8 @@ export class OfficerCloudSyncService {
    */
   static async syncSampleMemo(
     commodity: StatutoryCommodity,
-    data: Record<string, unknown>
+    data: Record<string, unknown>,
+    options?: { respectTombstone?: boolean }
   ): Promise<SyncResult> {
     const officerId = await this.getCurrentOfficerId();
     const id = (data.id as string) || `smp-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
@@ -447,8 +475,12 @@ export class OfficerCloudSyncService {
 
     if (officerId && isOnline) {
       try {
-        if (await this.isTombstoned(officerId, 'sample', sampleCode)) {
-          return { success: true, syncedToCloud: true, id };
+        if (options?.respectTombstone) {
+          if (await this.isTombstoned(officerId, 'sample', sampleCode)) {
+            return { success: true, syncedToCloud: true, id };
+          }
+        } else {
+          await this.clearTombstone(officerId, 'sample', sampleCode);
         }
         // Dedupe by (officer_id, commodity, sample_code): re-downloading or
         // re-previewing the same sample updates the existing row instead of
@@ -1254,8 +1286,8 @@ export class OfficerCloudSyncService {
           // noticeDate; only override when a real value exists.
           const overrides =
             orderType === 'revocation' && item.revokeDate
-              ? { orderDate: String(item.revokeDate) }
-              : undefined;
+              ? { orderDate: String(item.revokeDate), respectTombstone: true }
+              : { respectTombstone: true };
           await run(() => this.syncStatutoryOrder(orderType, commodity, item, overrides));
         }
       }
@@ -1265,7 +1297,7 @@ export class OfficerCloudSyncService {
         const commodity = keyName as StatutoryCommodity;
         for (const item of this.readLocalArray(storageKey)) {
           if (!item.issuedAt) continue;
-          await run(() => this.syncInspection(commodity, item));
+          await run(() => this.syncInspection(commodity, item, { respectTombstone: true }));
         }
       }
 
@@ -1274,7 +1306,7 @@ export class OfficerCloudSyncService {
         const commodity = keyName as StatutoryCommodity;
         for (const item of this.readLocalArray(storageKey)) {
           if (!item.issuedAt) continue;
-          await run(() => this.syncSampleMemo(commodity, item));
+          await run(() => this.syncSampleMemo(commodity, item, { respectTombstone: true }));
         }
       }
     } finally {

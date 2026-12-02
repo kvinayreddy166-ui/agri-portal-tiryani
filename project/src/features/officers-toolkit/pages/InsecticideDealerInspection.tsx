@@ -197,14 +197,14 @@ export function InsecticideDealerInspection({ embedded = false }: { embedded?: b
 
   // Record-on-issue: the inspection becomes a cloud record only when the
   // officer actually generates the document (PDF/print/Excel).
-  const issueInspection = async (): Promise<boolean> => {
+  const issueInspection = async (): Promise<string | null> => {
     const dealer = form.dealerName.trim();
     const ok = await askConfirm({
       title: `Issue Dealer Inspection for ${dealer || 'this dealer'}?`,
       message: 'The record will be saved to cloud records.',
       confirmLabel: 'Issue',
     });
-    if (!ok) return false;
+    if (!ok) return null;
     const name = `${dealer || 'Untitled dealer'} - ${formatDate(form.inspectionDate) || 'No date'}`;
     const record: DraftRecord = {
       id: activeDraftId ?? `${Date.now()}`,
@@ -218,7 +218,8 @@ export function InsecticideDealerInspection({ embedded = false }: { embedded?: b
     persistDraftRecords(DRAFTS_KEY, next);
     setActiveDraftId(record.id);
     setDirty(false);
-    return true;
+    void OfficerCloudSyncService.syncInspection('pesticide', record as unknown as Record<string, unknown>);
+    return record.id;
   };
 
   const loadDraft = (draft: DraftRecord) => {
@@ -346,7 +347,8 @@ export function InsecticideDealerInspection({ embedded = false }: { embedded?: b
       setOpenSections((current) => ({ ...current, 1: true }));
       return;
     }
-    if (!(await issueInspection())) return;
+    const issuedId = await issueInspection();
+    if (!issuedId) return;
     try {
       const doc = await buildPdf(form);
       await addEmblemImageWatermark(doc);
@@ -361,6 +363,7 @@ export function InsecticideDealerInspection({ embedded = false }: { embedded?: b
         sourceModule: 'insecticide_dealer_inspection',
         fileFormat: 'pdf',
         metadata: {
+          id: issuedId,
           dealerName: form.dealerName,
           licenceNo: form.licenceNo,
           licenceHolderName: form.licenceHolderName,

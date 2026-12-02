@@ -14,8 +14,7 @@ import { MODULE_MENU_ITEMS, getVisibleModuleItems, moduleSections, translateMenu
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { NotificationBell } from './components/NotificationBell';
 import { recordRecentModule } from '../shared/lib/modulePrefs';
-import { TOUR_DIARY_BACK_EVENT } from '../features/tour-diary/lib/tourDiaryData';
-import { BREADCRUMB_TRAIL_EVENT, type BreadcrumbTrailCrumb } from '../shared/lib/breadcrumbTrail';
+import { BREADCRUMB_TRAIL_EVENT, TOUR_DIARY_BACK_EVENT, type BreadcrumbTrailCrumb } from '../shared/lib/breadcrumbTrail';
 
 interface LayoutProps {
   children: ReactNode;

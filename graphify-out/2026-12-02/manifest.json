@@ -918,9 +918,9 @@
     "semantic_hash": "6dd01ee3c5357908652caa95f4b5620c"
   },
   "project/src/features/dashboard/pages/Dashboard.tsx": {
-    "mtime": 1796191464.7361834,
-    "seen": 1796191524.247802,
-    "ast_hash": "eed3784b646250fdf53213c4e7e79048",
+    "mtime": 1796195354.66283,
+    "seen": 1796195459.755506,
+    "ast_hash": "098bcb6e6c61077550355ad0eb674167",
     "semantic_hash": ""
   },
   "project/src/features/dashboard/pages/OfficerDashboardView.test.tsx": {
@@ -1488,9 +1488,9 @@
     "semantic_hash": "c4f38d56cae213702d95731713d015a9"
   },
   "project/src/features/officers-toolkit/pages/FertilizerDealerInspection.tsx": {
-    "mtime": 1796190443.8128417,
-    "seen": 1796190500.270105,
-    "ast_hash": "424c1a7546bf0d576e519504379bcfc2",
+    "mtime": 1796195360.5166128,
+    "seen": 1796195459.7560022,
+    "ast_hash": "77356447ec0893e23016151cb743ef77",
     "semantic_hash": ""
   },
   "project/src/features/officers-toolkit/pages/FieldToolsPage.tsx": {
@@ -1506,9 +1506,9 @@
     "semantic_hash": "55cc25cb5ce6e45ea46f9314ef1f7580"
   },
   "project/src/features/officers-toolkit/pages/InsecticideDealerInspection.tsx": {
-    "mtime": 1796190443.8833704,
-    "seen": 1796190500.270117,
-    "ast_hash": "49b155e8c8f849b57902c1ee92ce2124",
+    "mtime": 1796195367.3068037,
+    "seen": 1796195459.7560167,
+    "ast_hash": "5c3b893d58cb75031ec771fe7bf455d6",
     "semantic_hash": ""
   },
   "project/src/features/officers-toolkit/pages/InspectionEnforcementHub.tsx": {
@@ -1530,9 +1530,9 @@
     "semantic_hash": "d4df39400b55a10fd962664a47cecd49"
   },
   "project/src/features/officers-toolkit/pages/SeedDealerInspection.tsx": {
-    "mtime": 1796190443.8880916,
-    "seen": 1796190500.2701344,
-    "ast_hash": "ca63c0e8eeab825535e027b3107b29b0",
+    "mtime": 1796195374.8096411,
+    "seen": 1796195459.756045,
+    "ast_hash": "68cfa243708deafb0a9c6e70145f02e9",
     "semantic_hash": ""
   },
   "project/src/features/officers-toolkit/services/documentCompressionService.test.ts": {
@@ -1572,9 +1572,9 @@
     "semantic_hash": "f72cf4343e4988274f66f3158fe85bc7"
   },
   "project/src/features/officers-toolkit/services/officerCloudSyncService.ts": {
-    "mtime": 1796189970.816292,
-    "seen": 1796190013.9734468,
-    "ast_hash": "400f0832f8139b6b7f1d00353b419835",
+    "mtime": 1796195293.7195745,
+    "seen": 1796195459.756075,
+    "ast_hash": "67af7f25a1858dc51c32e963c32ad78b",
     "semantic_hash": ""
   },
   "project/src/features/officers-toolkit/services/officerDocumentArchiveDb.test.ts": {
@@ -1590,9 +1590,9 @@
     "semantic_hash": ""
   },
   "project/src/features/officers-toolkit/services/officerDocumentArchiveService.ts": {
-    "mtime": 1796189967.473938,
-    "seen": 1796190013.9734528,
-    "ast_hash": "28bb74d90d6b5d648381359996b49f1a",
+    "mtime": 1796195332.4952152,
+    "seen": 1796195459.7560863,
+    "ast_hash": "15750694e1aa1e62ab1b0d2ab64b1202",
     "semantic_hash": ""
   },
   "project/src/features/officers-toolkit/services/officerDocumentQueue.test.ts": {

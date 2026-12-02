@@ -38,28 +38,36 @@ import { PortalLogo } from '../../../shared/components/ui/PortalLogo';
 import { Spinner } from '../../../shared/components/ui/Spinner';
 import { cachedSupabaseValue } from '../../../shared/lib/offlineCache';
 import { groupDistrictCounts } from '../lib/districts';
-import { normalizeDistrictName, TELANGANA_DISTRICT_MANDAL_MAPPING } from '../../../shared/data/telanganaDistrictMandalData';
 import { normalizeTelanganaDistrict } from '../../auth/lib/officerInspectorDefaults';
 
-// mandal (squashed: lowercase alphanumeric, markers removed) -> district,
-// used to correct district when the stored district conflicts with the
-// dealer's mandal. Squashing tolerates '(V)'/'(M)' markers and spacing.
 const squashPlace = (value: string) =>
   value.replace(/\([^)]*\)/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
-const MANDAL_TO_DISTRICT = (() => {
-  const map = new Map<string, string>();
-  for (const [district, mandals] of Object.entries(TELANGANA_DISTRICT_MANDAL_MAPPING)) {
-    for (const mandal of mandals) map.set(squashPlace(mandal), district);
+
+let mandalLookupPromise: Promise<{
+  normalizeDistrictName: (value: string | null | undefined) => string;
+  mandalToDistrict: Map<string, string>;
+  mandalCanonical: Map<string, string>;
+}> | null = null;
+
+function getMandalLookup() {
+  if (!mandalLookupPromise) {
+    mandalLookupPromise = import('../../../shared/data/telanganaDistrictMandalData').then(
+      ({ normalizeDistrictName, TELANGANA_DISTRICT_MANDAL_MAPPING }) => {
+        const mandalToDistrict = new Map<string, string>();
+        const mandalCanonical = new Map<string, string>();
+        for (const [district, mandals] of Object.entries(TELANGANA_DISTRICT_MANDAL_MAPPING)) {
+          for (const mandal of mandals) {
+            const key = squashPlace(mandal);
+            mandalToDistrict.set(key, district);
+            mandalCanonical.set(key, mandal);
+          }
+        }
+        return { normalizeDistrictName, mandalToDistrict, mandalCanonical };
+      }
+    );
   }
-  return map;
-})();
-const MANDAL_CANONICAL = (() => {
-  const map = new Map<string, string>();
-  for (const mandals of Object.values(TELANGANA_DISTRICT_MANDAL_MAPPING)) {
-    for (const mandal of mandals) map.set(squashPlace(mandal), mandal);
-  }
-  return map;
-})();
+  return mandalLookupPromise;
+}
 
 const LazySimpleBarChart = lazy(() =>
   import('../../../shared/components/charts/SimpleBarChart').then((module) => ({ default: module.SimpleBarChart }))
@@ -119,20 +127,32 @@ function getTimeGreeting(): { en: string; te: string; emoji: string } {
   return { en: 'Good night', te: 'శుభ రాత్రి', emoji: '🌙' };
 }
 
+type DashboardCacheEntry = {
+  mandalData: MandalOverview | null;
+  districtUserCounts: { district: string; count: number }[];
+  designationCounts: { name: string; count: number }[];
+  dealerCategoryData: { name: string; count: number }[];
+  dealerLocationChart: { rows: Record<string, string | number>[]; bars: { key: string; label: string }[] } | null;
+};
+
+const dashboardCache = new Map<string, DashboardCacheEntry>();
+
 export const Dashboard = React.memo(function Dashboard() {
-  const { isAdminUser, isElevatedOfficerUser, officerProfile } = useAuth();
+  const { user, isAdminUser, isElevatedOfficerUser, officerProfile } = useAuth();
   const { t } = useLanguage();
   const greeting = useMemo(() => getTimeGreeting(), []);
+  const cacheKey = `${user?.id || 'anon'}:${isAdminUser ? 'admin' : isElevatedOfficerUser ? 'elevated' : 'std'}`;
+  const cachedEntry = dashboardCache.get(cacheKey);
   const [fertilizers, setFertilizers] = useState<DailyFertilizerStockSummary[]>([]);
-  const [mandalData, setMandalData] = useState<MandalOverview | null>(null);
-  const [farmerStats, setFarmerStats] = useState<FarmerDashboardStats | null>(null);
-  const [districtUserCounts, setDistrictUserCounts] = useState<{ district: string; count: number }[]>([]);
-  const [designationCounts, setDesignationCounts] = useState<{ name: string; count: number }[]>([]);
-  const [dealerCategoryData, setDealerCategoryData] = useState<{ name: string; count: number }[]>([]);
+  const [mandalData, setMandalData] = useState<MandalOverview | null>(() => cachedEntry?.mandalData ?? null);
+  const [farmerStats, setFarmerStats] = useState<FarmerDashboardStats | null>(() => farmerDashboardStatsCache);
+  const [districtUserCounts, setDistrictUserCounts] = useState<{ district: string; count: number }[]>(() => cachedEntry?.districtUserCounts ?? []);
+  const [designationCounts, setDesignationCounts] = useState<{ name: string; count: number }[]>(() => cachedEntry?.designationCounts ?? []);
+  const [dealerCategoryData, setDealerCategoryData] = useState<{ name: string; count: number }[]>(() => cachedEntry?.dealerCategoryData ?? []);
   const [dealerLocationChart, setDealerLocationChart] = useState<{
     rows: Record<string, string | number>[];
     bars: { key: string; label: string }[];
-  } | null>(null);
+  } | null>(() => cachedEntry?.dealerLocationChart ?? null);
   // District totals derived from the location chart rows (mandal detail
   // is no longer displayed — admin sees a district-wise chart only).
   const dealerDistrictData = useMemo(
@@ -153,7 +173,7 @@ export const Dashboard = React.memo(function Dashboard() {
     [dealerLocationChart]
   );
   const [targetsModalOpen, setTargetsModalOpen] = useState(false);
-  const [loading, setLoading] = useState(isAdminUser || isElevatedOfficerUser);
+  const [loading, setLoading] = useState(() => (isAdminUser || isElevatedOfficerUser) && !cachedEntry);
   const fetchDashboardData = useCallback(async () => {
     const wantsOfficerWidgets = isElevatedOfficerUser;
     const wantsAdminCounts = isAdminUser;
@@ -170,7 +190,7 @@ export const Dashboard = React.memo(function Dashboard() {
           ])
         : null;
 
-      const [contentRes, officersRes, dealersRes] = await Promise.all([
+      const [contentRes, officersRes, dealersRes, mandalLookup] = await Promise.all([
         wantsOfficerWidgets
           ? cachedSupabaseValue<{ content: MandalOverview }>(
               'dashboard:mandal-overview:v2',
@@ -187,39 +207,43 @@ export const Dashboard = React.memo(function Dashboard() {
         wantsAdminCounts
           ? fetchAllDealerSummaries()
           : Promise.resolve({ data: [] as DealerSummaryRow[], error: null }),
+        wantsAdminCounts ? getMandalLookup() : Promise.resolve(null),
       ]);
 
-      setMandalData(contentRes?.content || null);
+      const nextMandalData = contentRes?.content || null;
+      setMandalData(nextMandalData);
 
       const districtNames: string[] = [];
       const desigCounts = new Map<string, number>();
       (officersRes.data || [])
+        .filter((row) => row.id !== user?.id)
         .forEach((row) => {
           const rawDistrict = String(row.district ?? '').trim();
-          const canonical = normalizeTelanganaDistrict(rawDistrict) || normalizeDistrictName(rawDistrict) || 'Not specified';
+          const canonical =
+            normalizeTelanganaDistrict(rawDistrict) ||
+            mandalLookup?.normalizeDistrictName(rawDistrict) ||
+            rawDistrict ||
+            'Not specified';
           districtNames.push(canonical);
           const designation = String(row.designation || '').trim().toUpperCase() || 'Other';
           desigCounts.set(designation, (desigCounts.get(designation) || 0) + 1);
         });
-      setDistrictUserCounts(
-        groupDistrictCounts(districtNames).map(({ name, count }) => ({ district: name, count }))
-      );
-      setDesignationCounts(
-        Array.from(desigCounts.entries())
-          .map(([name, count]) => ({ name, count }))
-          .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
-      );
+      const nextDistrictUserCounts = groupDistrictCounts(districtNames).map(({ name, count }) => ({ district: name, count }));
+      setDistrictUserCounts(nextDistrictUserCounts);
+      const nextDesignationCounts = Array.from(desigCounts.entries())
+        .map(([name, count]) => ({ name, count }))
+        .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+      setDesignationCounts(nextDesignationCounts);
 
       const catCounts = new Map<string, number>();
       (dealersRes.data || []).forEach((row) => {
         const category = dealerCategoryLabel(row.dealer_category);
         catCounts.set(category, (catCounts.get(category) || 0) + (row.dealer_count ?? 0));
       });
-      setDealerCategoryData(
-        Array.from(catCounts.entries())
-          .map(([name, count]) => ({ name, count }))
-          .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
-      );
+      const nextDealerCategoryData = Array.from(catCounts.entries())
+        .map(([name, count]) => ({ name, count }))
+        .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+      setDealerCategoryData(nextDealerCategoryData);
 
       // District x Mandal dealer distribution for the stacked chart.
       const mandalTotals = new Map<string, number>();
@@ -229,16 +253,17 @@ export const Dashboard = React.memo(function Dashboard() {
         // Prefer the district that actually contains the mandal — stored
         // district may be wrong/missing for imported or legacy rows.
         const district =
-          normalizeDistrictName(
-            (mandal && MANDAL_TO_DISTRICT.get(squashPlace(mandal))) || row.district
+          mandalLookup?.normalizeDistrictName(
+            (mandal && mandalLookup.mandalToDistrict.get(squashPlace(mandal))) || row.district
           ) || 'Not Set';
-        const mandalLabel = (mandal && MANDAL_CANONICAL.get(squashPlace(mandal))) || mandal || 'Not Set';
+        const mandalLabel = (mandal && mandalLookup?.mandalCanonical.get(squashPlace(mandal))) || mandal || 'Not Set';
         const weight = row.dealer_count ?? 0;
         mandalTotals.set(mandalLabel, (mandalTotals.get(mandalLabel) || 0) + weight);
         if (!byDistrict.has(district)) byDistrict.set(district, new Map());
         const m = byDistrict.get(district)!;
         m.set(mandalLabel, (m.get(mandalLabel) || 0) + weight);
       });
+      let nextDealerLocationChart: DashboardCacheEntry['dealerLocationChart'] = null;
       if (byDistrict.size > 0) {
         // Build the union of all mandals that actually have dealers in any district.
         const usedMandals = new Set<string>();
@@ -287,13 +312,19 @@ export const Dashboard = React.memo(function Dashboard() {
             return row;
           })
           .sort((a, b) => String(a.name).localeCompare(String(b.name)));
-        setDealerLocationChart({
+        nextDealerLocationChart = {
           rows,
           bars: barKeys.map((key, i) => ({ key, label: barLabels[i] })),
-        });
-      } else {
-        setDealerLocationChart(null);
+        };
       }
+      setDealerLocationChart(nextDealerLocationChart);
+      dashboardCache.set(cacheKey, {
+        mandalData: nextMandalData,
+        districtUserCounts: nextDistrictUserCounts,
+        designationCounts: nextDesignationCounts,
+        dealerCategoryData: nextDealerCategoryData,
+        dealerLocationChart: nextDealerLocationChart,
+      });
       setLoading(false);
 
       if (officerWidgetsPromise) {
@@ -307,7 +338,7 @@ export const Dashboard = React.memo(function Dashboard() {
     } finally {
       setLoading(false);
     }
-  }, [isAdminUser, isElevatedOfficerUser]);
+  }, [cacheKey, isAdminUser, isElevatedOfficerUser, user?.id]);
 
   useEffect(() => {
     void fetchDashboardData();

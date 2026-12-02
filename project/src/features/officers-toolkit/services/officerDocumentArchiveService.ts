@@ -220,6 +220,28 @@ export class OfficerDocumentArchiveService {
     });
   }
 
+  private static async syncStructuredRecordBestEffort(
+    input: DocumentArchiveInput,
+    documentDate: string,
+    archiveMetadata: Record<string, unknown>,
+    user: { id: string } | null
+  ): Promise<void> {
+    const isOnline = typeof navigator !== 'undefined' ? navigator.onLine : true;
+    if (!user || !isOnline) return;
+    try {
+      await OfficerCloudSyncService.syncFromArchivedDocument({
+        documentCategory: input.documentCategory,
+        sourceModule: input.sourceModule,
+        documentNumber: input.documentNumber,
+        documentDate,
+        filename: input.filename,
+        metadata: archiveMetadata,
+      });
+    } catch {
+      // Best-effort structured record sync; archive result still succeeds
+    }
+  }
+
   /**
    * Archives a generated document with intelligent reversible compression,
    * exact SHA-256 deduplication, version tracking, and offline queue fallback.
@@ -229,11 +251,15 @@ export class OfficerDocumentArchiveService {
     input: DocumentArchiveInput
   ): Promise<ArchiveResult> {
     const fileFormat = normalizeFileFormat(input.fileFormat, input.filename);
+    const documentDate = input.documentDate || new Date().toISOString().slice(0, 10);
 
     // PDF is the only archived format. DOCX/XLSX/TXT exports are alternate
     // renderings of the same issued record — archiving them creates duplicate
-    // files in Records, so they are skipped here.
+    // files in Records, so they are skipped here, though structured record
+    // sync still runs best-effort.
     if (fileFormat !== 'pdf') {
+      const user = await this.getCurrentUser();
+      await this.syncStructuredRecordBestEffort(input, documentDate, input.metadata || {}, user);
       return {
         success: true,
         documentId: '',
@@ -250,7 +276,6 @@ export class OfficerDocumentArchiveService {
     const user = await this.getCurrentUser();
     const userId = user?.id || 'anonymous';
     const documentId = crypto.randomUUID();
-    const documentDate = input.documentDate || new Date().toISOString().slice(0, 10);
     const mimeType = input.mimeType || fileBlob.type || 'application/pdf';
     const originalSize = fileBlob.size;
 
@@ -302,8 +327,10 @@ export class OfficerDocumentArchiveService {
           .limit(1);
 
         if (existingSameHash && existingSameHash.length > 0) {
-          // Exact duplicate found! Safe idempotency: do not re-upload
+          // Exact duplicate found! Safe idempotency: do not re-upload,
+          // but still ensure the structured record & tracker case exist.
           const existing = existingSameHash[0];
+          await this.syncStructuredRecordBestEffort(input, documentDate, archiveMetadata, user);
           return {
             success: true,
             documentId: existing.id,
@@ -332,6 +359,7 @@ export class OfficerDocumentArchiveService {
 
         if (canonicalMatch && canonicalMatch.length > 0) {
           const existing = canonicalMatch[0];
+          await this.syncStructuredRecordBestEffort(input, documentDate, archiveMetadata, user);
           return {
             success: true,
             documentId: existing.id,
@@ -589,20 +617,7 @@ export class OfficerDocumentArchiveService {
       }
     }
 
-    if (user && isOnline) {
-      try {
-        await OfficerCloudSyncService.syncFromArchivedDocument({
-          documentCategory: input.documentCategory,
-          sourceModule: input.sourceModule,
-          documentNumber: input.documentNumber,
-          documentDate,
-          filename: input.filename,
-          metadata: archiveMetadata,
-        });
-      } catch {
-        // Best-effort structured record sync; archive result still succeeds
-      }
-    }
+    await this.syncStructuredRecordBestEffort(input, documentDate, archiveMetadata, user);
 
     return {
       success: true,

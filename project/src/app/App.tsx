@@ -61,15 +61,38 @@ function AppContent() {
 
 
 
-  // Flush officer records & archived documents created offline once connectivity returns
+  // Flush officer records & archived documents created offline once idle
   useEffect(() => {
     if (!user) return;
-    void import('../features/officers-toolkit/services/officerDocumentArchiveService').then(
-      ({ OfficerDocumentArchiveService }) => OfficerDocumentArchiveService.initBackgroundSync()
-    );
-    void import('../features/officers-toolkit/services/officerCloudSyncService').then(
-      ({ OfficerCloudSyncService }) => OfficerCloudSyncService.initOfflineSyncRetry()
-    );
+    let cancelled = false;
+    const runBackgroundSync = () => {
+      if (cancelled) return;
+      void import('../features/officers-toolkit/services/officerDocumentArchiveService').then(
+        ({ OfficerDocumentArchiveService }) => {
+          if (!cancelled) OfficerDocumentArchiveService.initBackgroundSync();
+        }
+      );
+      void import('../features/officers-toolkit/services/officerCloudSyncService').then(
+        ({ OfficerCloudSyncService }) => {
+          if (!cancelled) OfficerCloudSyncService.initOfflineSyncRetry();
+        }
+      );
+    };
+
+    const requestIdle = window.requestIdleCallback;
+    if (requestIdle) {
+      const idleId = requestIdle(runBackgroundSync, { timeout: 3500 });
+      return () => {
+        cancelled = true;
+        window.cancelIdleCallback?.(idleId);
+      };
+    }
+
+    const timerId = window.setTimeout(runBackgroundSync, 2500);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timerId);
+    };
   }, [user]);
 
   // Wait for hydration to complete before rendering

@@ -13,6 +13,7 @@ export const BREADCRUMB_TRAIL_EVENT = 'tiryani:breadcrumb-trail';
 // module home) one level at a time instead of leaving the module.
 // Mirrors TOUR_DIARY_BACK_EVENT.
 export const ACTS_AND_ORDERS_BACK_EVENT = 'tiryani:acts-and-orders-back';
+export const TOUR_DIARY_BACK_EVENT = 'tiryani:tour-diary-back';
 
 export function setBreadcrumbTrail(crumbs: BreadcrumbTrailCrumb[]) {
   window.dispatchEvent(new CustomEvent<BreadcrumbTrailCrumb[]>(BREADCRUMB_TRAIL_EVENT, { detail: crumbs }));

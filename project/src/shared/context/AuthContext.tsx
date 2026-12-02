@@ -15,7 +15,7 @@ import {
 import type { OfficerProfile, OfficerRegistrationData } from '../../features/auth/types/officerAuth';
 import { checkLoginThrottle, logSecurityEvent, recordLoginAttempt } from '../lib/securityAudit';
 
-const AUTH_STARTUP_TIMEOUT_MS = 5000;
+const AUTH_STARTUP_TIMEOUT_MS = 3000;
 
 interface AuthContextType {
   user: User | null;
@@ -172,6 +172,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
         setOfficerProfile(profile);
         setIsOfficerUserFlag(true);
+        try {
+          safeStorage.setItem('tiryani_officer_profile', JSON.stringify(profile));
+        } catch {
+          // ignore quota errors
+        }
         return;
       }
     } catch (err) {
