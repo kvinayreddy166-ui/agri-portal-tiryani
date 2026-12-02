@@ -14,6 +14,7 @@ import { PageHeader } from '../../../shared/components/ui/PageHeader';
 import { downloadBlobFile } from '../../documents/lib/documentActions';
 import {
   TELANGANA_DISTRICTS,
+  getDistrictFilterVariants,
   getMandalsForDistrict,
   normalizeDistrictName,
 } from '../../../shared/data/telanganaDistrictMandalData';
@@ -158,7 +159,14 @@ export function DealerManagement({ scopeToCreator = false }: { scopeToCreator?: 
         q = q.or(`created_by.is.null,created_by.eq.${ADMIN_USER_ID}`);
       }
       if (withLocation && isAdminUser) {
-        if (districtFilter !== 'all') q = q.eq('district', districtFilter);
+        if (districtFilter !== 'all') {
+          const variants = getDistrictFilterVariants(districtFilter);
+          if (variants.length === 1) {
+            q = q.ilike('district', variants[0]);
+          } else if (variants.length > 1) {
+            q = q.or(variants.map((v) => `district.ilike.${v}`).join(','));
+          }
+        }
         if (mandalFilter !== 'all') q = q.ilike('mandal', mandalFilter);
       }
       const todayStr = new Date().toISOString().slice(0, 10);

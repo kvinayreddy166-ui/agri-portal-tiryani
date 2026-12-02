@@ -1155,7 +1155,7 @@ export class OfficerDocumentArchiveService {
       }
     }
 
-    return supabaseDeleted && r2Deleted;
+    return supabaseDeleted;
   }
 
   /**

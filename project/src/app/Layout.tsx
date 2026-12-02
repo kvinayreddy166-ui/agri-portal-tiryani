@@ -381,6 +381,19 @@ export function Layout({ children, currentPage, onNavigate, onBack }: LayoutProp
             </div>
             <button
               type="button"
+              onClick={() => handleNavigation('settings')}
+              className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition ${
+                currentPage === 'settings'
+                  ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
+                  : 'text-slate-400 hover:bg-emerald-50 hover:text-emerald-700 dark:text-slate-500 dark:hover:bg-slate-800 dark:hover:text-emerald-300'
+              }`}
+              title={t('Settings', 'సెట్టింగులు')}
+              aria-label={t('Settings', 'సెట్టింగులు')}
+            >
+              <Settings className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
               onClick={handleOpenSignOut}
               className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 transition hover:bg-red-50 hover:text-red-600 dark:text-slate-500 dark:hover:bg-red-950/50 dark:hover:text-red-400"
               title={t('Sign Out', 'సైన్ అవుట్')}

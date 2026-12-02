@@ -804,33 +804,47 @@ export function OfficerRecordsHub() {
 
   const handleDeleteDocument = async () => {
     if (!docToDelete) return;
+    const target = docToDelete;
+    setDocToDelete(null);
+    setDocuments((prev) => prev.filter((d) => d.id !== target.id));
+    setSelectedItemIds((prev) => {
+      if (!prev.has(`doc-${target.id}`)) return prev;
+      const next = new Set(prev);
+      next.delete(`doc-${target.id}`);
+      return next;
+    });
     try {
-      const ok = await OfficerDocumentArchiveService.deleteDocument(
-        docToDelete.id,
-        docToDelete.object_key,
-        docToDelete.original_sha256 || docToDelete.content_hash
+      await OfficerDocumentArchiveService.deleteDocument(
+        target.id,
+        target.object_key,
+        target.original_sha256 || target.content_hash
       );
-      if (ok !== false) {
-        setDocuments((prev) => prev.filter((d) => d.id !== docToDelete.id));
-      }
-      // Refresh storage overview
       const newStats = await OfficerDocumentArchiveService.getStorageOverview();
       setStorageStats(newStats);
-    } finally {
-      setDocToDelete(null);
+    } catch {
+      // Refresh list if delete failed unexpectedly
+      void loadAllData(true);
     }
   };
 
   const handleDeleteRecord = async () => {
     if (!recordToDelete) return;
+    const target = recordToDelete;
+    setRecordToDelete(null);
+    setRecords((curr) => curr.filter((r) => r.id !== target.id));
+    if (selectedRecord?.id === target.id) {
+      setSelectedRecord(null);
+    }
+    setSelectedItemIds((prev) => {
+      if (!prev.has(`rec-${target.id}`)) return prev;
+      const next = new Set(prev);
+      next.delete(`rec-${target.id}`);
+      return next;
+    });
     try {
-      await OfficerCloudSyncService.deleteRecord(recordToDelete);
-      setRecords((curr) => curr.filter((r) => r.id !== recordToDelete.id));
-      if (selectedRecord?.id === recordToDelete.id) {
-        setSelectedRecord(null);
-      }
-    } finally {
-      setRecordToDelete(null);
+      await OfficerCloudSyncService.deleteRecord(target);
+    } catch {
+      void loadAllData(true);
     }
   };
 
@@ -2534,19 +2548,24 @@ export function OfficerRecordsHub() {
                 const d = (selectedRecord.details || {}) as Record<string, unknown>;
                 const excludedKeys = new Set([
                   'id', 'products', 'items', 'stock_details', 'savedAt', 'issuedAt', 'createdAt', 'updatedAt',
+                  'created_at', 'updated_at', 'officer_id',
                   'observations', 'remarks', 'reason', 'contravention_details', 'irregularities_observed',
                   'action_taken', 'entityName', 'referenceNumber', 'recordDate', 'synced',
                   'dealerName', 'firmName', 'partyName',
                   'manualDealerManufacturerImporterName',
                   'nameOfDealer', 'dealerFirmName',
                   'labStatus', 'labReportRef', 'dispatchedAt', 'reportReceivedAt', 'failureFinding',
-                  'sampleProducts', 'covering_letter_json', 'payload_json'
+                  'sampleProducts', 'covering_letter_json', 'payload_json',
+                  'pdfHash', 'issuedPdfSha256', '__canonical_sha256',
+                  'manualMandal', 'manualDistrict', 'manualDivision', 'manualPlaceOfCollection',
+                  'nameOther', 'manufacturerOther', 'reanalysisCaseId', 'letterType', 'officerDetails', 'metadataForPdf',
                 ]);
                 const flattenKeys = new Set(['form', 'data', 'payload']);
 
                 const flatEntriesAll: [string, unknown][] = [];
                 const pushEntry = (key: string, val: unknown) => {
                   if (excludedKeys.has(key) || val === '' || val === null || val === undefined) return;
+                  if (typeof val === 'boolean') return;
                   if (typeof val === 'object') {
                     // Skip plain objects and arrays of objects (inspection
                     // checklist rows like detentions/defects) — they render as
@@ -2613,12 +2632,7 @@ export function OfficerRecordsHub() {
                   {
                     title: 'Location / Jurisdiction',
                     te: 'ప్రాంతం / మండలం',
-                    pattern: /mandal|district|division|place|location|premises|office|zone|region|village|street|road|door/i,
-                  },
-                  {
-                    title: 'Other Details',
-                    te: 'ఇతర వివరాలు',
-                    pattern: /.*/,
+                    pattern: /^(mandal|district|division|placeOfCollection|collectionPlace|premisesLocation|salePointAddress)$/i,
                   },
                 ];
 

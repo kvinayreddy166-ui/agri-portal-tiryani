@@ -70,6 +70,65 @@ export function normalizeDistrictName(district: string | null | undefined): stri
   return SQUASHED_DISTRICT_LOOKUP[key] || trimmed;
 }
 
+const DISTRICT_FILTER_VARIANTS: Record<string, string[]> = {
+  Hanumakonda: ['Hanumakonda', 'Hanamkonda', 'Hanamakonda'],
+  'Kumurambheem Asifabad': [
+    'Kumurambheem Asifabad',
+    'Kumrambheem Asifabad',
+    'Kumuram Bheem Asifabad',
+    'Kumram Bheem Asifabad',
+    'Kumurambheem',
+    'Kumrambheem',
+  ],
+  'Medchal–Malkajgiri': ['Medchal–Malkajgiri', 'Medchal-Malkajgiri', 'Medchal Malkajgiri'],
+  'Ranga Reddy': ['Ranga Reddy', 'Rangareddy'],
+};
+
+/**
+ * Returns all known DB spelling variants for a canonical district name so
+ * server-side filters match legacy and alternate spellings too.
+ */
+export function getDistrictFilterVariants(district: string): string[] {
+  const canonical = normalizeDistrictName(district);
+  if (!canonical) return [];
+  return DISTRICT_FILTER_VARIANTS[canonical] ?? [canonical];
+}
+
+const MANDAL_DISTRICT_ALIASES: Record<string, string> = {
+  kazipet: 'Hanumakonda',
+  khazipet: 'Hanumakonda',
+  madikonda: 'Hanumakonda',
+  hanumakonda: 'Hanumakonda',
+  hanamkonda: 'Hanumakonda',
+};
+
+let mandalToDistrictCache: Map<string, string> | null = null;
+
+function getMandalToDistrictCache(): Map<string, string> {
+  if (!mandalToDistrictCache) {
+    const map = new Map<string, string>(Object.entries(MANDAL_DISTRICT_ALIASES));
+    for (const [district, mandals] of Object.entries(TELANGANA_DISTRICT_MANDAL_MAPPING)) {
+      const canonical = normalizeDistrictName(district);
+      for (const mandal of mandals) {
+        const key = mandal.replace(/\([^)]*\)/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+        if (key && !map.has(key)) map.set(key, canonical);
+      }
+    }
+    mandalToDistrictCache = map;
+  }
+  return mandalToDistrictCache;
+}
+
+/**
+ * Resolves the canonical Telangana district that contains a given mandal/place
+ * (e.g., "Kazipet", "Madikonda", "Hanamkonda" -> "Hanumakonda").
+ */
+export function resolveDistrictForMandal(mandal: string | null | undefined): string {
+  const key = String(mandal ?? '').replace(/\([^)]*\)/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  if (!key) return '';
+  return getMandalToDistrictCache().get(key) || '';
+}
+
 export const TELANGANA_DISTRICT_MANDAL_MAPPING: Record<string, string[]> = {
   'Adilabad': [
     'Adilabad Rural', 'Adilabad Urban', 'Bazarhatnoor', 'Bela', 'Boath', 'Bheempur', 'Gudihatnoor', 'Ichoda', 'Jainath', 'Mavala', 'Neradigonda', 'Sirikonda', 'Talamadugu', 'Tamsi', 'Gadiguda', 'Inderavelly', 'Narnoor', 'Utnoor',

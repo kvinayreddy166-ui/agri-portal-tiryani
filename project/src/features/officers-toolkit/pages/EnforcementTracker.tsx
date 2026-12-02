@@ -33,6 +33,7 @@ import {
   getStatutoryNonComplianceInfo,
 } from '../services/enforcementTrackerService';
 import type { StatutoryCommodity, StatutoryOrderType } from '../../auth/types/officerAuth';
+import { normalizeDistrictName, resolveDistrictForMandal } from '../../../shared/data/telanganaDistrictMandalData';
 import { DealerProfileDrawer } from '../components/DealerProfileDrawer';
 
 type TrackerTab = 'inspections' | 'scorecards' | 'samples' | 'stop_sale' | 'seizure' | 'scn';
@@ -158,7 +159,12 @@ export function EnforcementTracker({ embedded = false }: { embedded?: boolean })
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
-  const [sampleToDelete, setSampleToDelete] = useState<SamplePipelineItem | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<
+    | { kind: 'order'; order: OrderRow }
+    | { kind: 'inspection'; insp: { id: string; dealerName: string; commodity: StatutoryCommodity; licenseNumber?: string; date: string; local: boolean; officerId?: string | null; rawId?: string } }
+    | { kind: 'sample'; sample: SamplePipelineItem }
+    | null
+  >(null);
   const [markingSample, setMarkingSample] = useState<{
     sample: SamplePipelineItem;
     finding: ReturnType<typeof getStatutoryNonComplianceInfo>;
@@ -240,6 +246,19 @@ export function EnforcementTracker({ embedded = false }: { embedded?: boolean })
   const samplePipeline = useMemo(() => (data ? EnforcementTrackerService.buildSamplePipeline(data.samples) : []), [data]);
 
   const normLoc = (v?: string | null) => (v ?? '').trim().toLowerCase();
+  const normDistrict = (v?: string | null) => normalizeDistrictName(v).toLowerCase();
+  const resolveTrackerDistrict = useCallback(
+    (storedDistrict: string, mandal: string, ...hints: unknown[]) => {
+      const byMandal = resolveDistrictForMandal(mandal);
+      if (byMandal) return byMandal;
+      const hintText = hints.filter((h) => typeof h === 'string').join(' ').toLowerCase();
+      if (/\b(madikonda|hanumakonda|hanamkonda|kazipet|khazipet)\b/.test(hintText)) {
+        return 'Hanumakonda';
+      }
+      return normalizeDistrictName(storedDistrict);
+    },
+    []
+  );
 
   // Orders store district/mandal both as columns and inside payload_json; the
   // 'Others' sentinel means the real value sits in manualDistrict/manualMandal.
@@ -253,11 +272,13 @@ export function EnforcementTracker({ embedded = false }: { embedded?: boolean })
       }
       return '';
     };
+    const mandal = locVal(o.mandal, payload.mandal, payload.manualMandal, nested.mandal, nested.manualMandal);
+    const storedDistrict = locVal(o.district, payload.district, payload.manualDistrict, nested.district, nested.manualDistrict);
     return {
-      district: locVal(o.district, payload.district, payload.manualDistrict, nested.district, nested.manualDistrict),
-      mandal: locVal(o.mandal, payload.mandal, payload.manualMandal, nested.mandal, nested.manualMandal),
+      district: resolveTrackerDistrict(storedDistrict, mandal, o.firm_name, payload.dealerAddress, nested.dealerAddress),
+      mandal,
     };
-  }, []);
+  }, [resolveTrackerDistrict]);
 
   // Inspections keep their form payload inside findings_json (optionally nested
   // under `form` for local drafts). Location keys vary by form, so resolve
@@ -273,15 +294,22 @@ export function EnforcementTracker({ embedded = false }: { embedded?: boolean })
       }
       return '';
     };
+    const mandal = locVal(
+      src.mandal, src.manualMandal,
+      src.placeOfCollectionMandal, src.manualPlaceOfCollection,
+      src.placeOfCollection, src.collectionPlace
+    );
+    const storedDistrict = locVal(src.district, src.manualDistrict);
     return {
-      district: locVal(src.district, src.manualDistrict),
-      mandal: locVal(
-        src.mandal, src.manualMandal,
-        src.placeOfCollectionMandal, src.manualPlaceOfCollection,
-        src.placeOfCollection, src.collectionPlace
-      ),
+      district: resolveTrackerDistrict(storedDistrict, mandal, i.firm_name, src.dealerName, src.dealerAddress, src.address),
+      mandal,
     };
-  }, []);
+  }, [resolveTrackerDistrict]);
+
+  const sampleLocationDistrict = useCallback(
+    (s: SamplePipelineItem) => resolveTrackerDistrict(s.district ?? '', s.mandal ?? '', s.dealerName),
+    [resolveTrackerDistrict]
+  );
 
   const locationDistricts = useMemo(() => {
     const set = new Set<string>();
@@ -290,7 +318,7 @@ export function EnforcementTracker({ embedded = false }: { embedded?: boolean })
       if (d) set.add(d);
     }
     for (const s of samplePipeline) {
-      const d = (s.district ?? '').trim();
+      const d = sampleLocationDistrict(s);
       if (d) set.add(d);
     }
     for (const i of data?.inspections ?? []) {
@@ -298,12 +326,12 @@ export function EnforcementTracker({ embedded = false }: { embedded?: boolean })
       if (d) set.add(d);
     }
     return Array.from(set).sort((a, b) => a.localeCompare(b));
-  }, [data, samplePipeline, orderLocation, inspectionLocation]);
+  }, [data, samplePipeline, orderLocation, inspectionLocation, sampleLocationDistrict]);
   const locationMandals = useMemo(() => {
     const set = new Set<string>();
-    const districtFilter = locationDistrict === 'all' ? null : normLoc(locationDistrict);
+    const districtFilter = locationDistrict === 'all' ? null : normDistrict(locationDistrict);
     const addIfMatch = (district: string | undefined, mandal: string | undefined) => {
-      if (districtFilter && normLoc(district) !== districtFilter) return;
+      if (districtFilter && normDistrict(district) !== districtFilter) return;
       const m = (mandal ?? '').trim();
       if (m) set.add(m);
     };
@@ -312,16 +340,16 @@ export function EnforcementTracker({ embedded = false }: { embedded?: boolean })
       addIfMatch(loc.district, loc.mandal);
     }
     for (const s of samplePipeline) {
-      addIfMatch(s.district, s.mandal);
+      addIfMatch(sampleLocationDistrict(s), s.mandal);
     }
     for (const i of data?.inspections ?? []) {
       const loc = inspectionLocation(i);
       addIfMatch(loc.district, loc.mandal);
     }
     return Array.from(set).sort((a, b) => a.localeCompare(b));
-  }, [data, samplePipeline, locationDistrict, orderLocation, inspectionLocation]);
+  }, [data, samplePipeline, locationDistrict, orderLocation, inspectionLocation, sampleLocationDistrict]);
   const matchesLocation = useCallback((district?: string | null, mandal?: string | null) => {
-    if (locationDistrict !== 'all' && normLoc(district) !== normLoc(locationDistrict)) return false;
+    if (locationDistrict !== 'all' && normDistrict(district) !== normDistrict(locationDistrict)) return false;
     if (locationMandal !== 'all' && normLoc(mandal) !== normLoc(locationMandal)) return false;
     return true;
   }, [locationDistrict, locationMandal]);
@@ -333,7 +361,7 @@ export function EnforcementTracker({ embedded = false }: { embedded?: boolean })
       if (matchesLocation(loc.district, loc.mandal)) names.add(o.firm_name.trim().toLowerCase());
     }
     for (const s of samplePipeline) {
-      if (matchesLocation(s.district, s.mandal)) names.add(s.dealerName.trim().toLowerCase());
+      if (matchesLocation(sampleLocationDistrict(s), s.mandal)) names.add(s.dealerName.trim().toLowerCase());
     }
     for (const i of data?.inspections ?? []) {
       const loc = inspectionLocation(i);
@@ -355,6 +383,8 @@ export function EnforcementTracker({ embedded = false }: { embedded?: boolean })
       licenseNumber: i.license_number,
       date: i.inspection_date,
       local: i.id.startsWith('local-'),
+      officerId: i.officer_id ?? null,
+      rawId: typeof fj.id === 'string' ? fj.id : undefined,
       district: loc.district,
       mandal: loc.mandal,
       inspectorName: str(src.inspectorName),
@@ -386,7 +416,7 @@ export function EnforcementTracker({ embedded = false }: { embedded?: boolean })
   const filteredSamples = useMemo(() => {
     let list = samplePipeline;
     if (locationDistrict !== 'all' || locationMandal !== 'all') {
-      list = list.filter((s) => matchesLocation(s.district, s.mandal));
+      list = list.filter((s) => matchesLocation(sampleLocationDistrict(s), s.mandal));
     }
     if (sampleCommodityFilter !== 'all') {
       list = list.filter((s) => s.commodity === sampleCommodityFilter);
@@ -411,7 +441,7 @@ export function EnforcementTracker({ embedded = false }: { embedded?: boolean })
       s.sampleCode.toLowerCase().includes(q) ||
       s.productLabel.toLowerCase().includes(q)
     );
-  }, [samplePipeline, searchQuery, sampleCommodityFilter, sampleYearFilter, sampleStatusFilter, sampleOverdueFilter, locationDistrict, locationMandal, matchesLocation]);
+  }, [samplePipeline, searchQuery, sampleCommodityFilter, sampleYearFilter, sampleStatusFilter, sampleOverdueFilter, locationDistrict, locationMandal, matchesLocation, sampleLocationDistrict]);
 
   const orderYears = useMemo(() => {
     const years = new Set<string>();
@@ -513,10 +543,16 @@ export function EnforcementTracker({ embedded = false }: { embedded?: boolean })
     void load(true);
   };
 
-  const handleDeleteSample = async () => {
-    if (!sampleToDelete) return;
-    await EnforcementTrackerService.deleteSample(sampleToDelete.id);
-    setSampleToDelete(null);
+  const handleConfirmDelete = async () => {
+    if (!deleteTarget || !isAdminUser) return;
+    if (deleteTarget.kind === 'order') {
+      await EnforcementTrackerService.deleteOrder(deleteTarget.order);
+    } else if (deleteTarget.kind === 'inspection') {
+      await EnforcementTrackerService.deleteInspection(deleteTarget.insp);
+    } else {
+      await EnforcementTrackerService.deleteSample(deleteTarget.sample.id);
+    }
+    setDeleteTarget(null);
     void load(true);
   };
 
@@ -753,11 +789,22 @@ export function EnforcementTracker({ embedded = false }: { embedded?: boolean })
                     )}
                   </p>
                 </div>
-                <div className="text-right">
+                <div className="flex items-center gap-1.5 text-right">
                   {(order.reply_status ?? 'PENDING') !== 'PENDING' && order.reply_status && (
                     <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-black text-slate-500 dark:bg-slate-800 dark:text-slate-400">
                       {order.reply_status}
                     </span>
+                  )}
+                  {isAdminUser && (
+                    <button
+                      type="button"
+                      onClick={() => setDeleteTarget({ kind: 'order', order })}
+                      className="rounded-lg p-1.5 text-slate-400 transition hover:bg-red-50 hover:text-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 dark:hover:bg-red-950/40"
+                      aria-label={t('Delete order', 'ఉత్తర్వును తొలగించు')}
+                      title={t('Delete order', 'ఉత్తర్వును తొలగించు')}
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
                   )}
                 </div>
               </div>
@@ -862,9 +909,22 @@ export function EnforcementTracker({ embedded = false }: { embedded?: boolean })
                     </p>
                   )}
                 </div>
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-600 ring-1 ring-teal-200 dark:bg-teal-950/60 dark:text-teal-300 dark:ring-teal-800/60">
-                  <ClipboardCheck className="h-4 w-4" />
-                </span>
+                <div className="flex shrink-0 items-center gap-1.5">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-50 text-teal-600 ring-1 ring-teal-200 dark:bg-teal-950/60 dark:text-teal-300 dark:ring-teal-800/60">
+                    <ClipboardCheck className="h-4 w-4" />
+                  </span>
+                  {isAdminUser && (
+                    <button
+                      type="button"
+                      onClick={() => setDeleteTarget({ kind: 'inspection', insp })}
+                      className="rounded-lg p-1.5 text-slate-400 transition hover:bg-red-50 hover:text-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 dark:hover:bg-red-950/40"
+                      aria-label={t('Delete inspection', 'తనిఖీని తొలగించు')}
+                      title={t('Delete inspection', 'తనిఖీని తొలగించు')}
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
+                  )}
+                </div>
               </div>
             </div>
           ))}
@@ -1216,15 +1276,17 @@ export function EnforcementTracker({ embedded = false }: { embedded?: boolean })
                             </button>
                           </div>
                         )}
-                        <button
-                          type="button"
-                          onClick={() => setSampleToDelete(s)}
-                          className="rounded-lg p-1.5 text-slate-400 transition hover:bg-red-50 hover:text-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 dark:hover:bg-red-950/40"
-                          aria-label={t('Delete sample', 'నమూనాను తొలగించు')}
-                          title={t('Delete sample', 'నమూనాను తొలగించు')}
-                        >
-                          <Trash2 className="h-3.5 w-3.5" />
-                        </button>
+                        {isAdminUser && (
+                          <button
+                            type="button"
+                            onClick={() => setDeleteTarget({ kind: 'sample', sample: s })}
+                            className="rounded-lg p-1.5 text-slate-400 transition hover:bg-red-50 hover:text-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 dark:hover:bg-red-950/40"
+                            aria-label={t('Delete sample', 'నమూనాను తొలగించు')}
+                            title={t('Delete sample', 'నమూనాను తొలగించు')}
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                          </button>
+                        )}
                       </div>
                     </div>
                   ))}
@@ -1379,13 +1441,27 @@ export function EnforcementTracker({ embedded = false }: { embedded?: boolean })
       )}
 
       <ConfirmDialog
-        open={Boolean(sampleToDelete)}
-        title={t('Delete this sample?', 'ఈ నమూనా తొలగించాలా?')}
-        message={sampleToDelete ? `${sampleToDelete.sampleCode} — ${sampleToDelete.dealerName}` : ''}
+        open={Boolean(deleteTarget)}
+        title={
+          deleteTarget?.kind === 'order'
+            ? t('Delete this order?', 'ఈ ఉత్తర్వును తొలగించాలా?')
+            : deleteTarget?.kind === 'inspection'
+              ? t('Delete this inspection?', 'ఈ తనిఖీని తొలగించాలా?')
+              : t('Delete this sample?', 'ఈ నమూనా తొలగించాలా?')
+        }
+        message={
+          deleteTarget?.kind === 'order'
+            ? `${deleteTarget.order.order_number} — ${deleteTarget.order.firm_name}`
+            : deleteTarget?.kind === 'inspection'
+              ? `${deleteTarget.insp.dealerName} — ${deleteTarget.insp.date}`
+              : deleteTarget?.kind === 'sample'
+                ? `${deleteTarget.sample.sampleCode} — ${deleteTarget.sample.dealerName}`
+                : ''
+        }
         confirmLabel={t('Delete Permanently', 'శాశ్వతంగా తొలగించు')}
         cancelLabel={t('Cancel', 'రద్దు చేయండి')}
-        onConfirm={() => void handleDeleteSample()}
-        onCancel={() => setSampleToDelete(null)}
+        onConfirm={() => void handleConfirmDelete()}
+        onCancel={() => setDeleteTarget(null)}
       />
 
       {dealer360Name && data && (

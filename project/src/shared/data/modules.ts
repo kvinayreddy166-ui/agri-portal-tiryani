@@ -4,7 +4,7 @@ import {
   FolderOpen, Database, BookOpen, Gavel, CalendarDays,
   Phone, FileCheck, Files, Users,
   ClipboardCheck, FlaskConical, Calculator, Stethoscope, Scale,
-  Globe, Settings, Store, MessageSquarePlus, MessageSquareWarning, type LucideIcon,
+  Globe, Store, MessageSquarePlus, MessageSquareWarning, type LucideIcon,
 } from 'lucide-react';
 
 export interface ModuleMenuItem {
@@ -59,7 +59,6 @@ export const MODULE_MENU_ITEMS: ModuleMenuItem[] = [
   { id: 'officer-records', label: 'Records & Downloads', icon: Archive, desc: 'Your saved records and cloud storage', descTe: 'మీ సేవ్ చేసిన రికార్డులు & క్లౌడ్ నిల్వ' },
   { id: 'user-management', label: 'User Management', icon: Users, adminOnly: true, desc: 'Manage registered officer accounts', descTe: 'నమోదిత అధికారి ఖాతాలను నిర్వహించండి' },
   { id: 'feedback-admin', label: 'Feedback Admin', icon: MessageSquareWarning, adminOnly: true, desc: 'Manage and respond to user feedback', descTe: 'వినియోగదారు ఫీడ్‌బ్యాక్‌ను నిర్వహించండి & ప్రతిస్పందించండి' },
-  { id: 'settings', label: 'Settings', icon: Settings, desc: 'Account, language and app settings', descTe: 'ఖాతా, భాష & యాప్ సెట్టింగులు' },
 ];
 
 // Admin-only modules hidden even from the full-access officer
@@ -114,7 +113,7 @@ export function moduleSections(items: ModuleMenuItem[], t: (key: string, telugu:
     },
     {
       title: t('Administration', 'నిర్వహణ'),
-      ids: ['user-management', 'dealer-management', 'feedback-admin', 'settings'],
+      ids: ['user-management', 'dealer-management', 'feedback-admin'],
     },
   ];
 

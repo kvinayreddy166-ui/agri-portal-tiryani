@@ -288,16 +288,16 @@
     "semantic_hash": "0ec05d151f38872a878a5ff08dcf1d58"
   },
   "project/src/app/App.tsx": {
-    "mtime": 1796170283.6433275,
-    "seen": 1796178406.9232233,
-    "ast_hash": "dae8ed4cf0b9a8fe43b229b64cc05794",
-    "semantic_hash": "dae8ed4cf0b9a8fe43b229b64cc05794"
+    "mtime": 1796195706.482136,
+    "seen": 1796195850.6905205,
+    "ast_hash": "240a7bc0110f1a704095a497063c1beb",
+    "semantic_hash": ""
   },
   "project/src/app/Layout.tsx": {
-    "mtime": 1796144631.0996623,
-    "seen": 1796178406.9232268,
-    "ast_hash": "d9208a9adbb885d3010d54076d2782ac",
-    "semantic_hash": "d9208a9adbb885d3010d54076d2782ac"
+    "mtime": 1796199364.0982795,
+    "seen": 1796199419.6717863,
+    "ast_hash": "b3208ea08d8efb3516bae92523bfba91",
+    "semantic_hash": ""
   },
   "project/src/app/components/ErrorBoundary.tsx": {
     "mtime": 1796144631.0867844,
@@ -918,9 +918,9 @@
     "semantic_hash": "6dd01ee3c5357908652caa95f4b5620c"
   },
   "project/src/features/dashboard/pages/Dashboard.tsx": {
-    "mtime": 1796195354.66283,
-    "seen": 1796195459.755506,
-    "ast_hash": "098bcb6e6c61077550355ad0eb674167",
+    "mtime": 1796195749.081981,
+    "seen": 1796195850.6907134,
+    "ast_hash": "af27a9325d2477902daf43a56c1d66e8",
     "semantic_hash": ""
   },
   "project/src/features/dashboard/pages/OfficerDashboardView.test.tsx": {
@@ -1026,10 +1026,10 @@
     "semantic_hash": "e43d104e2770eca46e98285217d2f75f"
   },
   "project/src/features/dealer-stock/pages/DealerManagement.tsx": {
-    "mtime": 1795082818.3864033,
-    "seen": 1796178406.9235482,
-    "ast_hash": "10f8ffbdd93717386cce88ca3fc7c187",
-    "semantic_hash": "10f8ffbdd93717386cce88ca3fc7c187"
+    "mtime": 1796198550.1414719,
+    "seen": 1796198610.693472,
+    "ast_hash": "5581cbaf351765b2f3b7739d1f09d66a",
+    "semantic_hash": ""
   },
   "project/src/features/dealer-stock/pages/DealerStockPortal.tsx": {
     "mtime": 1796144631.4041302,
@@ -1302,9 +1302,9 @@
     "semantic_hash": "eda9743c890c45861306c424ed6472c6"
   },
   "project/src/features/officers-toolkit/components/OfficerRecordsHub.tsx": {
-    "mtime": 1796185620.5950036,
-    "seen": 1796185862.4629464,
-    "ast_hash": "94b59e88055a65f47138e95090025df6",
+    "mtime": 1796199862.2823415,
+    "seen": 1796199926.888235,
+    "ast_hash": "68fb460615c334d3414907f3aaf8988a",
     "semantic_hash": ""
   },
   "project/src/features/officers-toolkit/components/PesticideSeizureOrderEntry.tsx": {
@@ -1482,10 +1482,10 @@
     "semantic_hash": ""
   },
   "project/src/features/officers-toolkit/pages/EnforcementTracker.tsx": {
-    "mtime": 1795609988.7832284,
-    "seen": 1796178406.9237356,
-    "ast_hash": "c4f38d56cae213702d95731713d015a9",
-    "semantic_hash": "c4f38d56cae213702d95731713d015a9"
+    "mtime": 1796199061.81196,
+    "seen": 1796199313.71582,
+    "ast_hash": "056ccada444c9ec8489c8f14207b147f",
+    "semantic_hash": ""
   },
   "project/src/features/officers-toolkit/pages/FertilizerDealerInspection.tsx": {
     "mtime": 1796195360.5166128,
@@ -1554,10 +1554,10 @@
     "semantic_hash": "3f1e300333815fb872e3e9405deac590"
   },
   "project/src/features/officers-toolkit/services/enforcementTrackerService.ts": {
-    "mtime": 1796142108.7283287,
-    "seen": 1796178406.923764,
-    "ast_hash": "04b777065f3e9f27319b723247285fc9",
-    "semantic_hash": "04b777065f3e9f27319b723247285fc9"
+    "mtime": 1796199244.289539,
+    "seen": 1796199313.7158716,
+    "ast_hash": "87ebe6d69d85f0a08f61f7cc8fc6db08",
+    "semantic_hash": ""
   },
   "project/src/features/officers-toolkit/services/enforcementTrackerStatutorySamples.test.ts": {
     "mtime": 1794055674.3663888,
@@ -1878,9 +1878,9 @@
     "semantic_hash": ""
   },
   "project/src/features/tour-diary/lib/tourDiaryData.ts": {
-    "mtime": 1796184456.1218348,
-    "seen": 1796184658.2299547,
-    "ast_hash": "05a867314bf4b2787f6611529ae46270",
+    "mtime": 1796195699.375432,
+    "seen": 1796195850.6910026,
+    "ast_hash": "4d0cf85e5b2035d6effc24d6c767b57d",
     "semantic_hash": ""
   },
   "project/src/features/tour-diary/lib/tourDiaryExcel.ts": {
@@ -2070,9 +2070,9 @@
     "semantic_hash": "984d4b807bb425dceb4f76fd86970629"
   },
   "project/src/shared/context/AuthContext.tsx": {
-    "mtime": 1796180575.583433,
-    "seen": 1796181080.2438924,
-    "ast_hash": "fd8325a06e42ba8c755d6073c676c69d",
+    "mtime": 1796195713.6818075,
+    "seen": 1796195850.691059,
+    "ast_hash": "677f0f830fe0cd288a5cc764b47cdae2",
     "semantic_hash": ""
   },
   "project/src/shared/context/LanguageContext.tsx": {
@@ -2094,16 +2094,16 @@
     "semantic_hash": "41871418f7847cc69dafc4c6f2e46d9a"
   },
   "project/src/shared/data/modules.ts": {
-    "mtime": 1796190114.86796,
-    "seen": 1796190176.5636716,
-    "ast_hash": "02f666f12e687f7975610be9fb204588",
+    "mtime": 1796199470.6093073,
+    "seen": 1796199524.2030363,
+    "ast_hash": "b4eb1dffc6ebf8c93bfa84428c8e1787",
     "semantic_hash": ""
   },
   "project/src/shared/data/telanganaDistrictMandalData.ts": {
-    "mtime": 1794498993.7557707,
-    "seen": 1796178406.9240108,
-    "ast_hash": "520a7bd3d8b9426dd261d573c1b28e18",
-    "semantic_hash": "520a7bd3d8b9426dd261d573c1b28e18"
+    "mtime": 1796198764.662724,
+    "seen": 1796198858.2495756,
+    "ast_hash": "701fe1c02128f7b8664f400ed0d5dcab",
+    "semantic_hash": ""
   },
   "project/src/shared/hooks/useBackButtonOverlay.ts": {
     "mtime": 1795030067.7033703,
@@ -2142,10 +2142,10 @@
     "semantic_hash": "3dcafe9d7c9d36f91142bae9eafe1a8c"
   },
   "project/src/shared/lib/breadcrumbTrail.ts": {
-    "mtime": 1795170434.6919875,
-    "seen": 1796178406.9240274,
-    "ast_hash": "c6c481a60cf5b814b0aed2e26ea1faed",
-    "semantic_hash": "c6c481a60cf5b814b0aed2e26ea1faed"
+    "mtime": 1796195696.7874959,
+    "seen": 1796195850.6910803,
+    "ast_hash": "986951bac8568cece81a96f6c299be56",
+    "semantic_hash": ""
   },
   "project/src/shared/lib/errorDrain.ts": {
     "mtime": 1794850166.159692,

@@ -294,9 +294,9 @@
     "semantic_hash": ""
   },
   "project/src/app/Layout.tsx": {
-    "mtime": 1796195702.011336,
-    "seen": 1796195850.6905231,
-    "ast_hash": "4f127fc6e0a74ddd194c70cbdd88b96d",
+    "mtime": 1796199364.0982795,
+    "seen": 1796199419.6717863,
+    "ast_hash": "b3208ea08d8efb3516bae92523bfba91",
     "semantic_hash": ""
   },
   "project/src/app/components/ErrorBoundary.tsx": {
@@ -1026,10 +1026,10 @@
     "semantic_hash": "e43d104e2770eca46e98285217d2f75f"
   },
   "project/src/features/dealer-stock/pages/DealerManagement.tsx": {
-    "mtime": 1795082818.3864033,
-    "seen": 1796178406.9235482,
-    "ast_hash": "10f8ffbdd93717386cce88ca3fc7c187",
-    "semantic_hash": "10f8ffbdd93717386cce88ca3fc7c187"
+    "mtime": 1796198550.1414719,
+    "seen": 1796198610.693472,
+    "ast_hash": "5581cbaf351765b2f3b7739d1f09d66a",
+    "semantic_hash": ""
   },
   "project/src/features/dealer-stock/pages/DealerStockPortal.tsx": {
     "mtime": 1796144631.4041302,
@@ -1302,9 +1302,9 @@
     "semantic_hash": "eda9743c890c45861306c424ed6472c6"
   },
   "project/src/features/officers-toolkit/components/OfficerRecordsHub.tsx": {
-    "mtime": 1796185620.5950036,
-    "seen": 1796185862.4629464,
-    "ast_hash": "94b59e88055a65f47138e95090025df6",
+    "mtime": 1796200373.486174,
+    "seen": 1796200433.3733156,
+    "ast_hash": "c69f8ceb8a1eee16ecc08aa8d38f8726",
     "semantic_hash": ""
   },
   "project/src/features/officers-toolkit/components/PesticideSeizureOrderEntry.tsx": {
@@ -1482,10 +1482,10 @@
     "semantic_hash": ""
   },
   "project/src/features/officers-toolkit/pages/EnforcementTracker.tsx": {
-    "mtime": 1795609988.7832284,
-    "seen": 1796178406.9237356,
-    "ast_hash": "c4f38d56cae213702d95731713d015a9",
-    "semantic_hash": "c4f38d56cae213702d95731713d015a9"
+    "mtime": 1796199061.81196,
+    "seen": 1796199313.71582,
+    "ast_hash": "056ccada444c9ec8489c8f14207b147f",
+    "semantic_hash": ""
   },
   "project/src/features/officers-toolkit/pages/FertilizerDealerInspection.tsx": {
     "mtime": 1796195360.5166128,
@@ -1554,10 +1554,10 @@
     "semantic_hash": "3f1e300333815fb872e3e9405deac590"
   },
   "project/src/features/officers-toolkit/services/enforcementTrackerService.ts": {
-    "mtime": 1796142108.7283287,
-    "seen": 1796178406.923764,
-    "ast_hash": "04b777065f3e9f27319b723247285fc9",
-    "semantic_hash": "04b777065f3e9f27319b723247285fc9"
+    "mtime": 1796199244.289539,
+    "seen": 1796199313.7158716,
+    "ast_hash": "87ebe6d69d85f0a08f61f7cc8fc6db08",
+    "semantic_hash": ""
   },
   "project/src/features/officers-toolkit/services/enforcementTrackerStatutorySamples.test.ts": {
     "mtime": 1794055674.3663888,
@@ -1590,9 +1590,9 @@
     "semantic_hash": ""
   },
   "project/src/features/officers-toolkit/services/officerDocumentArchiveService.ts": {
-    "mtime": 1796195332.4952152,
-    "seen": 1796195459.7560863,
-    "ast_hash": "15750694e1aa1e62ab1b0d2ab64b1202",
+    "mtime": 1796200347.0583906,
+    "seen": 1796200433.373423,
+    "ast_hash": "9e4fc19ffa9c6eb2306a6b896c0891c8",
     "semantic_hash": ""
   },
   "project/src/features/officers-toolkit/services/officerDocumentQueue.test.ts": {
@@ -2094,16 +2094,16 @@
     "semantic_hash": "41871418f7847cc69dafc4c6f2e46d9a"
   },
   "project/src/shared/data/modules.ts": {
-    "mtime": 1796190114.86796,
-    "seen": 1796190176.5636716,
-    "ast_hash": "02f666f12e687f7975610be9fb204588",
+    "mtime": 1796199470.6093073,
+    "seen": 1796199524.2030363,
+    "ast_hash": "b4eb1dffc6ebf8c93bfa84428c8e1787",
     "semantic_hash": ""
   },
   "project/src/shared/data/telanganaDistrictMandalData.ts": {
-    "mtime": 1794498993.7557707,
-    "seen": 1796178406.9240108,
-    "ast_hash": "520a7bd3d8b9426dd261d573c1b28e18",
-    "semantic_hash": "520a7bd3d8b9426dd261d573c1b28e18"
+    "mtime": 1796198764.662724,
+    "seen": 1796198858.2495756,
+    "ast_hash": "701fe1c02128f7b8664f400ed0d5dcab",
+    "semantic_hash": ""
   },
   "project/src/shared/hooks/useBackButtonOverlay.ts": {
     "mtime": 1795030067.7033703,

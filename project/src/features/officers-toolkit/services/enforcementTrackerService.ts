@@ -772,6 +772,53 @@ export class EnforcementTrackerService {
     return !error;
   }
 
+  static async deleteOrder(order: OrderRow): Promise<boolean> {
+    return OfficerCloudSyncService.deleteRecord({
+      id: order.id,
+      source: order._local ? 'local' : 'cloud',
+      category: 'order',
+      subType: order.order_type,
+      commodity: order.commodity,
+      title: '',
+      referenceNumber: order.order_number,
+      entityName: order.firm_name,
+      recordDate: order.order_date,
+      location: '',
+      details: order.payload_json ?? {},
+      synced: !order._local,
+      createdAt: '',
+      officerId: order.officer_id || null,
+    });
+  }
+
+  static async deleteInspection(insp: {
+    id: string;
+    commodity: StatutoryCommodity;
+    dealerName: string;
+    date: string;
+    licenseNumber?: string;
+    local?: boolean;
+    officerId?: string | null;
+    rawId?: string;
+  }): Promise<boolean> {
+    return OfficerCloudSyncService.deleteRecord({
+      id: insp.id,
+      source: insp.local ? 'local' : 'cloud',
+      category: 'inspection',
+      subType: insp.commodity,
+      commodity: insp.commodity,
+      title: '',
+      referenceNumber: insp.licenseNumber || insp.id,
+      entityName: insp.dealerName,
+      recordDate: insp.date,
+      location: '',
+      details: insp.rawId ? { id: insp.rawId } : {},
+      synced: !insp.local,
+      createdAt: '',
+      officerId: insp.officerId ?? null,
+    });
+  }
+
   static async deleteSample(sampleId: string): Promise<boolean> {
     // Local queue samples (id format: local-<commodity>:<index>) are removed
     // from the covering-letter queue in safeStorage.
