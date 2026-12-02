@@ -805,12 +805,14 @@ export function OfficerRecordsHub() {
   const handleDeleteDocument = async () => {
     if (!docToDelete) return;
     try {
-      await OfficerDocumentArchiveService.deleteDocument(
+      const ok = await OfficerDocumentArchiveService.deleteDocument(
         docToDelete.id,
         docToDelete.object_key,
         docToDelete.original_sha256 || docToDelete.content_hash
       );
-      setDocuments((prev) => prev.filter((d) => d.id !== docToDelete.id));
+      if (ok !== false) {
+        setDocuments((prev) => prev.filter((d) => d.id !== docToDelete.id));
+      }
       // Refresh storage overview
       const newStats = await OfficerDocumentArchiveService.getStorageOverview();
       setStorageStats(newStats);

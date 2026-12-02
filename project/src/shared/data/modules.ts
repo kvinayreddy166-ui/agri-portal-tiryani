@@ -64,7 +64,7 @@ export const MODULE_MENU_ITEMS: ModuleMenuItem[] = [
 
 // Admin-only modules hidden even from the full-access officer
 // (agofficetiryani@gmail.com) — management consoles stay admin-only.
-const ELEVATED_OFFICER_HIDDEN = new Set(['dealer-management', 'user-management', 'farm-mechanization', 'feedback-admin']);
+const ELEVATED_OFFICER_HIDDEN = new Set(['dealer-management', 'user-management', 'farm-mechanization', 'feedback-admin', 'file-directory', 'excel']);
 
 // Modules moved off the admin dashboard — visible to the elevated officer only.
 const ADMIN_HIDDEN = new Set(['stock-analytics', 'analytics', 'dealers']);

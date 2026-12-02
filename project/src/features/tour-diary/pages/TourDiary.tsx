@@ -4,7 +4,7 @@ import { useAuth } from '../../../shared/context/AuthContext';
 import { useLanguage } from '../../../shared/context/LanguageContext';
 import { supabase } from '../../../shared/lib/supabase';
 import { fetchAllRows } from '../../../shared/lib/pagedFetch';
-import { Plus, FileText, Table, Edit, Trash2, ChevronLeft, ChevronRight, ChevronDown, AlertCircle, AlertTriangle, CheckCircle, Info, Eye, NotebookPen, MoreVertical, X, ClipboardList, Download, Printer, Play, Save } from 'lucide-react';
+import { Plus, FileText, Table, Edit, Trash2, ChevronLeft, ChevronRight, ChevronDown, AlertCircle, AlertTriangle, CheckCircle, Info, Eye, NotebookPen, MoreVertical, X, ClipboardList, Download, Printer, Play, Save, CalendarDays, MapPin, Gauge, Navigation } from 'lucide-react';
 import { ModulePageHeader } from '../../../shared/components/ui/ModulePageHeader';
 import { ActionButton } from '../../../shared/components/ui/DesignSystem';
 import { TELANGANA_DISTRICTS, getMandalsForDistrict, SEED_DESIGNATION_OPTIONS, getDivisionsForDistrict } from '../../../shared/data/telanganaDistrictMandalData';
@@ -32,7 +32,7 @@ import {
   TOUR_DIARY_COLUMN_COUNT,
   JOURNEY_MODES,
   PURPOSES,
-  HOLIDAYS_2026,
+  TOUR_DIARY_HOLIDAYS,
   getDaysInMonth,
   getDayName,
   isSunday,
@@ -1221,9 +1221,9 @@ export function TourDiary({
     // Preserve in-memory journeys; do not clear unconditionally
   }
 
-  // Load holidays for current year
+  // Load holidays for configured years (2026 & 2027)
   async function loadHolidays() {
-    const staticHolidays = HOLIDAYS_2026.map((h, index) => ({
+    const staticHolidays = TOUR_DIARY_HOLIDAYS.map((h, index) => ({
       ...h,
       id: `static-${index}`
     }));
@@ -1508,42 +1508,6 @@ export function TourDiary({
     }
     setExpandedOverrides(next);
   }
-
-  // Status for the month-at-a-glance mini calendar
-  type DayCellStatus = 'tour' | 'leave' | 'optionalAvailed' | 'holiday' | 'optional' | 'weeklyOff' | 'pending';
-
-  function getDayCellStatus(date: string, day: number): DayCellStatus {
-    const leaveType = getDateLeaveType(date);
-    if (leaveType === 'NORMAL_LEAVE' || leaveType === 'OPTIONAL_HOLIDAY_LEAVE') return 'leave';
-    if (leaveType === 'OPTIONAL_HOLIDAY') return 'optionalAvailed';
-    if (getJourneysForDate(date).length > 0) return 'tour';
-    if (dateStatusOverrides[date]?.status === 'WORKING') return 'pending';
-    const displayedHolidays = getDisplayedHolidaysForDate(date);
-    if (displayedHolidays.some(h => h.holiday_type === 'GENERAL')) return 'holiday';
-    if (isSunday(currentYear, currentMonth, day) || isSecondSaturday(currentYear, currentMonth, day)) return 'weeklyOff';
-    if (displayedHolidays.some(h => h.holiday_type === 'OPTIONAL')) return 'optional';
-    return 'pending';
-  }
-
-  // Working-day completion progress for the month
-  const monthProgress = useMemo(() => {
-    const totalDays = getDaysInMonth(currentYear, currentMonth);
-    let required = 0;
-    let filled = 0;
-    const pendingDates: string[] = [];
-    for (let day = 1; day <= totalDays; day++) {
-      const date = formatDate(currentYear, currentMonth, day);
-      if (isJourneyRequired(date)) {
-        required++;
-        if (hasCompletedJourney(date)) {
-          filled++;
-        } else {
-          pendingDates.push(date);
-        }
-      }
-    }
-    return { required, filled, pendingDates };
-  }, [currentYear, currentMonth, journeys, dateStatusOverrides, holidays]);
 
   // Autocomplete suggestions built from previously entered journeys (current diary + all saved drafts)
   const placeSuggestions = useMemo(() => {
@@ -2941,180 +2905,299 @@ export function TourDiary({
           </div>
         </div>
 
-        {/* Monthly Summary */}
-        <details className={`group mb-4 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm transition duration-500 dark:border-slate-800 dark:bg-slate-900 ${mounted ? 'opacity-100' : 'translate-y-4 opacity-0'}`}>
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-bold text-slate-900 dark:text-white">
-            <span>Monthly Summary</span>
-            <span className="flex items-center gap-3">
-              <span className="hidden text-xs font-semibold tabular-nums text-slate-500 dark:text-slate-400 sm:inline">
-                {summary.workingDays} working days · {summary.tourDays} tour days · {summary.totalDistance.toFixed(1)} km
-              </span>
-              <ChevronDown className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true" />
-            </span>
-          </summary>
-          <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-3 lg:grid-cols-4">
-            {[
-              { label: 'Working days', value: summary.workingDays, color: 'text-emerald-700 dark:text-emerald-400' },
-              { label: 'Tour days', value: summary.tourDays, color: 'text-emerald-700 dark:text-emerald-400' },
-              { label: 'Total distance', value: `${summary.totalDistance.toFixed(1)} km`, color: 'text-emerald-700 dark:text-emerald-400' },
-              { label: 'Closing meter', value: summary.closingMeter.toFixed(1), color: 'text-emerald-700 dark:text-emerald-400' },
-              { label: 'Leaves availed', value: summary.leavesAvailed, color: 'text-amber-700 dark:text-amber-400' },
-              { label: 'Villages visited', value: summary.villagesVisited, color: 'text-sky-700 dark:text-sky-400' },
-              { label: 'Optional holidays availed', value: summary.optionalHolidaysAvailed, color: 'text-purple-700 dark:text-purple-400' },
-            ].map((stat) => (
-              <div key={stat.label}>
-                <p className="text-[10px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">{stat.label}</p>
-                <p className={`text-base font-black tabular-nums ${stat.color}`}>{stat.value}</p>
+        {/* Monthly Summary — Direct Visual & Graphical Overview */}
+        <section
+          aria-label="Monthly Summary"
+          className={`mb-3 overflow-hidden rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50 via-[#f2fbf5] to-teal-50/90 p-3.5 shadow-sm transition duration-500 dark:border-emerald-800/70 dark:from-emerald-950/50 dark:via-slate-900 dark:to-teal-950/35 sm:p-4 ${mounted ? 'opacity-100' : 'translate-y-4 opacity-0'}`}
+        >
+          {(() => {
+            const tourCoveragePct = summary.workingDays > 0
+              ? Math.min(100, Math.round((summary.tourDays / summary.workingDays) * 100))
+              : 0;
+            const ringRadius = 38;
+            const ringCircumference = 2 * Math.PI * ringRadius;
+            const ringOffset = ringCircumference * (1 - tourCoveragePct / 100);
+            const totalDaysSafe = Math.max(1, summary.totalDays);
+            const nonWorkingDaysCount = Math.max(0, summary.totalDays - summary.workingDays);
+            const otherWorkingDays = Math.max(0, summary.workingDays - summary.tourDays - summary.leavesAvailed);
+            const tourBarPct = (summary.tourDays / totalDaysSafe) * 100;
+            const otherWorkingBarPct = (otherWorkingDays / totalDaysSafe) * 100;
+            const leavesBarPct = (summary.leavesAvailed / totalDaysSafe) * 100;
+            const nonWorkingBarPct = (nonWorkingDaysCount / totalDaysSafe) * 100;
+
+            return (
+              <div className="space-y-4">
+                {/* Header Row */}
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-100/80 pb-3 dark:border-emerald-900/40">
+                  <div className="flex items-center gap-2.5">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200/80 dark:bg-emerald-950/60 dark:text-emerald-300 dark:ring-emerald-800/60">
+                      <CalendarDays className="h-4.5 w-4.5" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <h2 className="text-sm font-black tracking-tight text-slate-900 dark:text-white sm:text-base">
+                        Monthly Summary
+                      </h2>
+                      <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                        {MONTHS[currentMonth - 1]} {currentYear} · {summary.totalDays} calendar days
+                      </p>
+                    </div>
+                  </div>
+                  {summary.isReconciled ? (
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700 ring-1 ring-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:ring-emerald-800">
+                      <CheckCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                      Meter readings reconciled
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-700 ring-1 ring-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:ring-amber-800">
+                      <AlertCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                      Meter reconciliation requires review
+                    </span>
+                  )}
+                </div>
+
+                {/* Graphical Overview Grid */}
+                <div className="grid grid-cols-1 gap-3 lg:grid-cols-12">
+                  {/* Left: Tour Coverage Ring + Distance Route Illustration */}
+                  <div className="flex flex-col justify-between gap-2.5 rounded-xl border border-emerald-200/90 bg-gradient-to-br from-emerald-100/75 via-emerald-50/80 to-teal-100/60 p-3 dark:border-emerald-800/60 dark:from-emerald-900/40 dark:via-emerald-950/40 dark:to-teal-950/35 lg:col-span-5">
+                    <div className="flex items-center gap-3">
+                      <div className="relative flex h-20 w-20 shrink-0 items-center justify-center">
+                        <svg className="h-20 w-20 -rotate-90" viewBox="0 0 96 96" aria-hidden="true">
+                          <circle
+                            cx="48"
+                            cy="48"
+                            r={ringRadius}
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="8"
+                            className="text-emerald-100 dark:text-slate-800"
+                          />
+                          <circle
+                            cx="48"
+                            cy="48"
+                            r={ringRadius}
+                            fill="none"
+                            stroke="url(#tourCoverageGrad)"
+                            strokeWidth="8"
+                            strokeLinecap="round"
+                            strokeDasharray={ringCircumference}
+                            strokeDashoffset={ringOffset}
+                            className="transition-all duration-700 ease-out"
+                          />
+                          <defs>
+                            <linearGradient id="tourCoverageGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                              <stop offset="0%" stopColor="#10b981" />
+                              <stop offset="100%" stopColor="#0d9488" />
+                            </linearGradient>
+                          </defs>
+                        </svg>
+                        <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
+                          <span className="text-lg font-black tabular-nums text-emerald-800 dark:text-emerald-300">
+                            {tourCoveragePct}%
+                          </span>
+                          <span className="text-[9px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                            Tour rate
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="min-w-0 flex-1 space-y-1">
+                        <p className="text-xs font-extrabold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
+                          Field Tour Coverage
+                        </p>
+                        <p className="text-xl font-black tabular-nums text-slate-900 dark:text-white">
+                          {summary.tourDays}{' '}
+                          <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                            / {summary.workingDays} working days
+                          </span>
+                        </p>
+                        <p className="text-xs font-medium text-slate-600 dark:text-slate-300">
+                          {summary.villagesVisited} {summary.villagesVisited === 1 ? 'village' : 'villages'} covered this month
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Stylized Route / Odometer Graphic */}
+                    <div className="rounded-lg border border-emerald-200/70 bg-white/90 px-3 py-2.5 dark:border-slate-800 dark:bg-slate-950/60">
+                      <div className="flex items-center justify-between text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                        <span className="inline-flex items-center gap-1">
+                          <Gauge className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+                          Start: <strong className="tabular-nums text-slate-800 dark:text-slate-200">{summary.openingMeter.toFixed(1)}</strong>
+                        </span>
+                        <span className="inline-flex items-center gap-1 font-black text-emerald-700 dark:text-emerald-400">
+                          <Navigation className="h-3.5 w-3.5" aria-hidden="true" />
+                          {summary.totalDistance.toFixed(1)} km
+                        </span>
+                        <span>
+                          End: <strong className="tabular-nums text-slate-800 dark:text-slate-200">{summary.closingMeter.toFixed(1)}</strong>
+                        </span>
+                      </div>
+                      <div className="mt-2 flex items-center gap-1.5" aria-hidden="true">
+                        <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-500 ring-2 ring-emerald-200 dark:ring-emerald-900" />
+                        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-emerald-100 dark:bg-slate-800">
+                          <div
+                            className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 transition-all duration-700"
+                            style={{ width: `${summary.totalDistance > 0 ? Math.max(12, tourCoveragePct) : 0}%` }}
+                          />
+                        </div>
+                        <MapPin className="h-3.5 w-3.5 shrink-0 text-teal-600 dark:text-teal-400" />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Right: Stacked Day Breakdown + Metric Tiles */}
+                  <div className="flex flex-col justify-between gap-2.5 lg:col-span-7">
+                    {/* Month Day-Mix Stacked Bar */}
+                    <div className="rounded-xl border border-emerald-200/80 bg-white/90 p-3 shadow-2xs dark:border-emerald-900/50 dark:bg-slate-900/85">
+                      <div className="mb-2 flex items-center justify-between text-xs">
+                        <span className="font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                          Monthly Day Distribution
+                        </span>
+                        <span className="font-bold tabular-nums text-slate-500 dark:text-slate-400">
+                          {summary.totalDays} days
+                        </span>
+                      </div>
+                      <div className="flex h-3.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+                        {tourBarPct > 0 && (
+                          <div
+                            className="bg-emerald-500 transition-all duration-500"
+                            style={{ width: `${tourBarPct}%` }}
+                            title={`Tour days: ${summary.tourDays}`}
+                          />
+                        )}
+                        {otherWorkingBarPct > 0 && (
+                          <div
+                            className="bg-sky-400 transition-all duration-500"
+                            style={{ width: `${otherWorkingBarPct}%` }}
+                            title={`Other working days: ${otherWorkingDays}`}
+                          />
+                        )}
+                        {leavesBarPct > 0 && (
+                          <div
+                            className="bg-amber-400 transition-all duration-500"
+                            style={{ width: `${leavesBarPct}%` }}
+                            title={`Leaves availed: ${summary.leavesAvailed}`}
+                          />
+                        )}
+                        {nonWorkingBarPct > 0 && (
+                          <div
+                            className="bg-orange-400/85 transition-all duration-500"
+                            style={{ width: `${nonWorkingBarPct}%` }}
+                            title={`Non-working days: ${nonWorkingDaysCount}`}
+                          />
+                        )}
+                      </div>
+                      <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+                        <span className="inline-flex items-center gap-1.5">
+                          <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" /> Tour ({summary.tourDays})
+                        </span>
+                        <span className="inline-flex items-center gap-1.5">
+                          <span className="h-2.5 w-2.5 rounded-full bg-sky-400" /> Remaining working ({otherWorkingDays})
+                        </span>
+                        <span className="inline-flex items-center gap-1.5">
+                          <span className="h-2.5 w-2.5 rounded-full bg-amber-400" /> Leaves ({summary.leavesAvailed})
+                        </span>
+                        <span className="inline-flex items-center gap-1.5">
+                          <span className="h-2.5 w-2.5 rounded-full bg-orange-400" /> Non-working ({nonWorkingDaysCount})
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Remaining unique metric not shown in bars */}
+                    <div className="flex items-center justify-between rounded-xl border border-purple-200 bg-purple-100/75 px-3 py-1.5 text-purple-900 dark:border-purple-800/60 dark:bg-purple-950/50 dark:text-purple-300">
+                      <span className="text-[10px] font-bold uppercase tracking-wide text-slate-600 dark:text-slate-400">
+                        Optional holidays availed
+                      </span>
+                      <span className="text-base font-black tabular-nums">{summary.optionalHolidaysAvailed}</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Modern Non-Working Days Breakdown */}
+                <div className="border-t border-emerald-100/80 pt-2.5 dark:border-emerald-900/40">
+                  <div className="mb-2 flex items-center justify-between gap-2">
+                    <span className="text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">
+                      Non-working days breakdown
+                    </span>
+                    <span className="rounded-full bg-orange-100/80 px-2 py-0.5 text-[10px] font-extrabold tabular-nums text-orange-800 dark:bg-orange-950/50 dark:text-orange-300">
+                      {summary.sundays + summary.secondSaturdays + summary.governmentHolidays + summary.optionalHolidays} total
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                    {[
+                      {
+                        label: 'Sundays',
+                        value: summary.sundays,
+                        dot: 'bg-sky-500',
+                        card: 'border-sky-200/80 bg-sky-50/75 text-sky-900 dark:border-sky-900/50 dark:bg-sky-950/35 dark:text-sky-200',
+                      },
+                      {
+                        label: '2nd Saturdays',
+                        value: summary.secondSaturdays,
+                        dot: 'bg-teal-500',
+                        card: 'border-teal-200/80 bg-teal-50/75 text-teal-900 dark:border-teal-900/50 dark:bg-teal-950/35 dark:text-teal-200',
+                      },
+                      {
+                        label: 'Govt holidays',
+                        value: summary.governmentHolidays,
+                        dot: 'bg-rose-500',
+                        card: 'border-rose-200/80 bg-rose-50/75 text-rose-900 dark:border-rose-900/50 dark:bg-rose-950/35 dark:text-rose-200',
+                      },
+                      {
+                        label: 'Opt. holidays',
+                        value: summary.optionalHolidays,
+                        dot: 'bg-purple-500',
+                        card: 'border-purple-200/80 bg-purple-50/75 text-purple-900 dark:border-purple-900/50 dark:bg-purple-950/35 dark:text-purple-200',
+                      },
+                    ].map((item) => (
+                      <div
+                        key={item.label}
+                        className={`flex items-center justify-between rounded-lg border px-2.5 py-1.5 shadow-2xs ${item.card}`}
+                      >
+                        <div className="flex min-w-0 items-center gap-1.5">
+                          <span className={`h-2 w-2 shrink-0 rounded-full ${item.dot}`} aria-hidden="true" />
+                          <span className="truncate text-[11px] font-bold">{item.label}</span>
+                        </div>
+                        <span className="ml-1.5 text-sm font-black tabular-nums">{item.value}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </div>
-            ))}
-          </div>
-          <div className="mt-3 border-t border-slate-100 pt-3 dark:border-slate-800">
-            <p className="mb-1.5 text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">Non-working days</p>
-            <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs">
-              {[
-                { label: 'Sundays', value: summary.sundays },
-                { label: '2nd Saturdays', value: summary.secondSaturdays },
-                { label: 'Government holidays', value: summary.governmentHolidays },
-                { label: 'Optional holidays', value: summary.optionalHolidays },
-              ].map((item) => (
-                <span key={item.label} className="font-semibold text-slate-600 dark:text-slate-300">
-                  {item.label} <span className="font-black tabular-nums text-orange-700 dark:text-orange-400">{item.value}</span>
-                </span>
-              ))}
-            </div>
-          </div>
-          {summary.isReconciled ? (
-            <div className="mt-3 flex items-center gap-2 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-              <CheckCircle className="h-4 w-4" aria-hidden="true" />
-              Meter readings reconciled
-            </div>
-          ) : (
-            <div className="mt-3 flex items-center gap-2 text-xs font-semibold text-amber-600 dark:text-amber-400">
-              <AlertCircle className="h-4 w-4" aria-hidden="true" />
-              Meter reconciliation requires review
-            </div>
-          )}
-        </details>
+            );
+          })()}
+        </section>
 
-        {/* Month Overview: progress + mini calendar */}
-        <details className={`group mb-4 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm transition duration-500 dark:border-slate-800 dark:bg-slate-900 ${mounted ? 'opacity-100' : 'translate-y-4 opacity-0'}`}>
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-bold text-slate-900 dark:text-white">
-            <span>Daily Progress</span>
-            <span className="flex items-center gap-2">
-              <span className="text-xs font-bold text-slate-600 dark:text-slate-300">{monthProgress.filled} / {monthProgress.required} working days</span>
-              <ChevronDown className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true" />
-            </span>
-          </summary>
-          {/* Completion progress */}
-          <div className="mt-4 mb-4">
-            <div
-              role="progressbar"
-              aria-valuenow={monthProgress.filled}
-              aria-valuemin={0}
-              aria-valuemax={Math.max(monthProgress.required, 1)}
-              aria-label="Working days filled"
-              className="h-2.5 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700"
-            >
-              <div
-                className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-emerald-500 transition duration-500"
-                style={{ width: `${monthProgress.required > 0 ? Math.round((monthProgress.filled / monthProgress.required) * 100) : 0}%` }}
-              />
-            </div>
-            {monthProgress.pendingDates.length > 0 && (
-              <p className="mt-1 text-xs font-semibold text-slate-500 dark:text-slate-400">
-                {monthProgress.pendingDates.length} pending — next:{' '}
-                <button
-                  type="button"
-                  onClick={() => scrollToDay(monthProgress.pendingDates[0])}
-                  className="font-bold text-emerald-700 underline decoration-emerald-400 underline-offset-2 hover:text-emerald-800 dark:text-emerald-400 dark:hover:text-emerald-300"
-                >
-                  {monthProgress.pendingDates[0]}
-                </button>
-              </p>
-            )}
-          </div>
-
-          {/* Mini calendar */}
-          <div className="grid grid-cols-7 gap-1" role="grid" aria-label={`${MONTHS[currentMonth - 1]} ${currentYear} overview`}>
-            {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d, i) => (
-              <div key={i} role="columnheader" className="pb-1 text-center text-[10px] font-black uppercase text-slate-500 dark:text-slate-400">
-                {d}
-              </div>
-            ))}
-            {Array.from({ length: new Date(currentYear, currentMonth - 1, 1).getDay() }).map((_, i) => (
-              <div key={`blank-${i}`} aria-hidden="true" />
-            ))}
-            {Array.from({ length: getDaysInMonth(currentYear, currentMonth) }, (_, i) => i + 1).map(day => {
-              const date = formatDate(currentYear, currentMonth, day);
-              const status = getDayCellStatus(date, day);
-              const cellStyles: Record<string, string> = {
-                tour: 'bg-emerald-600 text-white border border-emerald-600 dark:bg-emerald-600 dark:text-white',
-                pending: 'bg-white text-slate-700 border border-slate-300 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-600',
-                holiday: 'bg-rose-100 text-rose-800 border border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-900',
-                optional: 'bg-purple-50 text-purple-700 border border-purple-200 dark:bg-purple-950/30 dark:text-purple-300 dark:border-purple-900',
-                optionalAvailed: 'bg-purple-600 text-white border border-purple-600',
-                leave: 'bg-slate-400 text-white border border-slate-400 dark:bg-slate-600 dark:border-slate-600',
-                weeklyOff: 'bg-sky-100 text-sky-800 border border-sky-200 dark:bg-sky-950/40 dark:text-sky-300 dark:border-sky-900'
-              };
-              const statusLabels: Record<string, string> = {
-                tour: 'journey recorded',
-                pending: 'pending',
-                holiday: 'holiday',
-                optional: 'optional holiday',
-                optionalAvailed: 'optional holiday availed',
-                leave: 'leave',
-                weeklyOff: 'weekly off'
-              };
-              const isToday = isTodayDate(day);
-              return (
-                <button
-                  key={date}
-                  type="button"
-                  role="gridcell"
-                  onClick={() => scrollToDay(date)}
-                  aria-label={`${date} ${getDayName(currentYear, currentMonth, day)}: ${statusLabels[status]}${isToday ? ', today' : ''}`}
-                  className={`flex h-9 w-full items-center justify-center rounded-md text-xs font-semibold transition-transform hover:scale-105 sm:h-10 ${cellStyles[status]} ${isToday ? 'ring-2 ring-amber-500 ring-offset-1 dark:ring-offset-slate-900' : ''}`}
-                >
-                  {day}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Legend */}
-          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
-            {[
-              { label: 'Tour', swatch: 'bg-emerald-600' },
-              { label: 'Pending', swatch: 'bg-white border border-slate-300 dark:bg-slate-800 dark:border-slate-600' },
-              { label: 'Holiday', swatch: 'bg-rose-100 border border-rose-200 dark:bg-rose-950/50' },
-              { label: 'Weekly off', swatch: 'bg-sky-100 border border-sky-200 dark:bg-sky-950/40' },
-              { label: 'Leave', swatch: 'bg-slate-400 dark:bg-slate-600' },
-              { label: 'Opt. holiday', swatch: 'bg-purple-600' }
-            ].map(item => (
-              <span key={item.label} className="flex items-center gap-1.5 text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400">
-                <span className={`h-3 w-3 rounded ${item.swatch}`} aria-hidden="true" />
-                {item.label}
+        {/* Monthly Diary — Distinct Daily Entries Container */}
+        <section
+          aria-label="Daily Entries"
+          className={`mt-5 rounded-2xl border border-slate-200/90 bg-slate-50/85 p-3.5 shadow-sm transition duration-700 delay-200 dark:border-slate-800 dark:bg-slate-900/75 sm:p-4 ${mounted ? 'opacity-100' : 'opacity-0 translate-y-8'}`}
+        >
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/80 pb-3 dark:border-slate-800">
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-200/80 text-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                <NotebookPen className="h-4 w-4" aria-hidden="true" />
               </span>
-            ))}
-          </div>
-        </details>
-
-        {/* Monthly Diary */}
-        <div className={`transition duration-700 delay-200 ${mounted ? 'opacity-100' : 'opacity-0 translate-y-8'}`}>
-          <div className="mb-2 flex items-center justify-between">
-            <h2 className="text-sm font-bold text-slate-900 dark:text-white">Daily Entries</h2>
-            <div className="flex gap-1">
+              <div>
+                <h2 className="text-sm font-black tracking-tight text-slate-900 dark:text-white sm:text-base">
+                  Daily Entries
+                </h2>
+                <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                  {MONTHS[currentMonth - 1]} {currentYear} · {getDaysInMonth(currentYear, currentMonth)} day logs
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => setAllDaysExpanded(true)}
-                className="rounded-lg px-3 py-1.5 text-xs font-bold text-emerald-700 hover:bg-emerald-100 dark:text-emerald-400 dark:hover:bg-emerald-900/50"
+                className="rounded-lg border border-emerald-200 bg-white px-3 py-1.5 text-xs font-bold text-emerald-700 shadow-2xs transition hover:bg-emerald-50 dark:border-emerald-800/60 dark:bg-slate-900 dark:text-emerald-400 dark:hover:bg-emerald-950/40"
               >
                 Expand all
               </button>
               <button
                 type="button"
                 onClick={() => setAllDaysExpanded(false)}
-                className="rounded-lg px-3 py-1.5 text-xs font-bold text-slate-600 hover:bg-slate-200 dark:text-slate-300 dark:hover:bg-slate-800"
+                className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-600 shadow-2xs transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
               >
                 Collapse all
               </button>
@@ -3303,7 +3386,7 @@ export function TourDiary({
             );
           })}
           </div>
-        </div>
+        </section>
         </div>
         </div>
 

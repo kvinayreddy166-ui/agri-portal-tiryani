@@ -387,9 +387,13 @@ describe('OfficerDocumentArchiveService', () => {
 
     safeStorage.setItem(LOCAL_ARCHIVED_DOCS_KEY, JSON.stringify([officerADoc, officerBDoc, guestDoc]));
 
-    // Supabase returns Officer A records
+    // Supabase returns Officer A records (supporting fetchAllRows count + range pagination)
+    const rangeMock = vi.fn().mockResolvedValue({ data: [officerADoc], error: null });
+    const orderMock = vi.fn().mockReturnValue({ range: rangeMock });
     const supabaseEqMock = vi.fn().mockReturnValue({
-      order: vi.fn().mockResolvedValue({ data: [officerADoc], error: null }),
+      count: 1,
+      error: null,
+      order: orderMock,
     });
     vi.spyOn(supabase, 'from').mockReturnValue({
       select: vi.fn().mockReturnValue({
@@ -407,5 +411,53 @@ describe('OfficerDocumentArchiveService', () => {
     // Never exposes Officer B or Guest drafts
     expect(docs.some((d) => d.id === 'doc-officer-b')).toBe(false);
     expect(docs.some((d) => d.id === 'doc-guest')).toBe(false);
+  });
+
+  it('prunes stale saved_to_cloud cache entries when Supabase no longer contains them (e.g. deleted by Admin)', async () => {
+    vi.spyOn(supabase.auth, 'getSession').mockResolvedValue({
+      data: {
+        session: {
+          user: { id: 'officer-a-uuid', email: 'officer-a@telangana.gov.in' },
+          access_token: 'officer-a-jwt',
+        },
+      },
+      error: null,
+    } as any);
+
+    const deletedCloudDoc = {
+      id: 'doc-deleted-by-admin',
+      user_id: 'officer-a-uuid',
+      document_name: 'Admin_Deleted.pdf',
+      document_category: 'order' as const,
+      document_date: '2026-12-02',
+      source_module: 'stop_sale',
+      object_key: 'officers/officer-a-uuid/doc-deleted-by-admin.pdf',
+      file_format: 'pdf' as const,
+      mime_type: 'application/pdf',
+      original_size: 4000,
+      stored_size: 3500,
+      compression_status: 'compressed' as const,
+      content_hash: 'hash-deleted',
+      upload_status: 'saved_to_cloud' as const,
+      version_number: 1,
+      created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+    };
+
+    safeStorage.setItem(LOCAL_ARCHIVED_DOCS_KEY, JSON.stringify([deletedCloudDoc]));
+
+    // Authoritative Supabase query returns 0 rows (deleted by Admin)
+    const supabaseEqMock = vi.fn().mockResolvedValue({ count: 0, error: null });
+    vi.spyOn(supabase, 'from').mockReturnValue({
+      select: vi.fn().mockReturnValue({
+        eq: supabaseEqMock,
+      }),
+    } as any);
+
+    const docs = await OfficerDocumentArchiveService.fetchOfficerDocuments();
+    expect(docs.some((d) => d.id === 'doc-deleted-by-admin')).toBe(false);
+
+    const remaining = JSON.parse(safeStorage.getItem(LOCAL_ARCHIVED_DOCS_KEY) || '[]');
+    expect(remaining).toHaveLength(0);
   });
 });

@@ -625,6 +625,7 @@ export class OfficerDocumentArchiveService {
       // it) — local/pending uploads are excluded so only files actually
       // stored in cloud storage are listed. Regular officers only ever see
       // their own.
+      let cloudListLoaded = false;
       if (isOnline) {
         try {
           const { data, error } = await fetchAllRows<OfficerDocumentArchiveRecord>({
@@ -634,6 +635,7 @@ export class OfficerDocumentArchiveService {
           });
 
           if (!error && data) {
+            cloudListLoaded = true;
             data.forEach((row) => {
               records.push(row);
             });
@@ -705,19 +707,35 @@ export class OfficerDocumentArchiveService {
 
       // 3. Fallback safeStorage for current session: strictly match user.id.
       //    Skipped for admin — local-only drafts are not cloud uploads.
+      //    When the authoritative cloud list loaded cleanly, prune any previously
+      //    synced (`saved_to_cloud`) entries that no longer exist in Supabase so
+      //    admin-deleted documents do not reappear as "Cloud Saved".
       if (!viewerIsAdmin) try {
         const raw = safeStorage.getItem(LOCAL_ARCHIVED_DOCS_KEY);
         if (raw) {
           const localList: OfficerDocumentArchiveRecord[] = JSON.parse(raw);
-          localList.forEach((item) => {
-            if (item.user_id === user.id) {
-              const hash = item.original_sha256 || item.content_hash;
-              if (!existingIds.has(item.id) && (!hash || !existingHashes.has(hash))) {
-                records.push(item);
-                existingIds.add(item.id);
-              }
+          let pruned = false;
+          const retainedList = localList.filter((item) => {
+            if (item.user_id !== user.id) return true;
+            const hash = item.original_sha256 || item.content_hash;
+            const inCloud = existingIds.has(item.id) || Boolean(hash && existingHashes.has(hash));
+            const wasCloudSynced =
+              item.upload_status === 'saved_to_cloud' ||
+              (Boolean(item.object_key) && !item.object_key.startsWith('local/'));
+            if (cloudListLoaded && wasCloudSynced && !inCloud) {
+              pruned = true;
+              return false;
             }
+            if (!inCloud) {
+              records.push(item);
+              existingIds.add(item.id);
+              if (hash) existingHashes.add(hash);
+            }
+            return true;
           });
+          if (pruned) {
+            safeStorage.setItem(LOCAL_ARCHIVED_DOCS_KEY, JSON.stringify(retainedList));
+          }
         }
       } catch {
         // ignore
@@ -1072,28 +1090,41 @@ export class OfficerDocumentArchiveService {
       await OfficerDocumentQueue.removeByHash(hash);
     }
 
-    // 3. Delete from R2 if worker configured
-    if (user && workerUrl && objectKey) {
+    // 3. Delete from R2 if worker configured and this is a cloud object
+    let r2Deleted = !objectKey || objectKey.startsWith('local/') || !workerUrl || !user;
+    if (user && workerUrl && objectKey && !objectKey.startsWith('local/')) {
       try {
-        await fetch(`${workerUrl}/api/documents?key=${encodeURIComponent(objectKey)}`, {
+        const r2Res = await fetch(`${workerUrl}/api/documents?key=${encodeURIComponent(objectKey)}`, {
           method: 'DELETE',
           headers: {
             Authorization: `Bearer ${user.token}`,
           },
         });
-      } catch {
-        // ignore
+        r2Deleted = Boolean(r2Res && (r2Res.ok || r2Res.status === 404));
+        if (r2Res && !r2Deleted) {
+          console.warn(`[OfficerDocumentArchiveService] R2 delete failed (${r2Res.status}) for ${objectKey}`);
+        }
+      } catch (err) {
+        console.warn('[OfficerDocumentArchiveService] R2 delete request failed:', err);
       }
     }
 
-    // 4. Delete from Supabase
-    try {
-      await supabase.from('officer_document_archive').delete().eq('id', id);
-    } catch {
-      // ignore
+    // 4. Delete from Supabase metadata table
+    let supabaseDeleted = !user;
+    if (user) {
+      try {
+        const { error } = await supabase.from('officer_document_archive').delete().eq('id', id);
+        if (error) {
+          console.warn('[OfficerDocumentArchiveService] Supabase delete failed:', error.message);
+        } else {
+          supabaseDeleted = true;
+        }
+      } catch (err) {
+        console.warn('[OfficerDocumentArchiveService] Supabase delete threw:', err);
+      }
     }
 
-    return true;
+    return supabaseDeleted && r2Deleted;
   }
 
   /**

@@ -1,14 +1,37 @@
 import { safeStorage } from '../../../shared/lib/safeStorage';
+import { supabase } from '../../../shared/lib/supabase';
 import type { CropProtectionCrop, CropProtectionItem } from './cropProtectionService';
 
 export const GEMINI_API_KEY_STORAGE = 'agronix_gemini_api_key';
-export const GEMINI_DEFAULT_MODEL = 'models/gemini-3.8-flash';
+export const GEMINI_DEFAULT_MODEL = 'gemini-4-hydrogen';
 export const GEMINI_FALLBACK_MODELS = [
-  'models/gemini-3.8-flash',
-  'gemini-3.8-flash',
-  'models/gemini-3.5-flash',
-  'gemini-3.5-flash',
+  'gemini-4-hydrogen',
+  'gemini-3.5-flash-lite',
 ];
+const GEMINI_API_REVISION = '2026-05-20';
+
+let serverGeminiStatusPromise: Promise<{ configured: boolean; model: string }> | null = null;
+
+/**
+ * Checks whether the server-side `crop-doctor-ai` Edge Function has GEMINI_API_KEY configured.
+ */
+export function checkServerGeminiStatus(forceRefresh = false): Promise<{ configured: boolean; model: string }> {
+  if (forceRefresh || !serverGeminiStatusPromise) {
+    serverGeminiStatusPromise = supabase.functions
+      .invoke<{ ok?: boolean; configured?: boolean; model?: string }>('crop-doctor-ai', {
+        body: { action: 'health' },
+      })
+      .then(({ data, error }) => {
+        if (error || !data) return { configured: false, model: GEMINI_DEFAULT_MODEL };
+        return {
+          configured: Boolean(data.configured),
+          model: data.model || GEMINI_DEFAULT_MODEL,
+        };
+      })
+      .catch(() => ({ configured: false, model: GEMINI_DEFAULT_MODEL }));
+  }
+  return serverGeminiStatusPromise;
+}
 
 export type GeminiDiagnosisRecommendation = {
   control_type: 'chemical' | 'biological' | 'cultural' | 'mechanical';
@@ -107,31 +130,39 @@ export async function validateGeminiApiKey(apiKey: string): Promise<{ valid: boo
   const key = apiKey.trim();
   if (!key) return { valid: false, message: 'Please enter a valid Gemini API key.' };
 
-  // 1. Primary: Interactions API with gemini-3.8-flash
+  // 1. Primary: Interactions API with gemini-4-hydrogen
   try {
-    const interactionsUrl = `https://generativelanguage.googleapis.com/v1/interactions?key=${encodeURIComponent(key)}`;
+    const interactionsUrl = 'https://generativelanguage.googleapis.com/v1/interactions';
     const interactionRes = await fetch(interactionsUrl, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': key,
+        'Api-Revision': GEMINI_API_REVISION,
+      },
       body: JSON.stringify({
-        model: 'models/gemini-3.8-flash',
+        model: GEMINI_DEFAULT_MODEL,
+        store: false,
         input: 'Respond with OK.',
       }),
     });
 
     if (interactionRes.ok) {
-      return { valid: true, message: 'Gemini 3.8 Flash (Interactions API) is active and ready!' };
+      return { valid: true, message: 'Gemini 4 Hydrogen (Interactions API) is active and ready!' };
     }
   } catch {
     // try fallback
   }
 
-  // 2. Fallback: generateContent endpoint with gemini-3.8-flash
+  // 2. Fallback: generateContent endpoint with gemini-4-hydrogen
   try {
-    const fallbackUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${encodeURIComponent(key)}`;
+    const fallbackUrl = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_DEFAULT_MODEL}:generateContent`;
     const fallbackRes = await fetch(fallbackUrl, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': key,
+      },
       body: JSON.stringify({
         contents: [{ parts: [{ text: 'Respond with OK.' }] }],
         generationConfig: { maxOutputTokens: 10 },
@@ -139,7 +170,7 @@ export async function validateGeminiApiKey(apiKey: string): Promise<{ valid: boo
     });
 
     if (fallbackRes.ok) {
-      return { valid: true, message: 'Gemini 3.8 Flash is active and ready!' };
+      return { valid: true, message: 'Gemini 4 Hydrogen is active and ready!' };
     }
 
     const errJson = await fallbackRes.json().catch(() => null);
@@ -332,11 +363,6 @@ export async function analyzeCropImageWithGemini(params: {
   language?: 'en' | 'te';
   crops?: CropProtectionCrop[];
 }): Promise<GeminiCropDiagnosisResult> {
-  const apiKey = getGeminiApiKey();
-  if (!apiKey) {
-    throw new Error('Gemini API key not configured. Please enter your Google Gemini API key to continue.');
-  }
-
   const {
     imageBase64,
     mimeType,
@@ -346,15 +372,63 @@ export async function analyzeCropImageWithGemini(params: {
     crops = [],
   } = params;
 
+  let proxyErrorMessage: string | null = null;
+
+  // 1. Primary: Server-side Supabase Edge Function proxy (`crop-doctor-ai` -> Gemini 4 Hydrogen)
+  try {
+    const { data, error } = await supabase.functions.invoke<{ rawText?: string; error?: string }>('crop-doctor-ai', {
+      body: {
+        action: 'analyze',
+        imageBase64,
+        mimeType,
+        selectedCropKey,
+        fieldNotes,
+        language,
+      },
+    });
+
+    if (!error && data?.rawText) {
+      const parsedResult = parseGeminiResponse(data.rawText);
+      const matched = matchWithLocalDatabase(parsedResult, crops, selectedCropKey);
+      return {
+        ...parsedResult,
+        ...matched,
+        analyzed_at: new Date().toISOString(),
+      };
+    }
+
+    if (error) {
+      const msg = error.message || '';
+      if (msg.includes('429') || msg.toLowerCase().includes('rate limit')) {
+        throw new Error('Gemini API rate limit exceeded. Please wait a few seconds and try again.');
+      }
+      proxyErrorMessage = msg || data?.error || null;
+    }
+  } catch (err) {
+    if (err instanceof Error && err.message.includes('rate limit')) throw err;
+    proxyErrorMessage = err instanceof Error ? err.message : String(err);
+  }
+
+  // 2. Fallback: Direct browser call only if user/env configured a client Gemini API key
+  const apiKey = getGeminiApiKey();
+  if (!apiKey) {
+    throw new Error(
+      proxyErrorMessage
+        ? `Server AI is currently unavailable (${proxyErrorMessage}). Enter a personal Gemini API key or use Built-in PJTSAU Mode.`
+        : 'Gemini AI is not configured on the server yet. Enter a personal Gemini API key or use Built-in PJTSAU Mode.'
+    );
+  }
+
   const promptText = buildDiagnosisPrompt(selectedCropKey, fieldNotes, language);
   let lastError: Error | null = null;
 
-  // 1. Primary: Interactions API (v1/interactions) with gemini-3.8-flash
+  // 2a. Interactions API (v1/interactions) with gemini-4-hydrogen
   for (const model of GEMINI_FALLBACK_MODELS) {
     try {
-      const url = `https://generativelanguage.googleapis.com/v1/interactions?key=${encodeURIComponent(apiKey)}`;
+      const url = 'https://generativelanguage.googleapis.com/v1/interactions';
       const requestPayload = {
         model,
+        store: false,
         input: [
           {
             type: 'text',
@@ -374,7 +448,11 @@ export async function analyzeCropImageWithGemini(params: {
 
       const response = await fetch(url, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': apiKey,
+          'Api-Revision': GEMINI_API_REVISION,
+        },
         body: JSON.stringify(requestPayload),
       });
 
@@ -405,11 +483,11 @@ export async function analyzeCropImageWithGemini(params: {
     }
   }
 
-  // 2. Secondary fallback: generateContent endpoint (v1beta)
+  // 2b. Secondary fallback: generateContent endpoint (v1beta)
   for (const model of GEMINI_FALLBACK_MODELS) {
     try {
       const modelClean = model.replace(/^models\//, '');
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelClean}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelClean}:generateContent`;
       const requestPayload = {
         contents: [
           {
@@ -436,7 +514,10 @@ export async function analyzeCropImageWithGemini(params: {
 
       const response = await fetch(url, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': apiKey,
+        },
         body: JSON.stringify(requestPayload),
       });
 

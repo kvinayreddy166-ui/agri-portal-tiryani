@@ -155,9 +155,9 @@ export function PageSwitch({ currentPage, isAdminUser, isTestUser, isOfficerUser
     case 'farm-mechanization':
       return isAdminUser ? <FarmMechanization /> : <Dashboard />;
     case 'excel':
-      return canViewAdminModules ? <ExcelUploads /> : <Dashboard />;
+      return isAdminUser ? <ExcelUploads /> : <Dashboard />;
     case 'file-directory':
-      return canViewAdminModules ? <FileDirectory /> : <Dashboard />;
+      return isAdminUser ? <FileDirectory /> : <Dashboard />;
     case 'officer-toolkit':
     case 'field-tools':
       // Hub pages were removed from the authenticated menu — modules are top-level

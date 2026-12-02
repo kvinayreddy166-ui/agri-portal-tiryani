@@ -20,6 +20,7 @@ import { pickLang } from '../services/cropProtectionService';
 import { label } from '../services/translationService';
 import {
   analyzeCropImageWithGemini,
+  checkServerGeminiStatus,
   clearGeminiApiKey,
   compressImageForDiagnosis,
   getGeminiApiKey,
@@ -66,26 +67,37 @@ export function CropAiDiagnosisModal({
   const [keyValidating, setKeyValidating] = useState(false);
   const [keyMessage, setKeyMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
   const [activeApiKey, setActiveApiKey] = useState<string>('');
+  const [serverAiReady, setServerAiReady] = useState<boolean>(false);
 
   // Hidden File Inputs: one with capture for direct live camera, one without for gallery
   const cameraInputRef = useRef<HTMLInputElement>(null);
   const galleryInputRef = useRef<HTMLInputElement>(null);
 
-  // Sync crop selection when modal opens
+  // Sync crop selection & AI availability when modal opens
   useEffect(() => {
+    let active = true;
     if (isOpen) {
       setSelectedCropKey(defaultCropKey || crops[0]?.crop_key || 'cotton');
       const existingKey = getGeminiApiKey();
       setActiveApiKey(existingKey);
       setKeyInput(existingKey);
-      if (!existingKey) {
-        setShowKeyConfig(true);
-      }
+      checkServerGeminiStatus().then((status) => {
+        if (!active) return;
+        setServerAiReady(status.configured);
+        if (!existingKey && !status.configured) {
+          setShowKeyConfig(true);
+        } else if (status.configured) {
+          setShowKeyConfig(false);
+        }
+      });
     } else {
       // Clear state on close
       setError(null);
       setCopied(false);
     }
+    return () => {
+      active = false;
+    };
   }, [isOpen, defaultCropKey, crops]);
 
   // Handle ESC key to close
@@ -131,7 +143,7 @@ export function CropAiDiagnosisModal({
     }
   };
 
-  // Run Diagnosis with Gemini API
+  // Run Diagnosis with Gemini API (server proxy primary, local key fallback)
   const handleAnalyze = async () => {
     if (!rawBase64) {
       setError('Please take or upload a crop photo first.');
@@ -139,9 +151,9 @@ export function CropAiDiagnosisModal({
     }
 
     const key = getGeminiApiKey();
-    if (!key) {
+    if (!serverAiReady && !key) {
       setShowKeyConfig(true);
-      setError('Please provide a Google Gemini API key to run AI photo diagnosis.');
+      setError('Please configure a Google Gemini API key or use Built-in PJTSAU Mode.');
       return;
     }
 
@@ -150,7 +162,7 @@ export function CropAiDiagnosisModal({
     setResult(null);
 
     try {
-      setLoadingStep('Consulting Google Gemini Multimodal AI...');
+      setLoadingStep('Consulting Gemini 4 Hydrogen Multimodal AI...');
       const diagnosis = await analyzeCropImageWithGemini({
         imageBase64: rawBase64,
         mimeType,
@@ -309,45 +321,48 @@ export function CropAiDiagnosisModal({
         />
 
         {/* Modal Header */}
-        <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 bg-gradient-to-r from-emerald-800 via-green-700 to-emerald-800 px-4 py-3 text-white sm:px-6">
-          <div className="flex items-center gap-3">
+        <div className="flex items-start justify-between gap-4 border-b border-slate-200 dark:border-slate-800 bg-gradient-to-r from-emerald-800 via-green-700 to-emerald-800 px-4 py-3.5 text-white sm:items-center sm:px-6">
+          <div className="flex min-w-0 flex-1 items-center gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white shadow-inner ring-1 ring-white/20">
               <Camera className="h-5 w-5" />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
                 <h2 id="crop-ai-modal-title" className="text-base font-black tracking-tight sm:text-lg">
                   {language === 'te' ? 'AI పంట రక్షణ & ఫోటో నిర్ధారణ' : 'Crop Doctor AI Diagnosis'}
                 </h2>
                 <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/30 px-2 py-0.5 text-[10px] font-bold tracking-wide text-emerald-100 ring-1 ring-emerald-400/40">
-                  <Sparkles className="h-3 w-3 text-emerald-200" /> Gemini 3.8 Flash
+                  <Sparkles className="h-3 w-3 text-emerald-200" /> Gemini 4 Hydrogen
                 </span>
               </div>
-              <p className="text-xs font-medium text-emerald-100/90">
+              <p className="mt-0.5 text-xs font-medium text-emerald-100/90">
                 {language === 'te'
                   ? 'గూగుల్ జెమిని AI తో పురుగులు మరియు తెగుళ్లను గుర్తించి PJTSAU సిఫార్సులు పొందండి'
                   : 'Identify pests, diseases & nutrient deficiencies with PJTSAU Telangana dosage guidance'}
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-1.5">
+          <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
             <button
               type="button"
               onClick={() => setShowKeyConfig((prev) => !prev)}
-              className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-bold transition ${
-                activeApiKey
-                  ? 'bg-emerald-900/60 text-emerald-100 hover:bg-emerald-900'
-                  : 'bg-amber-500 text-slate-950 hover:bg-amber-400'
+              className={`inline-flex h-10 min-w-[2.5rem] items-center justify-center gap-2 rounded-xl px-3.5 text-xs font-bold whitespace-nowrap shadow-xs transition ${
+                serverAiReady || activeApiKey
+                  ? 'bg-emerald-950/60 text-emerald-100 ring-1 ring-white/15 hover:bg-emerald-950/80'
+                  : 'bg-amber-400 text-slate-950 hover:bg-amber-300'
               }`}
               title="Configure Google Gemini API Key"
+              aria-label="Configure Google Gemini API Key"
             >
-              <Key className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">{activeApiKey ? 'API Key Active' : 'Set API Key'}</span>
+              <Key className="h-4 w-4 shrink-0" />
+              <span className="hidden sm:inline">
+                {serverAiReady ? 'Server AI Ready' : activeApiKey ? 'API Key Active' : 'Set API Key'}
+              </span>
             </button>
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg p-1.5 text-emerald-100 hover:bg-white/10 hover:text-white"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-emerald-50 ring-1 ring-white/15 transition hover:bg-white/20 hover:text-white"
               aria-label="Close modal"
             >
               <X className="h-5 w-5" />
@@ -374,7 +389,7 @@ export function CropAiDiagnosisModal({
                 </button>
               </div>
               <p className="mt-1 text-slate-600 dark:text-slate-300">
-                To run crop photo diagnosis with AI, Agronix uses Google Gemini 3.8 Flash via the Interactions API.
+                To run crop photo diagnosis with AI, Agronix uses Google Gemini 4 Hydrogen via the Interactions API.
                 You can get a{' '}
                 <a
                   href="https://aistudio.google.com/app/apikey"

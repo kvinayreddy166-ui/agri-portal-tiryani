@@ -65,10 +65,10 @@ export function LandingPageSkeleton() {
           <div className="flex items-center gap-3">
             <PortalLogo size="sm" />
             <div>
-              <span className="agronix-wordmark block text-lg font-extrabold tracking-[0.04em] text-[#14532D]">
-                AGRONIX
+              <span className="agronix-wordmark block truncate text-base font-extrabold tracking-[0.04em] text-[#14532D] sm:text-lg">
+                Agronix
               </span>
-              <p className="text-[10px] font-semibold tracking-wide text-[#8A6D1F]">
+              <p className="truncate text-[10px] font-semibold tracking-wide text-[#D89B18]">
                 Agriculture Meets Intelligence
               </p>
             </div>

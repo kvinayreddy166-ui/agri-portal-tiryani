@@ -348,10 +348,10 @@
     "semantic_hash": "fd1ea1e06d3c711070201a107b9e383d"
   },
   "project/src/app/router/PageSwitch.tsx": {
-    "mtime": 1796170433.4336367,
-    "seen": 1796178406.9232512,
-    "ast_hash": "9ddffe669cadac799022ce363b17bb41",
-    "semantic_hash": "9ddffe669cadac799022ce363b17bb41"
+    "mtime": 1796183858.1456358,
+    "seen": 1796183925.3392413,
+    "ast_hash": "60b35b67a678a4793f2e1a8a5a661098",
+    "semantic_hash": ""
   },
   "project/src/app/router/lazyPages.ts": {
     "mtime": 1796144631.1022997,
@@ -360,10 +360,10 @@
     "semantic_hash": "0be76d2eda14b99b0d15accc718b7d8c"
   },
   "project/src/app/router/loading.tsx": {
-    "mtime": 1795950476.1001103,
-    "seen": 1796178406.9232564,
-    "ast_hash": "6c5f65a9691e51ceaf5d5851638eec36",
-    "semantic_hash": "6c5f65a9691e51ceaf5d5851638eec36"
+    "mtime": 1796183032.0915954,
+    "seen": 1796183114.130574,
+    "ast_hash": "6125bdae8005f03f59defe62e14d9955",
+    "semantic_hash": ""
   },
   "project/src/app/router/navigation.ts": {
     "mtime": 1794120396.6339443,
@@ -378,10 +378,10 @@
     "semantic_hash": "9f4e002ea598f9078dcb6a7cf0be4e70"
   },
   "project/src/features/agrochemicals/components/AgrochemicalCard.tsx": {
-    "mtime": 1796144631.1173086,
-    "seen": 1796178406.9232635,
-    "ast_hash": "3e80af4771bf1ae457acbabd29b3fa8d",
-    "semantic_hash": "3e80af4771bf1ae457acbabd29b3fa8d"
+    "mtime": 1796180593.9902298,
+    "seen": 1796181080.2409883,
+    "ast_hash": "ef9a40efc9e1f0ca8a470d3f7d7b8b4d",
+    "semantic_hash": ""
   },
   "project/src/features/agrochemicals/components/AgrochemicalDetailModal.tsx": {
     "mtime": 1796144631.1173086,
@@ -390,10 +390,10 @@
     "semantic_hash": "ff3324baadf849d801b1aa8d19eb9a70"
   },
   "project/src/features/agrochemicals/components/CropPestInsecticideExplorer.tsx": {
-    "mtime": 1796170464.4817507,
-    "seen": 1796178406.9232688,
-    "ast_hash": "85c8bc44c6fa4fa351149ac54c2d1648",
-    "semantic_hash": "85c8bc44c6fa4fa351149ac54c2d1648"
+    "mtime": 1796180601.2531352,
+    "seen": 1796181080.2410114,
+    "ast_hash": "a33711dfc00bde35539ca788e05ae7de",
+    "semantic_hash": ""
   },
   "project/src/features/agrochemicals/components/ToxicityBadge.tsx": {
     "mtime": 1796144631.1233191,
@@ -420,10 +420,10 @@
     "semantic_hash": "e303167e9b4c9415af1fa563ce94dd51"
   },
   "project/src/features/agrochemicals/pages/AgrochemicalDatabase.tsx": {
-    "mtime": 1796170445.2437716,
-    "seen": 1796178406.923281,
-    "ast_hash": "afd9f1ce37f8ea528fb1cfdee18911da",
-    "semantic_hash": "afd9f1ce37f8ea528fb1cfdee18911da"
+    "mtime": 1796180644.0434804,
+    "seen": 1796181080.2410622,
+    "ast_hash": "03bdb0b95a6935813d7a4e82ef789e6d",
+    "semantic_hash": ""
   },
   "project/src/features/agrochemicals/services/agrochemicalService.test.ts": {
     "mtime": 1794055674.1412067,
@@ -738,10 +738,10 @@
     "semantic_hash": "4146dd7a4159e386c715459f59321fe4"
   },
   "project/src/features/crop-doctor/components/CropAiDiagnosisModal.tsx": {
-    "mtime": 1796144631.308237,
-    "seen": 1796178406.9234169,
-    "ast_hash": "56c2c08753d6f83e42c410d914f1c3f3",
-    "semantic_hash": "56c2c08753d6f83e42c410d914f1c3f3"
+    "mtime": 1796184141.120975,
+    "seen": 1796184171.8358893,
+    "ast_hash": "bb457ebe0c153509a0f713c850203505",
+    "semantic_hash": ""
   },
   "project/src/features/crop-doctor/components/CropProtectionAdmin.tsx": {
     "mtime": 1794055674.1829839,
@@ -804,10 +804,10 @@
     "semantic_hash": "3a49d698e7ab2b8509372388c6bf5c33"
   },
   "project/src/features/crop-doctor/services/geminiCropDoctorService.ts": {
-    "mtime": 1794854140.865799,
-    "seen": 1796178406.9234443,
-    "ast_hash": "91cfd2a9b04addf9a3e800553bd2f665",
-    "semantic_hash": "91cfd2a9b04addf9a3e800553bd2f665"
+    "mtime": 1796182459.2960677,
+    "seen": 1796182756.8358436,
+    "ast_hash": "7a2442c769d441decd3e5993e0c2c8b6",
+    "semantic_hash": ""
   },
   "project/src/features/crop-doctor/services/pdfAdvisoryService.ts": {
     "mtime": 1794120381.1363435,
@@ -918,16 +918,16 @@
     "semantic_hash": "6dd01ee3c5357908652caa95f4b5620c"
   },
   "project/src/features/dashboard/pages/Dashboard.tsx": {
-    "mtime": 1796166447.1563256,
-    "seen": 1796178406.9234974,
-    "ast_hash": "e8d9f294bdf450427a6a0cba78c383d7",
-    "semantic_hash": "e8d9f294bdf450427a6a0cba78c383d7"
+    "mtime": 1796180590.9288065,
+    "seen": 1796181080.2419076,
+    "ast_hash": "03e7453525b71e397eb3c8ac227cdc65",
+    "semantic_hash": ""
   },
   "project/src/features/dashboard/pages/OfficerDashboardView.test.tsx": {
-    "mtime": 1796141518.0199366,
-    "seen": 1796178406.9234998,
-    "ast_hash": "6a19d0845d4dd4e17ed98ed0e3a02b0e",
-    "semantic_hash": "6a19d0845d4dd4e17ed98ed0e3a02b0e"
+    "mtime": 1796183888.4187388,
+    "seen": 1796183925.340388,
+    "ast_hash": "e92251f80e16224a245083055524ee94",
+    "semantic_hash": ""
   },
   "project/src/features/dashboard/services/mandiPrices.test.ts": {
     "mtime": 1794742905.865672,
@@ -1302,10 +1302,10 @@
     "semantic_hash": "eda9743c890c45861306c424ed6472c6"
   },
   "project/src/features/officers-toolkit/components/OfficerRecordsHub.tsx": {
-    "mtime": 1796049136.5260675,
-    "seen": 1796178406.9236612,
-    "ast_hash": "53f0d2354525d73db181f2715f2a82b1",
-    "semantic_hash": "53f0d2354525d73db181f2715f2a82b1"
+    "mtime": 1796185620.5950036,
+    "seen": 1796185862.4629464,
+    "ast_hash": "94b59e88055a65f47138e95090025df6",
+    "semantic_hash": ""
   },
   "project/src/features/officers-toolkit/components/PesticideSeizureOrderEntry.tsx": {
     "mtime": 1796144631.563534,
@@ -1476,10 +1476,10 @@
     "semantic_hash": "e98dd8439e1aa9e46edfba363dc783fd"
   },
   "project/src/features/officers-toolkit/pages/ActsAndOrders.tsx": {
-    "mtime": 1796144631.6747737,
-    "seen": 1796178406.923733,
-    "ast_hash": "2465d922dd9e65dcadac9f7ccde8e2ce",
-    "semantic_hash": "2465d922dd9e65dcadac9f7ccde8e2ce"
+    "mtime": 1796180657.0296254,
+    "seen": 1796181080.2428527,
+    "ast_hash": "4e8712883a1b97558218e96c363395cf",
+    "semantic_hash": ""
   },
   "project/src/features/officers-toolkit/pages/EnforcementTracker.tsx": {
     "mtime": 1795609988.7832284,
@@ -1584,16 +1584,16 @@
     "semantic_hash": "990e4abdca80f4d8d129b17626edd472"
   },
   "project/src/features/officers-toolkit/services/officerDocumentArchiveService.test.ts": {
-    "mtime": 1794207263.700044,
-    "seen": 1796178406.9237761,
-    "ast_hash": "cfe16602ae2b9b49e65176c3be42ad27",
-    "semantic_hash": "cfe16602ae2b9b49e65176c3be42ad27"
+    "mtime": 1796185719.8545465,
+    "seen": 1796185862.4633932,
+    "ast_hash": "bbc5d8c01974868141dd63a189695e6a",
+    "semantic_hash": ""
   },
   "project/src/features/officers-toolkit/services/officerDocumentArchiveService.ts": {
-    "mtime": 1796142131.6294382,
-    "seen": 1796178406.9237788,
-    "ast_hash": "12b958edea9be3d0d7374056ae32d3e9",
-    "semantic_hash": "12b958edea9be3d0d7374056ae32d3e9"
+    "mtime": 1796185711.1309688,
+    "seen": 1796185862.463403,
+    "ast_hash": "b14294eba579db66cbe182adee848eef",
+    "semantic_hash": ""
   },
   "project/src/features/officers-toolkit/services/officerDocumentQueue.test.ts": {
     "mtime": 1794055674.3720956,
@@ -1848,10 +1848,10 @@
     "semantic_hash": "78c26b55dcf36c3385ba1fe46755e645"
   },
   "project/src/features/settings/pages/Settings.tsx": {
-    "mtime": 1795110703.954438,
-    "seen": 1796178406.9238865,
-    "ast_hash": "39ea97be07b67668e2d3541ac74c1bf9",
-    "semantic_hash": "39ea97be07b67668e2d3541ac74c1bf9"
+    "mtime": 1796186313.3971086,
+    "seen": 1796186325.2141056,
+    "ast_hash": "f1faec935e1013b6243fa712c313dba1",
+    "semantic_hash": ""
   },
   "project/src/features/settings/pages/UserManagement.tsx": {
     "mtime": 1796142175.470397,
@@ -1872,16 +1872,16 @@
     "semantic_hash": "56c6791894a794c456f4253a1c96ac68"
   },
   "project/src/features/tour-diary/lib/tourDiaryData.test.ts": {
-    "mtime": 1794055674.5762534,
-    "seen": 1796178406.9238966,
-    "ast_hash": "c5e27dac95bf82496f22523124c94f67",
-    "semantic_hash": "c5e27dac95bf82496f22523124c94f67"
+    "mtime": 1796184609.667287,
+    "seen": 1796184658.2299438,
+    "ast_hash": "45d046f5da6885b403a694cd464c435a",
+    "semantic_hash": ""
   },
   "project/src/features/tour-diary/lib/tourDiaryData.ts": {
-    "mtime": 1795082500.5055144,
-    "seen": 1796178406.9238994,
-    "ast_hash": "ad11c3d0dd22b3b7f6fa4b44c5f6e03f",
-    "semantic_hash": "ad11c3d0dd22b3b7f6fa4b44c5f6e03f"
+    "mtime": 1796184456.1218348,
+    "seen": 1796184658.2299547,
+    "ast_hash": "05a867314bf4b2787f6611529ae46270",
+    "semantic_hash": ""
   },
   "project/src/features/tour-diary/lib/tourDiaryExcel.ts": {
     "mtime": 1794055674.5772462,
@@ -1902,10 +1902,10 @@
     "semantic_hash": "4a4da0d714e5d5adbea1ff3d16e975b6"
   },
   "project/src/features/tour-diary/pages/TourDiary.tsx": {
-    "mtime": 1796142160.765861,
-    "seen": 1796178406.923909,
-    "ast_hash": "6fd7e752c6b692c2229962ebaaef54e1",
-    "semantic_hash": "6fd7e752c6b692c2229962ebaaef54e1"
+    "mtime": 1796187535.1848845,
+    "seen": 1796187586.476706,
+    "ast_hash": "c826b67d2f58774b60bec65872388731",
+    "semantic_hash": ""
   },
   "project/src/features/tour-diary/pages/TourDiaryNew.tsx": {
     "mtime": 1795971696.0553677,
@@ -2070,10 +2070,10 @@
     "semantic_hash": "984d4b807bb425dceb4f76fd86970629"
   },
   "project/src/shared/context/AuthContext.tsx": {
-    "mtime": 1796166217.1789477,
-    "seen": 1796178406.9239984,
-    "ast_hash": "d23befd5078a0a42b097ad5a30c96603",
-    "semantic_hash": "d23befd5078a0a42b097ad5a30c96603"
+    "mtime": 1796180575.583433,
+    "seen": 1796181080.2438924,
+    "ast_hash": "fd8325a06e42ba8c755d6073c676c69d",
+    "semantic_hash": ""
   },
   "project/src/shared/context/LanguageContext.tsx": {
     "mtime": 1795800764.5570776,
@@ -2094,10 +2094,10 @@
     "semantic_hash": "41871418f7847cc69dafc4c6f2e46d9a"
   },
   "project/src/shared/data/modules.ts": {
-    "mtime": 1796049160.2105613,
-    "seen": 1796178406.9240084,
-    "ast_hash": "1d65bdd1464846991bb47ea8fb7d833d",
-    "semantic_hash": "1d65bdd1464846991bb47ea8fb7d833d"
+    "mtime": 1796183845.433055,
+    "seen": 1796183925.3425748,
+    "ast_hash": "914a5a0b3e6da8222ad2bfbaab786378",
+    "semantic_hash": ""
   },
   "project/src/shared/data/telanganaDistrictMandalData.ts": {
     "mtime": 1794498993.7557707,
@@ -4095,6 +4095,12 @@
     "mtime": 1794055673.9781446,
     "seen": 1796179824.1836944,
     "ast_hash": "a136b98104e9edd555c4b8260b3add6f",
+    "semantic_hash": ""
+  },
+  "supabase/functions/crop-doctor-ai/index.ts": {
+    "mtime": 1796182409.1277938,
+    "seen": 1796182756.83808,
+    "ast_hash": "094e767f55cb4d14d26fb08463f9b1a4",
     "semantic_hash": ""
   },
   "package-lock.json": {

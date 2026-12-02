@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   User,
   Database,
@@ -11,11 +11,17 @@ import {
   CheckCircle2,
   Pencil,
   X,
+  ShieldCheck,
+  RefreshCw,
+  Wifi,
+  WifiOff,
+  MonitorSmartphone,
 } from 'lucide-react';
 import { supabase } from '../../../shared/lib/supabase';
 import { useAuth } from '../../../shared/context/AuthContext';
 import { useLanguage } from '../../../shared/context/LanguageContext';
 import { safeStorage, clearUserStorage } from '../../../shared/lib/safeStorage';
+import { APP_BUILD_LABEL, APP_VERSION, clearAppCacheAndReload } from '../../../shared/lib/appVersion';
 import { Spinner } from '../../../shared/components/ui/Spinner';
 import { ToastContainer, useToast } from '../../../shared/components/ui/Toast';
 import { QUALIFICATION_OPTIONS } from '../../../shared/data/telanganaDistrictMandalData';
@@ -29,6 +35,30 @@ export function Settings() {
   const toast = useToast();
   const { t } = useLanguage();
   const { isAdminUser, isOfficerUser, user, officerProfile, signOut, refreshOfficerProfile } = useAuth();
+  const [isOnline, setIsOnline] = useState(() => (typeof navigator !== 'undefined' ? navigator.onLine : true));
+  const [refreshingCache, setRefreshingCache] = useState(false);
+
+  useEffect(() => {
+    const handleOnline = () => setIsOnline(true);
+    const handleOffline = () => setIsOnline(false);
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
+    return () => {
+      window.removeEventListener('online', handleOnline);
+      window.removeEventListener('offline', handleOffline);
+    };
+  }, []);
+
+  const isStandalonePwa =
+    typeof window !== 'undefined' &&
+    (window.matchMedia?.('(display-mode: standalone)')?.matches ||
+      (window.navigator as Navigator & { standalone?: boolean }).standalone === true);
+  const hasServiceWorker = typeof navigator !== 'undefined' && 'serviceWorker' in navigator && Boolean(navigator.serviceWorker.controller);
+
+  const handleRefreshAppCache = async () => {
+    setRefreshingCache(true);
+    await clearAppCacheAndReload();
+  };
   const [deleteConfirmEmail, setDeleteConfirmEmail] = useState('');
   const [deleting, setDeleting] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
@@ -579,27 +609,99 @@ export function Settings() {
         </div>
       )}
 
-      {/* System Information */}
+      {/* System & App Information */}
       <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-gray-100 dark:border-slate-800 p-6">
-        <div className="flex items-center gap-2 mb-6">
-          <Database className="w-5 h-5 text-emerald-600 dark:text-emerald-300" />
-          <h2 className="text-lg font-semibold text-gray-900 dark:text-white">{t('System Information', 'సిస్టమ్ సమాచారం')}</h2>
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+              <MonitorSmartphone className="w-5 h-5" />
+            </div>
+            <div>
+              <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
+                {t('System & App Information', 'సిస్టమ్ & యాప్ సమాచారం')}
+              </h2>
+              <p className="text-xs text-gray-500 dark:text-slate-400">
+                {t('Release status, connectivity, and security diagnostics', 'విడుదల స్థితి, కనెక్టివిటీ మరియు భద్రతా వివరాలు')}
+              </p>
+            </div>
+          </div>
+
+          <span
+            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${
+              isOnline
+                ? 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:ring-emerald-800'
+                : 'bg-amber-50 text-amber-700 ring-1 ring-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:ring-amber-800'
+            }`}
+          >
+            {isOnline ? <Wifi className="h-3.5 w-3.5" /> : <WifiOff className="h-3.5 w-3.5" />}
+            {isOnline ? t('Online · Sync Ready', 'ఆన్‌లైన్ · సింక్ సిద్ధంగా ఉంది') : t('Offline Mode', 'ఆఫ్‌లైన్ మోడ్')}
+          </span>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="bg-gray-50 dark:bg-slate-800/60 rounded-lg p-4">
-            <p className="text-xs font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wider">{t('Database', 'డేటాబేస్')}</p>
-            <p className="font-medium text-gray-900 dark:text-white mt-1">PostgreSQL 17</p>
-            <p className="text-xs text-gray-400 dark:text-slate-500 mt-0.5">{t('Supabase Managed', 'సుపాబేస్ నిర్వహణ')}</p>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="bg-gray-50 dark:bg-slate-800/60 rounded-lg p-4 border border-gray-100 dark:border-slate-800">
+            <p className="text-xs font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wider">
+              {t('Application', 'అప్లికేషన్')}
+            </p>
+            <p className="font-semibold text-gray-900 dark:text-white mt-1">Agronix Portal</p>
+            <p className="text-xs text-gray-500 dark:text-slate-400 mt-0.5">
+              {t('Agriculture Information Management', 'వ్యవసాయ సమాచార నిర్వహణ వ్యవస్థ')}
+            </p>
           </div>
-          <div className="bg-gray-50 dark:bg-slate-800/60 rounded-lg p-4">
-            <p className="text-xs font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wider">{t('Authentication', 'ధృవీకరణ')}</p>
-            <p className="font-medium text-gray-900 dark:text-white mt-1">Supabase Auth</p>
-            <p className="text-xs text-gray-400 dark:text-slate-500 mt-0.5">JWT + RLS</p>
+
+          <div className="bg-gray-50 dark:bg-slate-800/60 rounded-lg p-4 border border-gray-100 dark:border-slate-800">
+            <p className="text-xs font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wider">
+              {t('Build & Release', 'బిల్డ్ & విడుదల')}
+            </p>
+            <p className="font-semibold text-gray-900 dark:text-white mt-1 truncate" title={APP_BUILD_LABEL}>
+              {APP_BUILD_LABEL}
+            </p>
+            <p className="text-xs text-gray-500 dark:text-slate-400 mt-0.5 truncate" title={APP_VERSION}>
+              {t('Release', 'వెర్షన్')}: {APP_VERSION}
+            </p>
           </div>
-          <div className="bg-gray-50 dark:bg-slate-800/60 rounded-lg p-4">
-            <p className="text-xs font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wider">{t('Storage', 'నిల్వ')}</p>
-            <p className="font-medium text-gray-900 dark:text-white mt-1">Supabase Storage</p>
-            <p className="text-xs text-gray-400 dark:text-slate-500 mt-0.5">{t('Encrypted Buckets', 'ఎన్‌క్రిప్టెడ్ బకెట్లు')}</p>
+
+          <div className="bg-gray-50 dark:bg-slate-800/60 rounded-lg p-4 border border-gray-100 dark:border-slate-800">
+            <p className="text-xs font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wider">
+              {t('Platform Mode', 'ప్లాట్‌ఫారమ్ మోడ్')}
+            </p>
+            <p className="font-semibold text-gray-900 dark:text-white mt-1">
+              {isStandalonePwa ? t('Installed App (PWA)', 'ఇన్‌స్టాల్ చేసిన యాప్ (PWA)') : t('Web Application', 'వెబ్ అప్లికేషన్')}
+            </p>
+            <p className="text-xs text-gray-500 dark:text-slate-400 mt-0.5">
+              {hasServiceWorker ? t('Offline Cache Active', 'ఆఫ్‌లైన్ క్యాష్ యాక్టివ్') : t('Standard Browser Cache', 'సాధారణ బ్రౌజర్ క్యాష్')}
+            </p>
+          </div>
+
+          <div className="bg-gray-50 dark:bg-slate-800/60 rounded-lg p-4 border border-gray-100 dark:border-slate-800">
+            <p className="text-xs font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wider">
+              {t('Security & Access', 'భద్రత & యాక్సెస్')}
+            </p>
+            <p className="font-semibold text-gray-900 dark:text-white mt-1 flex items-center gap-1.5">
+              <ShieldCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+              <span>{t('TLS Encrypted', 'TLS ఎన్‌క్రిప్టెడ్')}</span>
+            </p>
+            <p className="text-xs text-gray-500 dark:text-slate-400 mt-0.5">
+              {t('Role-Based Access Control', 'పాత్ర ఆధారిత యాక్సెస్ నియంత్రణ')}
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-5 pt-4 border-t border-gray-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2 text-xs text-gray-500 dark:text-slate-400">
+            <Database className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+            <span>tiryaniagriportal.in · &copy; 2026 Agronix</span>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              disabled={refreshingCache}
+              onClick={() => void handleRefreshAppCache()}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-60 transition"
+            >
+              <RefreshCw className={`h-3.5 w-3.5 ${refreshingCache ? 'animate-spin' : ''}`} />
+              <span>{t('Refresh App Cache', 'యాప్ క్యాష్ రిఫ్రెష్')}</span>
+            </button>
           </div>
         </div>
       </div>

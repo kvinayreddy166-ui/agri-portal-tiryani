@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { resolveSpecialDateStatus } from './tourDiaryData';
+import { HOLIDAYS_2026, HOLIDAYS_2027, TOUR_DIARY_HOLIDAYS, resolveSpecialDateStatus } from './tourDiaryData';
 import type { Holiday } from '../types/tourDiaryTypes';
 
 describe('resolveSpecialDateStatus', () => {
@@ -123,5 +123,17 @@ describe('resolveSpecialDateStatus', () => {
     });
 
     expect(status).toBeNull();
+  });
+
+  it('includes all 2027 Telangana general and optional holidays in DD-MM-YYYY format', () => {
+    const general2027 = HOLIDAYS_2027.filter((h) => h.holiday_type === 'GENERAL');
+    const optional2027 = HOLIDAYS_2027.filter((h) => h.holiday_type === 'OPTIONAL');
+    expect(general2027).toHaveLength(25);
+    expect(optional2027).toHaveLength(25);
+    for (const holiday of HOLIDAYS_2027) {
+      expect(holiday.year).toBe(2027);
+      expect(holiday.date).toMatch(/^\d{2}-\d{2}-2027$/);
+    }
+    expect(TOUR_DIARY_HOLIDAYS.length).toBe(HOLIDAYS_2026.length + HOLIDAYS_2027.length);
   });
 });

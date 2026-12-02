@@ -296,9 +296,11 @@ describe('Dashboard — Officer vs Admin view isolation', () => {
     expect(html).toContain('Command Center');
     expect(html).toContain('Reports');
     expect(html).toContain('Dealers Directory');
-    // But does not have admin-exclusive management consoles
+    // But does not have admin-exclusive management consoles or office archives
     expect(html).not.toContain('Dealer Management');
     expect(html).not.toContain('User Management');
     expect(html).not.toContain('Farm Mechanization');
+    expect(html).not.toContain('Office Records');
+    expect(html).not.toContain('Document Repository');
   });
 });
