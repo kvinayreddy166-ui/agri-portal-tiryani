@@ -462,10 +462,10 @@ export function InsecticideDealerInspection({ embedded = false }: { embedded?: b
         {error && <div className="mb-4 rounded-lg border border-red-300 dark:border-red-700 bg-red-50 dark:bg-red-950/40 px-3 py-2 text-sm font-bold text-red-700 dark:text-red-300">{error}</div>}
 
         <div className="mb-3 flex flex-wrap gap-2">
-          <ActionButton onClick={saveDraft} icon={Save} tone="amber">Save Draft</ActionButton>
+          <ActionButton size="sm" onClick={saveDraft} icon={Save} tone="amber">Save Draft</ActionButton>
           <ActionButton onClick={() => setShowDrafts(true)} icon={FolderOpen} tone="white">Drafts{drafts.length ? ` (${drafts.length})` : ''}</ActionButton>
-          <SharedActionButton tone="secondary" onClick={resetForm} className="text-red-600 dark:text-red-300">
-            <RotateCcw key={resetSpinKey} className="h-4 w-4 reset-ccw-spin" aria-hidden="true" />
+          <SharedActionButton tone="secondary" size="sm" onClick={resetForm} className="text-red-600 dark:text-red-300">
+            <RotateCcw key={resetSpinKey} className="h-3.5 w-3.5 reset-ccw-spin" aria-hidden="true" />
             Reset
           </SharedActionButton>
         </div>
@@ -659,7 +659,7 @@ export function InsecticideDealerInspection({ embedded = false }: { embedded?: b
           ]}
           actions={
             <>
-              <ActionButton onClick={openPreview} icon={Eye} tone="white">Preview</ActionButton>
+              <ActionButton size="sm" onClick={openPreview} icon={Eye} tone="white">Preview</ActionButton>
               <ExportMenu tone="amber" onPdf={generatePdf} onExcel={generateExcel} onPrint={printPreview} />
             </>
           }

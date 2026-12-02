@@ -108,7 +108,7 @@ export function ActionButton({
   icon: Icon,
   tone,
   disabled,
-  size,
+  size = 'sm',
   className = '',
   ...rest
 }: {
@@ -174,11 +174,11 @@ export function ExportMenu({ tone, onPdf, onExcel, onPrint }: { tone: Inspection
         onClick={toggle}
         aria-haspopup="menu"
         aria-expanded={open}
-        className={`action-button action-button-primary modern-action-button${actionAccentClass[tone] ? ` ${actionAccentClass[tone]}` : ''}`}
+        className={`action-button action-button-sm action-button-primary modern-action-button${actionAccentClass[tone] ? ` ${actionAccentClass[tone]}` : ''}`}
       >
-        <FileDown className="h-4 w-4" aria-hidden="true" />
+        <FileDown className="h-3.5 w-3.5" aria-hidden="true" />
         Export
-        <ChevronDown className={`h-4 w-4 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
+        <ChevronDown className={`h-3.5 w-3.5 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
       </button>
       {open && position && createPortal(
         <>

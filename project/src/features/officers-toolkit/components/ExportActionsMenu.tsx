@@ -71,13 +71,14 @@ export function ExportActionsMenu({
       <ActionButton
         tone="primary"
         accent={accent}
+        size="sm"
         onClick={toggle}
         icon={Download}
         aria-haspopup="menu"
         aria-expanded={open}
       >
         Export
-        <ChevronDown className={`h-4 w-4 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
+        <ChevronDown className={`h-3.5 w-3.5 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
       </ActionButton>
       {open && position && createPortal(
         <>

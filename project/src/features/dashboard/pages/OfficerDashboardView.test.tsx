@@ -185,7 +185,6 @@ describe('Dashboard — Officer vs Admin view isolation', () => {
     expect(html).toContain('Crop Doctor');
     expect(html).toContain('Enforcement Tracker');
     expect(html).toContain('Records &amp; Downloads');
-    expect(html).toContain('Knowledge Base');
     expect(html).toContain('GOs &amp; Circulars');
     expect(html).toContain('Tour Diary');
     expect(html).toContain('Officer Contacts');
@@ -194,8 +193,10 @@ describe('Dashboard — Officer vs Admin view isolation', () => {
 
     // Admin-only items not present for officer login
     expect(html).not.toContain('Command Center');
+    expect(html).not.toContain('Knowledge Base');
     expect(html).not.toContain('Office Records');
     expect(html).not.toContain('Document Repository');
+    expect(html).not.toContain('Knowledge Base');
     expect(html).toContain('Dealers Directory');
     expect(html).not.toContain('User Management');
     expect(html).not.toContain('Dealer Management');
@@ -302,5 +303,6 @@ describe('Dashboard — Officer vs Admin view isolation', () => {
     expect(html).not.toContain('Farm Mechanization');
     expect(html).not.toContain('Office Records');
     expect(html).not.toContain('Document Repository');
+    expect(html).not.toContain('Knowledge Base');
   });
 });

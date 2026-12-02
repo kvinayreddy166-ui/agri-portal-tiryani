@@ -60,6 +60,114 @@ export const OFFICER_LOCAL_STORAGE_KEYS = {
 };
 
 export class OfficerCloudSyncService {
+  private static normalizeIsoDate(raw: unknown): string {
+    const str = String(raw ?? '').trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
+    const dmyMatch = str.match(/^(\d{2})[-/](\d{2})[-/](\d{4})$/);
+    if (dmyMatch) {
+      return `${dmyMatch[3]}-${dmyMatch[2]}-${dmyMatch[1]}`;
+    }
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  private static dispatchRecordSyncedEvent(): void {
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('agronix:officer_document_synced'));
+    }
+  }
+
+  /**
+   * Ensures a structured cloud record + Enforcement Tracker case exists whenever
+   * a statutory order, inspection, or sample PDF is downloaded and archived.
+   */
+  static async syncFromArchivedDocument(input: {
+    documentCategory: string;
+    sourceModule: string;
+    documentNumber?: string;
+    documentDate?: string;
+    filename: string;
+    metadata?: Record<string, unknown>;
+  }): Promise<void> {
+    const meta = (input.metadata && typeof input.metadata === 'object' ? input.metadata : {}) as Record<string, unknown>;
+    const source = String(input.sourceModule || '').toLowerCase();
+    const fname = String(input.filename || '').toLowerCase();
+    const rawCommodity = String(meta.commodity || '').toLowerCase();
+
+    const commodity: StatutoryCommodity =
+      rawCommodity === 'pesticide' || source.includes('pesticide') || source.includes('insecticide') || fname.includes('pesticide') || fname.includes('insecticide')
+        ? 'pesticide'
+        : rawCommodity === 'seed' || source.includes('seed') || fname.includes('seed')
+          ? 'seed'
+          : 'fertilizer';
+
+    if (input.documentCategory === 'order' || input.documentCategory === 'notice') {
+      const orderType: StatutoryOrderType =
+        source.includes('revoke')
+          ? 'revocation'
+          : source.includes('stop_sale') || source.includes('stop-sale')
+            ? 'stop_sale'
+            : source.includes('show_cause') || source.includes('reanalysis')
+              ? 'show_cause'
+              : 'seizure';
+
+      const orderNumber = String(
+        input.documentNumber ||
+          meta.orderNumber ||
+          meta.noticeNumber ||
+          meta.memoNumber ||
+          meta.refNumber ||
+          ''
+      ).trim();
+
+      const firmName = String(meta.firmName || meta.dealerName || '').trim();
+      if (!orderNumber && !firmName) return;
+
+      await this.syncStatutoryOrder(orderType, commodity, meta, {
+        orderNumber: orderNumber || undefined,
+        orderDate: input.documentDate ? this.normalizeIsoDate(input.documentDate) : undefined,
+      });
+      return;
+    }
+
+    if (input.documentCategory === 'sample') {
+      const nestedMeta = (meta.metadataForPdf && typeof meta.metadataForPdf === 'object' ? meta.metadataForPdf : {}) as Record<string, unknown>;
+      const sampleCode = String(
+        meta.sampleCode ||
+          meta.codeNumber ||
+          meta.codeNo ||
+          nestedMeta.letterNumber ||
+          input.documentNumber ||
+          ''
+      ).trim();
+      const firmName = String(
+        meta.firmName ||
+          meta.dealerName ||
+          meta.dealer ||
+          meta.sampleFrom ||
+          meta.premises ||
+          ''
+      ).trim();
+      if (!sampleCode && !firmName) return;
+
+      await this.syncSampleMemo(commodity, {
+        ...meta,
+        sampleCode: sampleCode || input.filename.replace(/\.pdf$/i, ''),
+        firmName: firmName || 'Sample Source',
+        dateOfSampling: this.normalizeIsoDate(meta.dateOfSampling || meta.samplingDate || input.documentDate),
+      });
+      return;
+    }
+
+    if (input.documentCategory === 'inspection') {
+      const firmName = String(meta.firmName || meta.dealerName || '').trim();
+      if (!firmName) return;
+      await this.syncInspection(commodity, {
+        ...meta,
+        inspectionDate: this.normalizeIsoDate(meta.inspectionDate || input.documentDate),
+      });
+    }
+  }
+
   /**
    * Helper to check current authenticated session user id
    */
@@ -141,7 +249,7 @@ export class OfficerCloudSyncService {
     const officerId = await this.getCurrentOfficerId();
     const id = (data.id as string) || `ord-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
     const orderNumber = overrides?.orderNumber ?? String(data.orderNumber || data.noticeNumber || data.memoNumber || data.refNumber || id);
-    const orderDate = overrides?.orderDate ?? String(data.noticeDate || data.orderDate || data.seizureDate || data.revokeDate || new Date().toISOString().slice(0, 10));
+    const orderDate = this.normalizeIsoDate(overrides?.orderDate ?? (data.noticeDate || data.orderDate || data.seizureDate || data.revokeDate));
     const firmName = String(data.firmName || 'Unknown Dealer');
     const mandal = String(data.mandal || data.manualMandal || '');
     const district = String(data.district || data.manualDistrict || '');
@@ -186,6 +294,7 @@ export class OfficerCloudSyncService {
             recordDate: orderDate,
             recordKind: orderType,
           });
+          this.dispatchRecordSyncedEvent();
         } else {
           cloudError = error.message;
         }
@@ -216,7 +325,7 @@ export class OfficerCloudSyncService {
     const nested = (data.form && typeof data.form === 'object' ? data.form : {}) as Record<string, unknown>;
     const firmName = String(data.firmName || data.dealerName || nested.dealerName || nested.firmName || 'Dealer Inspection');
     const licenseNumber = String(data.licenseNumber || data.licenseNo || data.licenceNo || nested.licenseNumber || nested.licenceNo || '');
-    const inspectionDate = String(data.inspectionDate || data.date || nested.inspectionDate || new Date().toISOString().slice(0, 10));
+    const inspectionDate = this.normalizeIsoDate(data.inspectionDate || data.date || nested.inspectionDate);
 
     const isOnline = typeof navigator !== 'undefined' ? navigator.onLine : true;
 
@@ -269,6 +378,7 @@ export class OfficerCloudSyncService {
               recordDate: inspectionDate,
               recordKind: 'inspection',
             });
+            this.dispatchRecordSyncedEvent();
           } else {
             cloudError = error.message;
           }
@@ -297,6 +407,7 @@ export class OfficerCloudSyncService {
               recordDate: inspectionDate,
               recordKind: 'inspection',
             });
+            this.dispatchRecordSyncedEvent();
           } else {
             cloudError = error.message;
           }
@@ -325,7 +436,7 @@ export class OfficerCloudSyncService {
     const id = (data.id as string) || `smp-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
     const sampleCode = String(data.sampleCode || data.codeNumber || id);
     const firmName = String(data.firmName || data.dealerName || 'Sample Source');
-    const dateOfSampling = String(data.dateOfSampling || data.samplingDate || new Date().toISOString().slice(0, 10));
+    const dateOfSampling = this.normalizeIsoDate(data.dateOfSampling || data.samplingDate);
     const batchNo = String(data.batchNo || data.batchNumber || '');
     const labStatus = (data.labStatus as OfficerSampleDbRecord['lab_status']) || 'DISPATCHED';
 
@@ -377,6 +488,7 @@ export class OfficerCloudSyncService {
           if (!error) {
             syncedToCloud = true;
             await this.ensureSampleCase(officerId, commodity, firmName, sampleCode, dateOfSampling, labStatus);
+            this.dispatchRecordSyncedEvent();
             return { success: true, syncedToCloud, id: existing.id };
           }
           cloudError = error.message;
@@ -399,6 +511,7 @@ export class OfficerCloudSyncService {
           if (!error) {
             syncedToCloud = true;
             await this.ensureSampleCase(officerId, commodity, firmName, sampleCode, dateOfSampling, labStatus);
+            this.dispatchRecordSyncedEvent();
           } else {
             cloudError = error.message;
           }
@@ -844,10 +957,11 @@ export class OfficerCloudSyncService {
       record.category === 'order' ? 'order' : record.category === 'sample' ? 'sample' : 'inspection';
     await this.writeTombstone(tombOfficerId, tombKind, tombRef, record.commodity);
 
-    // Unlink the record from any open enforcement case when online
-    const officerId = await this.getCurrentOfficerId();
-    if (officerId && isOnline) {
-      await this.unlinkCaseRecord(officerId, recordLink);
+    // Unlink/delete the concerned Enforcement Tracker case using the owning officer's id
+    // (critical when Admin deletes another officer's record).
+    const targetOfficerId = record.officerId ?? (await this.getCurrentOfficerId());
+    if (targetOfficerId && isOnline) {
+      await this.unlinkCaseRecord(targetOfficerId, recordLink);
     }
 
     return cloudDeleted;
@@ -855,21 +969,29 @@ export class OfficerCloudSyncService {
 
   // ---------- Record deletion (form-level deletes) ----------
 
-  /** Removes a `kind:ref` link from any open case that references a deleted record. */
+  /**
+   * Removes a `kind:ref` link from any Enforcement Tracker case referencing a
+   * deleted record; if no linked records remain on that case, deletes the
+   * concerned case row from `officer_cases` as well.
+   */
   private static async unlinkCaseRecord(officerId: string, recordLink: string): Promise<void> {
     try {
       const { data: cases } = await supabase
         .from('officer_cases')
         .select('id, linked_record_ids')
-        .eq('officer_id', officerId)
-        .neq('stage', 'CLOSED');
+        .eq('officer_id', officerId);
       for (const c of cases ?? []) {
         const linked = Array.isArray(c.linked_record_ids) ? c.linked_record_ids.map(String) : [];
         if (!linked.includes(recordLink)) continue;
-        await supabase
-          .from('officer_cases')
-          .update({ linked_record_ids: linked.filter((l) => l !== recordLink) })
-          .eq('id', c.id);
+        const remaining = linked.filter((l) => l !== recordLink);
+        if (remaining.length === 0) {
+          await supabase.from('officer_cases').delete().eq('id', c.id);
+        } else {
+          await supabase
+            .from('officer_cases')
+            .update({ linked_record_ids: remaining })
+            .eq('id', c.id);
+        }
       }
     } catch {
       // best-effort

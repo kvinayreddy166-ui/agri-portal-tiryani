@@ -584,9 +584,9 @@ export function ShowCauseNoticeEntry({ lockedCategory }: { lockedCategory?: Noti
             </div>
             ) : <span />}
             <div className="flex flex-wrap items-center justify-end gap-2">
-              <ActionButton tone="primary" accent={noticeButtonAccent} onClick={saveNotice} icon={Save}>Save Draft</ActionButton>
+              <ActionButton size="sm" tone="primary" accent={noticeButtonAccent} onClick={saveNotice} icon={Save}>Save Draft</ActionButton>
               <ActionButton tone="secondary" accent={noticeButtonAccent} onClick={() => setShowSavedList(true)} icon={FolderOpen}>Drafts{savedCount ? ` (${savedCount})` : ''}</ActionButton>
-              <ActionButton tone="secondary" className="text-red-600 dark:text-red-300" onClick={resetNotice}><RotateCcw key={resetSpinKey} className="h-4 w-4 reset-ccw-spin" aria-hidden="true" />Reset</ActionButton>
+              <ActionButton tone="secondary" className="text-red-600 dark:text-red-300" onClick={resetNotice}><RotateCcw key={resetSpinKey} className="h-3.5 w-3.5 reset-ccw-spin" aria-hidden="true" />Reset</ActionButton>
             </div>
           </div>
 
@@ -834,7 +834,7 @@ export function ShowCauseNoticeEntry({ lockedCategory }: { lockedCategory?: Noti
           </div>
 
           <div className="flex flex-wrap gap-2">
-            <ActionButton tone="secondary" accent={noticeButtonAccent} onClick={previewNotice} icon={Eye}>Preview</ActionButton>
+            <ActionButton size="sm" tone="secondary" accent={noticeButtonAccent} onClick={previewNotice} icon={Eye}>Preview</ActionButton>
               <ExportActionsMenu accent={noticeButtonAccent} onPdf={downloadPdf} onWord={downloadWord} onPrint={printPreview} />
           </div>
 

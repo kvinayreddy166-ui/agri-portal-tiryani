@@ -617,9 +617,9 @@ export function SeedStopSaleEntry({ onRevoke }: { onRevoke?: (order: SavedSeedSt
       />
 
       <div className="flex flex-wrap items-center justify-start gap-2">
-        <ActionButton tone="primary" accent="emerald" onClick={saveOrder} icon={Save}>Save Draft</ActionButton>
+        <ActionButton size="sm" tone="primary" accent="emerald" onClick={saveOrder} icon={Save}>Save Draft</ActionButton>
         <ActionButton tone="secondary" accent="emerald" onClick={() => setShowSavedList(true)} icon={FolderOpen}>Drafts{savedOrders.length ? ` (${savedOrders.length})` : ''}</ActionButton>
-        <ActionButton tone="secondary" className="text-red-600 dark:text-red-300" onClick={() => setResetConfirmOpen(true)}><RotateCcw key={resetSpinKey} className="h-4 w-4 reset-ccw-spin" aria-hidden="true" />Reset</ActionButton>
+        <ActionButton tone="secondary" className="text-red-600 dark:text-red-300" onClick={() => setResetConfirmOpen(true)}><RotateCcw key={resetSpinKey} className="h-3.5 w-3.5 reset-ccw-spin" aria-hidden="true" />Reset</ActionButton>
       </div>
 
       <div className="rounded-lg border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-slate-900 p-3 shadow-sm">
@@ -735,7 +735,7 @@ export function SeedStopSaleEntry({ onRevoke }: { onRevoke?: (order: SavedSeedSt
       </div>
 
       <div className="flex flex-wrap gap-2">
-        <ActionButton tone="secondary" accent="emerald" onClick={previewOrder} icon={Eye}>Preview</ActionButton>
+        <ActionButton size="sm" tone="secondary" accent="emerald" onClick={previewOrder} icon={Eye}>Preview</ActionButton>
         <ExportActionsMenu accent="emerald" onPdf={downloadPdf} onWord={downloadWord} onPrint={printOrder} />
       </div>
 

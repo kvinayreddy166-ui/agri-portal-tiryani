@@ -81,7 +81,7 @@ export function PageSwitch({ currentPage, isAdminUser, isTestUser, isOfficerUser
   // Full-access officer can VIEW admin modules read-only; write/upload actions
   // stay gated by isAdminUser inside each page. Dealer/user management stay admin-only.
   const canViewAdminModules = isAdminUser || isElevatedOfficerUser;
-  if (currentPage.startsWith('knowledge') && !canViewAdminModules) return <Dashboard />;
+  if (currentPage.startsWith('knowledge') && !isAdminUser) return <Dashboard />;
   switch (currentPage) {
     case 'landing':
     case 'home':

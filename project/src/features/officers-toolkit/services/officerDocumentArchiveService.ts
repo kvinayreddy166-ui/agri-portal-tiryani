@@ -3,6 +3,7 @@ import { fetchAllRows } from '../../../shared/lib/pagedFetch';
 import { compressForArchive, restoreArchivedDocument } from './documentCompressionService';
 import { computeCanonicalContentHash } from './documentCryptoService';
 import { OfficerDocumentQueue, type QueuedDocument } from './officerDocumentQueue';
+import { OfficerCloudSyncService } from './officerCloudSyncService';
 import { safeStorage } from '../../../shared/lib/safeStorage';
 import type {
   CompressionMethod,
@@ -585,6 +586,21 @@ export class OfficerDocumentArchiveService {
         }
       } catch (err) {
         console.warn('Error recording document metadata:', err);
+      }
+    }
+
+    if (user && isOnline) {
+      try {
+        await OfficerCloudSyncService.syncFromArchivedDocument({
+          documentCategory: input.documentCategory,
+          sourceModule: input.sourceModule,
+          documentNumber: input.documentNumber,
+          documentDate,
+          filename: input.filename,
+          metadata: archiveMetadata,
+        });
+      } catch {
+        // Best-effort structured record sync; archive result still succeeds
       }
     }
 

@@ -50,7 +50,7 @@ export const MODULE_MENU_ITEMS: ModuleMenuItem[] = [
   // Knowledge & Resources
   { id: 'gos-circulars', label: 'GOs & Circulars', icon: ScrollText, desc: 'Government orders and circulars', descTe: 'ప్రభుత్వ ఉత్తర్వులు & సర్క్యులర్లు' },
   { id: 'government-portals', label: 'Government Portals', icon: Globe, desc: 'Links to official government portals', descTe: 'అధికారిక ప్రభుత్వ పోర్టళ్ళ లింక్‌లు' },
-  { id: 'knowledge', label: 'Knowledge Base', icon: BookOpen, adminOnly: true, officerAccess: true, desc: 'AI assistant over official agri documents', descTe: 'అధికారిక వ్యవసాయ పత్రాలపై AI అసిస్టెంట్' },
+  { id: 'knowledge', label: 'Knowledge Base', icon: BookOpen, adminOnly: true, desc: 'AI assistant over official agri documents', descTe: 'అధికారిక వ్యవసాయ పత్రాలపై AI అసిస్టెంట్' },
   { id: 'feedback', label: 'Feedback & Suggestions', icon: MessageSquarePlus, adminHidden: true, desc: 'Report issues, request features and track your tickets', descTe: 'సమస్యలు నివేదించండి, ఫీచర్లు అభ్యర్థించండి & టికెట్లు ట్రాక్ చేయండి' },
 
   // Records & Admin
@@ -64,7 +64,7 @@ export const MODULE_MENU_ITEMS: ModuleMenuItem[] = [
 
 // Admin-only modules hidden even from the full-access officer
 // (agofficetiryani@gmail.com) — management consoles stay admin-only.
-const ELEVATED_OFFICER_HIDDEN = new Set(['dealer-management', 'user-management', 'farm-mechanization', 'feedback-admin', 'file-directory', 'excel']);
+const ELEVATED_OFFICER_HIDDEN = new Set(['dealer-management', 'user-management', 'farm-mechanization', 'feedback-admin', 'file-directory', 'excel', 'knowledge']);
 
 // Modules moved off the admin dashboard — visible to the elevated officer only.
 const ADMIN_HIDDEN = new Set(['stock-analytics', 'analytics', 'dealers']);

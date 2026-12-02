@@ -14,6 +14,9 @@ import {
   CalendarDays,
   Target,
   Store,
+  MessageSquarePlus,
+  ArrowRight,
+  Globe2,
 } from 'lucide-react';
 import { supabase } from '../../../shared/lib/supabase';
 import { fetchAllRows } from '../../../shared/lib/pagedFetch';
@@ -731,9 +734,69 @@ export const Dashboard = React.memo(function Dashboard() {
 
         </>
       )}
+
+      <div className="dashboard-rise flex flex-wrap items-center justify-between gap-3 pt-1">
+        <DashboardShortcutTab
+          to="/government-portals"
+          label={t('Government Portals', 'ప్రభుత్వ పోర్టల్స్')}
+          icon={Globe2}
+          gradientClass="border-cyan-400/40 from-teal-700 via-cyan-700 to-sky-700 hover:from-teal-800 hover:to-sky-800"
+          pingClass="bg-cyan-200/50"
+        />
+        <DashboardShortcutTab
+          to={isAdminUser ? '/admin/feedback' : '/feedback'}
+          label={isAdminUser ? t('Feedback Admin', 'ఫీడ్‌బ్యాక్ అడ్మిన్') : t('Feedback & Suggestions', 'ఫీడ్‌బ్యాక్ & సూచనలు')}
+          icon={MessageSquarePlus}
+          gradientClass="border-emerald-400/40 from-emerald-700 via-emerald-600 to-teal-600 hover:from-emerald-800 hover:to-teal-700"
+          pingClass="bg-emerald-200/50"
+        />
+      </div>
     </div>
   );
 });
+
+function DashboardShortcutTab({
+  to,
+  label,
+  icon: Icon,
+  gradientClass,
+  pingClass,
+}: {
+  to: string;
+  label: string;
+  icon: React.ComponentType<{ className?: string; 'aria-hidden'?: boolean | 'true' | 'false' }>;
+  gradientClass: string;
+  pingClass: string;
+}) {
+  return (
+    <Link
+      to={to}
+      aria-label={label}
+      title={label}
+      className={`group relative inline-flex h-10 w-10 items-center justify-center gap-2 overflow-hidden rounded-full border bg-gradient-to-r text-xs font-bold text-white shadow-md shadow-slate-950/15 ring-1 ring-white/15 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg active:scale-95 sm:h-auto sm:w-auto sm:px-3.5 sm:py-2 ${gradientClass}`}
+    >
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
+      />
+      <span className="relative flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white/15">
+        <span
+          aria-hidden="true"
+          className={`absolute inline-flex h-full w-full animate-ping rounded-full [animation-duration:2.6s] ${pingClass}`}
+        />
+        <Icon
+          className="relative h-4 w-4 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110 sm:h-3.5 sm:w-3.5"
+          aria-hidden="true"
+        />
+      </span>
+      <span className="relative hidden whitespace-nowrap sm:inline">{label}</span>
+      <ArrowRight
+        className="relative hidden h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 sm:inline-block"
+        aria-hidden="true"
+      />
+    </Link>
+  );
+}
 
 function DashboardEmptyState({ message }: { message: string }) {
   return (
