@@ -2712,9 +2712,11 @@ export function OfficerRecordsHub() {
                 const ORDER_DATE_KEY_RE = /^(order_?date|notice_?date|revoke_?date|seizure_?date|document_?date|issued_?on|date)$/i;
                 const STOP_DAYS_KEY_RE = /stop.*days?|stoppage.*days?|detention.*days?/i;
                 let stopDaysEntry: [string, unknown] | null = null;
+                const QUALIFICATION_KEY_RE = /^(?:officer_?|inspector_?|manual_?)?qualification$/i;
                 let flatEntries = flatEntriesAll.filter(
                   ([key]) =>
                     !RECORD_ADDRESS_KEY_RE.test(key) &&
+                    !QUALIFICATION_KEY_RE.test(key) &&
                     key.toLowerCase() !== shownLicenceKey &&
                     key.toLowerCase() !== shownNoticeKey
                 );
@@ -2753,7 +2755,7 @@ export function OfficerRecordsHub() {
                   {
                     title: 'Officer Details',
                     te: 'అధికారి వివరాలు',
-                    pattern: /officer|inspector|designation|qualification|hrms|pincode|pin_?code|\bpin\b|mandal|district|division|place|location|premises|office|zone|region|village|street|road|door/i,
+                    pattern: /officer|inspector|designation|hrms|pincode|pin_?code|\bpin\b|mandal|district|division|place|location|premises|office|zone|region|village|street|road|door/i,
                   },
                 ];
 
@@ -2792,7 +2794,6 @@ export function OfficerRecordsHub() {
                 const OFFICER_PRIORITY: RegExp[] = [
                   /officer.*name|inspector.*name/i,
                   /designation/i,
-                  /qualification/i,
                   /hrms/i,
                   /mandal/i,
                   /division/i,

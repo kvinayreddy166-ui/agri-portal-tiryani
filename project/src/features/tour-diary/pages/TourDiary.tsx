@@ -82,9 +82,14 @@ function generateDraftId(officerName: string, year: number, month: number): stri
   return `${normalizeOfficerName(officerName)}__${year}-${String(month).padStart(2, '0')}`;
 }
 
-function getRecoveryState(): TourDiaryDraft | null {
+function getRecoveryStorageKey(officerId?: string): string {
+  return officerId ? `${RECOVERY_STORAGE_KEY}:${officerId}` : RECOVERY_STORAGE_KEY;
+}
+
+function getRecoveryState(officerId?: string): TourDiaryDraft | null {
+  if (!officerId) return null;
   try {
-    const stored = safeStorage.getItem(RECOVERY_STORAGE_KEY);
+    const stored = safeStorage.getItem(getRecoveryStorageKey(officerId));
     if (!stored) return null;
     return JSON.parse(stored);
   } catch (error) {
@@ -93,9 +98,10 @@ function getRecoveryState(): TourDiaryDraft | null {
   }
 }
 
-function saveRecoveryState(draft: TourDiaryDraft): boolean {
+function saveRecoveryState(draft: TourDiaryDraft, officerId?: string): boolean {
+  if (!officerId) return false;
   try {
-    safeStorage.setItem(RECOVERY_STORAGE_KEY, JSON.stringify(draft));
+    safeStorage.setItem(getRecoveryStorageKey(officerId), JSON.stringify(draft));
     return true;
   } catch (error) {
     console.error('Error saving recovery state:', error);
@@ -373,6 +379,7 @@ export function TourDiary({
   const toastSeq = useRef(0);
   const restoredPeriodRef = useRef<{ year: number; month: number } | null>(null);
   const draftLoadedRef = useRef<string | null>(null);
+  const prevUserIdRef = useRef<string | null>(null);
   const [dialogState, setDialogState] = useState<DialogState | null>(null);
   const [expandedOverrides, setExpandedOverrides] = useState<Record<string, boolean>>({});
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
@@ -535,10 +542,14 @@ export function TourDiary({
     }
   }, [currentYear, currentMonth, user]);
 
-  // Load all drafts from IndexedDB
+  // Load all drafts from IndexedDB (strictly scoped to the authenticated officer)
   const loadAllDrafts = useCallback(async () => {
+    if (!user?.id) {
+      setAllDrafts([]);
+      return [];
+    }
     try {
-      const indexedDbDrafts = await getAllDraftsFromIndexedDB();
+      const indexedDbDrafts = await getAllDraftsFromIndexedDB(user.id);
       // Convert DraftRecord to TourDiaryDraft format
       const tourDrafts: TourDiaryDraft[] = indexedDbDrafts.map(draft => {
         const rawJourneys = Array.isArray(draft.journeys) ? draft.journeys : [];
@@ -574,7 +585,7 @@ export function TourDiary({
       console.error('Error loading drafts from IndexedDB:', error);
       return [];
     }
-  }, []);
+  }, [user?.id]);
 
   // Group drafts by month for My Diaries
   const getGroupedMyDiaries = useCallback(() => {
@@ -643,26 +654,30 @@ export function TourDiary({
     }
   }, [user]);
 
-  // Load saved diaries from IndexedDB
+  // Load saved diaries from IndexedDB (strictly scoped to the authenticated officer)
   const loadSavedDiaries = useCallback(async () => {
+    if (!user?.id) {
+      setSavedDiaries([]);
+      return;
+    }
     try {
-      const diaries = await getAllSavedDiaries();
+      const diaries = await getAllSavedDiaries(user.id);
       setSavedDiaries(diaries);
     } catch (error) {
       console.error('Error loading saved diaries:', error);
     }
-  }, []);
+  }, [user?.id]);
 
   // Latest unfinished draft that can be resumed from the landing page.
-  // Prefers drafts belonging to the logged-in officer.
+  // Strictly scoped to the logged-in officer so another officer's draft is never shown.
   const resumableDraft = useMemo(() => {
+    if (!user?.id) return null;
     const hasContent = (d: TourDiaryDraft) =>
       (d.journeys && d.journeys.length > 0) ||
       Object.keys(d.dateStatusOverrides || {}).length > 0 ||
       Object.keys(d.dateRemarks || {}).length > 0;
     const candidates = allDrafts.filter(hasContent);
     if (candidates.length === 0) return null;
-    if (!user) return candidates[0];
     const nameKeys = [
       officerProfile?.full_name,
       user.email,
@@ -673,26 +688,41 @@ export function TourDiary({
     return (
       candidates.find((d) => d.id.startsWith(`${user.id}_`)) ||
       candidates.find((d) => nameKeys.includes(normalizeOfficerName(d.officerName || ''))) ||
-      candidates[0]
+      null
     );
   }, [allDrafts, user, officerProfile]);
 
-  // Initialize
+  // Initialize & reload officer-scoped data whenever user?.id resolves or changes
   useEffect(() => {
     setMounted(true);
-    loadAllDrafts();
-    loadCompletedDiaries();
-    loadSavedDiaries();
+    const currentUserId = user?.id ?? null;
 
-    // Check for recovery state (only in chromeless mode, not on landing page)
-    if (startInEditor || resumeDraft) {
-      const recovery = getRecoveryState();
+    if (prevUserIdRef.current !== currentUserId) {
+      prevUserIdRef.current = currentUserId;
+      draftLoadedRef.current = null;
+      restoredPeriodRef.current = null;
+      setRecoveryDraft(null);
+      setShowRecoveryPrompt(false);
+      setJourneys([]);
+      setDateStatusOverrides({});
+      setDateRemarks({});
+      setLastSavedState('');
+      setHasUnsavedChanges(false);
+    }
+
+    void loadAllDrafts();
+    loadCompletedDiaries();
+    void loadSavedDiaries();
+
+    // Check for officer-scoped recovery state (only in chromeless mode, not on landing page)
+    if (currentUserId && (startInEditor || resumeDraft)) {
+      const recovery = getRecoveryState(currentUserId);
       if (recovery) {
         setRecoveryDraft(recovery);
         setShowRecoveryPrompt(true);
       }
     }
-  }, [startInEditor, resumeDraft]);
+  }, [user?.id, startInEditor, resumeDraft, loadAllDrafts, loadSavedDiaries]);
 
   // Load draft from IndexedDB (moved before useEffect that depends on it)
   const loadDraftFromLocal = useCallback(async (draft: TourDiaryDraft, skipUnsavedCheck = false) => {
@@ -870,13 +900,16 @@ export function TourDiary({
 
   // Autosave draft to IndexedDB (debounced)
   const autosaveDraft = useCallback(async () => {
+    if (showLandingPageRef.current || !user?.id) {
+      return;
+    }
     const effectiveOfficerName = (officerName || officerInfo?.name || (user?.user_metadata?.full_name as string) || (user?.user_metadata?.name as string) || user?.email || '').trim();
     if (!effectiveOfficerName || !currentMonth || !currentYear) {
       return;
     }
 
     try {
-      const officerId = user?.id || effectiveOfficerName;
+      const officerId = user.id;
       const hasEntries =
         journeys.length > 0 ||
         Object.keys(dateStatusOverrides).length > 0 ||
@@ -887,11 +920,12 @@ export function TourDiary({
       const existing = await getDraftFromIndexedDB(draftId);
       const explicitlySaved = existing?.explicitly_saved === true;
       if (!hasEntries && !explicitlySaved) {
-        // Nothing worth keeping - remove any stale empty session draft instead
-        // of overwriting it with empty content. Explicitly saved drafts are
-        // never deleted by autosave.
-        await deleteDraftFromIndexedDB(draftId);
-        setLastSaved(new Date());
+        // Only remove an in-progress session draft if the user actively cleared
+        // entries in this session; never delete on initial mount/refresh.
+        if (hasUnsavedChanges) {
+          await deleteDraftFromIndexedDB(draftId);
+          setLastSaved(new Date());
+        }
         return;
       }
 
@@ -962,8 +996,13 @@ export function TourDiary({
   // Persist the recovery snapshot synchronously (used by the debounced effect
   // and by the background-flush handler).
   const persistRecoveryNow = useCallback((force = false) => {
+    if (showLandingPageRef.current || !user?.id) return;
     const effectiveOfficerName = (officerName || officerInfo?.name || (user?.user_metadata?.full_name as string) || (user?.user_metadata?.name as string) || user?.email || '').trim();
-    if ((force || hasUnsavedChanges) && effectiveOfficerName && currentMonth && currentYear) {
+    const hasContent =
+      journeys.length > 0 ||
+      Object.keys(dateStatusOverrides).length > 0 ||
+      Object.keys(dateRemarks).length > 0;
+    if (((force && hasContent) || hasUnsavedChanges) && effectiveOfficerName && currentMonth && currentYear) {
       const calcOpeningMeter = journeys.length > 0 ? Math.min(...journeys.map(j => j.meter_from)) : (tourDiary?.opening_meter || 0);
       const calcClosingMeter = journeys.length > 0 ? Math.max(...journeys.map(j => j.meter_to)) : (tourDiary?.closing_meter || null);
       const calcTotalKm = tourDiary?.total_km || journeys.reduce((sum, j) => sum + (j.distance_km || 0), 0);
@@ -987,7 +1026,7 @@ export function TourDiary({
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString()
       };
-      saveRecoveryState(recoveryDraft);
+      saveRecoveryState(recoveryDraft, user.id);
     }
   }, [hasUnsavedChanges, officerName, officerInfo, designation, district, mandal, division, journeys, dateStatusOverrides, dateRemarks, currentMonth, currentYear, tourDiary, user]);
 
@@ -1001,21 +1040,27 @@ export function TourDiary({
   // (phone call, app switch) so debounced saves are not lost.
   const autosaveDraftRef = useRef(autosaveDraft);
   const persistRecoveryRef = useRef(persistRecoveryNow);
+  const showLandingPageRef = useRef(showLandingPage);
+  const hasUnsavedChangesRef = useRef(hasUnsavedChanges);
   useEffect(() => {
     autosaveDraftRef.current = autosaveDraft;
     persistRecoveryRef.current = persistRecoveryNow;
+    showLandingPageRef.current = showLandingPage;
+    hasUnsavedChangesRef.current = hasUnsavedChanges;
   });
 
   useEffect(() => {
     const flushOnHidden = () => {
-      if (document.visibilityState === 'hidden') {
+      if (document.visibilityState === 'hidden' && !showLandingPageRef.current && hasUnsavedChangesRef.current) {
         persistRecoveryRef.current(true);
         void autosaveDraftRef.current();
       }
     };
     const flushOnPageHide = () => {
-      persistRecoveryRef.current(true);
-      void autosaveDraftRef.current();
+      if (!showLandingPageRef.current && hasUnsavedChangesRef.current) {
+        persistRecoveryRef.current(true);
+        void autosaveDraftRef.current();
+      }
     };
     document.addEventListener('visibilitychange', flushOnHidden);
     window.addEventListener('pagehide', flushOnPageHide);
@@ -1187,7 +1232,7 @@ export function TourDiary({
 
       // The work is now persisted as an explicit draft - clear the in-progress
       // recovery record so it is not offered again as "unsaved" on next launch.
-      safeStorage.removeItem(RECOVERY_STORAGE_KEY);
+      safeStorage.removeItem(getRecoveryStorageKey(user?.id));
       setRecoveryDraft(null);
       setShowRecoveryPrompt(false);
 
@@ -2210,7 +2255,7 @@ export function TourDiary({
   // Recovery state functions
   const discardRecoveryState = () => {
     const draft = recoveryDraft;
-    safeStorage.removeItem(RECOVERY_STORAGE_KEY);
+    safeStorage.removeItem(getRecoveryStorageKey(user?.id));
     setRecoveryDraft(null);
     setShowRecoveryPrompt(false);
     if (!draft) return;
@@ -2220,7 +2265,7 @@ export function TourDiary({
     // Explicitly saved drafts are never touched.
     void (async () => {
       try {
-        const periodDrafts = await getAllDraftsFromIndexedDB();
+        const periodDrafts = await getAllDraftsFromIndexedDB(user?.id);
         const nameKey = normalizeOfficerName(draft.officerName || '');
         await Promise.all(
           periodDrafts
@@ -2268,7 +2313,7 @@ export function TourDiary({
         district: recoveryDraft.district,
         mandal: recoveryDraft.mandal
       });
-      safeStorage.removeItem(RECOVERY_STORAGE_KEY);
+      safeStorage.removeItem(getRecoveryStorageKey(user?.id));
       setRecoveryDraft(null);
       setShowRecoveryPrompt(false);
       setShowLandingPage(false);

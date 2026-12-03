@@ -209,8 +209,8 @@ export async function saveDiary(
   }
 }
 
-// Get all saved diaries
-export async function getAllSavedDiaries(): Promise<SavedDiaryRecord[]> {
+// Get all saved diaries (optionally scoped to a specific officer)
+export async function getAllSavedDiaries(officerId?: string): Promise<SavedDiaryRecord[]> {
   try {
     const db = await getDatabase();
 
@@ -220,7 +220,12 @@ export async function getAllSavedDiaries(): Promise<SavedDiaryRecord[]> {
       const request = store.getAll();
 
       request.onsuccess = () => {
-        const records = request.result as SavedDiaryRecord[];
+        let records = request.result as SavedDiaryRecord[];
+        if (officerId) {
+          records = records.filter(
+            (r) => r.officer_id === officerId || r.id.startsWith(`${officerId}_`)
+          );
+        }
         // Sort by updatedAt, newest first
         records.sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime());
         resolve(records);
@@ -399,8 +404,8 @@ export async function saveDraft(
   }
 }
 
-// Get all drafts
-export async function getAllDrafts(): Promise<DraftRecord[]> {
+// Get all drafts (optionally scoped to a specific officer)
+export async function getAllDrafts(officerId?: string): Promise<DraftRecord[]> {
   try {
     const db = await getDatabase();
 
@@ -410,7 +415,12 @@ export async function getAllDrafts(): Promise<DraftRecord[]> {
       const request = store.getAll();
 
       request.onsuccess = () => {
-        const records = request.result as DraftRecord[];
+        let records = request.result as DraftRecord[];
+        if (officerId) {
+          records = records.filter(
+            (r) => r.officer_id === officerId || r.id.startsWith(`${officerId}_`)
+          );
+        }
         // Sort by updatedAt, newest first
         records.sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime());
         resolve(records);

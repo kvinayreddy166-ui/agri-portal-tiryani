@@ -181,8 +181,8 @@ export async function hasDiaryPdf(diaryId: string, month: number, year: number):
   }
 }
 
-// Get all PDF metadata (without blobs)
-export async function getAllDiaryPdfs(): Promise<DiaryPdfMetadata[]> {
+// Get all PDF metadata (without blobs, optionally scoped to a specific officer/diaryId)
+export async function getAllDiaryPdfs(officerId?: string): Promise<DiaryPdfMetadata[]> {
   try {
     const db = await getDatabase();
 
@@ -192,7 +192,12 @@ export async function getAllDiaryPdfs(): Promise<DiaryPdfMetadata[]> {
       const request = store.getAll();
 
       request.onsuccess = () => {
-        const records = request.result as DiaryPdfRecord[];
+        let records = request.result as DiaryPdfRecord[];
+        if (officerId) {
+          records = records.filter(
+            (r) => r.diaryId === officerId || r.diaryId.startsWith(`${officerId}_`) || r.id.startsWith(`${officerId}_`)
+          );
+        }
         // Return metadata only, exclude blobs
         const metadata = records.map(({ blob: _, ...meta }) => meta);
         // Sort by creation date, newest first
