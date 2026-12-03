@@ -56,6 +56,9 @@ const DIVISION_DDO_CODES: Record<string, Record<string, string>> = {
     'Manuguru': '09040102001',
     'Yellandu': '09050102002',
   },
+  'Hanamkonda': {
+    'Parkal': '12040102019',
+  },
   'Hanumakonda': {
     'Parkal': '12040102019',
   },

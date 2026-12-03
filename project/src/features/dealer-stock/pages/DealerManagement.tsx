@@ -637,7 +637,7 @@ export function DealerManagement({ scopeToCreator = false }: { scopeToCreator?: 
           formatDealerDate(d.issue_date),
           formatDealerDate(d.expiry_date),
           d.location || '',
-          normalizeDistrictName(d.district) || '',
+          d.district || '',
           d.mandal || '',
           tabLabel,
           d.created_by_name || '',
@@ -1648,7 +1648,7 @@ function DisplayRow({
         {dealer.location}
       </td>
       <td className={`${cellCls} max-w-[180px] truncate text-xs text-slate-600 dark:text-slate-400`}>
-        {[dealer.mandal, normalizeDistrictName(dealer.district)].filter(Boolean).join(', ') || '—'}
+        {[dealer.mandal, dealer.district].filter(Boolean).join(', ') || '—'}
       </td>
       {canManage && (
         <td className={`${cellCls} text-right`}>

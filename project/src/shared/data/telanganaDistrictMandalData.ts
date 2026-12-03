@@ -1,7 +1,7 @@
 export const TELANGANA_DISTRICTS = [
   'Adilabad',
   'Bhadradri Kothagudem',
-  'Hanumakonda',
+  'Hanamkonda',
   'Hyderabad',
   'Jagtial',
   'Jangaon',
@@ -46,8 +46,9 @@ const DISTRICT_NAME_ALIASES: Record<string, string> = {
   kumrambheem: 'Kumurambheem Asifabad',
   kumurambeem: 'Kumurambheem Asifabad',
   kumrambeem: 'Kumurambheem Asifabad',
-  hanamkonda: 'Hanumakonda',
-  hanamakonda: 'Hanumakonda',
+  hanumakonda: 'Hanamkonda',
+  hanamakonda: 'Hanamkonda',
+  hanamukonda: 'Hanamkonda',
 };
 
 const SQUASHED_DISTRICT_LOOKUP: Record<string, string> = (() => {
@@ -71,7 +72,7 @@ export function normalizeDistrictName(district: string | null | undefined): stri
 }
 
 const DISTRICT_FILTER_VARIANTS: Record<string, string[]> = {
-  Hanumakonda: ['Hanumakonda', 'Hanamkonda', 'Hanamakonda'],
+  Hanamkonda: ['Hanamkonda', 'Hanumakonda', 'Hanamakonda', 'Hanamukonda'],
   'Kumurambheem Asifabad': [
     'Kumurambheem Asifabad',
     'Kumrambheem Asifabad',
@@ -95,11 +96,11 @@ export function getDistrictFilterVariants(district: string): string[] {
 }
 
 const MANDAL_DISTRICT_ALIASES: Record<string, string> = {
-  kazipet: 'Hanumakonda',
-  khazipet: 'Hanumakonda',
-  madikonda: 'Hanumakonda',
-  hanumakonda: 'Hanumakonda',
-  hanamkonda: 'Hanumakonda',
+  kazipet: 'Hanamkonda',
+  khazipet: 'Hanamkonda',
+  madikonda: 'Hanamkonda',
+  hanumakonda: 'Hanamkonda',
+  hanamkonda: 'Hanamkonda',
 };
 
 let mandalToDistrictCache: Map<string, string> | null = null;
@@ -121,7 +122,7 @@ function getMandalToDistrictCache(): Map<string, string> {
 
 /**
  * Resolves the canonical Telangana district that contains a given mandal/place
- * (e.g., "Kazipet", "Madikonda", "Hanamkonda" -> "Hanumakonda").
+ * (e.g., "Kazipet", "Madikonda", "Hanumakonda" -> "Hanamkonda").
  */
 export function resolveDistrictForMandal(mandal: string | null | undefined): string {
   const key = String(mandal ?? '').replace(/\([^)]*\)/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -135,9 +136,6 @@ export const TELANGANA_DISTRICT_MANDAL_MAPPING: Record<string, string[]> = {
   ],
   'Bhadradri Kothagudem': [
     'Allapalli', 'Annapureddypalli', 'Aswaraopeta', 'Chandrugonda', 'Chunchupalli', 'Dammapeta', 'Gundala', 'Julurpadu', 'Kothagudem', 'Laxmidevipalli', 'Mulkalapally', 'Palvoncha', 'Sujathanagar', 'Tekulapalli', 'Yellandu', 'Aswapuram', 'Bhadrachalam', 'Cherla', 'Burgampahad', 'Dummugudem', 'Karakagudem', 'Manuguru', 'Pinapaka',
-  ],
-  'Hanumakonda': [
-    'Bheemadevarpalli', 'Dharmasagar', 'Elkathurthy', 'Hanamkonda', 'Hasanparthy', 'Inavole', 'Kamalapur', 'Khazipet', 'Velair', 'Athmakur', 'Damera', 'Nadikuda', 'Parkal', 'Shayampet',
   ],
   'Hanamkonda': [
     'Bheemadevarpalli', 'Dharmasagar', 'Elkathurthy', 'Hanamkonda', 'Hasanparthy', 'Inavole', 'Kamalapur', 'Khazipet', 'Velair', 'Athmakur', 'Damera', 'Nadikuda', 'Parkal', 'Shayampet',
@@ -269,7 +267,6 @@ export const SEED_SAMPLE_DRAWAL_DESIGNATION_OPTIONS = [
 export const DISTRICT_DIVISION_MAPPING: Record<string, string[]> = {
   'Adilabad': ['Adilabad Rural', 'Boath', 'Ichoda', 'Tamsi', 'Utnoor'],
   'Bhadradri Kothagudem': ['Aswaraopeta', 'Bhadrachalam', 'Kothagudem', 'Manuguru', 'Yellandu'],
-  'Hanumakonda': ['Hanamkonda', 'Parkal'],
   'Hanamkonda': ['Hanamkonda', 'Parkal'],
   'Jagtial': ['Dharmapuri', 'Jagtial', 'Korutla'],
   'Jangaon': ['Ghanpur (Station)', 'Jangoan', 'Palakurthy'],

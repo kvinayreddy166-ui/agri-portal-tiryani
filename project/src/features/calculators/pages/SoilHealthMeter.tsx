@@ -27,6 +27,7 @@ import { BackButton } from '../../../shared/components/ui/BackButton';
 import { LanguageToggle } from '../../../shared/components/ui/LanguageToggle';
 import { useAuth } from '../../../shared/context/AuthContext';
 import { ToastContainer, useToast } from '../../../shared/components/ui/Toast';
+import { CalculatorPrintHeader, printCalculatorReport } from '../components/CalculatorPrintHeader';
 import { fetchSoilGridsEstimate, type SoilGridsEstimate } from '../lib/soilGridsService';
 import { TIRYANI_COORDINATES } from '../../dashboard/services/weatherService';
 
@@ -563,7 +564,8 @@ export function SoilHealthMeter({ embedded = false }: { embedded?: boolean } = {
   };
 
   return (
-    <div className="space-y-4 print:space-y-2">
+    <div className="calculator-print-area space-y-4 print:space-y-2">
+      <CalculatorPrintHeader title="Soil Health Assessment Report" titleTe="మట్టి ఆరోగ్య అంచనా నివేదిక" />
       <ToastContainer toasts={toasts} removeToast={removeToast} />
 
       {/* Header */}
@@ -1804,7 +1806,7 @@ export function SoilHealthMeter({ embedded = false }: { embedded?: boolean } = {
                 </button>
                 <button
                   type="button"
-                  onClick={() => window.print()}
+                  onClick={printCalculatorReport}
                   className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 shadow-xs hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition"
                 >
                   <Printer className="h-3.5 w-3.5" />

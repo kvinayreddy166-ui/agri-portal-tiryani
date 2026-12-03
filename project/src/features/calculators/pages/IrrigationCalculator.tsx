@@ -18,6 +18,7 @@ import { useLanguage } from '../../../shared/context/LanguageContext';
 import { BackButton } from '../../../shared/components/ui/BackButton';
 import { LanguageToggle } from '../../../shared/components/ui/LanguageToggle';
 import { useAuth } from '../../../shared/context/AuthContext';
+import { CalculatorPrintHeader, printCalculatorReport } from '../components/CalculatorPrintHeader';
 import { ToastContainer, useToast } from '../../../shared/components/ui/Toast';
 import {
   type AreaUnit,
@@ -208,11 +209,12 @@ export function IrrigationCalculator({ embedded = false }: { embedded?: boolean 
   };
 
   const printAdvisory = () => {
-    window.print();
+    printCalculatorReport();
   };
 
   return (
-    <div className="space-y-4 print:space-y-2">
+    <div className="calculator-print-area space-y-4 print:space-y-2">
+      <CalculatorPrintHeader title="Irrigation Advisory Report" titleTe="నీటిపారుదల సలహా నివేదిక" />
       <ToastContainer toasts={toasts} removeToast={removeToast} />
 
       {/* Header */}

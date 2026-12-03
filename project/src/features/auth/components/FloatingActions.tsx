@@ -19,7 +19,7 @@ const ADMIN_EMAIL = 'k.vinayreddy166@gmail.com';
 const TELANGANA_DISTRICTS = [
   'Adilabad',
   'Bhadradri Kothagudem',
-  'Hanumakonda',
+  'Hanamkonda',
   'Hyderabad',
   'Jagtial',
   'Jangaon',
@@ -53,8 +53,10 @@ const TELANGANA_DISTRICTS = [
 ];
 
 const DISTRICT_TO_MANDAL_KEY: Record<string, string> = {
-  'Hanamakonda': 'Hanumakonda',
-  'Hanamkonda': 'Hanumakonda',
+  'Hanumakonda': 'Hanamkonda',
+  'Hanamakonda': 'Hanamkonda',
+  'Hanamukonda': 'Hanamkonda',
+  'Hanamkonda': 'Hanamkonda',
   'Kumurambheem Asifabad': 'Kumurambheem Asifabad',
   'Kumuram Bheem Asifabad': 'Kumurambheem Asifabad',
   'Kumrambheem Asifabad': 'Kumurambheem Asifabad',

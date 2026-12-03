@@ -194,7 +194,7 @@ export async function generateTourDiaryPdf(options: GenerateTourDiaryPdfOptions)
     segments.push({ text: ', Dist: ', bold: false }, { text: displayDistrict, bold: true });
   }
   segments.push(
-    { text: ' for the Month of ', bold: false },
+    { text: ', for the Month of ', bold: false },
     { text: monthYear, bold: true },
     { text: '.', bold: false }
   );
@@ -205,9 +205,8 @@ export async function generateTourDiaryPdf(options: GenerateTourDiaryPdfOptions)
 
   const drawDiaryTitle = () => {
     doc.setFontSize(10);
-    doc.setTextColor(0, 0, 0);
 
-    const startTitleY = 16;
+    const startTitleY = isMultiLine ? 14 : 15;
     const lineSpacing = 4.2;
     const tableCenterX = 148.5;
 
@@ -218,10 +217,16 @@ export async function generateTourDiaryPdf(options: GenerateTourDiaryPdfOptions)
 
       for (const tok of lineTokens) {
         doc.setFont('times', tok.bold ? 'bold' : 'normal');
+        if (tok.bold) {
+          doc.setTextColor(20, 83, 45);
+        } else {
+          doc.setTextColor(15, 23, 42);
+        }
         doc.text(tok.text, xPos, yPos);
         xPos += tok.width;
       }
     });
+    doc.setTextColor(15, 23, 42);
   };
 
   drawDiaryTitle();
@@ -242,31 +247,31 @@ export async function generateTourDiaryPdf(options: GenerateTourDiaryPdfOptions)
       font: 'times',
       fontSize: 8,
       cellPadding: 0.5,
-      lineColor: [0, 0, 0],
-      lineWidth: 0.1,
-      textColor: [0, 0, 0],
+      lineColor: [71, 85, 105],
+      lineWidth: 0.15,
+      textColor: [15, 23, 42],
     },
     headStyles: {
-      fillColor: [255, 255, 255],
-      textColor: [0, 0, 0],
+      fillColor: [236, 253, 245],
+      textColor: [20, 83, 45],
       fontStyle: 'bold',
       fontSize: 8,
       halign: 'center',
       valign: 'middle',
-      lineColor: [0, 0, 0],
-      lineWidth: 0.1,
+      lineColor: [30, 41, 59],
+      lineWidth: 0.2,
     },
     bodyStyles: {
       fillColor: [255, 255, 255],
-      textColor: [0, 0, 0],
-      lineColor: [0, 0, 0],
-      lineWidth: 0.1,
+      textColor: [15, 23, 42],
+      lineColor: [71, 85, 105],
+      lineWidth: 0.15,
     },
     alternateRowStyles: {
-      fillColor: [255, 255, 255],
-      textColor: [0, 0, 0],
-      lineColor: [0, 0, 0],
-      lineWidth: 0.1,
+      fillColor: [248, 250, 252],
+      textColor: [15, 23, 42],
+      lineColor: [71, 85, 105],
+      lineWidth: 0.15,
     },
     columnStyles: {
       0: { cellWidth: 18, halign: 'center' },
@@ -281,8 +286,10 @@ export async function generateTourDiaryPdf(options: GenerateTourDiaryPdfOptions)
       9: { cellWidth: 65, halign: 'center' },
     },
     didParseCell: (data) => {
-      data.cell.styles.textColor = [0, 0, 0];
-      data.cell.styles.lineColor = [0, 0, 0];
+      if (data.section === 'body') {
+        data.cell.styles.textColor = [15, 23, 42];
+        data.cell.styles.lineColor = [71, 85, 105];
+      }
 
       if (data.section === 'body' && specialPdfRowStatuses) {
         const specialDateStatus = specialPdfRowStatuses[data.row.index];
@@ -291,7 +298,8 @@ export async function generateTourDiaryPdf(options: GenerateTourDiaryPdfOptions)
             data.cell.styles.fontStyle = 'normal';
             data.cell.styles.halign = 'center';
             data.cell.styles.valign = 'middle';
-            data.cell.styles.textColor = [0, 0, 0];
+            data.cell.styles.fillColor = [241, 245, 249];
+            data.cell.styles.textColor = [15, 23, 42];
           } else if (data.column.index === 1) {
             data.cell.text = [specialDateStatus.label];
             data.cell.colSpan = TOUR_DIARY_COLUMN_COUNT - 1;
@@ -299,7 +307,8 @@ export async function generateTourDiaryPdf(options: GenerateTourDiaryPdfOptions)
             data.cell.styles.halign = 'center';
             data.cell.styles.valign = 'middle';
             data.cell.styles.overflow = 'hidden';
-            data.cell.styles.textColor = [0, 0, 0];
+            data.cell.styles.fillColor = [241, 245, 249];
+            data.cell.styles.textColor = [30, 41, 59];
           } else {
             data.cell.colSpan = 0;
           }
@@ -326,8 +335,11 @@ export async function generateTourDiaryPdf(options: GenerateTourDiaryPdfOptions)
   const finalY = (doc as any).lastAutoTable.finalY;
   doc.setFontSize(8);
   doc.setFont('times', 'bold');
-  doc.setTextColor(0, 0, 0);
+  doc.setTextColor(20, 83, 45);
   doc.text(summary.totalDistance.toFixed(0), 209, finalY + 3, { align: 'center' });
+  doc.setDrawColor(20, 83, 45);
+  doc.setLineWidth(0.25);
+  doc.line(200, finalY + 4, 218, finalY + 4);
   doc.setFont('times', 'normal');
 
   const pageHeight = doc.internal.pageSize.getHeight();
@@ -340,10 +352,15 @@ export async function generateTourDiaryPdf(options: GenerateTourDiaryPdfOptions)
     abstractY = isMultiLine ? 32 : 28;
   }
 
+  doc.setFillColor(248, 250, 252);
+  doc.setDrawColor(203, 213, 225);
+  doc.setLineWidth(0.25);
+  doc.roundedRect(12.5, abstractY - 3.2, 68, 18.8, 1.2, 1.2, 'FD');
+
   doc.setFontSize(8);
   doc.setFont('times', 'bold');
-  doc.setTextColor(0, 0, 0);
-  doc.setDrawColor(0, 0, 0);
+  doc.setTextColor(20, 83, 45);
+  doc.setDrawColor(20, 83, 45);
   doc.text('ABSTRACT', 14, abstractY);
   const textWidth = doc.getTextWidth('ABSTRACT');
   doc.line(14, abstractY + 0.5, 14 + textWidth, abstractY + 0.5);
@@ -370,28 +387,39 @@ export async function generateTourDiaryPdf(options: GenerateTourDiaryPdfOptions)
   doc.setFontSize(8);
   doc.setTextColor(0, 0, 0);
 
+  const drawSignatureWithRule = (label: string, x: number) => {
+    doc.setDrawColor(100, 116, 139);
+    doc.setLineWidth(0.25);
+    doc.line(x - 3, signatureY - 4.2, x + 43, signatureY - 4.2);
+    doc.text(label, x, signatureY);
+  };
+
   if (normalizedDesignation === 'mandal agriculture officer') {
-    doc.text('Mandal Agriculture Officer', 94, signatureY);
-    doc.text('Asst.Director of Agriculture', 200, signatureY);
+    drawSignatureWithRule('Mandal Agriculture Officer', 94);
+    drawSignatureWithRule('Asst.Director of Agriculture', 200);
   } else if (normalizedDesignation === 'district agriculture officer') {
-    doc.text('District Agriculture Officer', 94, signatureY);
+    drawSignatureWithRule('District Agriculture Officer', 94);
   } else if (normalizedDesignation === 'asst director of agriculture' || normalizedDesignation === 'assistant director of agriculture') {
-    doc.text('Asst.Director of Agriculture (R)', 94, signatureY);
+    drawSignatureWithRule('Asst.Director of Agriculture (R)', 94);
   } else if (normalizedDesignation) {
-    doc.text('Asst.Director of Agriculture', 200, signatureY);
+    drawSignatureWithRule('Asst.Director of Agriculture', 200);
   }
 
-  // Stamp AGRONIX branding in the bottom-right footer on every page (matching covering letters)
+  // Stamp AGRONIX branding and page numbers in the footer on every page
   const totalPages = doc.getNumberOfPages();
   const pageWidth = doc.internal.pageSize.getWidth();
   const currentFont = doc.getFont();
   const currentFontSize = doc.getFontSize();
   for (let p = 1; p <= totalPages; p += 1) {
     doc.setPage(p);
+    doc.setFont('times', 'normal');
+    doc.setFontSize(6.5);
+    doc.setTextColor(148, 163, 184);
+    doc.text(`${p}/${totalPages}`, 14, pageHeight - 5);
     doc.setFont('courier', 'bold');
-    doc.setFontSize(7);
+    doc.setFontSize(6.5);
     doc.setTextColor(128);
-    doc.text('AGRONIX', pageWidth - 10, pageHeight - 10, { align: 'right' });
+    doc.text('AGRONIX', pageWidth - 14, pageHeight - 5, { align: 'right' });
   }
   doc.setFont(currentFont.fontName, currentFont.fontStyle);
   doc.setFontSize(currentFontSize);

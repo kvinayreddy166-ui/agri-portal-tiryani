@@ -59,6 +59,18 @@ export const OFFICER_LOCAL_STORAGE_KEYS = {
   },
 };
 
+function isCoveringLetterSamplePayload(payload: unknown): boolean {
+  if (!payload || typeof payload !== 'object') return false;
+  const p = payload as Record<string, unknown>;
+  if (Array.isArray(p.sampleProducts)) return true;
+  if (typeof p.sourceModule === 'string' && p.sourceModule.toLowerCase().includes('covering_letter')) return true;
+  if (p.metadataForPdf && typeof p.metadataForPdf === 'object') return true;
+  if (p.metadata && typeof p.metadata === 'object' && 'letterNumber' in (p.metadata as Record<string, unknown>)) return true;
+  if (typeof p.letterType === 'string' && p.officerDetails && typeof p.officerDetails === 'object') return true;
+  if (p.officerDetailsWithPhone && typeof p.officerDetailsWithPhone === 'object') return true;
+  return false;
+}
+
 export class OfficerCloudSyncService {
   private static normalizeIsoDate(raw: unknown): string {
     const str = String(raw ?? '').trim();
@@ -90,6 +102,8 @@ export class OfficerCloudSyncService {
   }): Promise<void> {
     const meta = (input.metadata && typeof input.metadata === 'object' ? input.metadata : {}) as Record<string, unknown>;
     const source = String(input.sourceModule || '').toLowerCase();
+    // Covering letters are archived only as Documents, never as Records.
+    if (source.includes('covering_letter')) return;
     const fname = String(input.filename || '').toLowerCase();
     const rawCommodity = String(meta.commodity || '').toLowerCase();
 
@@ -460,6 +474,9 @@ export class OfficerCloudSyncService {
     data: Record<string, unknown>,
     options?: { respectTombstone?: boolean }
   ): Promise<SyncResult> {
+    if (isCoveringLetterSamplePayload(data)) {
+      return { success: true, syncedToCloud: false };
+    }
     const officerId = await this.getCurrentOfficerId();
     const id = (data.id as string) || `smp-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
     const sampleCode = String(data.sampleCode || data.codeNumber || id);
@@ -651,6 +668,13 @@ export class OfficerCloudSyncService {
           });
 
         samples.forEach((row) => {
+            if (isCoveringLetterSamplePayload(row.covering_letter_json)) {
+              // Remove legacy covering-letter records previously synced into officer_samples.
+              if (row.id) {
+                void supabase.from('officer_samples').delete().eq('id', row.id);
+              }
+              return;
+            }
             if (row.sample_code) cloudSampleCodes.add(String(row.sample_code));
             records.push({
               id: row.id,
@@ -803,6 +827,7 @@ export class OfficerCloudSyncService {
         const comm = keyName as StatutoryCommodity;
         parsed.forEach((item: Record<string, unknown>, index: number) => {
           if (!item.issuedAt) return; // unissued covering-letter queue drafts are not records
+          if (isCoveringLetterSamplePayload(item)) return;
           const sampleCode = String(item.sampleCode || '').trim();
           if (!sampleCode || cloudSampleCodes.has(sampleCode)) return;
           if (tombstonedRefs.has(`sample:${sampleCode}`)) return; // deleted — don't resurrect

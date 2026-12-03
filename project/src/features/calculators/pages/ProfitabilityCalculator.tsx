@@ -18,6 +18,7 @@ import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '../../../shared/context/LanguageContext';
 import { BackButton } from '../../../shared/components/ui/BackButton';
 import { LanguageToggle } from '../../../shared/components/ui/LanguageToggle';
+import { CalculatorPrintHeader, printCalculatorReport } from '../components/CalculatorPrintHeader';
 import { useAuth } from '../../../shared/context/AuthContext';
 import { ToastContainer, useToast } from '../../../shared/components/ui/Toast';
 
@@ -570,11 +571,11 @@ export function ProfitabilityCalculator({ embedded = false }: { embedded?: boole
   };
 
   const handlePrint = () => {
-    window.print();
+    printCalculatorReport();
   };
 
   return (
-    <div className="space-y-4 print:space-y-2">
+    <div className="calculator-print-area space-y-4 print:space-y-2">
       <ToastContainer toasts={toasts} removeToast={removeToast} />
 
       {/* Header */}
@@ -632,10 +633,7 @@ export function ProfitabilityCalculator({ embedded = false }: { embedded?: boole
       )}
 
       {/* Printable Heading (Only visible in Print) */}
-      <div className="hidden print:block text-center border-b pb-3 mb-3">
-        <h1 className="text-2xl font-black text-slate-900">AGRONIX — Crop Profitability & Economics Report</h1>
-        <p className="text-sm text-slate-600">Agricultural Extension & Farm Economics Assessment</p>
-      </div>
+      <CalculatorPrintHeader title="Crop Profitability & Economics Report" titleTe="పంట లాభదాయకత మరియు ఆర్థిక నివేదిక" />
 
       <div className="mx-auto max-w-7xl space-y-4 px-4 pb-8 sm:px-6 lg:px-8">
         {/* Step 1: Crop Presets Bar */}

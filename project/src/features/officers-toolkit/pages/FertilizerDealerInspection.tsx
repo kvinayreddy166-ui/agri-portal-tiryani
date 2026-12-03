@@ -881,13 +881,16 @@ async function buildPdf(form: InspectionForm) {
 
   doc.setFont('times', 'bold');
   doc.setFontSize(13);
+  doc.setTextColor(20, 83, 45);
   const fertTitle = 'Fertilizer Dealer Inspection Report';
   doc.text(fertTitle, pageWidth / 2, 16, { align: 'center' });
   const fertTitleWidth = doc.getTextWidth(fertTitle);
+  doc.setDrawColor(20, 83, 45);
   doc.setLineWidth(0.4);
   doc.line(pageWidth / 2 - fertTitleWidth / 2, 18, pageWidth / 2 + fertTitleWidth / 2, 18);
   doc.setFont('times', 'normal');
   doc.setFontSize(10);
+  doc.setTextColor(15, 23, 42);
 
   autoTable(doc, {
     startY: 22,
@@ -896,8 +899,9 @@ async function buildPdf(form: InspectionForm) {
     theme: 'grid',
     head: [['No.', 'Particulars', 'Observation / Remarks']],
     body: items,
-    styles: { font: 'times', fontSize: 10, cellPadding: 1.5, lineWidth: 0.1, lineColor: [0, 0, 0], textColor: [0, 0, 0], valign: 'top' },
-    headStyles: { fillColor: [255, 255, 255], textColor: [0, 0, 0], fontStyle: 'bold', lineWidth: 0.2 },
+    styles: { font: 'times', fontSize: 10, cellPadding: 1.5, lineWidth: 0.15, lineColor: [71, 85, 105], textColor: [15, 23, 42], valign: 'top' },
+    headStyles: { fillColor: [236, 253, 245], textColor: [20, 83, 45], fontStyle: 'bold', lineWidth: 0.2, lineColor: [30, 41, 59] },
+    alternateRowStyles: { fillColor: [248, 250, 252] },
     columnStyles: { 0: { cellWidth: 12, halign: 'center' }, 1: { cellWidth: 78 }, 2: { cellWidth: pageWidth - margin * 2 - 90 } },
   });
 
@@ -909,7 +913,9 @@ async function buildPdf(form: InspectionForm) {
     }
     doc.setFont('times', 'bold');
     doc.setFontSize(10.5);
+    doc.setTextColor(20, 83, 45);
     doc.text(table.title, margin, y + 6);
+    doc.setTextColor(15, 23, 42);
     autoTable(doc, {
       startY: y + 8,
       margin: { top: 16, left: margin, right: margin, bottom: 14 },
@@ -918,14 +924,17 @@ async function buildPdf(form: InspectionForm) {
       tableWidth: 'auto',
       head: [table.head],
       body: table.body,
-      styles: { font: 'times', fontSize: 9.5, cellPadding: 1.2, lineWidth: 0.1, lineColor: [0, 0, 0], textColor: [0, 0, 0], halign: 'center' },
-      headStyles: { fillColor: [255, 255, 255], textColor: [0, 0, 0], fontStyle: 'bold', lineWidth: 0.2 },
+      styles: { font: 'times', fontSize: 9.5, cellPadding: 1.2, lineWidth: 0.15, lineColor: [71, 85, 105], textColor: [15, 23, 42], halign: 'center' },
+      headStyles: { fillColor: [236, 253, 245], textColor: [20, 83, 45], fontStyle: 'bold', lineWidth: 0.2, lineColor: [30, 41, 59] },
+      alternateRowStyles: { fillColor: [248, 250, 252] },
       didParseCell: (data) => {
         if (data.section === 'body') {
           const rowData = table.body[data.row.index];
           const isTotal = rowData && rowData.some((c) => String(c ?? '').trim().toLowerCase() === 'total');
           if (isTotal) {
             data.cell.styles.fontStyle = 'bold';
+            data.cell.styles.fillColor = [236, 253, 245];
+            data.cell.styles.textColor = [20, 83, 45];
           }
         }
       },
@@ -940,12 +949,19 @@ async function buildPdf(form: InspectionForm) {
   const signatureY = y + 14;
   doc.setFont('times', 'bold');
   doc.setFontSize(10.5);
+  doc.setTextColor(15, 23, 42);
   const dealerLabel = 'Signature of dealer and seal';
+  const dealerWidth = doc.getTextWidth(dealerLabel);
+  doc.setDrawColor(100, 116, 139);
+  doc.setLineWidth(0.25);
+  doc.line(margin, signatureY - 4.5, margin + dealerWidth, signatureY - 4.5);
   doc.text(dealerLabel, margin, signatureY);
-  const dealerCenterX = margin + doc.getTextWidth(dealerLabel) / 2;
+  const dealerCenterX = margin + dealerWidth / 2;
   const signatureLabel = 'Signature of fertilizer inspector and seal';
+  const signatureWidth = doc.getTextWidth(signatureLabel);
+  doc.line(pageWidth - margin - signatureWidth, signatureY - 4.5, pageWidth - margin, signatureY - 4.5);
   doc.text(signatureLabel, pageWidth - margin, signatureY, { align: 'right' });
-  const signatureCenterX = pageWidth - margin - doc.getTextWidth(signatureLabel) / 2;
+  const signatureCenterX = pageWidth - margin - signatureWidth / 2;
   doc.setFont('times', 'normal');
   doc.setFontSize(10);
   doc.setFont('times', 'italic');
@@ -960,8 +976,12 @@ async function buildPdf(form: InspectionForm) {
   const totalPages = doc.getNumberOfPages();
   for (let i = 1; i <= totalPages; i++) {
     doc.setPage(i);
+    doc.setFont('times', 'normal');
+    doc.setFontSize(6.5);
+    doc.setTextColor(148, 163, 184);
+    doc.text(`${i}/${totalPages}`, margin, pageHeight - 6);
     doc.setFont('courier', 'bold');
-    doc.setFontSize(7);
+    doc.setFontSize(6.5);
     doc.setTextColor(128);
     doc.text('AGRONIX', pageWidth - margin, pageHeight - 6, { align: 'right' });
     doc.setTextColor(0, 0, 0);

@@ -1522,9 +1522,15 @@ input[type="date"][value=""]::-webkit-datetime-edit {
   }
 }
 
-/* Force a clean light printout inside the record-details modal — dark-mode
-   classes would otherwise print white-on-white. */
+/* Force a clean light, compact one-page printout inside the record-details modal —
+   dark-mode classes would otherwise print white-on-white, and default padding
+   can spill onto a second page. */
 @media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm;
+  }
+
   body.printing-record-summary .record-print-area,
   body.printing-record-summary .record-print-area * {
     background-color: #ffffff !important;
@@ -1533,6 +1539,155 @@ input[type="date"][value=""]::-webkit-datetime-edit {
     border-color: #cbd5e1 !important;
     box-shadow: none !important;
     text-shadow: none !important;
+  }
+
+  body.printing-record-summary .record-print-area > div {
+    padding: 10px 12px !important;
+  }
+
+  body.printing-record-summary .record-print-area h3 {
+    font-size: 13px !important;
+    line-height: 1.2 !important;
+  }
+
+  body.printing-record-summary .record-print-area h4 {
+    font-size: 10.5px !important;
+    line-height: 1.2 !important;
+    padding-bottom: 3px !important;
+    margin-bottom: 5px !important;
+  }
+
+  body.printing-record-summary .record-print-area .space-y-4 > :not([hidden]) ~ :not([hidden]),
+  body.printing-record-summary .record-print-area .space-y-3 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 6px !important;
+  }
+
+  body.printing-record-summary .record-print-area .p-4 {
+    padding: 7px 10px !important;
+  }
+
+  body.printing-record-summary .record-print-area .p-3 {
+    padding: 6px 8px !important;
+  }
+
+  body.printing-record-summary .record-print-area .pb-4,
+  body.printing-record-summary .record-print-area .pb-3 {
+    padding-bottom: 6px !important;
+  }
+
+  body.printing-record-summary .record-print-area .mb-4 {
+    margin-bottom: 6px !important;
+  }
+
+  body.printing-record-summary .record-print-area .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 4px 10px !important;
+  }
+
+  body.printing-record-summary .record-print-area .grid .sm\:col-span-2 {
+    grid-column: span 2 / span 2 !important;
+  }
+
+  body.printing-record-summary .record-print-area .rounded-xl {
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 6px !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  body.printing-record-summary .record-print-area span,
+  body.printing-record-summary .record-print-area p,
+  body.printing-record-summary .record-print-area td,
+  body.printing-record-summary .record-print-area th {
+    font-size: 9.5px !important;
+    line-height: 1.25 !important;
+  }
+
+  body.printing-record-summary .record-print-area .text-\[11px\],
+  body.printing-record-summary .record-print-area .text-slate-400 {
+    font-size: 8px !important;
+    line-height: 1.15 !important;
+  }
+
+  body.printing-record-summary .record-print-area th,
+  body.printing-record-summary .record-print-area td {
+    padding: 3px 6px !important;
+  }
+
+  /* Prevent blank first/last pages caused by html/body/#root or Layout min-h-screen,
+     fixed overlays, and top/bottom padding around the print area. */
+  body.printing-record-summary,
+  body.printing-fertilizer-report,
+  body.printing-calculator-report {
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+
+  html:has(body.printing-record-summary),
+  html:has(body.printing-fertilizer-report),
+  html:has(body.printing-calculator-report),
+  body.printing-record-summary #root,
+  body.printing-fertilizer-report #root,
+  body.printing-calculator-report #root,
+  body.printing-record-summary *:has(.record-print-area),
+  body.printing-fertilizer-report *:has(.fertilizer-print-area),
+  body.printing-calculator-report *:has(.calculator-print-area) {
+    position: static !important;
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    transform: none !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Print only the Fertilizer Calculator report proforma instead of the entire screen. */
+  body.printing-fertilizer-report *:not(:has(.fertilizer-print-area)):not(.fertilizer-print-area):not(.fertilizer-print-area *) {
+    display: none !important;
+  }
+
+  body.printing-fertilizer-report .fertilizer-print-area {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body.printing-fertilizer-report .fertilizer-print-area .fertilizer-pdf {
+    width: 100% !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Print only the active calculator's .calculator-print-area instead of the entire screen. */
+  body.printing-calculator-report *:not(:has(.calculator-print-area)):not(.calculator-print-area):not(.calculator-print-area *) {
+    display: none !important;
+  }
+
+  body.printing-calculator-report .calculator-print-area {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color-scheme: light;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body.printing-calculator-report .calculator-print-area > .pb-8,
+  body.printing-calculator-report .calculator-print-area .pb-8 {
+    padding-bottom: 0 !important;
   }
 }
 

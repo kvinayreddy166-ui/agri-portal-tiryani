@@ -5,7 +5,7 @@
 export const OFFICER_DISTRICTS = [
   'Adilabad',
   'Bhadradri Kothagudem',
-  'Hanumakonda',
+  'Hanamkonda',
   'Hyderabad',
   'Jagtial',
   'Jangaon',
@@ -39,8 +39,10 @@ export const OFFICER_DISTRICTS = [
 ];
 
 export const OFFICER_DISTRICT_TO_MANDAL_KEY: Record<string, string> = {
-  'Hanamakonda': 'Hanumakonda',
-  'Hanamkonda': 'Hanumakonda',
+  'Hanumakonda': 'Hanamkonda',
+  'Hanamakonda': 'Hanamkonda',
+  'Hanamukonda': 'Hanamkonda',
+  'Hanamkonda': 'Hanamkonda',
   'Kumurambheem Asifabad': 'Kumurambheem Asifabad',
   'Kumuram Bheem Asifabad': 'Kumurambheem Asifabad',
   'Kumrambheem Asifabad': 'Kumurambheem Asifabad',

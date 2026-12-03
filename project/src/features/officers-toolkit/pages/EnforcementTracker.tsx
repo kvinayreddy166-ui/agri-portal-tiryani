@@ -253,7 +253,7 @@ export function EnforcementTracker({ embedded = false }: { embedded?: boolean })
       if (byMandal) return byMandal;
       const hintText = hints.filter((h) => typeof h === 'string').join(' ').toLowerCase();
       if (/\b(madikonda|hanumakonda|hanamkonda|kazipet|khazipet)\b/.test(hintText)) {
-        return 'Hanumakonda';
+        return 'Hanamkonda';
       }
       return normalizeDistrictName(storedDistrict);
     },

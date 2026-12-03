@@ -17,6 +17,7 @@ import { useAuth } from '../../../shared/context/AuthContext';
 import { useLanguage } from '../../../shared/context/LanguageContext';
 import { safeSessionStorage } from '../../../shared/lib/safeStorage';
 import { ToastContainer, useToast } from '../../../shared/components/ui/Toast';
+import { CalculatorPrintHeader, printCalculatorReport } from '../components/CalculatorPrintHeader';
 
 const STORAGE_KEY = 'tiryani-acreage-calculator-input';
 const MODE_STORAGE_KEY = 'tiryani-acreage-calculator-mode';
@@ -134,7 +135,8 @@ export function AcreageCalculator({ embedded = false }: { embedded?: boolean } =
   };
 
   return (
-    <div className="space-y-4 print:space-y-2">
+    <div className="calculator-print-area space-y-4 print:space-y-2">
+      <CalculatorPrintHeader title="Land Area & Acreage Report" titleTe="భూమి విస్తీర్ణ నివేదిక" />
       <ToastContainer toasts={toasts} removeToast={removeToast} />
 
       {/* Header */}
@@ -480,7 +482,7 @@ export function AcreageCalculator({ embedded = false }: { embedded?: boolean } =
 
               <button
                 type="button"
-                onClick={() => window.print()}
+                onClick={printCalculatorReport}
                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-black text-slate-700 shadow-sm transition hover:bg-slate-50 active:scale-95 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                 title="Print"
               >

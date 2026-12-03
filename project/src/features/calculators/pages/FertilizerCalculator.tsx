@@ -1,5 +1,4 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { OfficerDocumentArchiveService } from '../../officers-toolkit/services/officerDocumentArchiveService';
 import {
   AlertCircle,
   Calendar,
@@ -33,7 +32,6 @@ import {
 import { ModulePageHeader } from '../../../shared/components/ui/ModulePageHeader';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../../../shared/lib/supabase';
-import { applyDeterministicPdfMetadata } from '../../../shared/lib/pdfDeterministic';
 import { useAuth } from '../../../shared/context/AuthContext';
 import { useLanguage } from '../../../shared/context/LanguageContext';
 import { BackButton } from '../../../shared/components/ui/BackButton';
@@ -533,55 +531,6 @@ export function isWhatsAppSafeCharacter(character: string) {
   return code === 9 || code === 10 || code === 13 || (code >= 32 && code <= 126) || (code >= 0x0c00 && code <= 0x0c7f);
 }
 
-function generatePdfFilename(farmerDetails?: FarmerDetails): string {
-  let filename = '';
-  
-  // Priority 1: Farmer Name + Village
-  if (farmerDetails?.farmerName && farmerDetails?.village) {
-    filename = `${farmerDetails.farmerName}_${farmerDetails.village}`;
-  }
-  // Priority 2: Farmer Name only
-  else if (farmerDetails?.farmerName) {
-    filename = farmerDetails.farmerName;
-  }
-  // Priority 3: Village only
-  else if (farmerDetails?.village) {
-    filename = farmerDetails.village;
-  }
-  // Priority 4: Date fallback
-  else {
-    const date = new Date();
-    filename = date.toISOString().split('T')[0];
-  }
-  
-  // Add suffix
-  filename += '_Fertilizer_Calculation';
-  
-  // Replace spaces with underscores
-  filename = filename.replace(/\s+/g, '_');
-  
-  // Remove invalid characters: / \ : * ? " < > |
-  filename = filename.replace(/[/\\:*?"<>|]/g, '');
-  
-  // Remove duplicate underscores
-  filename = filename.replace(/_+/g, '_');
-  
-  // Trim leading/trailing underscores
-  filename = filename.replace(/^_|_$/g, '');
-  
-  // Maximum filename length 80 characters
-  if (filename.length > 80) {
-    filename = filename.substring(0, 80);
-    // Ensure we don't cut in the middle of a word
-    const lastUnderscore = filename.lastIndexOf('_');
-    if (lastUnderscore > 40) {
-      filename = filename.substring(0, lastUnderscore);
-    }
-  }
-  
-  return `${filename}.pdf`;
-}
-
 function buildFertilizerReportHtml(input: FertilizerReportInput) {
   const {
     language,
@@ -729,9 +678,12 @@ function buildFertilizerReportHtml(input: FertilizerReportInput) {
     <div class="fertilizer-pdf ${language === 'te' ? 'telugu' : 'english'}">
       <header class="report-header">
         <div class="header-inner">
-          <div class="header-text">
-            <h1>${labels.title}</h1>
-            <p>${labels.subtitle}</p>
+          <div class="header-brand">
+            <img class="header-logo" src="/images/agronix-logo-original.webp" alt="Agronix" />
+            <div class="header-text">
+              <h1>${labels.title}</h1>
+              <p>${labels.subtitle}</p>
+            </div>
           </div>
           <div class="header-date">${labels.date}: ${reportDate}</div>
         </div>
@@ -929,16 +881,7 @@ function buildFertilizerReportHtml(input: FertilizerReportInput) {
   `;
 }
 
-function createFertilizerReportElement(html: string) {
-  const container = document.createElement('div');
-  container.style.position = 'fixed';
-  container.style.left = '-10000px';
-  container.style.top = '0';
-  container.style.width = '794px';
-  container.style.background = '#ffffff';
-
-  container.innerHTML = `
-    <style>
+const FERTILIZER_REPORT_CSS = `
       .fertilizer-pdf {
         box-sizing: border-box;
         width: 794px;
@@ -959,6 +902,20 @@ function createFertilizerReportElement(html: string) {
         align-items: center;
         justify-content: space-between;
         gap: 12px;
+      }
+      .fertilizer-pdf .header-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .fertilizer-pdf .header-logo {
+        width: 44px;
+        height: 44px;
+        border-radius: 9999px;
+        background: #ffffff;
+        object-fit: cover;
+        flex-shrink: 0;
+        border: 2px solid rgba(255, 255, 255, 0.75);
       }
       .fertilizer-pdf h1 {
         margin: 0;
@@ -1147,12 +1104,7 @@ function createFertilizerReportElement(html: string) {
       .fertilizer-pdf.telugu {
         font-family: "Noto Sans Telugu", "Nirmala UI", "Gautami", Arial, sans-serif;
       }
-    </style>
-    ${html}
-  `;
-  document.body.appendChild(container);
-  return container;
-}
+`;
 
 function getInitialSelected(grades: FertilizerGrade[]) {
   const defaultNames = new Set(['SSP', 'Urea', 'MOP']);
@@ -1787,74 +1739,20 @@ export function FertilizerCalculator({ embedded = false }: { embedded?: boolean 
     setRecommendations(refreshedRecommendations.filter((item) => (item.id || item.crop_name) !== (crop.id || crop.crop_name)));
   };
 
-  const exportPdf = async () => {
-    if (!activeCalculation || !activeCalculation.results || activeCalculation.results.length === 0) {
-      toast.showWarning('Nothing to export', 'Please perform a calculation before exporting PDF.');
-      return;
-    }
-
+  const handlePrintReport = () => {
+    if (!activeCalculation?.results?.length) return;
+    document.body.classList.add('printing-fertilizer-report');
+    window.addEventListener(
+      'afterprint',
+      () => {
+        document.body.classList.remove('printing-fertilizer-report');
+      },
+      { once: true }
+    );
     try {
-      const { jsPDF } = await import('jspdf');
-      const html2canvas = (await import('html2canvas')).default;
-
-      const reportElement = createFertilizerReportElement(buildFertilizerReportHtml({
-        language,
-        mode,
-        area,
-        required: activeRequired,
-        results: activeCalculation.results,
-        supplied: activeCalculation.supplied,
-        balance: activeCalculation.balance,
-        excess: activeCalculation.excess,
-        selectedRecommendation,
-        recommendationNutrients,
-        splitPlan: splitFertilizerPlan,
-        farmerDetails,
-      }));
-      const canvas = await html2canvas(reportElement, {
-        backgroundColor: '#ffffff',
-        scale: 2,
-        useCORS: true,
-        logging: false,
-      });
-      reportElement.remove();
-
-      const doc = new jsPDF({ orientation: 'portrait', unit: 'pt', format: 'a4' });
-      applyDeterministicPdfMetadata(doc, `${farmerDetails.farmerName}|${farmerDetails.village}`);
-      const pageWidth = doc.internal.pageSize.getWidth();
-      const pageHeight = doc.internal.pageSize.getHeight();
-      const margin = 18;
-      const footerHeight = 24;
-      const imageWidth = pageWidth - margin * 2;
-      const pageImageHeight = pageHeight - margin * 2 - footerHeight;
-
-      const naturalImageHeight = (canvas.height / canvas.width) * imageWidth;
-      const fitScale = Math.min(1, pageImageHeight / naturalImageHeight);
-      const fittedWidth = imageWidth * fitScale;
-      const fittedHeight = naturalImageHeight * fitScale;
-      const x = margin + (imageWidth - fittedWidth) / 2;
-
-      doc.addImage(canvas.toDataURL('image/png'), 'PNG', x, margin, fittedWidth, fittedHeight);
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(8);
-      doc.setTextColor(4, 120, 87);
-      doc.text('AGRONIX | Generated by K. Vinay Reddy, MAO, Tiryani', pageWidth / 2, pageHeight - 16, { align: 'center' });
-      doc.setFontSize(7);
-      doc.setTextColor(71, 85, 105);
-      doc.text('Page 1 of 1', pageWidth / 2, pageHeight - 7, { align: 'center' });
-      const pdfFilename = generatePdfFilename(farmerDetails);
-      doc.save(pdfFilename);
-      await OfficerDocumentArchiveService.archiveGeneratedDocument(doc.output('blob'), {
-        filename: pdfFilename,
-        documentCategory: 'advisory',
-        documentDate: new Date().toISOString().slice(0, 10),
-        sourceModule: 'fertilizer_calculator',
-        fileFormat: 'pdf',
-        metadata: { farmerName: farmerDetails.farmerName, village: farmerDetails.village },
-      });
-    } catch (error) {
-      console.error('PDF export error:', error);
-      toast.showError('Export failed', 'Failed to export PDF. Please try again.');
+      window.print();
+    } catch {
+      document.body.classList.remove('printing-fertilizer-report');
     }
   };
 
@@ -2711,18 +2609,7 @@ export function FertilizerCalculator({ embedded = false }: { embedded?: boolean 
 
               <button
                 type="button"
-                onClick={exportPdf}
-                disabled={!activeCalculation?.results?.length}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs font-black text-slate-700 shadow-sm transition hover:bg-slate-50 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
-                title="Export PDF"
-              >
-                <FileText className="h-4 w-4 text-rose-500" />
-                <span className="hidden sm:inline">PDF</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => window.print()}
+                onClick={handlePrintReport}
                 disabled={!activeCalculation?.results?.length}
                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs font-black text-slate-700 shadow-sm transition hover:bg-slate-50 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                 title="Print Report"
@@ -2897,6 +2784,29 @@ export function FertilizerCalculator({ embedded = false }: { embedded?: boolean 
       </div>
       {confirmDialog}
       <ToastContainer toasts={toast.toasts} removeToast={toast.removeToast} />
+      {activeCalculation?.results?.length ? (
+        <div className="fertilizer-print-area hidden print:block">
+          <style>{FERTILIZER_REPORT_CSS}</style>
+          <div
+            dangerouslySetInnerHTML={{
+              __html: buildFertilizerReportHtml({
+                language,
+                mode,
+                area,
+                required: activeRequired,
+                results: activeCalculation.results,
+                supplied: activeCalculation.supplied,
+                balance: activeCalculation.balance,
+                excess: activeCalculation.excess,
+                selectedRecommendation,
+                recommendationNutrients,
+                splitPlan: splitFertilizerPlan,
+                farmerDetails,
+              }),
+            }}
+          />
+        </div>
+      ) : null}
     </div>
   );
 }

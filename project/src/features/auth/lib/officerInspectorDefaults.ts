@@ -16,9 +16,10 @@ import type { OfficerProfile } from '../types/officerAuth';
 
 // Signup uses slightly different spellings than the shared district data.
 const DISTRICT_ALIASES: Record<string, string> = {
-  'hanumakonda': 'Hanumakonda',
-  'hanamakonda': 'Hanumakonda',
-  'hanamkonda': 'Hanumakonda',
+  'hanumakonda': 'Hanamkonda',
+  'hanamakonda': 'Hanamkonda',
+  'hanamukonda': 'Hanamkonda',
+  'hanamkonda': 'Hanamkonda',
   'kumuram bheem asifabad': 'Kumurambheem Asifabad',
   'kumurambheem asifabad': 'Kumurambheem Asifabad',
   'kumrambheem asifabad': 'Kumurambheem Asifabad',

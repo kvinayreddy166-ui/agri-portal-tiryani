@@ -141,16 +141,32 @@ export function DealerProfileDrawer({ dealerName, data, onClose }: DealerProfile
         <p class="risk">${t('Risk:', 'రిస్క్:')} <b>${esc(profile.scorecard.riskLevel)} · ${profile.scorecard.riskScore}</b></p>`
       : '';
 
+    const logoUrl = `${window.location.origin}/images/agronix-logo-original.webp`;
     const html = `<!doctype html><html><head><meta charset="utf-8"><title>${t('Dealer 360° Profile', 'డీలర్ 360° ప్రొఫైల్')} — ${esc(dealerName)}</title>
       <style>
         body{font-family:Arial,Helvetica,sans-serif;color:#0f172a;max-width:800px;margin:24px auto;padding:0 16px}
+        .brand-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #166534;padding-bottom:10px;margin-bottom:12px}
+        .brand-left{display:flex;align-items:center;gap:10px}
+        .brand-logo{width:40px;height:40px;border-radius:9999px;object-fit:cover;border:1px solid #cbd5e1;background:#fff}
+        .brand-name{font-size:16px;font-weight:900;letter-spacing:.03em;color:#0f172a}
+        .brand-sub{font-size:10px;font-weight:600;color:#166534}
+        .brand-title{font-size:15px;font-weight:800;color:#0f172a;text-align:right}
         h1{font-size:20px;margin:0} h2{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#166534;margin:20px 0 6px;border-bottom:1px solid #e2e8f0;padding-bottom:4px}
         .meta{font-size:12px;color:#475569;margin-top:4px} .meta b{color:#0f172a}
         table.score{width:100%;border-collapse:collapse;margin:12px 0} table.score td{border:1px solid #e2e8f0;padding:8px;text-align:center} table.score b{display:block;font-size:20px} table.score span{font-size:10px;text-transform:uppercase;color:#64748b}
         .risk{font-size:12px;color:#475569;margin:0 0 8px} ul{margin:0;padding-left:18px} li{font-size:12px;margin:4px 0} .empty{font-size:12px;color:#94a3b8;font-style:italic}
         .foot{margin-top:24px;font-size:10px;color:#94a3b8;border-top:1px solid #e2e8f0;padding-top:8px}
       </style></head><body>
-      <h1>${t('Dealer 360° Profile', 'డీలర్ 360° ప్రొఫైల్')}</h1>
+      <div class="brand-head">
+        <div class="brand-left">
+          <img class="brand-logo" src="${esc(logoUrl)}" alt="Agronix" />
+          <div>
+            <div class="brand-name">AGRONIX</div>
+            <div class="brand-sub">${t('Information Management System', 'సమాచార నిర్వహణ వ్యవస్థ')}</div>
+          </div>
+        </div>
+        <div class="brand-title">${t('Dealer 360° Profile', 'డీలర్ 360° ప్రొఫైల్')}</div>
+      </div>
       <div class="meta"><b>${esc(dealerName)}</b> · ${totalRecords} ${t('total records', 'మొత్తం రికార్డులు')}${licenseNo ? ` · ${t('License / Authorization No.', 'లైసెన్స్ / అథారిటీ నం.')}: ${esc(licenseNo)}` : ''}${addressLine ? ` · ${esc(addressLine)}` : ''}${dealerRecord?.phone_number ? ` · ${esc(dealerRecord.phone_number)}` : ''}</div>
       <div class="meta">${new Date().toLocaleString('en-IN')}</div>
       ${scorecard}

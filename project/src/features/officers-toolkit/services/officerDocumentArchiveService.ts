@@ -228,6 +228,7 @@ export class OfficerDocumentArchiveService {
   ): Promise<void> {
     const isOnline = typeof navigator !== 'undefined' ? navigator.onLine : true;
     if (!user || !isOnline) return;
+    if (String(input.sourceModule || '').toLowerCase().includes('covering_letter')) return;
     try {
       await OfficerCloudSyncService.syncFromArchivedDocument({
         documentCategory: input.documentCategory,

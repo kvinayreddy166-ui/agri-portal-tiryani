@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import { PortalLogo } from '../../../shared/components/ui/PortalLogo';
 import {
   Archive,
   AlertTriangle,
@@ -451,9 +452,13 @@ const RECORD_LICENCE_PREFERRED_KEYS = [
   'licenseNo',
   'licence_number',
   'license_number',
+  'authorizationNumber',
+  'authorizationNo',
+  'authorization_number',
+  'authorisationNumber',
   'formA2Number',
 ];
-const RECORD_LICENCE_KEY_RE = /licen[cs]e.*(number|no)|forma2/i;
+const RECORD_LICENCE_KEY_RE = /licen[cs]e.*(number|no)|authori[sz]ation.*(number|no)|forma2/i;
 
 const RECORD_NOTICE_PREFERRED_KEYS = [
   'noticeNo',
@@ -2318,6 +2323,22 @@ export function OfficerRecordsHub() {
       {selectedRecord && (
         <div className="record-print-area fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs">
           <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl dark:bg-slate-900">
+            {/* Print-only AGRONIX Brand Header */}
+            <div className="hidden print:flex items-center justify-between border-b border-slate-300 pb-2 mb-2">
+              <div className="flex items-center gap-2">
+                <PortalLogo size="sm" />
+                <div>
+                  <div className="text-sm font-black tracking-tight text-slate-900">AGRONIX</div>
+                  <div className="text-[9px] font-semibold text-slate-500">
+                    {t('Information Management System', 'సమాచార నిర్వహణ వ్యవస్థ')}
+                  </div>
+                </div>
+              </div>
+              <div className="text-right text-[9px] font-semibold uppercase tracking-wider text-slate-500">
+                {t('Record Summary', 'రికార్డు సారాంశం')}
+              </div>
+            </div>
+
             {/* Modal Header */}
             <div className="flex items-start justify-between border-b border-slate-100 pb-3 dark:border-slate-800">
               <div className="flex items-center gap-2.5">
@@ -2402,7 +2423,11 @@ export function OfficerRecordsHub() {
               </div>
 
               {/* Core Information Grid */}
-              <div className="grid gap-3 sm:grid-cols-2 rounded-xl bg-slate-50 dark:bg-slate-800/50 p-4 text-xs">
+              <div className="rounded-xl bg-slate-50 dark:bg-slate-800/50 p-4 text-xs">
+                <h4 className="font-bold text-slate-700 dark:text-slate-300 border-b border-slate-200/60 dark:border-slate-700/60 pb-1.5 mb-3">
+                  {t('Dealer Details', 'డీలర్ వివరాలు')}
+                </h4>
+                <div className="grid gap-3 sm:grid-cols-2">
                 <div>
                   <span className="block font-semibold text-slate-400">{t('Reference / Order Number', 'రిఫరెన్స్ / ఆర్డర్ సంఖ్య')}</span>
                   <span className="text-sm font-bold font-mono text-slate-800 dark:text-slate-200">{selectedRecord.referenceNumber || 'N/A'}</span>
@@ -2411,16 +2436,6 @@ export function OfficerRecordsHub() {
                   <span className="block font-semibold text-slate-400">{t('Dealer / Firm Name', 'డీలర్ / సంస్థ పేరు')}</span>
                   <span className="text-sm font-bold text-slate-800 dark:text-slate-200">{selectedRecord.entityName || 'N/A'}</span>
                 </div>
-                {(() => {
-                  const licence = findRecordLicence(selectedRecord.details as Record<string, unknown>);
-                  if (!licence) return null;
-                  return (
-                    <div>
-                      <span className="block font-semibold text-slate-400">{t('Licence Number', 'లైసెన్స్ నంబర్')}</span>
-                      <span className="font-mono text-sm font-bold text-slate-800 dark:text-slate-200">{licence.value}</span>
-                    </div>
-                  );
-                })()}
                 {(() => {
                   const addr = findRecordAddress(selectedRecord.details as Record<string, unknown>);
                   if (!addr) return null;
@@ -2431,19 +2446,31 @@ export function OfficerRecordsHub() {
                     </div>
                   );
                 })()}
+                {(() => {
+                  const licence = findRecordLicence(selectedRecord.details as Record<string, unknown>);
+                  if (!licence) return null;
+                  const isAuthNo = /authori[sz]ation/i.test(licence.key) || selectedRecord.commodity === 'fertilizer';
+                  return (
+                    <div>
+                      <span className="block font-semibold text-slate-400">
+                        {isAuthNo
+                          ? t('Authorization Number', 'అధికార పత్ర సంఖ్య')
+                          : t('Licence Number', 'లైసెన్స్ నంబర్')}
+                      </span>
+                      <span className="font-mono text-sm font-bold text-slate-800 dark:text-slate-200">{licence.value}</span>
+                    </div>
+                  );
+                })()}
                 <div>
                   <span className="block font-semibold text-slate-400">{t('Record Date', 'తేదీ')}</span>
                   <span className="font-semibold text-slate-800 dark:text-slate-200">{selectedRecord.recordDate || 'N/A'}</span>
-                </div>
-                <div>
-                  <span className="block font-semibold text-slate-400">{t('Record Type', 'రికార్డు రకం')}</span>
-                  <span className="font-semibold text-slate-800 dark:text-slate-200 uppercase">{selectedRecord.subType.replace(/_/g, ' ')}</span>
                 </div>
                 <div>
                   <span className="block font-semibold text-slate-400">{t('Created At', 'నమోదు సమయం')}</span>
                   <span className="font-semibold text-slate-800 dark:text-slate-200">
                     {selectedRecord.createdAt ? new Date(selectedRecord.createdAt).toLocaleString() : 'N/A'}
                   </span>
+                </div>
                 </div>
               </div>
 
@@ -2548,7 +2575,6 @@ export function OfficerRecordsHub() {
                 const d = (selectedRecord.details || {}) as Record<string, unknown>;
                 const excludedKeys = new Set([
                   'id', 'products', 'items', 'stock_details', 'savedAt', 'issuedAt', 'createdAt', 'updatedAt',
-                  'created_at', 'updated_at', 'officer_id',
                   'observations', 'remarks', 'reason', 'contravention_details', 'irregularities_observed',
                   'action_taken', 'entityName', 'referenceNumber', 'recordDate', 'synced',
                   'dealerName', 'firmName', 'partyName',
@@ -2556,16 +2582,84 @@ export function OfficerRecordsHub() {
                   'nameOfDealer', 'dealerFirmName',
                   'labStatus', 'labReportRef', 'dispatchedAt', 'reportReceivedAt', 'failureFinding',
                   'sampleProducts', 'covering_letter_json', 'payload_json',
-                  'pdfHash', 'issuedPdfSha256', '__canonical_sha256',
-                  'manualMandal', 'manualDistrict', 'manualDivision', 'manualPlaceOfCollection',
-                  'nameOther', 'manufacturerOther', 'reanalysisCaseId', 'letterType', 'officerDetails', 'metadataForPdf',
+                  '__canonical_sha256', 'canonical_sha256', 'canonicalSha256',
+                  'issuedPdfSha256', 'issued_pdf_sha256', 'pdfHash', 'pdf_hash',
+                  'productName', 'product_name', 'recordType', 'record_type', 'commodity', 'place'
                 ]);
                 const flattenKeys = new Set(['form', 'data', 'payload']);
 
+                const isSampleRecord = selectedRecord.category === 'sample';
+                const isPesticideRecord = selectedRecord.commodity === 'pesticide';
+                const isSeedRecord = selectedRecord.commodity === 'seed';
+                const isFertilizerRecord = selectedRecord.commodity === 'fertilizer';
+                const COMP_FLAG_RE = /^(compositionDisplayFlags|microNutrientCheckboxes|waterSolubleCheckboxes)$/i;
+                const COMP_VALUE_RE = /^(composition.+|micro(?:Zn|Cu|S|Mn|Mg|B|Fe|Mo|Cl|Ni|Si|Co|Cd|Zn_EDTA|Fe_EDTA|Mn_EDTA)|waterSoluble(?!TypeGrade|Checkboxes).+)$/i;
+                const readRawDetail = (k: string): string => {
+                  if (d[k] !== undefined && d[k] !== null && String(d[k]).trim() !== '') return String(d[k]).trim();
+                  for (const fk of flattenKeys) {
+                    const nested = d[fk];
+                    if (nested && typeof nested === 'object' && !Array.isArray(nested)) {
+                      const nv = (nested as Record<string, unknown>)[k];
+                      if (nv !== undefined && nv !== null && String(nv).trim() !== '') return String(nv).trim();
+                    }
+                  }
+                  return '';
+                };
+                const fertCategory = isFertilizerRecord ? readRawDetail('fertilizerCategory') : '';
+                const activeCompFlagsRaw = isFertilizerRecord
+                  ? fertCategory === 'Water Soluble Fertilizers'
+                    ? readRawDetail('waterSolubleCheckboxes')
+                    : fertCategory === 'Micro Nutrient Fertilizers'
+                      ? readRawDetail('microNutrientCheckboxes')
+                      : readRawDetail('compositionDisplayFlags')
+                  : '';
+                const activeCompFlags = new Set(
+                  activeCompFlagsRaw
+                    .split(',')
+                    .map((s) => s.trim().toLowerCase())
+                    .filter(Boolean)
+                );
+                const stripNutrientKey = (rawKey: string) =>
+                  rawKey
+                    .replace(/^composition/i, '')
+                    .replace(/^micro/i, '')
+                    .replace(/^waterSoluble/i, '')
+                    .trim();
+                const formatNutrientLabel = (rawKey: string) => {
+                  const stripped = stripNutrientKey(rawKey);
+                  if (!stripped) return rawKey;
+                  const parts = stripped.split('_');
+                  if (parts.length === 1) return parts[0];
+                  if (parts[1] === 'EDTA') return `${parts[0]}-EDTA`;
+                  return `${parts[0]}(${parts.slice(1).join(' ')})`;
+                };
+                const compositionParts: string[] = [];
+                const seenNormalizedKeys = new Set<string>();
                 const flatEntriesAll: [string, unknown][] = [];
                 const pushEntry = (key: string, val: unknown) => {
                   if (excludedKeys.has(key) || val === '' || val === null || val === undefined) return;
-                  if (typeof val === 'boolean') return;
+                  if (/manually_?edited$/i.test(key)) return;
+                  if (isSampleRecord && /^(memo_?number|memo_?no|memo_?date|dao_?memo_?number|dao_?memo_?date|letter_?number|letter_?no|letter_?date|authority_?type|financial_?year)$/i.test(key)) return;
+                  if (isPesticideRecord && /^(cda_?code|sample_?code)$/i.test(key)) return;
+                  if (isSeedRecord && (/^(seed_?name|batch_?no|batch_?number|sample_?code|place|place_?of_?collection|collection_?place)$/i.test(key) || /quantity/i.test(key))) return;
+                  if (isFertilizerRecord && /^(batch_?no|batch_?number|batch_?details|sample_?code|name_?grade|inspector_?name_?address|forward_?report_?address)$/i.test(key)) return;
+                  if (isFertilizerRecord && COMP_FLAG_RE.test(key)) return;
+                  if (isFertilizerRecord && (key === 'composition' || COMP_VALUE_RE.test(key))) {
+                    const strVal = String(val).trim();
+                    if (strVal && strVal !== '0' && strVal !== '0%' && strVal !== 'false') {
+                      if (key === 'composition') {
+                        compositionParts.push(strVal);
+                      } else {
+                        const isMicroKey = /^micro/i.test(key);
+                        if (fertCategory === 'Micro Nutrient Fertilizers' && !isMicroKey) return;
+                        if (fertCategory && fertCategory !== 'Micro Nutrient Fertilizers' && isMicroKey) return;
+                        const nutrientId = stripNutrientKey(key).toLowerCase();
+                        if (activeCompFlags.size > 0 && !activeCompFlags.has(nutrientId)) return;
+                        compositionParts.push(`${formatNutrientLabel(key)}: ${strVal}`);
+                      }
+                    }
+                    return;
+                  }
                   if (typeof val === 'object') {
                     // Skip plain objects and arrays of objects (inspection
                     // checklist rows like detentions/defects) — they render as
@@ -2573,6 +2667,13 @@ export function OfficerRecordsHub() {
                     if (!Array.isArray(val)) return;
                     if (val.some((v) => v !== null && typeof v === 'object')) return;
                   }
+                  const normKey = key
+                    .toLowerCase()
+                    .replace(/[^a-z0-9]/g, '')
+                    .replace(/number$/, 'no')
+                    .replace(/^dateof(.+)$/, '$1date');
+                  if (seenNormalizedKeys.has(normKey)) return;
+                  seenNormalizedKeys.add(normKey);
                   flatEntriesAll.push([key, val]);
                 };
                 for (const [key, val] of Object.entries(d)) {
@@ -2581,6 +2682,19 @@ export function OfficerRecordsHub() {
                   } else {
                     pushEntry(key, val);
                   }
+                }
+                if (isFertilizerRecord && compositionParts.length > 0) {
+                  const compRank = (part: string) => {
+                    if (/^(?:N(?::|\()|NO3|NH4|NH2)/i.test(part)) return 0;
+                    if (/^(?:P(?::|\()|P2O5)/i.test(part)) return 1;
+                    if (/^(?:K(?::|\()|K2O)/i.test(part)) return 2;
+                    return 3;
+                  };
+                  const orderedComposition = Array.from(new Set(compositionParts))
+                    .map((p, i) => ({ p, i }))
+                    .sort((a, b) => compRank(a.p) - compRank(b.p) || a.i - b.i)
+                    .map((x) => x.p);
+                  flatEntriesAll.push(['composition', orderedComposition.join(', ')]);
                 }
 
                 // Address fields are shown in the core info card above — keep
@@ -2622,17 +2736,24 @@ export function OfficerRecordsHub() {
                     : [{
                         title: 'Sample / Product Details',
                         te: 'నమూనా / ఉత్పత్తి వివరాలు',
-                        pattern: /sample|batch|lot|code|product|fertiliz|pesticide|insecticide|seed|crop|variety|trade|technical|activeingredient|formulation|quantity|grade|stock|commodity|schedule|specification|invoice|memo|order|notice|seizure|stop|mrp|price|bag|packet|expiry|manufactur|regist|drawn|collection|source|supply|pack/i,
+                        pattern: /^(?:no|.*(?:sample|sampling|batch|lot|code|product|fertiliz|pesticide|insecticide|seed|crop|variety|trade|technical|activeingredient|formulation|composition|micronutrient|watersoluble|physical.*condition|physicalcondition|quantity|grade|stock|commodity|schedule|specification|invoice|memo|order|notice|seizure|stop|mrp|price|bag|packet|expiry|manufactur|regist|drawn|collection|source|supply|pack)).*$/i,
                       }]),
                   {
-                    title: 'Inspection and Compliance',
-                    te: 'Inspection and Compliance',
-                    pattern: /officer|inspector|designation|qualification|inspection|visit|sign|status|observ|finding|result|test|lab|report|dispatch|receiv|issue|deadline|enclosure|violation|clause|section|act/i,
+                    title: 'Lab Details',
+                    te: 'ల్యాబ్ వివరాలు',
+                    pattern: /inspection|visit|sign|status|observ|finding|result|test|lab|report|dispatch|receiv|issue|deadline|enclosure|violation|clause|section|act/i,
                   },
+                  ...(isPesticideRecord || isSeedRecord || isFertilizerRecord
+                    ? []
+                    : [{
+                        title: 'Other Details',
+                        te: 'ఇతర వివరాలు',
+                        pattern: /.*/,
+                      }]),
                   {
-                    title: 'Location / Jurisdiction',
-                    te: 'ప్రాంతం / మండలం',
-                    pattern: /^(mandal|district|division|placeOfCollection|collectionPlace|premisesLocation|salePointAddress)$/i,
+                    title: 'Officer Details',
+                    te: 'అధికారి వివరాలు',
+                    pattern: /officer|inspector|designation|qualification|hrms|pincode|pin_?code|\bpin\b|mandal|district|division|place|location|premises|office|zone|region|village|street|road|door/i,
                   },
                 ];
 
@@ -2640,42 +2761,60 @@ export function OfficerRecordsHub() {
                   ...g,
                   entries: [] as [string, unknown][],
                 }));
+                const MATCH_PRIORITY = ['Officer Details', 'Sample / Product Details', 'Lab Details', 'Other Details'];
                 for (const entry of flatEntries) {
                   const [key] = entry;
-                  const group = grouped.find((g) => g.pattern.test(key));
+                  const group = MATCH_PRIORITY
+                    .map((title) => grouped.find((g) => g.title === title))
+                    .find((g) => g && g.pattern.test(key));
                   if (group) group.entries.push(entry);
                 }
 
                 // Preferred ordering inside groups: product/seed name, variety,
                 // batch/lot, quantity, then code — remaining keys keep order.
                 const ENTRY_PRIORITY: RegExp[] = [
-                  /seed.*name|crop.*name|product.*name|fertiliz.*name|fertiliser.*name|trade.*name|insecticide.*name|pesticide.*name|name.*(seed|crop|product)/i,
+                  /^no$/i,
+                  /sample.*serial|serial.*number/i,
+                  /^crop$|seed.*name|crop.*name|product.*name|fertiliz.*name|fertiliser.*name|trade.*name|insecticide.*name|pesticide.*name|name.*(seed|crop|product)/i,
+                  /variety/i,
                   /technical.*name|technicalname/i,
                   /active.*ingredient|activeingredient/i,
                   /formulation/i,
-                  /variety/i,
+                  /composition|micronutrient.*checkbox|watersoluble.*checkbox/i,
                   /batch|lot/i,
                   /quantity/i,
                   /code/i,
                   /manufacture.*date|manufacturedate|date.*manufacture/i,
                   /expir/i,
+                  /sampling.*date|date.*sampling/i,
                   /manufactured.*by|manufacturedby|manufacture.*by/i,
                 ];
-                const rankOf = (key: string) => {
-                  const idx = ENTRY_PRIORITY.findIndex((p) => p.test(key));
-                  return idx === -1 ? ENTRY_PRIORITY.length : idx;
+                const OFFICER_PRIORITY: RegExp[] = [
+                  /officer.*name|inspector.*name/i,
+                  /designation/i,
+                  /qualification/i,
+                  /hrms/i,
+                  /mandal/i,
+                  /division/i,
+                  /district/i,
+                  /pincode|pin_?code|\bpin\b/i,
+                ];
+                const rankOf = (key: string, priorityList: RegExp[]) => {
+                  const idx = priorityList.findIndex((p) => p.test(key));
+                  return idx === -1 ? priorityList.length : idx;
                 };
                 for (const g of grouped) {
+                  const priorityList = g.title === 'Officer Details' ? OFFICER_PRIORITY : ENTRY_PRIORITY;
                   g.entries = g.entries
                     .map((e, i) => ({ e, i }))
-                    .sort((a, b) => rankOf(a.e[0]) - rankOf(b.e[0]) || a.i - b.i)
+                    .sort((a, b) => rankOf(a.e[0], priorityList) - rankOf(b.e[0], priorityList) || a.i - b.i)
                     .map((x) => x.e);
                 }
 
                 // Stop-sale orders: show the notice reference and stop period
-                // first inside the Inspection and Compliance card.
+                // first inside the Lab Details card.
                 if (noticeEntry || stopDaysEntry) {
-                  const enforcementGroup = grouped.find((g) => g.title === 'Inspection and Compliance');
+                  const enforcementGroup = grouped.find((g) => g.title === 'Lab Details');
                   if (enforcementGroup) {
                     const injected: [string, unknown][] = (
                       [noticeEntry, stopDaysEntry].filter(Boolean) as [string, unknown][]
