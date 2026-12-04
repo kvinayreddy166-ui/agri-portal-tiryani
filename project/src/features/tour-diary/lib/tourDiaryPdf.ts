@@ -212,10 +212,15 @@ export async function generateTourDiaryPdf(options: GenerateTourDiaryPdfOptions)
 
     titleLines.forEach((lineTokens, lineIndex) => {
       const yPos = startTitleY + lineIndex * lineSpacing;
-      const lineWidth = lineTokens.reduce((sum, tok) => sum + tok.width, 0);
+      const spaceGap = (idx: number) => {
+        const cur = lineTokens[idx];
+        const next = lineTokens[idx + 1];
+        return cur && next && !cur.bold && next.bold && /\s$/.test(cur.text) ? 0.8 : 0;
+      };
+      const lineWidth = lineTokens.reduce((sum, tok, idx) => sum + tok.width + spaceGap(idx), 0);
       let xPos = Math.max(14, tableCenterX - lineWidth / 2);
 
-      for (const tok of lineTokens) {
+      lineTokens.forEach((tok, idx) => {
         doc.setFont('times', tok.bold ? 'bold' : 'normal');
         if (tok.bold) {
           doc.setTextColor(20, 83, 45);
@@ -223,8 +228,8 @@ export async function generateTourDiaryPdf(options: GenerateTourDiaryPdfOptions)
           doc.setTextColor(15, 23, 42);
         }
         doc.text(tok.text, xPos, yPos);
-        xPos += tok.width;
-      }
+        xPos += tok.width + spaceGap(idx);
+      });
     });
     doc.setTextColor(15, 23, 42);
   };
