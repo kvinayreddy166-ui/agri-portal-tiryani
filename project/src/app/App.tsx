@@ -42,7 +42,7 @@ const FULL_SCREEN_PAGE_KEYS = new Set([
 ]);
 
 function AppContent() {
-  const { user, loading, authChecked, appReady, isAdminUser, isElevatedOfficerUser, isTestUser, isDealerUser, isOfficerUser } = useAuth();
+  const { user, loading, authChecked, appReady, isAdminUser, isElevatedOfficerUser, isTestUser, isDealerUser, isOfficerUser, officerProfile } = useAuth();
   const { isDark } = useTheme();
   const location = useLocation();
   const navigate = useNavigate();
@@ -351,7 +351,7 @@ function AppContent() {
   }
 
   const pageSwitch = (
-    <PageSwitch currentPage={currentPage} isAdminUser={isAdminUser} isTestUser={isTestUser} isOfficerUser={isOfficerUser} isElevatedOfficerUser={isElevatedOfficerUser} onNavigate={navigateToPage} />
+    <PageSwitch currentPage={currentPage} isAdminUser={isAdminUser} isTestUser={isTestUser} isOfficerUser={isOfficerUser} isElevatedOfficerUser={isElevatedOfficerUser} officerDesignation={officerProfile?.designation} onNavigate={navigateToPage} />
   );
 
   return (

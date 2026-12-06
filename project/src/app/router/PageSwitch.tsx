@@ -69,19 +69,23 @@ import {
   UserManagement,
 } from './lazyPages';
 
+import { normalizeOfficerDesignation } from '../../features/officers-toolkit/services/officerJurisdictionService';
+
 interface PageSwitchProps {
   currentPage: string;
   isAdminUser: boolean;
   isTestUser: boolean;
   isOfficerUser?: boolean;
   isElevatedOfficerUser?: boolean;
+  officerDesignation?: string | null;
   onNavigate: (page: string) => void;
 }
 
-export function PageSwitch({ currentPage, isAdminUser, isTestUser, isOfficerUser = false, isElevatedOfficerUser = false, onNavigate }: PageSwitchProps) {
+export function PageSwitch({ currentPage, isAdminUser, isTestUser, isOfficerUser = false, isElevatedOfficerUser = false, officerDesignation, onNavigate }: PageSwitchProps) {
   // Full-access officer can VIEW admin modules read-only; write/upload actions
   // stay gated by isAdminUser inside each page. Dealer/user management stay admin-only.
   const canViewAdminModules = isAdminUser || isElevatedOfficerUser;
+  const isAeoOfficer = !isAdminUser && !isElevatedOfficerUser && normalizeOfficerDesignation(officerDesignation) === 'AEO';
   if (currentPage.startsWith('knowledge') && !isAdminUser) return <Dashboard />;
   switch (currentPage) {
     case 'landing':
@@ -225,7 +229,7 @@ export function PageSwitch({ currentPage, isAdminUser, isTestUser, isOfficerUser
         </SafeSuspense>
       );
     case 'supervisor-dashboard':
-      return (isAdminUser || isElevatedOfficerUser || isOfficerUser) ? (
+      return (isAdminUser || isElevatedOfficerUser || (isOfficerUser && !isAeoOfficer)) ? (
         <SafeSuspense fallback={<PageLoader />}>
           <SupervisorCommandDashboard />
         </SafeSuspense>
@@ -261,7 +265,7 @@ export function PageSwitch({ currentPage, isAdminUser, isTestUser, isOfficerUser
     case 'all-modules':
       return (
         <SafeSuspense fallback={<PageLoader />}>
-          <ModuleDirectory currentPage={currentPage} isAdminUser={isAdminUser} isOfficerUser={isOfficerUser} isElevatedOfficerUser={isElevatedOfficerUser} onNavigate={onNavigate} />
+          <ModuleDirectory currentPage={currentPage} isAdminUser={isAdminUser} isOfficerUser={isOfficerUser} isElevatedOfficerUser={isElevatedOfficerUser} officerDesignation={officerDesignation} onNavigate={onNavigate} />
         </SafeSuspense>
       );
     case 'knowledge':

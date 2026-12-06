@@ -30,11 +30,17 @@ import {
   type SamplePipelineItem,
   type ReplyStatus,
   type OrderRow,
+  type SampleRow,
   type InspectionRow,
   getStatutoryNonComplianceInfo,
 } from '../services/enforcementTrackerService';
 import type { StatutoryCommodity, StatutoryOrderType } from '../../auth/types/officerAuth';
-import { getMandalsForDivision, normalizeDistrictName, resolveDistrictForMandal } from '../../../shared/data/telanganaDistrictMandalData';
+import {
+  getMandalsForDivision,
+  normalizeDistrictName,
+  resolveDistrictForMandal,
+} from '../../../shared/data/telanganaDistrictMandalData';
+import { getOfficerAccessPolicy, resolveDivisionForMandal } from '../services/officerJurisdictionService';
 import { DealerProfileDrawer } from '../components/DealerProfileDrawer';
 
 type TrackerTab = 'inspections' | 'scorecards' | 'samples' | 'stop_sale' | 'seizure' | 'scn';
@@ -160,7 +166,17 @@ export function EnforcementTracker({
   externalFilters?: EnforcementExternalFilters;
 }) {
   const { t } = useLanguage();
-  const { isAdminUser } = useAuth();
+  const { isAdminUser, isElevatedOfficerUser, isOfficerUser, officerProfile } = useAuth();
+  const accessPolicy = useMemo(
+    () =>
+      getOfficerAccessPolicy({
+        isAdminUser,
+        isElevatedOfficerUser,
+        isOfficerUser,
+        officerProfile,
+      }),
+    [isAdminUser, isElevatedOfficerUser, isOfficerUser, officerProfile]
+  );
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const [activeTab, setActiveTab] = useState<TrackerTab>(() => {
@@ -209,6 +225,7 @@ export function EnforcementTracker({
   const [orderReplyFilter, setOrderReplyFilter] = useState<'all' | ReplyStatus>('all');
   const [orderYearFilter, setOrderYearFilter] = useState<string>('all');
   const [locationDistrict, setLocationDistrict] = useState<string>('all');
+  const [locationDivision, setLocationDivision] = useState<string>('all');
   const [locationMandal, setLocationMandal] = useState<string>('all');
   const [trackerPage, setTrackerPage] = useState(1);
   const [trackerPageSize, setTrackerPageSize] = useState(25);
@@ -216,6 +233,7 @@ export function EnforcementTracker({
   useEffect(() => {
     if (!externalFilters) return;
     setLocationDistrict(externalFilters.district);
+    setLocationDivision(externalFilters.division);
     setLocationMandal(externalFilters.mandal);
     setOrderCommodityFilter(externalFilters.commodity);
     setInspectionCommodityFilter(externalFilters.commodity);
@@ -226,13 +244,30 @@ export function EnforcementTracker({
     setSampleYearFilter(externalFilters.fy);
   }, [externalFilters]);
 
+  const effectiveDistrict = externalFilters
+    ? externalFilters.district
+    : accessPolicy.isStatewide
+      ? locationDistrict
+      : accessPolicy.assignedDistrict;
+  const effectiveDivision = externalFilters
+    ? externalFilters.division
+    : accessPolicy.isStatewide
+      ? locationDivision
+      : 'all';
+  const effectiveMandal = externalFilters
+    ? externalFilters.mandal
+    : accessPolicy.isMandalScoped
+      ? accessPolicy.assignedMandal
+      : locationMandal;
+
   useEffect(() => {
     setTrackerPage(1);
   }, [
     activeTab,
     searchQuery,
-    locationDistrict,
-    locationMandal,
+    effectiveDistrict,
+    effectiveDivision,
+    effectiveMandal,
     inspectionCommodityFilter,
     inspectionYearFilter,
     sampleCommodityFilter,
@@ -282,6 +317,12 @@ export function EnforcementTracker({
   };
 
   const load = useCallback(async (isRefresh = false) => {
+    if (!accessPolicy.canViewOfficerData) {
+      setData({ cases: [], orders: [], inspections: [], samples: [] });
+      setLoading(false);
+      setRefreshing(false);
+      return;
+    }
     if (isRefresh) setRefreshing(true);
     else setLoading(true);
     try {
@@ -293,17 +334,19 @@ export function EnforcementTracker({
       setLoading(false);
       setRefreshing(false);
     }
-  }, []);
+  }, [accessPolicy.canViewOfficerData]);
 
   useEffect(() => {
     void load();
   }, [load]);
 
-  const deadlineItems = useMemo(() => (data ? EnforcementTrackerService.buildDeadlineItems(data.orders) : []), [data]);
-  const scorecards = useMemo(() => (data ? EnforcementTrackerService.buildDealerScorecards(data) : []), [data]);
-  const samplePipeline = useMemo(() => (data ? EnforcementTrackerService.buildSamplePipeline(data.samples) : []), [data]);
-
-  const normLoc = (v?: string | null) => (v ?? '').trim().toLowerCase();
+  const normLoc = (v?: string | null) =>
+    String(v ?? '')
+      .replace(/\(\s*mandal\s*\)/gi, '')
+      .replace(/\bmandal\b/gi, '')
+      .trim()
+      .toLowerCase();
+  const normKey = (v?: string | null) => String(v ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
   const normDistrict = (v?: string | null) => normalizeDistrictName(v).toLowerCase();
   const resolveTrackerDistrict = useCallback(
     (storedDistrict: string, mandal: string, ...hints: unknown[]) => {
@@ -326,14 +369,16 @@ export function EnforcementTracker({
     const locVal = (...vals: unknown[]) => {
       for (const v of vals) {
         const s = typeof v === 'string' ? v.trim() : '';
-        if (s && s.toLowerCase() !== 'others') return s;
+        if (s && s.toLowerCase() !== 'others' && !/^district\s*hq$/i.test(s)) return s;
       }
       return '';
     };
     const mandal = locVal(o.mandal, payload.mandal, payload.manualMandal, nested.mandal, nested.manualMandal);
     const storedDistrict = locVal(o.district, payload.district, payload.manualDistrict, nested.district, nested.manualDistrict);
+    const division = locVal(payload.division, payload.manualDivision, nested.division);
     return {
       district: resolveTrackerDistrict(storedDistrict, mandal, o.firm_name, payload.dealerAddress, nested.dealerAddress),
+      division,
       mandal,
     };
   }, [resolveTrackerDistrict]);
@@ -348,7 +393,7 @@ export function EnforcementTracker({
     const locVal = (...vals: unknown[]) => {
       for (const v of vals) {
         const s = typeof v === 'string' ? v.trim() : '';
-        if (s && s.toLowerCase() !== 'others') return s;
+        if (s && s.toLowerCase() !== 'others' && !/^district\s*hq$/i.test(s)) return s;
       }
       return '';
     };
@@ -358,8 +403,10 @@ export function EnforcementTracker({
       src.placeOfCollection, src.collectionPlace
     );
     const storedDistrict = locVal(src.district, src.manualDistrict);
+    const division = locVal(src.division, src.manualDivision);
     return {
       district: resolveTrackerDistrict(storedDistrict, mandal, i.firm_name, src.dealerName, src.dealerAddress, src.address),
+      division,
       mandal,
     };
   }, [resolveTrackerDistrict]);
@@ -369,73 +416,277 @@ export function EnforcementTracker({
     [resolveTrackerDistrict]
   );
 
-  const locationDistricts = useMemo(() => {
-    const set = new Set<string>();
-    for (const o of data?.orders ?? []) {
-      const d = orderLocation(o).district;
-      if (d) set.add(d);
-    }
-    for (const s of samplePipeline) {
-      const d = sampleLocationDistrict(s);
-      if (d) set.add(d);
-    }
-    for (const i of data?.inspections ?? []) {
-      const d = inspectionLocation(i).district;
-      if (d) set.add(d);
-    }
-    return Array.from(set).sort((a, b) => a.localeCompare(b));
-  }, [data, samplePipeline, orderLocation, inspectionLocation, sampleLocationDistrict]);
-  const locationMandals = useMemo(() => {
-    const set = new Set<string>();
-    const districtFilter = locationDistrict === 'all' ? null : normDistrict(locationDistrict);
-    const addIfMatch = (district: string | undefined, mandal: string | undefined) => {
-      if (districtFilter && normDistrict(district) !== districtFilter) return;
-      const m = (mandal ?? '').trim();
-      if (m) set.add(m);
+  const sampleRawLocation = useCallback((s: SampleRow) => {
+    const cj = (s.covering_letter_json ?? {}) as Record<string, unknown>;
+    const payload = (cj.payload && typeof cj.payload === 'object' ? cj.payload : {}) as Record<string, unknown>;
+    const pickStr = (...vals: unknown[]) => {
+      for (const v of vals) {
+        const str = typeof v === 'string' ? v.trim() : '';
+        if (str && str.toLowerCase() !== 'others' && !/^district\s*hq$/i.test(str)) return str;
+      }
+      return '';
     };
-    for (const o of data?.orders ?? []) {
-      const loc = orderLocation(o);
-      addIfMatch(loc.district, loc.mandal);
-    }
-    for (const s of samplePipeline) {
-      addIfMatch(sampleLocationDistrict(s), s.mandal);
-    }
-    for (const i of data?.inspections ?? []) {
-      const loc = inspectionLocation(i);
-      addIfMatch(loc.district, loc.mandal);
-    }
-    return Array.from(set).sort((a, b) => a.localeCompare(b));
-  }, [data, samplePipeline, locationDistrict, orderLocation, inspectionLocation, sampleLocationDistrict]);
-  const divisionMandalSet = useMemo(() => {
-    const div = externalFilters?.division;
-    if (!div || div === 'all') return null;
-    return new Set(getMandalsForDivision(div).map(normLoc));
-  }, [externalFilters?.division]);
+    const mandal = pickStr(
+      cj.mandal, cj.manualMandal, cj.placeOfCollectionMandal, cj.manualPlaceOfCollection,
+      payload.mandal, payload.manualMandal, payload.placeOfCollectionMandal
+    );
+    const storedDistrict = pickStr(cj.district, cj.manualDistrict, payload.district, payload.manualDistrict);
+    const division = pickStr(cj.division, cj.manualDivision, payload.division);
+    return {
+      district: resolveTrackerDistrict(storedDistrict, mandal, s.firm_name),
+      division,
+      mandal,
+    };
+  }, [resolveTrackerDistrict]);
 
-  const matchesLocation = useCallback((district?: string | null, mandal?: string | null) => {
-    if (locationDistrict !== 'all' && normDistrict(district) !== normDistrict(locationDistrict)) return false;
-    if (divisionMandalSet && locationMandal === 'all') {
-      if (!divisionMandalSet.has(normLoc(mandal))) return false;
+  // Only offer districts, divisions, and mandals that actually have data
+  const observedLocations = useMemo(() => {
+    const districts = new Map<string, string>();
+    const allDivisions = new Map<string, string>();
+    const allMandals = new Map<string, string>();
+    const divisionsByDistrict = new Map<string, Map<string, string>>();
+    const mandalsByDistrict = new Map<string, Map<string, string>>();
+    const mandalsByDivision = new Map<string, Map<string, string>>();
+    const mandalsByDistrictDivision = new Map<string, Map<string, string>>();
+
+    const addNested = (outer: Map<string, Map<string, string>>, outerKey: string, key: string, label: string) => {
+      if (!outerKey || !key || !label) return;
+      if (!outer.has(outerKey)) outer.set(outerKey, new Map());
+      outer.get(outerKey)!.set(key, label);
+    };
+
+    const ingest = (rawDistrict: string, rawDivision: string, rawMandal: string) => {
+      const m = rawMandal.trim();
+      const d = rawDistrict ? normalizeDistrictName(rawDistrict) : (m ? resolveDistrictForMandal(m) : '');
+      const div = rawDivision.trim() || (m && d ? resolveDivisionForMandal(d, m) : '');
+      const dKey = d && d !== 'Unspecified' ? normKey(d) : '';
+      const divKey = div && div !== 'Unspecified' ? normKey(div) : '';
+      const mKey = m && m !== 'Unspecified' ? normKey(m) : '';
+
+      if (dKey) districts.set(dKey, d);
+      if (divKey) {
+        allDivisions.set(divKey, div);
+        if (dKey) addNested(divisionsByDistrict, dKey, divKey, div);
+      }
+      if (mKey) {
+        allMandals.set(mKey, m);
+        if (dKey) addNested(mandalsByDistrict, dKey, mKey, m);
+        if (divKey) {
+          addNested(mandalsByDivision, divKey, mKey, m);
+          if (dKey) addNested(mandalsByDistrictDivision, `${dKey}::${divKey}`, mKey, m);
+        }
+      }
+    };
+
+    if (data) {
+      data.orders.forEach((o) => {
+        const loc = orderLocation(o);
+        ingest(loc.district, loc.division, loc.mandal);
+      });
+      data.inspections.forEach((i) => {
+        const loc = inspectionLocation(i);
+        ingest(loc.district, loc.division, loc.mandal);
+      });
+      data.samples.forEach((s) => {
+        const loc = sampleRawLocation(s);
+        ingest(loc.district, loc.division, loc.mandal);
+      });
     }
-    if (locationMandal !== 'all' && normLoc(mandal) !== normLoc(locationMandal)) return false;
+
+    return {
+      districts,
+      allDivisions,
+      allMandals,
+      divisionsByDistrict,
+      mandalsByDistrict,
+      mandalsByDivision,
+      mandalsByDistrictDivision,
+    };
+  }, [data, orderLocation, inspectionLocation, sampleRawLocation]);
+
+  const sortedOptionValues = (m?: Map<string, string>) =>
+    m ? Array.from(m.values()).sort((a, b) => a.localeCompare(b)) : [];
+
+  const locationDistricts = useMemo(() => {
+    if (accessPolicy.districtDisabled) {
+      return accessPolicy.assignedDistrict ? [accessPolicy.assignedDistrict] : [];
+    }
+    return sortedOptionValues(observedLocations.districts);
+  }, [accessPolicy.districtDisabled, accessPolicy.assignedDistrict, observedLocations.districts]);
+
+  const locationDivisions = useMemo(() => {
+    if (accessPolicy.divisionDisabled) {
+      return accessPolicy.assignedDivision ? [accessPolicy.assignedDivision] : [];
+    }
+    if (effectiveDistrict && effectiveDistrict !== 'all') {
+      return sortedOptionValues(observedLocations.divisionsByDistrict.get(normKey(effectiveDistrict)));
+    }
+    return sortedOptionValues(observedLocations.allDivisions);
+  }, [
+    accessPolicy.divisionDisabled,
+    accessPolicy.assignedDivision,
+    effectiveDistrict,
+    observedLocations.allDivisions,
+    observedLocations.divisionsByDistrict,
+  ]);
+
+  const locationMandals = useMemo(() => {
+    if (accessPolicy.mandalDisabled) {
+      return accessPolicy.assignedMandal ? [accessPolicy.assignedMandal] : [];
+    }
+    if (effectiveDivision && effectiveDivision !== 'all') {
+      const divKey = normKey(effectiveDivision);
+      const scoped =
+        effectiveDistrict && effectiveDistrict !== 'all'
+          ? observedLocations.mandalsByDistrictDivision.get(`${normKey(effectiveDistrict)}::${divKey}`)
+          : observedLocations.mandalsByDivision.get(divKey);
+      return sortedOptionValues(scoped);
+    }
+    if (effectiveDistrict && effectiveDistrict !== 'all') {
+      return sortedOptionValues(observedLocations.mandalsByDistrict.get(normKey(effectiveDistrict)));
+    }
+    return sortedOptionValues(observedLocations.allMandals);
+  }, [
+    accessPolicy.mandalDisabled,
+    accessPolicy.assignedMandal,
+    effectiveDistrict,
+    effectiveDivision,
+    observedLocations.allMandals,
+    observedLocations.mandalsByDistrict,
+    observedLocations.mandalsByDivision,
+    observedLocations.mandalsByDistrictDivision,
+  ]);
+
+  const divisionMandalSet = useMemo(() => {
+    if (!effectiveDivision || effectiveDivision === 'all') return null;
+    return new Set(getMandalsForDivision(effectiveDivision).map(normLoc));
+  }, [effectiveDivision]);
+
+  const matchesLocation = useCallback((district?: string | null, mandal?: string | null, division?: string | null) => {
+    if (effectiveDistrict && effectiveDistrict !== 'all' && normDistrict(district) !== normDistrict(effectiveDistrict)) {
+      return false;
+    }
+    if (effectiveDivision && effectiveDivision !== 'all') {
+      const explicitDiv = (division ?? '').trim();
+      if (explicitDiv && explicitDiv.toLowerCase() !== 'others') {
+        if (normKey(explicitDiv) !== normKey(effectiveDivision)) return false;
+      } else if (mandal && mandal.trim()) {
+        const resolvedDiv = resolveDivisionForMandal(district, mandal);
+        if (resolvedDiv && normKey(resolvedDiv) === normKey(effectiveDivision)) {
+          // matched resolved division
+        } else if (!divisionMandalSet?.has(normLoc(mandal))) {
+          return false;
+        }
+      } else {
+        return false;
+      }
+    }
+    if (effectiveMandal && effectiveMandal !== 'all' && normLoc(mandal) !== normLoc(effectiveMandal)) {
+      return false;
+    }
     return true;
-  }, [locationDistrict, locationMandal, divisionMandalSet]);
-  const locationDealerNames = useMemo(() => {
-    if (locationDistrict === 'all' && locationMandal === 'all' && !divisionMandalSet) return null;
-    const names = new Set<string>();
-    for (const o of data?.orders ?? []) {
-      const loc = orderLocation(o);
-      if (matchesLocation(loc.district, loc.mandal)) names.add(o.firm_name.trim().toLowerCase());
+  }, [effectiveDistrict, effectiveDivision, effectiveMandal, divisionMandalSet]);
+
+  const activeFyFilter = externalFilters?.fy ?? (
+    activeTab === 'inspections'
+      ? inspectionYearFilter
+      : activeTab === 'samples'
+        ? sampleYearFilter
+        : activeTab === 'stop_sale' || activeTab === 'seizure' || activeTab === 'scn'
+          ? orderYearFilter
+          : 'all'
+  );
+  const activeCommodityFilter = externalFilters?.commodity ?? (
+    activeTab === 'inspections'
+      ? inspectionCommodityFilter
+      : activeTab === 'samples'
+        ? sampleCommodityFilter
+        : activeTab === 'scorecards'
+          ? scoreCommodityFilter
+          : orderCommodityFilter
+  );
+
+  // Location + FY + commodity scoped dataset so Data Cards & Scorecards always match active filters
+  const scopedData = useMemo<EnforcementData | null>(() => {
+    if (!data) return null;
+    const hasLocFilter = Boolean(
+      (effectiveDistrict && effectiveDistrict !== 'all') ||
+      (effectiveDivision && effectiveDivision !== 'all') ||
+      (effectiveMandal && effectiveMandal !== 'all')
+    );
+
+    const orders = data.orders.filter((o) => {
+      if (hasLocFilter) {
+        const loc = orderLocation(o);
+        if (!matchesLocation(loc.district, loc.mandal, loc.division)) return false;
+      }
+      if (activeFyFilter !== 'all' && !yearFilterMatches(o.order_date, activeFyFilter)) return false;
+      if (activeCommodityFilter !== 'all' && activeCommodityFilter !== 'mixed' && o.commodity !== activeCommodityFilter) {
+        return false;
+      }
+      return true;
+    });
+
+    const inspections = data.inspections.filter((i) => {
+      if (hasLocFilter) {
+        const loc = inspectionLocation(i);
+        if (!matchesLocation(loc.district, loc.mandal, loc.division)) return false;
+      }
+      if (activeFyFilter !== 'all' && !yearFilterMatches(i.inspection_date, activeFyFilter)) return false;
+      if (activeCommodityFilter !== 'all' && activeCommodityFilter !== 'mixed' && i.inspection_type !== activeCommodityFilter) {
+        return false;
+      }
+      return true;
+    });
+
+    const samples = data.samples.filter((s) => {
+      if (hasLocFilter) {
+        const loc = sampleRawLocation(s);
+        if (!matchesLocation(loc.district, loc.mandal, loc.division)) return false;
+      }
+      if (activeFyFilter !== 'all') {
+        const matchesAnyDate = [s.date_of_sampling, s.dispatched_at, s.report_received_at].some((d) =>
+          yearFilterMatches(d, activeFyFilter)
+        );
+        if (!matchesAnyDate) return false;
+      }
+      if (activeCommodityFilter !== 'all' && activeCommodityFilter !== 'mixed' && s.commodity !== activeCommodityFilter) {
+        return false;
+      }
+      return true;
+    });
+
+    return {
+      cases: data.cases,
+      orders,
+      inspections,
+      samples,
+    };
+  }, [
+    data,
+    effectiveDistrict,
+    effectiveDivision,
+    effectiveMandal,
+    activeFyFilter,
+    activeCommodityFilter,
+    orderLocation,
+    inspectionLocation,
+    sampleRawLocation,
+    matchesLocation,
+  ]);
+
+  const deadlineItems = useMemo(() => (scopedData ? EnforcementTrackerService.buildDeadlineItems(scopedData.orders) : []), [scopedData]);
+  const scorecards = useMemo(() => (scopedData ? EnforcementTrackerService.buildDealerScorecards(scopedData) : []), [scopedData]);
+  const samplePipeline = useMemo(() => (data ? EnforcementTrackerService.buildSamplePipeline(data.samples) : []), [data]);
+  const scopedSamplePipeline = useMemo(() => (scopedData ? EnforcementTrackerService.buildSamplePipeline(scopedData.samples) : []), [scopedData]);
+
+  const sampleDivisionMap = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const s of data?.samples ?? []) {
+      map.set(s.id, sampleRawLocation(s).division);
     }
-    for (const s of samplePipeline) {
-      if (matchesLocation(sampleLocationDistrict(s), s.mandal)) names.add(s.dealerName.trim().toLowerCase());
-    }
-    for (const i of data?.inspections ?? []) {
-      const loc = inspectionLocation(i);
-      if (matchesLocation(loc.district, loc.mandal)) names.add(i.firm_name.trim().toLowerCase());
-    }
-    return names;
-  }, [data, samplePipeline, locationDistrict, locationMandal, matchesLocation, orderLocation, inspectionLocation]);
+    return map;
+  }, [data, sampleRawLocation]);
 
   const inspectionItems = useMemo(() => (data?.inspections ?? []).map((i) => {
     const fj = (i.findings_json ?? {}) as Record<string, unknown>;
@@ -453,6 +704,7 @@ export function EnforcementTracker({
       officerId: i.officer_id ?? null,
       rawId: typeof fj.id === 'string' ? fj.id : undefined,
       district: loc.district,
+      division: loc.division,
       mandal: loc.mandal,
       inspectorName: str(src.inspectorName),
       address: str(src.salePointAddress) || str(src.dealerAddress) || str(src.premisesLocation),
@@ -461,13 +713,12 @@ export function EnforcementTracker({
 
   const filteredScorecards = useMemo(() => {
     let list = scorecards;
-    if (locationDealerNames) list = list.filter((s) => locationDealerNames.has(s.dealerName.trim().toLowerCase()));
     if (scoreRiskFilter !== 'all') list = list.filter((s) => s.riskLevel === scoreRiskFilter);
     if (scoreCommodityFilter !== 'all') list = list.filter((s) => s.commodity === scoreCommodityFilter);
     if (!searchQuery.trim()) return list;
     const q = searchQuery.toLowerCase();
     return list.filter((s) => s.dealerName.toLowerCase().includes(q));
-  }, [scorecards, searchQuery, scoreRiskFilter, scoreCommodityFilter, locationDealerNames]);
+  }, [scorecards, searchQuery, scoreRiskFilter, scoreCommodityFilter]);
 
   const sampleYears = useMemo(() => {
     const years = new Set<string>();
@@ -482,8 +733,8 @@ export function EnforcementTracker({
 
   const filteredSamples = useMemo(() => {
     let list = samplePipeline;
-    if (locationDistrict !== 'all' || locationMandal !== 'all') {
-      list = list.filter((s) => matchesLocation(sampleLocationDistrict(s), s.mandal));
+    if ((effectiveDistrict && effectiveDistrict !== 'all') || (effectiveMandal && effectiveMandal !== 'all') || (effectiveDivision && effectiveDivision !== 'all')) {
+      list = list.filter((s) => matchesLocation(sampleLocationDistrict(s), s.mandal, sampleDivisionMap.get(s.id)));
     }
     if (sampleCommodityFilter !== 'all') {
       list = list.filter((s) => s.commodity === sampleCommodityFilter);
@@ -508,7 +759,7 @@ export function EnforcementTracker({
       s.sampleCode.toLowerCase().includes(q) ||
       s.productLabel.toLowerCase().includes(q)
     );
-  }, [samplePipeline, searchQuery, sampleCommodityFilter, sampleYearFilter, sampleStatusFilter, sampleOverdueFilter, locationDistrict, locationMandal, matchesLocation, sampleLocationDistrict]);
+  }, [samplePipeline, searchQuery, sampleCommodityFilter, sampleYearFilter, sampleStatusFilter, sampleOverdueFilter, effectiveDistrict, effectiveDivision, effectiveMandal, matchesLocation, sampleLocationDistrict, sampleDivisionMap]);
 
   const orderYears = useMemo(() => {
     const years = new Set<string>();
@@ -524,10 +775,10 @@ export function EnforcementTracker({
       ? ORDER_TAB_TYPES[activeTab]
       : [];
     let list = (data?.orders ?? []).filter((o) => types.includes(o.order_type));
-    if (locationDistrict !== 'all' || locationMandal !== 'all') {
+    if ((effectiveDistrict && effectiveDistrict !== 'all') || (effectiveMandal && effectiveMandal !== 'all') || (effectiveDivision && effectiveDivision !== 'all')) {
       list = list.filter((o) => {
         const loc = orderLocation(o);
-        return matchesLocation(loc.district, loc.mandal);
+        return matchesLocation(loc.district, loc.mandal, loc.division);
       });
     }
     if (orderTypeFilter !== 'all') {
@@ -550,13 +801,13 @@ export function EnforcementTracker({
       );
     }
     return list;
-  }, [data, activeTab, searchQuery, orderTypeFilter, orderCommodityFilter, orderReplyFilter, orderYearFilter, locationDistrict, locationMandal, matchesLocation, orderLocation]);
+  }, [data, activeTab, searchQuery, orderTypeFilter, orderCommodityFilter, orderReplyFilter, orderYearFilter, effectiveDistrict, effectiveDivision, effectiveMandal, matchesLocation, orderLocation]);
 
   const activeTabOrderTotal = useMemo(() => {
     if (activeTab !== 'stop_sale' && activeTab !== 'seizure' && activeTab !== 'scn') return 0;
     const types = ORDER_TAB_TYPES[activeTab];
-    return (data?.orders ?? []).filter((o) => types.includes(o.order_type)).length;
-  }, [data, activeTab]);
+    return (scopedData?.orders ?? []).filter((o) => types.includes(o.order_type)).length;
+  }, [scopedData, activeTab]);
 
   const inspectionYears = useMemo(() => {
     const years = new Set<string>();
@@ -569,8 +820,8 @@ export function EnforcementTracker({
 
   const filteredInspections = useMemo(() => {
     let list = inspectionItems;
-    if (locationDistrict !== 'all' || locationMandal !== 'all') {
-      list = list.filter((i) => matchesLocation(i.district, i.mandal));
+    if ((effectiveDistrict && effectiveDistrict !== 'all') || (effectiveMandal && effectiveMandal !== 'all') || (effectiveDivision && effectiveDivision !== 'all')) {
+      list = list.filter((i) => matchesLocation(i.district, i.mandal, i.division));
     }
     if (inspectionCommodityFilter !== 'all') {
       list = list.filter((i) => i.commodity === inspectionCommodityFilter);
@@ -587,18 +838,30 @@ export function EnforcementTracker({
       );
     }
     return list;
-  }, [inspectionItems, locationDistrict, locationMandal, matchesLocation, inspectionCommodityFilter, inspectionYearFilter, searchQuery]);
+  }, [inspectionItems, effectiveDistrict, effectiveDivision, effectiveMandal, matchesLocation, inspectionCommodityFilter, inspectionYearFilter, searchQuery]);
 
   const stats = useMemo(() => {
-    const urgentDeadlines = deadlineItems.filter((d) => d.status === 'URGENT').length;
-    const criticalDealers = scorecards.filter((s) => s.riskLevel === 'CRITICAL' || s.riskLevel === 'HIGH').length;
-    const activeSamples = samplePipeline.filter((s) => s.labStatus !== 'TEST_PASSED' && s.labStatus !== 'TEST_FAILED').length;
-    const stopSaleOrders = (data?.orders ?? []).filter((o) => o.order_type === 'stop_sale' || o.order_type === 'revocation').length;
-    const seizureOrders = (data?.orders ?? []).filter((o) => o.order_type === 'seizure').length;
-    const scnOrders = (data?.orders ?? []).filter((o) => o.order_type === 'show_cause').length;
-    const inspections = (data?.inspections ?? []).length;
+    const q = searchQuery.trim().toLowerCase();
+    const matchesDealerQuery = (firmName?: string | null, extra?: string | null) =>
+      !q ||
+      String(firmName ?? '').toLowerCase().includes(q) ||
+      String(extra ?? '').toLowerCase().includes(q);
+
+    const urgentDeadlines = deadlineItems.filter((d) => d.status === 'URGENT' && matchesDealerQuery(d.order.firm_name, d.order.order_number)).length;
+    const criticalDealers = filteredScorecards.filter((s) => s.riskLevel === 'CRITICAL' || s.riskLevel === 'HIGH').length;
+    const activeSamples = scopedSamplePipeline.filter(
+      (s) =>
+        s.labStatus !== 'TEST_PASSED' &&
+        s.labStatus !== 'TEST_FAILED' &&
+        matchesDealerQuery(s.dealerName, `${s.sampleCode} ${s.productLabel}`)
+    ).length;
+    const orders = (scopedData?.orders ?? []).filter((o) => matchesDealerQuery(o.firm_name, o.order_number));
+    const stopSaleOrders = orders.filter((o) => o.order_type === 'stop_sale' || o.order_type === 'revocation').length;
+    const seizureOrders = orders.filter((o) => o.order_type === 'seizure').length;
+    const scnOrders = orders.filter((o) => o.order_type === 'show_cause').length;
+    const inspections = (scopedData?.inspections ?? []).filter((i) => matchesDealerQuery(i.firm_name, i.license_number)).length;
     return { urgentDeadlines, criticalDealers, activeSamples, stopSaleOrders, seizureOrders, scnOrders, inspections };
-  }, [data, deadlineItems, scorecards, samplePipeline]);
+  }, [scopedData, deadlineItems, filteredScorecards, scopedSamplePipeline, searchQuery]);
 
   const handleSetDeadline = async (order: OrderRow, deadline: string | null) => {
     await EnforcementTrackerService.updateOrderReply(order, deadline);
@@ -641,6 +904,19 @@ export function EnforcementTracker({
     { id: 'seizure', label: 'Seizures', te: 'సీజర్లు', icon: PackageX },
     { id: 'scn', label: 'SCN / Memos', te: 'షోకాజ్ నోటీసులు', icon: ShieldAlert },
   ];
+
+  if (!accessPolicy.canViewOfficerData) {
+    return (
+      <div className="mx-auto max-w-4xl space-y-4 p-6">
+        <div className="rounded-2xl border border-amber-200 bg-amber-50 p-6 text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
+          <h2 className="text-lg font-bold">{t('Access Restricted', 'అనుమతి పరిమితం')}</h2>
+          <p className="mt-1 text-sm">
+            {t('Officer enforcement data is not available for your designation.', 'మీ హోదాకు అధికారి ఎన్‌ఫోర్స్‌మెంట్ డేటా అందుబాటులో లేదు.')}
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   if (loading) {
     return (
@@ -725,30 +1001,75 @@ export function EnforcementTracker({
         />
       </div>
 
-      {isAdminUser && !externalFilters && locationDistricts.length > 0 && (
-        <div className="mb-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
+      {!externalFilters && (
+        <div className="mb-4 grid grid-cols-1 gap-2 sm:grid-cols-3">
           <select
-            value={locationDistrict}
-            onChange={(e) => { setLocationDistrict(e.target.value); setLocationMandal('all'); }}
-            className="w-full rounded-xl border border-slate-200/90 bg-white px-3 py-2.5 text-xs sm:text-sm text-slate-900 shadow-2xs outline-none focus:border-emerald-500 dark:border-slate-800 dark:bg-slate-900 dark:text-white"
+            value={accessPolicy.districtDisabled ? accessPolicy.assignedDistrict : locationDistrict}
+            onChange={(e) => {
+              if (accessPolicy.districtDisabled) return;
+              setLocationDistrict(e.target.value);
+              setLocationDivision('all');
+              setLocationMandal('all');
+            }}
+            disabled={accessPolicy.districtDisabled}
+            className="w-full rounded-xl border border-slate-200/90 bg-white px-3 py-2.5 text-xs sm:text-sm text-slate-900 shadow-2xs outline-none focus:border-emerald-500 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:opacity-80 dark:border-slate-800 dark:bg-slate-900 dark:text-white dark:disabled:bg-slate-800/80"
             aria-label={t('Filter by district', 'జిల్లా ప్రకారం వడపోత')}
           >
-            <option value="all">{t('All Districts', 'అన్ని జిల్లా')}</option>
-            {locationDistricts.map((d) => (
-              <option key={d} value={d}>{d}</option>
-            ))}
+            {accessPolicy.districtDisabled ? (
+              <option value={accessPolicy.assignedDistrict}>{accessPolicy.assignedDistrict}</option>
+            ) : (
+              <>
+                <option value="all">{t('All Districts', 'అన్ని జిల్లాలు')}</option>
+                {locationDistricts.map((d) => (
+                  <option key={d} value={d}>{d}</option>
+                ))}
+              </>
+            )}
           </select>
           <select
-            value={locationMandal}
-            onChange={(e) => setLocationMandal(e.target.value)}
-            disabled={locationMandals.length === 0}
-            className="w-full rounded-xl border border-slate-200/90 bg-white px-3 py-2.5 text-xs sm:text-sm text-slate-900 shadow-2xs outline-none focus:border-emerald-500 disabled:opacity-60 dark:border-slate-800 dark:bg-slate-900 dark:text-white"
+            value={accessPolicy.divisionDisabled ? (accessPolicy.assignedDivision || 'all') : locationDivision}
+            onChange={(e) => {
+              if (accessPolicy.divisionDisabled) return;
+              setLocationDivision(e.target.value);
+              setLocationMandal('all');
+            }}
+            disabled={accessPolicy.divisionDisabled}
+            className="w-full rounded-xl border border-slate-200/90 bg-white px-3 py-2.5 text-xs sm:text-sm text-slate-900 shadow-2xs outline-none focus:border-emerald-500 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:opacity-80 dark:border-slate-800 dark:bg-slate-900 dark:text-white dark:disabled:bg-slate-800/80"
+            aria-label={t('Filter by division', 'డివిజన్ ప్రకారం వడపోత')}
+          >
+            {accessPolicy.divisionDisabled ? (
+              <option value={accessPolicy.assignedDivision || 'all'}>
+                {accessPolicy.assignedDivision || t('All Divisions (District-wide)', 'అన్ని డివిజన్లు (జిల్లా వ్యాప్తంగా)')}
+              </option>
+            ) : (
+              <>
+                <option value="all">{t('All Divisions', 'అన్ని డివిజన్లు')}</option>
+                {locationDivisions.map((div) => (
+                  <option key={div} value={div}>{div}</option>
+                ))}
+              </>
+            )}
+          </select>
+          <select
+            value={accessPolicy.mandalDisabled ? accessPolicy.assignedMandal : locationMandal}
+            onChange={(e) => {
+              if (accessPolicy.mandalDisabled) return;
+              setLocationMandal(e.target.value);
+            }}
+            disabled={accessPolicy.mandalDisabled}
+            className="w-full rounded-xl border border-slate-200/90 bg-white px-3 py-2.5 text-xs sm:text-sm text-slate-900 shadow-2xs outline-none focus:border-emerald-500 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:opacity-80 dark:border-slate-800 dark:bg-slate-900 dark:text-white dark:disabled:bg-slate-800/80"
             aria-label={t('Filter by mandal', 'మండలం ప్రకారం వడపోత')}
           >
-            <option value="all">{t('All Mandals', 'అన్ని మండలాలు')}</option>
-            {locationMandals.map((m) => (
-              <option key={m} value={m}>{m}</option>
-            ))}
+            {accessPolicy.mandalDisabled ? (
+              <option value={accessPolicy.assignedMandal}>{accessPolicy.assignedMandal}</option>
+            ) : (
+              <>
+                <option value="all">{t('All Mandals', 'అన్ని మండలాలు')}</option>
+                {locationMandals.map((m) => (
+                  <option key={m} value={m}>{m}</option>
+                ))}
+              </>
+            )}
           </select>
         </div>
       )}

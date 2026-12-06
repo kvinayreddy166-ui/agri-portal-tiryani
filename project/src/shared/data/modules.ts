@@ -6,6 +6,7 @@ import {
   ClipboardCheck, FlaskConical, Calculator, Stethoscope, Scale,
   Globe, Store, Building2, MessageSquarePlus, MessageSquareWarning, type LucideIcon,
 } from 'lucide-react';
+import { normalizeOfficerDesignation } from '../../features/officers-toolkit/services/officerJurisdictionService';
 
 export interface ModuleMenuItem {
   id: string;
@@ -68,10 +69,17 @@ const ELEVATED_OFFICER_HIDDEN = new Set(['dealer-management', 'user-management',
 // Modules moved off the admin dashboard — visible to the elevated officer only.
 const ADMIN_HIDDEN = new Set(['stock-analytics', 'analytics', 'dealers']);
 
-export function getVisibleModuleItems(isAdminUser: boolean, isOfficerUser = false, isElevatedOfficerUser = false) {
+export function getVisibleModuleItems(
+  isAdminUser: boolean,
+  isOfficerUser = false,
+  isElevatedOfficerUser = false,
+  officerDesignation?: string | null
+) {
+  const isAeo = !isAdminUser && !isElevatedOfficerUser && normalizeOfficerDesignation(officerDesignation) === 'AEO';
   return MODULE_MENU_ITEMS.filter((item) => {
     if (item.hidden) return false;
     if (item.adminHidden && isAdminUser) return false;
+    if (isAeo && item.id === 'supervisor-dashboard') return false;
     if (isElevatedOfficerUser) {
       return !ELEVATED_OFFICER_HIDDEN.has(item.id);
     }

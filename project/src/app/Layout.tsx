@@ -128,7 +128,9 @@ export function Layout({ children, currentPage, onNavigate, onBack }: LayoutProp
     if (menuItemIds.has(currentPage)) recordRecentModule(currentPage);
   }, [currentPage, menuItemIds]);
 
-  const visibleMenuItems = isDealerUser ? [] : getVisibleModuleItems(isAdminUser, isOfficerUser, isElevatedOfficerUser);
+  const visibleMenuItems = isDealerUser
+    ? []
+    : getVisibleModuleItems(isAdminUser, isOfficerUser, isElevatedOfficerUser, officerProfile?.designation);
 
   return (
     <div className="min-h-screen bg-[#f2f7f3] dark:bg-slate-950">

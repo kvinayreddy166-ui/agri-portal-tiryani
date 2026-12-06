@@ -128,6 +128,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [dealerId, setDealerId] = useState<string | null>(() => (isDealerUser(initial.user) ? getDealerIdFromUser(initial.user) : null));
   const [dealerName, setDealerName] = useState<string | null>(() => (isDealerUser(initial.user) ? ((initial.user?.user_metadata?.dealer_name as string) || null) : null));
   const authCheckedRef = useRef(Boolean(initial.user));
+  const explicitSignOutRef = useRef(false);
 
   const SUSPENDED_MESSAGE = 'Your account has been suspended. Please contact the Administrator.';
   const PENDING_MESSAGE = 'Your account is awaiting approval from the Administrator. You will be able to access AGRONIX once your registration is approved.';
@@ -152,7 +153,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const fetchOfficerProfile = useCallback(async (targetUser: User | null) => {
-    if (!targetUser) {
+    if (!targetUser || explicitSignOutRef.current) {
       setOfficerProfile(null);
       setIsOfficerUserFlag(false);
       return;
@@ -160,6 +161,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     const isCurrentAdmin = isAdmin(targetUser.email);
     const isExplicitOfficer = isOfficerUser(targetUser) || isElevatedOfficerUser(targetUser.email);
+    let profileQueryFailed = false;
 
     try {
       const { data, error } = await supabase
@@ -168,9 +170,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         .eq('id', targetUser.id)
         .maybeSingle();
 
-      if (data && !error) {
+      if (explicitSignOutRef.current) return;
+
+      if (error) {
+        profileQueryFailed = true;
+      } else if (data) {
         const profile = data as OfficerProfile;
         if (profile.status !== 'active' && !isCurrentAdmin) {
+          const { data: liveData } = await supabase.auth.getSession();
+          if (explicitSignOutRef.current || liveData?.session?.user?.id !== targetUser.id) return;
           console.warn('Non-active officer account blocked:', targetUser.email, profile.status);
           const notice =
             profile.status === 'pending'
@@ -194,7 +202,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return;
       }
     } catch (err) {
+      profileQueryFailed = true;
       console.warn('Could not query officer_profiles table:', err);
+    }
+
+    if (explicitSignOutRef.current || profileQueryFailed) {
+      return;
     }
 
     // Fallback: Only for admin users, NOT for regular officers
@@ -217,7 +230,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setOfficerProfile(fallbackProfile);
       setIsOfficerUserFlag(true);
     } else if (isExplicitOfficer) {
-      // Regular officer without database profile = security risk, block them
+      // Only block if the session is still live for this exact user (never during manual logout)
+      const { data: liveData } = await supabase.auth.getSession();
+      if (explicitSignOutRef.current || liveData?.session?.user?.id !== targetUser.id) {
+        return;
+      }
       console.warn('Officer user without database profile:', targetUser.email);
       safeStorage.setItem('agri_auth_notice', 'Your profile could not be verified. Please contact the AGRONIX Administrator.');
       void supabase.auth.signOut();
@@ -276,7 +293,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           setOfficerProfile(null);
           setIsOfficerUserFlag(false);
           safeStorage.removeItem('tiryani_officer_profile');
+          if (explicitSignOutRef.current) {
+            safeStorage.removeItem('agri_auth_notice');
+          }
         } else if (sess) {
+          if (event === 'SIGNED_IN') {
+            explicitSignOutRef.current = false;
+            safeStorage.removeItem('agri_auth_notice');
+          }
           applySession(sess, setSession, setUser, setIsAdminUser, setIsElevatedOfficerUserFlag, setIsTestUserFlag, setIsDealerUserFlag, setDealerId, setDealerName);
           void fetchOfficerProfile(sess.user);
         }
@@ -326,6 +350,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const mins = Math.max(1, Math.ceil(throttle.retryAfterSeconds / 60));
       return { error: new Error(`Too many failed sign-in attempts. Please try again in ${mins} minute${mins === 1 ? '' : 's'}.`) };
     }
+
+    explicitSignOutRef.current = false;
+    safeStorage.removeItem('agri_auth_notice');
 
     try {
       const { data, error } = await supabase.auth.signInWithPassword({
@@ -420,6 +447,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!normalizedEmail || !cleanedToken) {
       return { error: new Error('Email and OTP code are required.') };
     }
+
+    explicitSignOutRef.current = false;
+    safeStorage.removeItem('agri_auth_notice');
 
     try {
       const { data, error } = await supabase.auth.verifyOtp({
@@ -567,6 +597,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
 
       const finishSignIn = async () => {
+        explicitSignOutRef.current = false;
+        safeStorage.removeItem('agri_auth_notice');
         const { data, error } = await supabase.auth.signInWithPassword({
           email: portalEmail.toLowerCase(),
           password: dealerPassword,
@@ -667,6 +699,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const signOut = useCallback(async () => {
+    explicitSignOutRef.current = true;
+    safeStorage.removeItem('agri_auth_notice');
+    safeStorage.removeItem('tiryani_officer_profile');
     void logSecurityEvent({
       module: 'auth',
       action: 'LOGOUT',
@@ -701,6 +736,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       console.error('Sign out error:', error);
     } finally {
       clearPersistedSupabaseAuth();
+      safeStorage.removeItem('agri_auth_notice');
     }
   }, [user]);
 

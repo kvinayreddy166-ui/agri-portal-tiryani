@@ -1,7 +1,13 @@
-import { supabase } from '../../../shared/lib/supabase';
+import { isAdmin, isElevatedOfficerUser, supabase } from '../../../shared/lib/supabase';
 import { fetchAllRows } from '../../../shared/lib/pagedFetch';
 import { safeStorage } from '../../../shared/lib/safeStorage';
-import { enrichMetadataWithJurisdiction, fetchCurrentOfficerProfile } from './officerJurisdictionService';
+import {
+  enrichMetadataWithJurisdiction,
+  enrichMetadataWithOfficerFallback,
+  fetchAccessibleOfficerJurisdictions,
+  fetchCurrentOfficerProfile,
+  normalizeOfficerDesignation,
+} from './officerJurisdictionService';
 import type {
   StatutoryOrderType,
   StatutoryCommodity,
@@ -590,7 +596,16 @@ export class OfficerCloudSyncService {
    */
   static async fetchAllOfficerRecords(): Promise<UnifiedOfficerRecord[]> {
     const records: UnifiedOfficerRecord[] = [];
-    const officerId = await this.getCurrentOfficerId();
+    const { data: sessionData } = await supabase.auth.getSession().catch(() => ({ data: { session: null } }));
+    const sessionUser = sessionData?.session?.user ?? null;
+    const officerId = sessionUser?.id ?? null;
+
+    if (sessionUser && !isAdmin(sessionUser.email) && !isElevatedOfficerUser(sessionUser.email)) {
+      const profile = await fetchCurrentOfficerProfile(sessionUser.id);
+      if (profile && normalizeOfficerDesignation(profile.designation) === 'AEO') {
+        return [];
+      }
+    }
 
     const isOnline = typeof navigator !== 'undefined' ? navigator.onLine : true;
     const cloudInspectionDraftIds = new Set<string>();
@@ -603,20 +618,24 @@ export class OfficerCloudSyncService {
     // not discard the records returned by the others.
     if (officerId && isOnline) {
       try {
-        const [ordersRes, inspRes, samplesRes] = await Promise.allSettled([
-          fetchAllRows<OfficerStatutoryOrderDbRecord & { id: string }>({
-            table: 'officer_statutory_orders',
-            order: [{ column: 'order_date', ascending: false }],
-          }),
-          fetchAllRows<OfficerInspectionDbRecord & { id: string }>({
-            table: 'officer_inspections',
-            order: [{ column: 'inspection_date', ascending: false }],
-          }),
-          fetchAllRows<OfficerSampleDbRecord & { id: string }>({
-            table: 'officer_samples',
-            order: [{ column: 'date_of_sampling', ascending: false }],
-          }),
+        const [settledResults, jurisdictionsMap] = await Promise.all([
+          Promise.allSettled([
+            fetchAllRows<OfficerStatutoryOrderDbRecord & { id: string }>({
+              table: 'officer_statutory_orders',
+              order: [{ column: 'order_date', ascending: false }],
+            }),
+            fetchAllRows<OfficerInspectionDbRecord & { id: string }>({
+              table: 'officer_inspections',
+              order: [{ column: 'inspection_date', ascending: false }],
+            }),
+            fetchAllRows<OfficerSampleDbRecord & { id: string }>({
+              table: 'officer_samples',
+              order: [{ column: 'date_of_sampling', ascending: false }],
+            }),
+          ]),
+          fetchAccessibleOfficerJurisdictions(officerId),
         ]);
+        const [ordersRes, inspRes, samplesRes] = settledResults;
 
         const fulfilledData = <T,>(res: PromiseSettledResult<unknown>): T[] => {
           if (res.status === 'rejected') {
@@ -635,6 +654,17 @@ export class OfficerCloudSyncService {
 
         orders.forEach((row) => {
             if (row.order_number) cloudOrderRefs.add(String(row.order_number));
+            const enrichedDetails = enrichMetadataWithOfficerFallback(
+              {
+                ...(row.payload_json || {}),
+                ...(row.district ? { district: row.district } : {}),
+                ...(row.mandal ? { mandal: row.mandal } : {}),
+              },
+              row.officer_id,
+              jurisdictionsMap
+            );
+            const resolvedMandal = String(row.mandal || enrichedDetails.mandal || '').trim();
+            const resolvedDistrict = String(row.district || enrichedDetails.district || '').trim();
             records.push({
               id: row.id,
               source: 'cloud',
@@ -645,8 +675,8 @@ export class OfficerCloudSyncService {
               referenceNumber: row.order_number,
               entityName: row.firm_name,
               recordDate: row.order_date,
-              location: [row.mandal, row.district].filter(Boolean).join(', ') || 'N/A',
-              details: row.payload_json || {},
+              location: [resolvedMandal, resolvedDistrict].filter(Boolean).join(', ') || 'N/A',
+              details: enrichedDetails,
               synced: true,
               createdAt: row.created_at || row.order_date,
               officerId: row.officer_id ?? null,
@@ -656,6 +686,14 @@ export class OfficerCloudSyncService {
         inspections.forEach((row) => {
             const fj = row.findings_json as Record<string, unknown> | undefined;
             if (fj && typeof fj === 'object' && fj.id) cloudInspectionDraftIds.add(String(fj.id));
+            const enrichedDetails = enrichMetadataWithOfficerFallback(
+              row.findings_json || {},
+              row.officer_id,
+              jurisdictionsMap
+            );
+            const formObj = (enrichedDetails.form && typeof enrichedDetails.form === 'object' ? enrichedDetails.form : {}) as Record<string, unknown>;
+            const resolvedMandal = String(enrichedDetails.mandal || formObj.mandal || '').trim();
+            const resolvedDistrict = String(enrichedDetails.district || formObj.district || '').trim();
             records.push({
               id: row.id,
               source: 'cloud',
@@ -666,8 +704,8 @@ export class OfficerCloudSyncService {
               referenceNumber: row.license_number || 'N/A',
               entityName: row.firm_name,
               recordDate: row.inspection_date,
-              location: 'Field Inspection',
-              details: row.findings_json || {},
+              location: [resolvedMandal, resolvedDistrict].filter(Boolean).join(', ') || 'Field Inspection',
+              details: enrichedDetails,
               synced: true,
               createdAt: row.created_at || row.inspection_date,
               officerId: row.officer_id ?? null,
@@ -683,6 +721,10 @@ export class OfficerCloudSyncService {
               return;
             }
             if (row.sample_code) cloudSampleCodes.add(String(row.sample_code));
+            const baseDetails = (row.covering_letter_json && typeof row.covering_letter_json === 'object'
+              ? row.covering_letter_json
+              : {}) as Record<string, unknown>;
+            const enrichedDetails = enrichMetadataWithOfficerFallback(baseDetails, row.officer_id, jurisdictionsMap);
             records.push({
               id: row.id,
               source: 'cloud',
@@ -694,19 +736,30 @@ export class OfficerCloudSyncService {
               entityName: row.firm_name,
               recordDate: row.date_of_sampling,
               location: (() => {
-                const loc = (row.covering_letter_json || {}) as Record<string, unknown>;
-                const mandal = [loc.mandal, loc.manualMandal, loc.placeOfCollectionMandal, loc.manualPlaceOfCollection, loc.sampleDrawingMandal, loc.place, loc.premisesLocation]
+                const payloadObj = (enrichedDetails.payload && typeof enrichedDetails.payload === 'object' ? enrichedDetails.payload : {}) as Record<string, unknown>;
+                const mandal = [
+                  enrichedDetails.mandal,
+                  enrichedDetails.manualMandal,
+                  enrichedDetails.placeOfCollectionMandal,
+                  enrichedDetails.manualPlaceOfCollection,
+                  enrichedDetails.sampleDrawingMandal,
+                  payloadObj.mandal,
+                  enrichedDetails.place,
+                  enrichedDetails.premisesLocation,
+                ]
                   .map((v) => String(v ?? '').trim())
                   .find(Boolean) || '';
-                const district = [loc.district, loc.manualDistrict]
+                const district = [
+                  enrichedDetails.district,
+                  enrichedDetails.manualDistrict,
+                  payloadObj.district,
+                ]
                   .map((v) => String(v ?? '').trim())
                   .find(Boolean) || '';
                 return [mandal, district].filter(Boolean).join(', ');
               })(),
               details: {
-                ...((row.covering_letter_json && typeof row.covering_letter_json === 'object'
-                  ? row.covering_letter_json
-                  : {}) as Record<string, unknown>),
+                ...enrichedDetails,
                 labStatus: row.lab_status,
                 labReportRef: row.lab_report_ref,
                 dispatchedAt: row.dispatched_at,

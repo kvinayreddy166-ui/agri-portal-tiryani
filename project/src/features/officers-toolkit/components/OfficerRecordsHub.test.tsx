@@ -2,13 +2,16 @@ import React from 'react';
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { renderToString } from 'react-dom/server';
 import type { Session, User } from '@supabase/supabase-js';
+import { MemoryRouter } from 'react-router-dom';
 import {
   OfficerRecordsHub,
+  computeStorageOverviewFromDocuments,
   deriveRecordsFromArchivedDocuments,
   getDocumentSavedCategory,
   getEnforcementTrackerHref,
   getLabOrEnforcementGroupTitle,
   getRecordSavedCategory,
+  matchesDivisionFilter,
   matchesLocationFilters,
   matchesQuickDateFilter,
   parseRecordsHubDate,
@@ -105,7 +108,11 @@ describe('OfficerRecordsHub (Enhanced Cloudflare R2 Archive)', () => {
   });
 
   it('renders the storage overview metric titles without original storage or storage saved cards', () => {
-    const html = renderToString(<OfficerRecordsHub />);
+    const html = renderToString(
+      <MemoryRouter>
+        <OfficerRecordsHub />
+      </MemoryRouter>
+    );
 
     expect(html).toContain('Total Documents');
     expect(html).not.toContain('Original Storage');
@@ -117,21 +124,33 @@ describe('OfficerRecordsHub (Enhanced Cloudflare R2 Archive)', () => {
   });
 
   it('renders records header correctly without redundant officer jurisdiction strip', () => {
-    const html = renderToString(<OfficerRecordsHub />);
+    const html = renderToString(
+      <MemoryRouter>
+        <OfficerRecordsHub />
+      </MemoryRouter>
+    );
 
     expect(html).toContain('Downloads');
     expect(html).not.toContain('Cloudflare R2 Active');
   });
 
   it('renders a single merged view without separate storage/records tabs', () => {
-    const html = renderToString(<OfficerRecordsHub />);
+    const html = renderToString(
+      <MemoryRouter>
+        <OfficerRecordsHub />
+      </MemoryRouter>
+    );
 
     expect(html).not.toContain('Cloud Storage');
     expect(html).not.toContain('My Records');
   });
 
   it('renders filter controls, search bar, and view toggles', () => {
-    const html = renderToString(<OfficerRecordsHub />);
+    const html = renderToString(
+      <MemoryRouter>
+        <OfficerRecordsHub />
+      </MemoryRouter>
+    );
 
     expect(html).toContain('All Categories');
     expect(html).toContain('Stop Sales');
@@ -234,7 +253,11 @@ describe('OfficerRecordsHub (Enhanced Cloudflare R2 Archive)', () => {
       },
     ]);
 
-    const html = renderToString(<OfficerRecordsHub />);
+    const html = renderToString(
+      <MemoryRouter>
+        <OfficerRecordsHub />
+      </MemoryRouter>
+    );
     expect(html).toBeDefined();
   });
 
@@ -385,5 +408,241 @@ describe('OfficerRecordsHub (Enhanced Cloudflare R2 Archive)', () => {
     expect(derived).toHaveLength(2);
     expect(derived.map((r) => r.referenceNumber)).toEqual(['4284/2026-27', 'SSN/F/2026-27']);
     expect(derived[1].entityName).toBe('MGC Chennur');
+  });
+
+  it('filters records accurately by division using matchesDivisionFilter', () => {
+    expect(matchesDivisionFilter({ district: 'Mancherial', mandal: 'Chennur' }, null, 'Chennur', 'Mancherial')).toBe(true);
+    expect(matchesDivisionFilter({ district: 'Mancherial', mandal: 'Jaipur' }, null, 'Chennur', 'Mancherial')).toBe(true);
+    expect(matchesDivisionFilter({ district: 'Mancherial', mandal: 'Bheemaram' }, null, 'Chennur', 'Mancherial')).toBe(false);
+    expect(matchesDivisionFilter({ district: 'Nalgonda', mandal: 'Chandur' }, null, 'Chennur', 'Mancherial')).toBe(false);
+  });
+
+  it('blocks AEO from viewing officer dropdowns and downloads data', () => {
+    vi.spyOn(AuthContextModule, 'useAuth').mockReturnValueOnce({
+      user: { id: 'aeo-1', email: 'aeo@telangana.gov.in' } as unknown as User,
+      session: {} as unknown as Session,
+      loading: false,
+      authChecked: true,
+      appReady: true,
+      isAdminUser: false,
+      isElevatedOfficerUser: false,
+      isTestUser: false,
+      isDealerUser: false,
+      isOfficerUser: true,
+      officerProfile: {
+        id: 'aeo-1',
+        full_name: 'AEO Officer',
+        designation: 'AEO',
+        district: 'Mancherial',
+        mandal: 'Chennur',
+        phone: '9999999999',
+        email: 'aeo@telangana.gov.in',
+        role: 'officer',
+        status: 'active',
+        created_at: '',
+        updated_at: '',
+      },
+      dealerId: null,
+      dealerName: null,
+      signIn: vi.fn(),
+      signOut: vi.fn(),
+      registerOfficer: vi.fn(),
+      signInOfficerOtp: vi.fn(),
+      verifyOfficerOtp: vi.fn(),
+      refreshOfficerProfile: vi.fn(),
+      signInDealer: vi.fn(),
+    });
+
+    const html = renderToString(
+      <MemoryRouter>
+        <OfficerRecordsHub />
+      </MemoryRouter>
+    );
+    expect(html).toContain('Officer Data Access Restricted');
+    expect(html).not.toContain('Filter by District');
+    expect(html).not.toContain('Officer Command Center');
+  });
+
+  it('locks District/Division for DAO with enabled Mandal dropdown and locks all 3 dropdowns for MAO', () => {
+    const maoHtml = renderToString(
+      <MemoryRouter>
+        <OfficerRecordsHub />
+      </MemoryRouter>
+    );
+    expect(maoHtml).toContain('aria-label="Filter by District"');
+    expect(maoHtml).toMatch(/<select[^>]*disabled=""[^>]*aria-label="Filter by District"/);
+    expect(maoHtml).toMatch(/<select[^>]*disabled=""[^>]*aria-label="Filter by Division"/);
+    expect(maoHtml).toMatch(/<select[^>]*disabled=""[^>]*aria-label="Filter by Mandal"/);
+    expect(maoHtml).toContain('Kumurambheem Asifabad');
+    expect(maoHtml).toContain('Tiryani');
+
+    vi.spyOn(AuthContextModule, 'useAuth').mockReturnValueOnce({
+      user: { id: 'dao-1', email: 'dao@telangana.gov.in' } as unknown as User,
+      session: {} as unknown as Session,
+      loading: false,
+      authChecked: true,
+      appReady: true,
+      isAdminUser: false,
+      isElevatedOfficerUser: false,
+      isTestUser: false,
+      isDealerUser: false,
+      isOfficerUser: true,
+      officerProfile: {
+        id: 'dao-1',
+        full_name: 'DAO Officer',
+        designation: 'DAO',
+        district: 'Mancherial',
+        division: 'Mancherial',
+        mandal: '',
+        phone: '9999999999',
+        email: 'dao@telangana.gov.in',
+        role: 'officer',
+        status: 'active',
+        created_at: '',
+        updated_at: '',
+      },
+      dealerId: null,
+      dealerName: null,
+      signIn: vi.fn(),
+      signOut: vi.fn(),
+      registerOfficer: vi.fn(),
+      signInOfficerOtp: vi.fn(),
+      verifyOfficerOtp: vi.fn(),
+      refreshOfficerProfile: vi.fn(),
+      signInDealer: vi.fn(),
+    });
+
+    const daoHtml = renderToString(
+      <MemoryRouter>
+        <OfficerRecordsHub />
+      </MemoryRouter>
+    );
+    expect(daoHtml).toMatch(/<select[^>]*disabled=""[^>]*aria-label="Filter by District"/);
+    expect(daoHtml).toMatch(/<select[^>]*disabled=""[^>]*aria-label="Filter by Division"/);
+    expect(daoHtml).not.toMatch(/<select[^>]*disabled=""[^>]*aria-label="Filter by Mandal"/);
+    expect(daoHtml).toContain('Mancherial');
+    expect(daoHtml).toContain('All Mandals');
+    expect(daoHtml).not.toContain('Tiryani');
+  });
+
+  it('enables district/division/mandal dropdowns for Admin users showing only locations with data', () => {
+    vi.spyOn(AuthContextModule, 'useAuth').mockReturnValueOnce({
+      user: { id: 'admin-1', email: 'k.vinayreddy166@gmail.com' } as unknown as User,
+      session: {} as unknown as Session,
+      loading: false,
+      authChecked: true,
+      appReady: true,
+      isAdminUser: true,
+      isElevatedOfficerUser: false,
+      isTestUser: false,
+      isDealerUser: false,
+      isOfficerUser: false,
+      officerProfile: null,
+      dealerId: null,
+      dealerName: null,
+      signIn: vi.fn(),
+      signOut: vi.fn(),
+      registerOfficer: vi.fn(),
+      signInOfficerOtp: vi.fn(),
+      verifyOfficerOtp: vi.fn(),
+      refreshOfficerProfile: vi.fn(),
+      signInDealer: vi.fn(),
+    });
+
+    const adminHtml = renderToString(
+      <MemoryRouter>
+        <OfficerRecordsHub />
+      </MemoryRouter>
+    );
+    expect(adminHtml).not.toMatch(/<select[^>]*disabled=""[^>]*aria-label="Filter by District"/);
+    expect(adminHtml).not.toMatch(/<select[^>]*disabled=""[^>]*aria-label="Filter by Division"/);
+    expect(adminHtml).not.toMatch(/<select[^>]*disabled=""[^>]*aria-label="Filter by Mandal"/);
+    expect(adminHtml).toContain('All Districts');
+    expect(adminHtml).toContain('All Divisions');
+    expect(adminHtml).toContain('All Mandals');
+    expect(adminHtml).not.toContain('Adilabad');
+    expect(adminHtml).not.toContain('Karimnagar');
+  });
+
+  it('recomputes all 5 storage data card metrics from filtered document subsets', () => {
+    const sampleDocs: OfficerDocumentArchiveRecord[] = [
+      {
+        id: 'd1',
+        user_id: 'o1',
+        document_name: 'Chennur.pdf',
+        document_category: 'order',
+        document_date: '2026-12-01',
+        source_module: 'stop_sale',
+        object_key: 'k1',
+        file_format: 'pdf',
+        mime_type: 'application/pdf',
+        original_size: 2000,
+        stored_size: 1000,
+        compression_status: 'compressed',
+        content_hash: 'h1',
+        upload_status: 'saved_to_cloud',
+        version_number: 1,
+        metadata_json: { district: 'Mancherial', mandal: 'Chennur' },
+        created_at: '2026-12-01T00:00:00Z',
+        updated_at: '2026-12-01T00:00:00Z',
+      },
+      {
+        id: 'd2',
+        user_id: 'o2',
+        document_name: 'Tiryani_Pending.docx',
+        document_category: 'inspection',
+        document_date: '2026-12-02',
+        source_module: 'inspection',
+        object_key: 'k2',
+        file_format: 'docx',
+        mime_type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+        original_size: 3000,
+        stored_size: 3000,
+        compression_status: 'uncompressed',
+        content_hash: 'h2',
+        upload_status: 'pending_retry',
+        version_number: 1,
+        metadata_json: { district: 'Kumurambheem Asifabad', mandal: 'Tiryani' },
+        created_at: '2026-12-02T00:00:00Z',
+        updated_at: '2026-12-02T00:00:00Z',
+      },
+      {
+        id: 'd3',
+        user_id: 'o2',
+        document_name: 'Tiryani_Failed.pdf',
+        document_category: 'sample',
+        document_date: '2026-12-03',
+        source_module: 'fertilizer_statutory',
+        object_key: 'k3',
+        file_format: 'pdf',
+        mime_type: 'application/pdf',
+        original_size: 1500,
+        stored_size: 1500,
+        compression_status: 'failed',
+        content_hash: 'h3',
+        upload_status: 'upload_failed',
+        version_number: 1,
+        metadata_json: { district: 'Kumurambheem Asifabad', mandal: 'Tiryani' },
+        created_at: '2026-12-03T00:00:00Z',
+        updated_at: '2026-12-03T00:00:00Z',
+      },
+    ];
+
+    const allStats = computeStorageOverviewFromDocuments(sampleDocs);
+    expect(allStats.totalDocuments).toBe(3);
+    expect(allStats.successfullyUploaded).toBe(1);
+    expect(allStats.pendingUploads).toBe(1);
+    expect(allStats.failedUploads).toBe(1);
+    expect(allStats.totalStoredBytes).toBe(5500);
+
+    const mancherialOnly = sampleDocs.filter((d) =>
+      matchesLocationFilters(d.metadata_json, null, 'Mancherial', 'all')
+    );
+    const filteredStats = computeStorageOverviewFromDocuments(mancherialOnly);
+    expect(filteredStats.totalDocuments).toBe(1);
+    expect(filteredStats.successfullyUploaded).toBe(1);
+    expect(filteredStats.pendingUploads).toBe(0);
+    expect(filteredStats.failedUploads).toBe(0);
+    expect(filteredStats.totalStoredBytes).toBe(1000);
   });
 });

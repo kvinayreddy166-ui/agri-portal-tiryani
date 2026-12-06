@@ -1,9 +1,14 @@
 import { describe, it, expect } from 'vitest';
 import {
   enrichMetadataWithJurisdiction,
+  enrichMetadataWithOfficerFallback,
+  getOfficerAccessPolicy,
   getOfficerJurisdictionDefaults,
+  normalizeOfficerDesignation,
   resolveDivisionForMandal,
+  type OfficerJurisdictionEntry,
 } from './officerJurisdictionService';
+import { normalizeDistrictName } from '../../../shared/data/telanganaDistrictMandalData';
 import {
   backfillMissingRecordsFromArchive,
   isArchivedCoveringLetter,
@@ -119,5 +124,146 @@ describe('officerJurisdictionService & officerArchiveSyncPipeline', () => {
     expect(summary.backfilledSamples).toBe(1);
     expect(summary.backfilledOrders).toBe(1);
     expect(summary.backfilledInspections).toBe(0);
+  });
+
+  it('normalizes officer designations and enforces Admin/Elevated/DAO/ADA/MAO/AEO access policies', () => {
+    expect(normalizeOfficerDesignation('District Agriculture Officer (DAO)')).toBe('DAO');
+    expect(normalizeOfficerDesignation('Assistant Director of Agriculture')).toBe('ADA');
+    expect(normalizeOfficerDesignation('District Nodal Officer')).toBe('DNO');
+    expect(normalizeOfficerDesignation('Mandal Agriculture Officer')).toBe('MAO');
+    expect(normalizeOfficerDesignation('AEO')).toBe('AEO');
+
+    // Admin & Elevated override underlying MAO profile designation for statewide access
+    const adminPolicy = getOfficerAccessPolicy({
+      isAdminUser: true,
+      isElevatedOfficerUser: false,
+      isOfficerUser: true,
+      officerProfile: SAMPLE_PROFILE,
+    });
+    expect(adminPolicy.scope).toBe('statewide');
+    expect(adminPolicy.districtDisabled).toBe(false);
+    expect(adminPolicy.divisionDisabled).toBe(false);
+    expect(adminPolicy.mandalDisabled).toBe(false);
+    expect(adminPolicy.canAccessCommandCenter).toBe(true);
+
+    const elevatedPolicy = getOfficerAccessPolicy({
+      isAdminUser: false,
+      isElevatedOfficerUser: true,
+      isOfficerUser: true,
+      officerProfile: SAMPLE_PROFILE,
+    });
+    expect(elevatedPolicy.scope).toBe('statewide');
+    expect(elevatedPolicy.isStatewide).toBe(true);
+    expect(elevatedPolicy.mandalDisabled).toBe(false);
+
+    // DAO & ADA get district-wide access with disabled district/division and enabled mandal dropdown
+    const daoPolicy = getOfficerAccessPolicy({
+      isAdminUser: false,
+      isElevatedOfficerUser: false,
+      isOfficerUser: true,
+      officerProfile: {
+        ...SAMPLE_PROFILE,
+        designation: 'DAO',
+        district: 'Karimnagar District',
+        division: 'Karimnagar',
+        mandal: 'District HQ',
+      },
+    });
+    expect(daoPolicy.scope).toBe('district');
+    expect(daoPolicy.assignedDistrict).toBe('Karimnagar');
+    expect(daoPolicy.assignedMandal).toBe('');
+    expect(daoPolicy.districtDisabled).toBe(true);
+    expect(daoPolicy.divisionDisabled).toBe(true);
+    expect(daoPolicy.mandalDisabled).toBe(false);
+    expect(daoPolicy.canAccessCommandCenter).toBe(true);
+
+    const adaPolicy = getOfficerAccessPolicy({
+      isAdminUser: false,
+      isElevatedOfficerUser: false,
+      isOfficerUser: true,
+      officerProfile: {
+        ...SAMPLE_PROFILE,
+        designation: 'ADA',
+        district: 'Mancherial',
+        division: 'Chennur',
+        mandal: 'Chennur',
+      },
+    });
+    expect(adaPolicy.scope).toBe('district');
+    expect(adaPolicy.districtDisabled).toBe(true);
+    expect(adaPolicy.divisionDisabled).toBe(true);
+    expect(adaPolicy.mandalDisabled).toBe(false);
+
+    // MAO is locked to assigned district, division, and mandal
+    const maoPolicy = getOfficerAccessPolicy({
+      isAdminUser: false,
+      isElevatedOfficerUser: false,
+      isOfficerUser: true,
+      officerProfile: SAMPLE_PROFILE,
+    });
+    expect(maoPolicy.scope).toBe('mandal');
+    expect(maoPolicy.assignedDistrict).toBe('Mancherial');
+    expect(maoPolicy.assignedDivision).toBe('Chennur');
+    expect(maoPolicy.assignedMandal).toBe('Chennur');
+    expect(maoPolicy.districtDisabled).toBe(true);
+    expect(maoPolicy.divisionDisabled).toBe(true);
+    expect(maoPolicy.mandalDisabled).toBe(true);
+    expect(maoPolicy.canAccessCommandCenter).toBe(true);
+
+    // AEO has zero access to Command Center and officer data
+    const aeoPolicy = getOfficerAccessPolicy({
+      isAdminUser: false,
+      isElevatedOfficerUser: false,
+      isOfficerUser: true,
+      officerProfile: {
+        ...SAMPLE_PROFILE,
+        designation: 'AEO',
+      },
+    });
+    expect(aeoPolicy.scope).toBe('none');
+    expect(aeoPolicy.isAeo).toBe(true);
+    expect(aeoPolicy.canAccessCommandCenter).toBe(false);
+    expect(aeoPolicy.canViewOfficerData).toBe(false);
+    expect(aeoPolicy.districtDisabled).toBe(true);
+    expect(aeoPolicy.divisionDisabled).toBe(true);
+    expect(aeoPolicy.mandalDisabled).toBe(true);
+  });
+
+  it('normalizes trailing district suffix and enriches missing record metadata via officer jurisdiction lookup', () => {
+    expect(normalizeDistrictName('Karimnagar District')).toBe('Karimnagar');
+    expect(normalizeDistrictName('Adilabad Dist.')).toBe('Adilabad');
+
+    const map = new Map<string, OfficerJurisdictionEntry>([
+      [
+        'officer-chennur',
+        {
+          district: 'Mancherial',
+          division: 'Chennur',
+          mandal: 'Chennur',
+        },
+      ],
+      [
+        'officer-ada',
+        {
+          district: 'Kumurambheem Asifabad',
+          division: 'Asifabad',
+          mandal: 'District HQ',
+        },
+      ],
+    ]);
+
+    const enriched = enrichMetadataWithOfficerFallback(
+      { firmName: 'Laxmi Agro', manualDistrict: '' },
+      'officer-chennur',
+      map
+    );
+    expect(enriched.district).toBe('Mancherial');
+    expect(enriched.division).toBe('Chennur');
+    expect(enriched.mandal).toBe('Chennur');
+
+    const adaEnriched = enrichMetadataWithOfficerFallback({}, 'officer-ada', map);
+    expect(adaEnriched.district).toBe('Kumurambheem Asifabad');
+    expect(adaEnriched.division).toBe('Asifabad');
+    expect(adaEnriched.mandal).toBeUndefined();
   });
 });

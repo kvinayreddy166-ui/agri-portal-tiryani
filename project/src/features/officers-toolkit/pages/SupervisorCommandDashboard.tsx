@@ -45,11 +45,15 @@ import {
   getDocumentCommodity,
   getLocationCandidates,
   getRecordSavedCategory,
+  matchesDivisionFilter,
   matchesLocationFilters,
   parseRecordsHubDate,
 } from '../components/OfficerRecordsHub';
 import { backfillMissingRecordsFromArchive } from '../services/officerArchiveSyncPipeline';
-import { resolveDivisionForMandal } from '../services/officerJurisdictionService';
+import {
+  getOfficerAccessPolicy,
+  resolveDivisionForMandal,
+} from '../services/officerJurisdictionService';
 
 interface MandalScorecardRow {
   mandal: string;
@@ -142,40 +146,38 @@ export function SupervisorCommandDashboard() {
   const [commodityFilter, setCommodityFilter] = useState<'all' | 'fertilizer' | 'pesticide' | 'seed'>('all');
   const [fyFilter, setFyFilter] = useState<string>('all');
 
-  // Designation-based jurisdiction filtering
-  const officerDistrict = officerProfile?.district || '';
-  const officerDivision = officerProfile?.division || '';
-  const officerMandal = officerProfile?.mandal || '';
-  const officerDesignation = officerProfile?.designation?.toUpperCase() || '';
-  const isRegularOfficer = isOfficerUser && !isAdminUser && !isElevatedOfficerUser;
+  // Designation-based jurisdiction access policy
+  const accessPolicy = useMemo(
+    () =>
+      getOfficerAccessPolicy({
+        isAdminUser,
+        isElevatedOfficerUser,
+        isOfficerUser,
+        officerProfile,
+      }),
+    [isAdminUser, isElevatedOfficerUser, isOfficerUser, officerProfile]
+  );
 
-  // Determine jurisdiction scope based on designation
-  const isDaoOrAda = officerDesignation === 'DAO' || officerDesignation === 'ADA';
-  const isMao = officerDesignation === 'MAO';
-  const isAeo = officerDesignation === 'AEO';
-
-  // AEO accounts should not see officer-related data in Command Center
-  const shouldShowOfficerData = !isAeo;
-
-  // Apply jurisdiction filters based on designation
-  // DAO/ADA: district-wide access (all divisions and mandals in their district)
-  // MAO: mandal-only access
-  // AEO: no officer data access
-  const effectiveDistrictFilter = isRegularOfficer
-    ? (isDaoOrAda || isMao ? officerDistrict : 'all')
-    : districtFilter;
-  const effectiveDivisionFilter = isRegularOfficer
-    ? (isMao ? officerDivision : 'all')
-    : divisionFilter;
-  const effectiveMandalFilter = isRegularOfficer
-    ? (isMao ? officerMandal : 'all')
+  const effectiveDistrictFilter = accessPolicy.isStatewide
+    ? districtFilter
+    : accessPolicy.assignedDistrict;
+  // DAO/ADA/DNO see all mandals within their assigned district (division dropdown
+  // is locked/disabled to show their assigned division without hiding other mandals).
+  const effectiveDivisionFilter = accessPolicy.isStatewide ? divisionFilter : 'all';
+  const effectiveMandalFilter = accessPolicy.isMandalScoped
+    ? accessPolicy.assignedMandal
     : mandalFilter;
 
-  // Regular officers can access with jurisdiction filtering
-  // Elevated officers and admins see district-wide data
-  const canAccess = isAdminUser || isElevatedOfficerUser || (isOfficerUser && shouldShowOfficerData);
+  const canAccess = accessPolicy.canAccessCommandCenter;
 
   const loadData = useCallback(async (isRefresh = false) => {
+    if (!canAccess) {
+      setDocuments([]);
+      setRawRecords([]);
+      setLoading(false);
+      setRefreshing(false);
+      return;
+    }
     if (isRefresh) setRefreshing(true);
     else setLoading(true);
     try {
@@ -193,7 +195,7 @@ export function SupervisorCommandDashboard() {
       setRefreshing(false);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [canAccess]);
 
   useEffect(() => {
     void loadData();
@@ -202,21 +204,12 @@ export function SupervisorCommandDashboard() {
   useEffect(() => {
     setScorecardPage(1);
     setRecordsPage(1);
-  }, [districtFilter, divisionFilter, mandalFilter, commodityFilter, fyFilter]);
+  }, [effectiveDistrictFilter, effectiveDivisionFilter, effectiveMandalFilter, commodityFilter, fyFilter]);
 
   const allRecords = useMemo(
     () => [...rawRecords, ...deriveRecordsFromArchivedDocuments(documents, rawRecords)],
     [documents, rawRecords]
   );
-
-  // Debug logging
-  useEffect(() => {
-    console.log('[CommandCenter] officerProfile:', officerProfile);
-    console.log('[CommandCenter] designation:', officerDesignation, 'isDaoOrAda:', isDaoOrAda, 'isMao:', isMao, 'isAeo:', isAeo);
-    console.log('[CommandCenter] effectiveFilters:', { effectiveDistrictFilter, effectiveDivisionFilter, effectiveMandalFilter });
-    console.log('[CommandCenter] isRegularOfficer:', isRegularOfficer, 'isOfficerUser:', isOfficerUser, 'isAdminUser:', isAdminUser, 'isElevatedOfficerUser:', isElevatedOfficerUser);
-    console.log('[CommandCenter] records count:', allRecords.length, 'docs count:', documents.length);
-  }, [officerProfile, officerDesignation, isDaoOrAda, isMao, isAeo, effectiveDistrictFilter, effectiveDivisionFilter, effectiveMandalFilter, isRegularOfficer, isOfficerUser, isAdminUser, isElevatedOfficerUser, allRecords.length, documents.length]);
 
   const availableFys = useMemo(() => {
     const set = new Set<string>();
@@ -233,13 +226,23 @@ export function SupervisorCommandDashboard() {
     return Array.from(set).sort((a, b) => b.localeCompare(a));
   }, [allRecords, documents]);
 
-  // Derive location options from actual data (records + documents) instead of static mappings
+  // Locations actually observed in loaded data — dropdown filters only show
+  // districts, divisions, and mandals that have records/documents.
   const locationData = useMemo(() => {
-    const districtSet = new Set<string>();
-    const divisionSet = new Set<string>();
-    const mandalSet = new Set<string>();
-    // mandal -> division mapping derived from data
-    const mandalDivisionMap = new Map<string, string>();
+    const districtSet = new Map<string, string>();
+    const divisionSet = new Map<string, string>();
+    const mandalSet = new Map<string, string>();
+    const divisionsByDistrict = new Map<string, Map<string, string>>();
+    const mandalsByDistrict = new Map<string, Map<string, string>>();
+    const mandalsByDivision = new Map<string, Map<string, string>>();
+    const mandalsByDistrictDivision = new Map<string, Map<string, string>>();
+
+    const addToNestedMap = (outer: Map<string, Map<string, string>>, outerKey: string, val: string) => {
+      const clean = val.trim();
+      if (!outerKey || !clean) return;
+      if (!outer.has(outerKey)) outer.set(outerKey, new Map());
+      outer.get(outerKey)!.set(normKey(clean), clean);
+    };
 
     const processItem = (meta: unknown, location?: string | null) => {
       const { districts, mandals } = getLocationCandidates(meta, location);
@@ -249,15 +252,35 @@ export function SupervisorCommandDashboard() {
         .trim();
       const rawDistrict = districts[0] ? normalizeDistrictName(districts[0]) : '';
       const district = rawDistrict || (rawMandal ? resolveDistrictForMandal(rawMandal) : '');
-      const division = rawMandal && district ? resolveDivisionForMandal(district, rawMandal) || '' : '';
+
+      const metaObj = meta && typeof meta === 'object' ? (meta as Record<string, unknown>) : null;
+      const explicitDivRaw = String(metaObj?.division || metaObj?.manualDivision || '').trim();
+      const explicitDiv =
+        explicitDivRaw && !/^others?$/i.test(explicitDivRaw) && !/^unspecified$/i.test(explicitDivRaw)
+          ? explicitDivRaw
+          : '';
+      const division =
+        explicitDiv ||
+        (rawMandal && district ? resolveDivisionForMandal(district, rawMandal) || '' : '');
 
       if (district && district !== 'Unspecified') {
-        districtSet.add(district);
+        const dKey = normKey(district);
+        districtSet.set(dKey, district);
+
+        if (division && division !== 'Unspecified') {
+          const divKey = normKey(division);
+          divisionSet.set(divKey, division);
+          addToNestedMap(divisionsByDistrict, dKey, division);
+        }
+
         if (rawMandal && rawMandal !== 'Unspecified') {
-          mandalSet.add(rawMandal);
-          if (division) {
-            divisionSet.add(division);
-            mandalDivisionMap.set(normKey(rawMandal), division);
+          const mKey = normKey(rawMandal);
+          mandalSet.set(mKey, rawMandal);
+          addToNestedMap(mandalsByDistrict, dKey, rawMandal);
+          if (division && division !== 'Unspecified') {
+            const divKey = normKey(division);
+            addToNestedMap(mandalsByDivision, divKey, rawMandal);
+            addToNestedMap(mandalsByDistrictDivision, `${dKey}::${divKey}`, rawMandal);
           }
         }
       }
@@ -266,74 +289,76 @@ export function SupervisorCommandDashboard() {
     allRecords.forEach((rec) => processItem(rec.details, rec.location));
     documents.forEach((doc) => processItem(doc.metadata_json, null));
 
+    const sortMapValues = (m?: Map<string, string>) =>
+      m ? Array.from(m.values()).sort((a, b) => a.localeCompare(b)) : [];
+
     return {
-      districts: Array.from(districtSet).sort(),
-      divisions: Array.from(divisionSet).sort(),
-      mandals: Array.from(mandalSet).sort(),
-      mandalDivisionMap,
+      districts: sortMapValues(districtSet),
+      divisions: sortMapValues(divisionSet),
+      mandals: sortMapValues(mandalSet),
+      divisionsByDistrict,
+      mandalsByDistrict,
+      mandalsByDivision,
+      mandalsByDistrictDivision,
     };
   }, [allRecords, documents]);
 
-  // Filter location options based on jurisdiction and current selections
   const availableDistricts = useMemo(() => {
-    if (isRegularOfficer && (isDaoOrAda || isMao)) {
-      // Regular officers only see their assigned district
-      return locationData.districts.filter((d) =>
-        normKey(d) === normKey(officerDistrict)
-      );
+    if (accessPolicy.districtDisabled) {
+      return accessPolicy.assignedDistrict ? [accessPolicy.assignedDistrict] : [];
     }
     return locationData.districts;
-  }, [locationData.districts, isRegularOfficer, isDaoOrAda, isMao, officerDistrict]);
+  }, [accessPolicy.districtDisabled, accessPolicy.assignedDistrict, locationData.districts]);
 
   const divisionOptions = useMemo(() => {
-    if (effectiveDistrictFilter === 'all') return [];
-    // Only show divisions that have records in the selected district
-    const divisionsInDistrict = locationData.divisions.filter((div) => {
-      // Check if any mandal in this division has records in the selected district
-      return locationData.mandals.some((m) => {
-        const mDiv = locationData.mandalDivisionMap.get(normKey(m));
-        return mDiv === div;
-      });
-    });
-    return divisionsInDistrict;
-  }, [locationData, effectiveDistrictFilter]);
-
-  const mandalOptions = useMemo(() => {
-    if (effectiveDivisionFilter !== 'all') {
-      // Show mandals in selected division that have records
-      return locationData.mandals.filter((m) => {
-        const mDiv = locationData.mandalDivisionMap.get(normKey(m));
-        return mDiv === effectiveDivisionFilter;
-      });
+    if (accessPolicy.divisionDisabled) {
+      return accessPolicy.assignedDivision ? [accessPolicy.assignedDivision] : [];
     }
     if (effectiveDistrictFilter !== 'all') {
-      // Show mandals in selected district that have records
-      return locationData.mandals.filter((m) => {
-        const mDiv = locationData.mandalDivisionMap.get(normKey(m));
-        // If division is known, check if it belongs to the selected district
-        // Otherwise include all mandals (they'll be filtered by district match later)
-        return true;
-      });
+      const m = locationData.divisionsByDistrict.get(normKey(effectiveDistrictFilter));
+      return m ? Array.from(m.values()).sort((a, b) => a.localeCompare(b)) : [];
     }
-    return [];
-  }, [locationData, effectiveDistrictFilter, effectiveDivisionFilter]);
+    return locationData.divisions;
+  }, [
+    accessPolicy.divisionDisabled,
+    accessPolicy.assignedDivision,
+    effectiveDistrictFilter,
+    locationData.divisions,
+    locationData.divisionsByDistrict,
+  ]);
 
-  const divisionMandalKeySet = useMemo(() => {
-    if (effectiveDivisionFilter === 'all') return null;
-    return new Set(
-      locationData.mandals
-        .filter((m) => locationData.mandalDivisionMap.get(normKey(m)) === effectiveDivisionFilter)
-        .map(normKey)
-    );
-  }, [locationData, effectiveDivisionFilter]);
+  const mandalOptions = useMemo(() => {
+    if (accessPolicy.mandalDisabled) {
+      return accessPolicy.assignedMandal ? [accessPolicy.assignedMandal] : [];
+    }
+    if (effectiveDivisionFilter !== 'all') {
+      const divKey = normKey(effectiveDivisionFilter);
+      const scoped =
+        effectiveDistrictFilter !== 'all'
+          ? locationData.mandalsByDistrictDivision.get(`${normKey(effectiveDistrictFilter)}::${divKey}`)
+          : locationData.mandalsByDivision.get(divKey);
+      return scoped ? Array.from(scoped.values()).sort((a, b) => a.localeCompare(b)) : [];
+    }
+    if (effectiveDistrictFilter !== 'all') {
+      const m = locationData.mandalsByDistrict.get(normKey(effectiveDistrictFilter));
+      return m ? Array.from(m.values()).sort((a, b) => a.localeCompare(b)) : [];
+    }
+    return locationData.mandals;
+  }, [
+    accessPolicy.mandalDisabled,
+    accessPolicy.assignedMandal,
+    effectiveDistrictFilter,
+    effectiveDivisionFilter,
+    locationData.mandals,
+    locationData.mandalsByDistrict,
+    locationData.mandalsByDivision,
+    locationData.mandalsByDistrictDivision,
+  ]);
 
   const filteredRecords = useMemo(() => {
     return allRecords.filter((rec) => {
       if (!matchesLocationFilters(rec.details, rec.location, effectiveDistrictFilter, effectiveMandalFilter)) return false;
-      if (divisionMandalKeySet) {
-        const { mandals } = getLocationCandidates(rec.details, rec.location);
-        if (!mandals.some((m) => divisionMandalKeySet.has(normKey(m)))) return false;
-      }
+      if (!matchesDivisionFilter(rec.details, rec.location, effectiveDivisionFilter, effectiveDistrictFilter)) return false;
       if (fyFilter !== 'all') {
         const ts = parseRecordsHubDate(rec.recordDate) || parseRecordsHubDate(rec.createdAt);
         if (financialYearLabelFromTime(ts) !== fyFilter) return false;
@@ -341,15 +366,12 @@ export function SupervisorCommandDashboard() {
       if (commodityFilter !== 'all' && rec.commodity !== commodityFilter) return false;
       return true;
     });
-  }, [allRecords, effectiveDistrictFilter, effectiveMandalFilter, divisionMandalKeySet, fyFilter, commodityFilter]);
+  }, [allRecords, effectiveDistrictFilter, effectiveDivisionFilter, effectiveMandalFilter, fyFilter, commodityFilter]);
 
   const filteredDocs = useMemo(() => {
     return documents.filter((doc) => {
       if (!matchesLocationFilters(doc.metadata_json, null, effectiveDistrictFilter, effectiveMandalFilter)) return false;
-      if (divisionMandalKeySet) {
-        const { mandals } = getLocationCandidates(doc.metadata_json, null);
-        if (!mandals.some((m) => divisionMandalKeySet.has(normKey(m)))) return false;
-      }
+      if (!matchesDivisionFilter(doc.metadata_json, null, effectiveDivisionFilter, effectiveDistrictFilter)) return false;
       if (fyFilter !== 'all') {
         const ts = parseRecordsHubDate(doc.document_date) || parseRecordsHubDate(doc.created_at);
         if (financialYearLabelFromTime(ts) !== fyFilter) return false;
@@ -360,7 +382,7 @@ export function SupervisorCommandDashboard() {
       }
       return true;
     });
-  }, [documents, effectiveDistrictFilter, effectiveMandalFilter, divisionMandalKeySet, fyFilter, commodityFilter]);
+  }, [documents, effectiveDistrictFilter, effectiveDivisionFilter, effectiveMandalFilter, fyFilter, commodityFilter]);
 
   const kpis = useMemo(() => {
     let samples = 0;
@@ -564,9 +586,9 @@ export function SupervisorCommandDashboard() {
       // Row 3: Active Filters & Metadata Banner
       sheet.mergeCells('A3:K3');
       const filterParts = [
-        `District: ${districtFilter === 'all' ? 'All Districts' : districtFilter}`,
-        `Division: ${divisionFilter === 'all' ? 'All Divisions' : divisionFilter}`,
-        `Mandal: ${mandalFilter === 'all' ? 'All Mandals' : mandalFilter}`,
+        `District: ${!effectiveDistrictFilter || effectiveDistrictFilter === 'all' ? 'All Districts' : effectiveDistrictFilter}`,
+        `Division: ${accessPolicy.divisionDisabled ? (accessPolicy.assignedDivision || 'All Divisions') : (effectiveDivisionFilter === 'all' ? 'All Divisions' : effectiveDivisionFilter)}`,
+        `Mandal: ${!effectiveMandalFilter || effectiveMandalFilter === 'all' ? 'All Mandals' : effectiveMandalFilter}`,
         `Commodity: ${commodityFilter === 'all' ? 'All Commodities' : commodityFilter.charAt(0).toUpperCase() + commodityFilter.slice(1)}`,
         `Financial Year: ${fyFilter === 'all' ? 'All Years' : `FY ${fyFilter}`}`,
         `Generated: ${new Date().toLocaleString('en-IN')}`,
@@ -777,9 +799,9 @@ export function SupervisorCommandDashboard() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       const slug = [
-        districtFilter === 'all' ? 'All-Districts' : districtFilter,
-        divisionFilter === 'all' ? '' : divisionFilter,
-        mandalFilter === 'all' ? '' : mandalFilter,
+        !effectiveDistrictFilter || effectiveDistrictFilter === 'all' ? 'All-Districts' : effectiveDistrictFilter,
+        effectiveDivisionFilter === 'all' ? '' : effectiveDivisionFilter,
+        !effectiveMandalFilter || effectiveMandalFilter === 'all' ? '' : effectiveMandalFilter,
         commodityFilter === 'all' ? '' : commodityFilter,
         fyFilter === 'all' ? '' : `FY${fyFilter}`,
       ]
@@ -804,9 +826,21 @@ export function SupervisorCommandDashboard() {
       <div className="mx-auto max-w-4xl space-y-4 p-6">
         <BackButton onClick={() => navigate('/officer-toolkit')} />
         <div className="rounded-2xl border border-amber-200 bg-amber-50 p-6 text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
-          <h2 className="text-lg font-bold">{t('Access Required', 'అనుమతి అవసరం')}</h2>
+          <h2 className="text-lg font-bold">
+            {accessPolicy.isAeo
+              ? t('Access Restricted', 'యాక్సెస్ పరిమితం చేయబడింది')
+              : t('Access Required', 'అనుమతి అవసరం')}
+          </h2>
           <p className="mt-1 text-sm">
-            {t('This command dashboard is available to Administrators, Elevated Officers, and registered Officers.', 'ఈ కమాండ్ డ్యాష్‌బోర్డ్ అడ్మిన్, ఉన్నతాధికారులు మరియు నమోదైన అధికారులకు అందుబాటులో ఉంది.')}
+            {accessPolicy.isAeo
+              ? t(
+                  'AEO accounts do not have permission to access Officer Command Center or view officer-level analytics.',
+                  'AEO ఖాతాలకు ఆఫీసర్ కమాండ్ సెంటర్ మరియు అధికారుల డేటా చూసే అనుమతి లేదు.'
+                )
+              : t(
+                  'This command dashboard is available to Administrators, Elevated Officers, and registered Officers.',
+                  'ఈ కమాండ్ డ్యాష్‌బోర్డ్ అడ్మిన్, ఉన్నతాధికారులు మరియు నమోదైన అధికారులకు అందుబాటులో ఉంది.'
+                )}
           </p>
         </div>
       </div>
@@ -889,17 +923,19 @@ export function SupervisorCommandDashboard() {
       {/* Shared Modern Filter Bar (applies to Jurisdiction Summary, Records & Enforcement Tracker) */}
       {(() => {
         const activeFilterCount = [
-          districtFilter !== 'all',
-          divisionFilter !== 'all',
-          mandalFilter !== 'all',
+          !accessPolicy.districtDisabled && districtFilter !== 'all',
+          !accessPolicy.divisionDisabled && divisionFilter !== 'all',
+          !accessPolicy.mandalDisabled && mandalFilter !== 'all',
           commodityFilter !== 'all',
           fyFilter !== 'all',
         ].filter(Boolean).length;
-        const pillClass = (isActive: boolean) =>
+        const pillClass = (isActive: boolean, isDisabled = false) =>
           `rounded-full border px-3 py-1.5 text-xs font-bold outline-none transition ${
-            isActive
-              ? 'border-emerald-500 bg-emerald-50/80 text-emerald-900 ring-1 ring-emerald-500/30 dark:border-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-200'
-              : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 focus:border-emerald-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
+            isDisabled
+              ? 'cursor-not-allowed border-slate-200 bg-slate-100 text-slate-600 opacity-85 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-300'
+              : isActive
+                ? 'border-emerald-500 bg-emerald-50/80 text-emerald-900 ring-1 ring-emerald-500/30 dark:border-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-200'
+                : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 focus:border-emerald-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
           }`;
 
         return (
@@ -915,78 +951,87 @@ export function SupervisorCommandDashboard() {
             </div>
 
             <select
-              value={districtFilter}
+              value={accessPolicy.districtDisabled ? accessPolicy.assignedDistrict : districtFilter}
               onChange={(e) => {
+                if (accessPolicy.districtDisabled) return;
                 setDistrictFilter(e.target.value);
                 setDivisionFilter('all');
                 setMandalFilter('all');
               }}
               aria-label={t('Filter by district', 'జిల్లా ఫిల్టర్')}
-              className={pillClass(districtFilter !== 'all')}
-              disabled={isRegularOfficer && (isDaoOrAda || isMao)}
+              className={pillClass(accessPolicy.districtDisabled || districtFilter !== 'all', accessPolicy.districtDisabled)}
+              disabled={accessPolicy.districtDisabled}
             >
-              {isRegularOfficer && (isDaoOrAda || isMao) ? (
-                <option value={officerDistrict}>{officerDistrict}</option>
+              {accessPolicy.districtDisabled ? (
+                <option value={accessPolicy.assignedDistrict}>
+                  {accessPolicy.assignedDistrict || t('Assigned District', 'కేటాయించిన జిల్లా')}
+                </option>
               ) : (
                 <>
-                  <option value="all">{t('All Districts', 'అన్ని AdvanceDistricts')}</option>
+                  <option value="all">{t('All Districts', 'అన్ని జిల్లాలు')}</option>
                   {availableDistricts.map((d) => (
                     <option key={d} value={d}>{d}</option>
                   ))}
                 </>
               )}
             </select>
-            {divisionOptions.length > 0 && (
-              <select
-                value={divisionFilter}
-                onChange={(e) => {
-                  setDivisionFilter(e.target.value);
-                  setMandalFilter('all');
-                }}
-                aria-label={t('Filter by division', 'డివిజన్ ఫిల్టర్')}
-                className={pillClass(divisionFilter !== 'all')}
-                disabled={isRegularOfficer && isMao}
-              >
-                {isRegularOfficer && isMao ? (
-                  <option value={officerDivision}>{officerDivision}</option>
-                ) : (
-                  <>
-                    <option value="all">{t('All Divisions', 'అన్ని AdvanceDivisions')}</option>
-                    {divisionOptions.map((div) => (
-                      <option key={div} value={div}>{div}</option>
-                    ))}
-                  </>
-                )}
-              </select>
-            )}
 
-            {mandalOptions.length > 0 && (
-              <select
-                value={mandalFilter}
-                onChange={(e) => setMandalFilter(e.target.value)}
-                aria-label={t('Filter by mandal', 'మండలం ఫిల్టర్')}
-                className={pillClass(mandalFilter !== 'all')}
-                disabled={isRegularOfficer && isMao}
-              >
-                {isRegularOfficer && isMao ? (
-                  <option value={officerMandal}>{officerMandal}</option>
-                ) : (
-                  <>
-                    <option value="all">{t('All Mandals', 'అన్ని AdvanceMandals')}</option>
-                    {mandalOptions.map((m) => (
-                      <option key={m} value={m}>{m}</option>
-                    ))}
-                  </>
-                )}
-              </select>
-            )}
+            <select
+              value={accessPolicy.divisionDisabled ? (accessPolicy.assignedDivision || 'all') : divisionFilter}
+              onChange={(e) => {
+                if (accessPolicy.divisionDisabled) return;
+                setDivisionFilter(e.target.value);
+                setMandalFilter('all');
+              }}
+              aria-label={t('Filter by division', 'డివిజన్ ఫిల్టర్')}
+              className={pillClass(accessPolicy.divisionDisabled || divisionFilter !== 'all', accessPolicy.divisionDisabled)}
+              disabled={accessPolicy.divisionDisabled}
+            >
+              {accessPolicy.divisionDisabled ? (
+                <option value={accessPolicy.assignedDivision || 'all'}>
+                  {accessPolicy.assignedDivision || t('All Divisions (District-wide)', 'అన్ని డివిజన్లు (జిల్లా వ్యాప్తంగా)')}
+                </option>
+              ) : (
+                <>
+                  <option value="all">{t('All Divisions', 'అన్ని డివిజన్లు')}</option>
+                  {divisionOptions.map((div) => (
+                    <option key={div} value={div}>{div}</option>
+                  ))}
+                </>
+              )}
+            </select>
+
+            <select
+              value={accessPolicy.mandalDisabled ? accessPolicy.assignedMandal : mandalFilter}
+              onChange={(e) => {
+                if (accessPolicy.mandalDisabled) return;
+                setMandalFilter(e.target.value);
+              }}
+              aria-label={t('Filter by mandal', 'మండలం ఫిల్టర్')}
+              className={pillClass(accessPolicy.mandalDisabled || mandalFilter !== 'all', accessPolicy.mandalDisabled)}
+              disabled={accessPolicy.mandalDisabled}
+            >
+              {accessPolicy.mandalDisabled ? (
+                <option value={accessPolicy.assignedMandal}>
+                  {accessPolicy.assignedMandal || t('Assigned Mandal', 'కేటాయించిన మండలం')}
+                </option>
+              ) : (
+                <>
+                  <option value="all">{t('All Mandals', 'అన్ని మండలాలు')}</option>
+                  {mandalOptions.map((m) => (
+                    <option key={m} value={m}>{m}</option>
+                  ))}
+                </>
+              )}
+            </select>
+
             <select
               value={commodityFilter}
               onChange={(e) => setCommodityFilter(e.target.value as 'all' | 'fertilizer' | 'pesticide' | 'seed')}
               aria-label={t('Filter by commodity', 'వస్తువు ఫిల్టర్')}
               className={pillClass(commodityFilter !== 'all')}
             >
-              <option value="all">{t('All Commodities', 'అన్ని AdvanceCommodities')}</option>
+              <option value="all">{t('All Commodities', 'అన్ని వస్తువులు')}</option>
               <option value="fertilizer">{t('Fertilizer', 'ఎరువు')}</option>
               <option value="pesticide">{t('Pesticide', 'పురుగుమందు')}</option>
               <option value="seed">{t('Seed', 'విత్తనం')}</option>
@@ -1008,9 +1053,9 @@ export function SupervisorCommandDashboard() {
               <button
                 type="button"
                 onClick={() => {
-                  setDistrictFilter('all');
-                  setDivisionFilter('all');
-                  setMandalFilter('all');
+                  if (!accessPolicy.districtDisabled) setDistrictFilter('all');
+                  if (!accessPolicy.divisionDisabled) setDivisionFilter('all');
+                  if (!accessPolicy.mandalDisabled) setMandalFilter('all');
                   setCommodityFilter('all');
                   setFyFilter('all');
                 }}
@@ -1187,9 +1232,11 @@ export function SupervisorCommandDashboard() {
                 safeRecordsPage * recordsPageSize
               );
 
-              const visibleIds = pagedRecords.map((r) => r.id);
-              const selectedVisibleCount = visibleIds.filter((id) => selectedRecordIds.has(id)).length;
-              const allVisibleSelected = visibleIds.length > 0 && selectedVisibleCount === visibleIds.length;
+              const deletableIds = pagedRecords
+                .filter((r) => isAdminUser || !r.officerId || r.officerId === user?.id)
+                .map((r) => r.id);
+              const selectedVisibleCount = deletableIds.filter((id) => selectedRecordIds.has(id)).length;
+              const allVisibleSelected = deletableIds.length > 0 && selectedVisibleCount === deletableIds.length;
 
               return (
                 <>
@@ -1226,19 +1273,20 @@ export function SupervisorCommandDashboard() {
                             <input
                               type="checkbox"
                               checked={allVisibleSelected}
+                              disabled={deletableIds.length === 0}
                               onChange={() => {
                                 setSelectedRecordIds((prev) => {
                                   const next = new Set(prev);
                                   if (allVisibleSelected) {
-                                    visibleIds.forEach((id) => next.delete(id));
+                                    deletableIds.forEach((id) => next.delete(id));
                                   } else {
-                                    visibleIds.forEach((id) => next.add(id));
+                                    deletableIds.forEach((id) => next.add(id));
                                   }
                                   return next;
                                 });
                               }}
                               aria-label={t('Select all visible records', 'కనిపిస్తున్న అన్ని రికార్డులను ఎంచుకోండి')}
-                              className="h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
+                              className="h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 disabled:opacity-40"
                             />
                           </th>
                           <th className="px-4 py-3">{t('Ref No.', 'రిఫరెన్స్ నం.')}</th>
@@ -1253,6 +1301,7 @@ export function SupervisorCommandDashboard() {
                         {pagedRecords.map((rec) => {
                           const cat = getRecordSavedCategory(rec);
                           const isChecked = selectedRecordIds.has(rec.id);
+                          const canDeleteRow = isAdminUser || !rec.officerId || rec.officerId === user?.id;
                           return (
                             <tr
                               key={rec.id}
@@ -1263,6 +1312,7 @@ export function SupervisorCommandDashboard() {
                               }
                             >
                               <td className="px-3 py-3">
+                                {canDeleteRow && (
                                 <input
                                   type="checkbox"
                                   checked={isChecked}
@@ -1277,6 +1327,7 @@ export function SupervisorCommandDashboard() {
                                   aria-label={t('Select record', 'రికార్డును ఎంచుకోండి')}
                                   className="h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
                                 />
+                                )}
                               </td>
                               <td className="px-4 py-3 font-black text-slate-900 dark:text-white whitespace-nowrap">
                               {rec.referenceNumber || '—'}
@@ -1312,6 +1363,7 @@ export function SupervisorCommandDashboard() {
                                   <Eye className="h-3 w-3" />
                                   <span className="hidden sm:inline">{t('View', 'చూడండి')}</span>
                                 </button>
+                                {canDeleteRow && (
                                 <button
                                   type="button"
                                   disabled={deletingRecordId === rec.id}
@@ -1350,6 +1402,7 @@ export function SupervisorCommandDashboard() {
                                     <Trash2 className="h-3 w-3" />
                                   )}
                                 </button>
+                                )}
                               </div>
                             </td>
                           </tr>
@@ -1500,6 +1553,7 @@ export function SupervisorCommandDashboard() {
             <ExternalLink className="h-3.5 w-3.5" />
             <span>{t('Open Records', 'రికార్డులు చూడండి')}</span>
           </button>
+          {isAdminUser && (
           <button
             type="button"
             onClick={() => void handleBackfillSync()}
@@ -1509,6 +1563,7 @@ export function SupervisorCommandDashboard() {
             {backfilling ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Download className="h-3.5 w-3.5" />}
             <span>{t('Backfill Missing Records', 'మిగిలిన రికార్డులను సింక్ చేయండి')}</span>
           </button>
+          )}
         </div>
       </div>
 
@@ -1592,9 +1647,9 @@ export function SupervisorCommandDashboard() {
                   <tr
                     key={`${row.district}-${row.mandal}`}
                     onClick={() => {
-                      if (row.district !== 'Unspecified') setDistrictFilter(row.district);
-                      if (row.division !== '—') setDivisionFilter(row.division);
-                      if (row.mandal !== 'Unspecified') setMandalFilter(row.mandal);
+                      if (!accessPolicy.districtDisabled && row.district !== 'Unspecified') setDistrictFilter(row.district);
+                      if (!accessPolicy.divisionDisabled && row.division !== '—') setDivisionFilter(row.division);
+                      if (!accessPolicy.mandalDisabled && row.mandal !== 'Unspecified') setMandalFilter(row.mandal);
                       setScorecardPage(1);
                     }}
                     className="cursor-pointer transition hover:bg-emerald-50/50 dark:hover:bg-emerald-950/20"
@@ -1615,19 +1670,36 @@ export function SupervisorCommandDashboard() {
                 })()}
               </tbody>
               <tfoot className="border-t border-slate-200 bg-emerald-50/60 font-black text-emerald-900 dark:border-slate-700 dark:bg-emerald-950/30 dark:text-emerald-200">
+                {(() => {
+                  const totals = filteredScorecardRows.reduce(
+                    (acc, r) => ({
+                      samples: acc.samples + r.samples,
+                      pendingLab: acc.pendingLab + r.pendingLab,
+                      stopSales: acc.stopSales + r.stopSales,
+                      seizures: acc.seizures + r.seizures,
+                      scnMemos: acc.scnMemos + r.scnMemos,
+                      inspections: acc.inspections + r.inspections,
+                      total: acc.total + r.totalRecords,
+                      archivedDocs: acc.archivedDocs + r.archivedDocs,
+                    }),
+                    { samples: 0, pendingLab: 0, stopSales: 0, seizures: 0, scnMemos: 0, inspections: 0, total: 0, archivedDocs: 0 }
+                  );
+                  return (
                 <tr>
                   <td colSpan={3} className="px-2.5 py-1.5 uppercase tracking-wider text-[10px]">
                     {t('Total', 'మొత్తం')}
                   </td>
-                  <td className="px-2.5 py-1.5 text-right tabular-nums">{kpis.samples}</td>
-                  <td className="px-2.5 py-1.5 text-right tabular-nums text-amber-600">{kpis.pendingLab}</td>
-                  <td className="px-2.5 py-1.5 text-right tabular-nums">{kpis.stopSales}</td>
-                  <td className="px-2.5 py-1.5 text-right tabular-nums">{kpis.seizures}</td>
-                  <td className="px-2.5 py-1.5 text-right tabular-nums">{kpis.scnMemos}</td>
-                  <td className="px-2.5 py-1.5 text-right tabular-nums">{kpis.inspections}</td>
-                  <td className="px-2.5 py-1.5 text-right tabular-nums">{kpis.total}</td>
-                  <td className="px-2.5 py-1.5 text-right tabular-nums">{kpis.archivedDocs}</td>
+                  <td className="px-2.5 py-1.5 text-right tabular-nums">{totals.samples}</td>
+                  <td className="px-2.5 py-1.5 text-right tabular-nums text-amber-600">{totals.pendingLab}</td>
+                  <td className="px-2.5 py-1.5 text-right tabular-nums">{totals.stopSales}</td>
+                  <td className="px-2.5 py-1.5 text-right tabular-nums">{totals.seizures}</td>
+                  <td className="px-2.5 py-1.5 text-right tabular-nums">{totals.scnMemos}</td>
+                  <td className="px-2.5 py-1.5 text-right tabular-nums">{totals.inspections}</td>
+                  <td className="px-2.5 py-1.5 text-right tabular-nums">{totals.total}</td>
+                  <td className="px-2.5 py-1.5 text-right tabular-nums">{totals.archivedDocs}</td>
                 </tr>
+                  );
+                })()}
               </tfoot>
             </table>
           </div>

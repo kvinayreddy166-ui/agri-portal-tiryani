@@ -9,15 +9,19 @@ interface ModuleDirectoryProps {
   isAdminUser: boolean;
   isOfficerUser?: boolean;
   isElevatedOfficerUser?: boolean;
+  officerDesignation?: string | null;
   onNavigate: (page: string) => void;
 }
 
-export function ModuleDirectory({ currentPage, isAdminUser, isOfficerUser = false, isElevatedOfficerUser = false, onNavigate }: ModuleDirectoryProps) {
+export function ModuleDirectory({ currentPage, isAdminUser, isOfficerUser = false, isElevatedOfficerUser = false, officerDesignation, onNavigate }: ModuleDirectoryProps) {
   const { t } = useLanguage();
   const [query, setQuery] = useState('');
   const [pinned, setPinned] = useState<string[]>(() => getPinnedModules());
 
-  const items = useMemo(() => getVisibleModuleItems(isAdminUser, isOfficerUser, isElevatedOfficerUser), [isAdminUser, isOfficerUser, isElevatedOfficerUser]);
+  const items = useMemo(
+    () => getVisibleModuleItems(isAdminUser, isOfficerUser, isElevatedOfficerUser, officerDesignation),
+    [isAdminUser, isOfficerUser, isElevatedOfficerUser, officerDesignation]
+  );
   const itemById = useMemo(() => new Map(items.map((item) => [item.id, item])), [items]);
 
   const sections = useMemo(() => moduleSections(items, t), [items, t]);

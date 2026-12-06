@@ -65,7 +65,10 @@ const SQUASHED_DISTRICT_LOOKUP: Record<string, string> = (() => {
  * to "Kumurambheem Asifabad". Unknown names are returned trimmed as-is.
  */
 export function normalizeDistrictName(district: string | null | undefined): string {
-  const trimmed = String(district ?? '').trim();
+  const trimmed = String(district ?? '')
+    .trim()
+    .replace(/\s*(?:district|dist\.?)$/i, '')
+    .trim();
   if (!trimmed) return '';
   const key = trimmed.toLowerCase().replace(/[^a-z0-9]/g, '');
   return SQUASHED_DISTRICT_LOOKUP[key] || trimmed;
@@ -515,6 +518,28 @@ export const DIVISION_MANDAL_MAPPING: Record<string, string[]> = {
 
 export function getMandalsForDivision(division: string): string[] {
   return sortLocationNames(DIVISION_MANDAL_MAPPING[division] || []);
+}
+
+export function getAllTelanganaDivisions(): string[] {
+  const seen = new Map<string, string>();
+  for (const divisions of Object.values(DISTRICT_DIVISION_MAPPING)) {
+    for (const div of divisions) {
+      const k = squashLocationKey(div);
+      if (k && !seen.has(k)) seen.set(k, div);
+    }
+  }
+  return sortLocationNames(Array.from(seen.values()));
+}
+
+export function getAllTelanganaMandals(): string[] {
+  const seen = new Map<string, string>();
+  for (const mandals of Object.values(TELANGANA_DISTRICT_MANDAL_MAPPING)) {
+    for (const mandal of mandals) {
+      const k = squashLocationKey(mandal);
+      if (k && !seen.has(k)) seen.set(k, mandal);
+    }
+  }
+  return sortLocationNames(Array.from(seen.values()));
 }
 
 export function isValidDistrictMandalPair(district: string, mandal: string): boolean {

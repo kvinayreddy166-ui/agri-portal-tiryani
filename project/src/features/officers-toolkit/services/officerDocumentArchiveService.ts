@@ -1,11 +1,18 @@
-import { supabase, isAdmin } from '../../../shared/lib/supabase';
+import { supabase, isAdmin, isElevatedOfficerUser } from '../../../shared/lib/supabase';
 import { fetchAllRows } from '../../../shared/lib/pagedFetch';
 import { compressForArchive, restoreArchivedDocument } from './documentCompressionService';
 import { computeCanonicalContentHash } from './documentCryptoService';
 import { OfficerDocumentQueue, type QueuedDocument } from './officerDocumentQueue';
 import { OfficerCloudSyncService } from './officerCloudSyncService';
 import { syncArchivedDocumentToStructuredRecord } from './officerArchiveSyncPipeline';
-import { enrichMetadataWithJurisdiction, fetchCurrentOfficerProfile } from './officerJurisdictionService';
+import {
+  clearOfficerJurisdictionCache,
+  enrichMetadataWithOfficerFallback,
+  enrichMetadataWithJurisdiction,
+  fetchAccessibleOfficerJurisdictions,
+  fetchCurrentOfficerProfile,
+  normalizeOfficerDesignation,
+} from './officerJurisdictionService';
 import { safeStorage } from '../../../shared/lib/safeStorage';
 import type {
   CompressionMethod,
@@ -661,25 +668,43 @@ export class OfficerDocumentArchiveService {
 
     if (user) {
       const viewerIsAdmin = isAdmin(user.email);
+      const viewerIsElevated = isElevatedOfficerUser(user.email);
+      const viewerHasStatewideAccess = viewerIsAdmin || viewerIsElevated;
+
+      if (!viewerHasStatewideAccess) {
+        const profile = await fetchCurrentOfficerProfile(user.id);
+        if (profile && normalizeOfficerDesignation(profile.designation) === 'AEO') {
+          return [];
+        }
+      }
 
       // 1. Logged-in: Fetch Cloud Records from Supabase.
-      // Portal admin sees every officer's cloud-saved documents (RLS allows
-      // it) — local/pending uploads are excluded so only files actually
-      // stored in cloud storage are listed. Regular officers only ever see
-      // their own.
+      // Statewide users (Admin / Elevated Officer) and jurisdiction-scoped
+      // officers (DAO / DNO / ADA / MAO) rely on Supabase RLS so each
+      // designation sees strictly its authorized scope.
       let cloudListLoaded = false;
       if (isOnline) {
         try {
-          const { data, error } = await fetchAllRows<OfficerDocumentArchiveRecord>({
-            table: 'officer_document_archive',
-            applyFilters: viewerIsAdmin ? undefined : (q) => q.eq('user_id', user.id),
-            order: [{ column: 'created_at', ascending: false }],
-          });
+          const [{ data, error }, jurisdictionsMap] = await Promise.all([
+            fetchAllRows<OfficerDocumentArchiveRecord>({
+              table: 'officer_document_archive',
+              order: [{ column: 'created_at', ascending: false }],
+            }),
+            fetchAccessibleOfficerJurisdictions(user.id),
+          ]);
 
           if (!error && data) {
             cloudListLoaded = true;
             data.forEach((row) => {
-              records.push(row);
+              const enrichedMeta = enrichMetadataWithOfficerFallback(
+                row.metadata_json as Record<string, unknown>,
+                row.user_id,
+                jurisdictionsMap
+              );
+              records.push({
+                ...row,
+                metadata_json: enrichedMeta,
+              });
             });
           }
         } catch (err) {
@@ -693,8 +718,8 @@ export class OfficerDocumentArchiveService {
       );
 
       // 2. Fetch pending/failed uploads for THIS authenticated user from IndexedDB queue.
-      //    Skipped for admin — the admin view lists only cloud-saved uploads.
-      if (!viewerIsAdmin) try {
+      //    Skipped for statewide views — they list only cloud-saved uploads.
+      if (!viewerHasStatewideAccess) try {
         const queued = await OfficerDocumentQueue.getPendingDocuments(user.id);
 
         queued.forEach((q) => {
@@ -748,11 +773,11 @@ export class OfficerDocumentArchiveService {
       }
 
       // 3. Fallback safeStorage for current session: strictly match user.id.
-      //    Skipped for admin — local-only drafts are not cloud uploads.
+      //    Skipped for statewide views — local-only drafts are not cloud uploads.
       //    When the authoritative cloud list loaded cleanly, prune any previously
       //    synced (`saved_to_cloud`) entries that no longer exist in Supabase so
       //    admin-deleted documents do not reappear as "Cloud Saved".
-      if (!viewerIsAdmin) try {
+      if (!viewerHasStatewideAccess) try {
         const raw = safeStorage.getItem(LOCAL_ARCHIVED_DOCS_KEY);
         if (raw) {
           const localList: OfficerDocumentArchiveRecord[] = JSON.parse(raw);
@@ -855,6 +880,7 @@ export class OfficerDocumentArchiveService {
    * Crucial: NEVER deletes cloud drafts from R2 or Supabase during logout!
    */
   static clearUserSessionCache(): void {
+    clearOfficerJurisdictionCache();
     if (typeof window !== 'undefined') {
       try {
         window.dispatchEvent(new CustomEvent('agronix:officer_user_logout'));
@@ -1714,8 +1740,8 @@ export class OfficerDocumentArchiveService {
   /**
    * Aggregates accurate storage statistics for the officer
    */
-  static async getStorageOverview(): Promise<StorageOverviewStats> {
-    const docs = await this.fetchOfficerDocuments();
+  static async getStorageOverview(docsInput?: OfficerDocumentArchiveRecord[]): Promise<StorageOverviewStats> {
+    const docs = docsInput ?? (await this.fetchOfficerDocuments());
 
     let totalOriginalBytes = 0;
     let totalStoredBytes = 0;

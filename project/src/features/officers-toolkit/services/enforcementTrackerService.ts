@@ -1,7 +1,13 @@
-import { supabase } from '../../../shared/lib/supabase';
+import { isAdmin, isElevatedOfficerUser, supabase } from '../../../shared/lib/supabase';
 import { fetchAllRows } from '../../../shared/lib/pagedFetch';
 import { safeStorage } from '../../../shared/lib/safeStorage';
 import { OFFICER_LOCAL_STORAGE_KEYS, OfficerCloudSyncService } from './officerCloudSyncService';
+import {
+  enrichMetadataWithOfficerFallback,
+  fetchAccessibleOfficerJurisdictions,
+  fetchCurrentOfficerProfile,
+  normalizeOfficerDesignation,
+} from './officerJurisdictionService';
 import type {
   StatutoryCommodity,
   StatutoryOrderType,
@@ -200,18 +206,40 @@ async function getOfficerId(): Promise<string | null> {
 
 export class EnforcementTrackerService {
   static async fetchAll(): Promise<EnforcementData> {
-    const [casesRes, ordersRes, inspRes, samplesRes] = await Promise.all([
+    const { data: sessionData } = await supabase.auth.getSession().catch(() => ({ data: { session: null } }));
+    const sessionUser = sessionData?.session?.user ?? null;
+
+    if (sessionUser && !isAdmin(sessionUser.email) && !isElevatedOfficerUser(sessionUser.email)) {
+      const profile = await fetchCurrentOfficerProfile(sessionUser.id);
+      if (profile && normalizeOfficerDesignation(profile.designation) === 'AEO') {
+        return { cases: [], orders: [], inspections: [], samples: [] };
+      }
+    }
+
+    const [casesRes, ordersRes, inspRes, samplesRes, jurisdictionsMap] = await Promise.all([
       fetchAllRows<OfficerCase>({ table: 'officer_cases', order: [{ column: 'opened_date', ascending: false }] }),
       fetchAllRows<OrderRow>({ table: 'officer_statutory_orders', order: [{ column: 'order_date', ascending: false }] }),
       fetchAllRows<InspectionRow>({ table: 'officer_inspections', order: [{ column: 'inspection_date', ascending: false }] }),
       fetchAllRows<SampleRow>({ table: 'officer_samples', order: [{ column: 'date_of_sampling', ascending: false }] }),
+      fetchAccessibleOfficerJurisdictions(sessionUser?.id),
     ]);
 
-    const cloudOrders = ordersRes.data ?? [];
+    const cloudOrders = (ordersRes.data ?? []).map((o) => {
+      const enrichedPayload = enrichMetadataWithOfficerFallback(o.payload_json, o.officer_id, jurisdictionsMap);
+      return {
+        ...o,
+        district: o.district || String(enrichedPayload.district || '') || undefined,
+        mandal: o.mandal || String(enrichedPayload.mandal || '') || undefined,
+        payload_json: enrichedPayload,
+      };
+    });
     const cloudOrderNumbers = new Set(cloudOrders.map((o) => o.order_number).filter(Boolean));
     const localOrders = this.fetchLocalOrders(cloudOrderNumbers);
 
-    const cloudInspections = inspRes.data ?? [];
+    const cloudInspections = (inspRes.data ?? []).map((i) => ({
+      ...i,
+      findings_json: enrichMetadataWithOfficerFallback(i.findings_json, i.officer_id, jurisdictionsMap),
+    }));
     const cloudInspectionIds = new Set(
       cloudInspections
         .map((i) => {
@@ -222,7 +250,10 @@ export class EnforcementTrackerService {
     );
     const localInspections = this.fetchLocalInspections(cloudInspectionIds);
 
-    const cloudSamples = (samplesRes.data ?? []) as SampleRow[];
+    const cloudSamples = ((samplesRes.data ?? []) as SampleRow[]).map((s) => ({
+      ...s,
+      covering_letter_json: enrichMetadataWithOfficerFallback(s.covering_letter_json, s.officer_id, jurisdictionsMap),
+    }));
     const cloudSampleCodes = new Set(
       cloudSamples.map((s) => String(s.sample_code || '').toLowerCase()).filter(Boolean)
     );
