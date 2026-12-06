@@ -129,10 +129,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [dealerName, setDealerName] = useState<string | null>(() => (isDealerUser(initial.user) ? ((initial.user?.user_metadata?.dealer_name as string) || null) : null));
   const authCheckedRef = useRef(Boolean(initial.user));
 
-  const SUSPENDED_MESSAGE = 'Your account has been suspended. Please contact the portal administrator.';
+  const SUSPENDED_MESSAGE = 'Your account has been suspended. Please contact the Administrator.';
+  const PENDING_MESSAGE = 'Your account is awaiting approval from the Administrator. You will be able to access AGRONIX once your registration is approved.';
+  const REJECTED_MESSAGE = 'Your registration has been rejected. Please contact the Administrator for further information.';
+  const INACTIVE_MESSAGE = 'Your officer posting is currently marked inactive. Please contact the Administrator.';
 
-  const isSuspendedOfficer = useCallback(async (targetUser: User | null): Promise<boolean> => {
-    if (!targetUser || isAdmin(targetUser.email)) return false;
+  const getOfficerStatus = useCallback(async (targetUser: User | null): Promise<string | null> => {
+    if (!targetUser || isAdmin(targetUser.email)) return null;
     try {
       const { data } = await supabase
         .from('officer_profiles')
@@ -140,11 +143,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         .eq('id', targetUser.id)
         .maybeSingle();
       // If no profile found, treat as suspended (fail-closed for security)
-      if (!data) return true;
-      return data.status === 'suspended' || data.status === 'pending' || data.status === 'rejected' || data.status === 'inactive';
+      if (!data) return 'suspended';
+      return data.status;
     } catch {
       // On any error, treat as suspended (fail-closed for security)
-      return true;
+      return 'suspended';
     }
   }, []);
 
@@ -171,11 +174,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           console.warn('Non-active officer account blocked:', targetUser.email, profile.status);
           const notice =
             profile.status === 'pending'
-              ? 'Your officer registration is pending AGRONIX Administrator approval. Please try signing in after approval.'
+              ? PENDING_MESSAGE
               : profile.status === 'rejected'
-                ? `Your officer registration was rejected${profile.rejection_reason ? `: ${profile.rejection_reason}` : '. Please contact the AGRONIX Administrator.'}`
+                ? REJECTED_MESSAGE
                 : profile.status === 'inactive'
-                  ? 'Your officer posting is currently marked inactive. Please contact the AGRONIX Administrator.'
+                  ? INACTIVE_MESSAGE
                   : SUSPENDED_MESSAGE;
           safeStorage.setItem('agri_auth_notice', notice);
           void supabase.auth.signOut();
@@ -344,9 +347,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return { error };
       }
 
-      if (await isSuspendedOfficer(data.session?.user ?? null)) {
+      const officerStatus = await getOfficerStatus(data.session?.user ?? null);
+      if (officerStatus && officerStatus !== 'active') {
         await supabase.auth.signOut();
-        return { error: new Error(SUSPENDED_MESSAGE) };
+        const statusMessage =
+          officerStatus === 'pending'
+            ? PENDING_MESSAGE
+            : officerStatus === 'rejected'
+              ? REJECTED_MESSAGE
+              : officerStatus === 'inactive'
+                ? INACTIVE_MESSAGE
+                : SUSPENDED_MESSAGE;
+        return { error: new Error(statusMessage) };
       }
 
       applySession(
@@ -371,7 +383,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       console.error('Auth signIn exception:', error);
       return { error: error as Error };
     }
-  }, [fetchOfficerProfile, isSuspendedOfficer]);
+  }, [fetchOfficerProfile, getOfficerStatus]);
 
   const signInOfficerOtp = useCallback(async (email: string, captchaToken?: string) => {
     const normalizedEmail = email.trim().toLowerCase();
@@ -421,10 +433,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
 
       if (data.session) {
-        if (await isSuspendedOfficer(data.session.user)) {
+        const officerStatus = await getOfficerStatus(data.session.user);
+        if (officerStatus && officerStatus !== 'active') {
           await supabase.auth.signOut();
-          safeStorage.setItem('agri_auth_notice', SUSPENDED_MESSAGE);
-          return { error: new Error(SUSPENDED_MESSAGE) };
+          const statusMessage =
+            officerStatus === 'pending'
+              ? PENDING_MESSAGE
+              : officerStatus === 'rejected'
+                ? REJECTED_MESSAGE
+                : officerStatus === 'inactive'
+                  ? INACTIVE_MESSAGE
+                  : SUSPENDED_MESSAGE;
+          safeStorage.setItem('agri_auth_notice', statusMessage);
+          return { error: new Error(statusMessage) };
         }
         applySession(
           data.session,
@@ -447,7 +468,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } catch (err) {
       return { error: err as Error };
     }
-  }, [fetchOfficerProfile, isSuspendedOfficer]);
+  }, [fetchOfficerProfile, getOfficerStatus]);
 
   const registerOfficer = useCallback(async (data: OfficerRegistrationData, captchaToken?: string) => {
     const normalizedEmail = data.email.trim().toLowerCase();
