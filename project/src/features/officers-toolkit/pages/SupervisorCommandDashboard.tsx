@@ -737,24 +737,6 @@ export function SupervisorCommandDashboard() {
         }
       />
 
-      {/* Jurisdiction Restriction Notice for Regular Officers */}
-      {isRegularOfficer && (
-        <div className="rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm text-blue-900 dark:border-blue-800 dark:bg-blue-950/40 dark:text-blue-200">
-          <div className="flex items-start gap-3">
-            <MapPin className="h-5 w-5 mt-0.5 shrink-0 text-blue-600 dark:text-blue-400" />
-            <div>
-              <p className="font-bold">{t('Viewing Your Jurisdiction Only', 'మీ పరిధి మాత్రమే చూడ befestారు')}</p>
-              <p className="mt-1 text-xs">
-                {t(
-                  `You are viewing data for ${officerDistrict} → ${officerDivision || 'All Divisions'} → ${officerMandal}.`,
-                  `${officerDistrict} → ${officerDivision || 'అన్ని డివిజన్లు'} → ${officerMandal} డేటా చూడ tenei.`
-                )}
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
-
       {/* Command Center View Tabs */}
       <div className="inline-flex w-full sm:w-auto flex-wrap items-center gap-1.5 rounded-2xl border border-slate-300/80 bg-slate-200/75 p-1.5 shadow-inner dark:border-slate-700 dark:bg-slate-900">
         <button
