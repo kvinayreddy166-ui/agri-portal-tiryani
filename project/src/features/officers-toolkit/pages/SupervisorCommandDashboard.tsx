@@ -101,7 +101,7 @@ function extractLocationPair(meta: unknown, location?: string | null): { mandal:
 export function SupervisorCommandDashboard() {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
-  const { user, isAdminUser, isElevatedOfficerUser, officerProfile } = useAuth();
+  const { user, isAdminUser, isElevatedOfficerUser, isOfficerUser, officerProfile } = useAuth();
   const { t } = useLanguage();
   const toast = useToast();
 
@@ -146,7 +146,21 @@ export function SupervisorCommandDashboard() {
   const [commodityFilter, setCommodityFilter] = useState<'all' | 'fertilizer' | 'pesticide' | 'seed'>('all');
   const [fyFilter, setFyFilter] = useState<string>('all');
 
-  const canAccess = isAdminUser || isElevatedOfficerUser;
+  // Jurisdiction-based filtering for regular officers
+  // Regular officers see only their mandal, elevated officers see district-wide
+  const officerDistrict = officerProfile?.district || '';
+  const officerDivision = officerProfile?.division || '';
+  const officerMandal = officerProfile?.mandal || '';
+  const isRegularOfficer = isOfficerUser && !isAdminUser && !isElevatedOfficerUser;
+
+  // Regular officers are restricted to their own jurisdiction
+  const effectiveDistrictFilter = isRegularOfficer ? officerDistrict : districtFilter;
+  const effectiveDivisionFilter = isRegularOfficer ? officerDivision : divisionFilter;
+  const effectiveMandalFilter = isRegularOfficer ? officerMandal : mandalFilter;
+
+  // Regular officers can access with jurisdiction filtering
+  // Elevated officers and admins see district-wide data
+  const canAccess = isAdminUser || isElevatedOfficerUser || isOfficerUser;
 
   const loadData = useCallback(async (isRefresh = false) => {
     if (isRefresh) setRefreshing(true);
@@ -198,24 +212,24 @@ export function SupervisorCommandDashboard() {
   }, [allRecords, documents]);
 
   const divisionOptions = useMemo(() => {
-    if (districtFilter === 'all') return [];
-    return getDivisionsForDistrict(districtFilter);
-  }, [districtFilter]);
+    if (effectiveDistrictFilter === 'all') return [];
+    return getDivisionsForDistrict(effectiveDistrictFilter);
+  }, [effectiveDistrictFilter]);
 
   const mandalOptions = useMemo(() => {
-    if (divisionFilter !== 'all') return getMandalsForDivision(divisionFilter);
-    if (districtFilter !== 'all') return getMandalsForDistrict(districtFilter);
+    if (effectiveDivisionFilter !== 'all') return getMandalsForDivision(effectiveDivisionFilter);
+    if (effectiveDistrictFilter !== 'all') return getMandalsForDistrict(effectiveDistrictFilter);
     return [];
-  }, [districtFilter, divisionFilter]);
+  }, [effectiveDistrictFilter, effectiveDivisionFilter]);
 
   const divisionMandalKeySet = useMemo(() => {
-    if (divisionFilter === 'all') return null;
-    return new Set(getMandalsForDivision(divisionFilter).map(normKey));
-  }, [divisionFilter]);
+    if (effectiveDivisionFilter === 'all') return null;
+    return new Set(getMandalsForDivision(effectiveDivisionFilter).map(normKey));
+  }, [effectiveDivisionFilter]);
 
   const filteredRecords = useMemo(() => {
     return allRecords.filter((rec) => {
-      if (!matchesLocationFilters(rec.details, rec.location, districtFilter, mandalFilter)) return false;
+      if (!matchesLocationFilters(rec.details, rec.location, effectiveDistrictFilter, effectiveMandalFilter)) return false;
       if (divisionMandalKeySet) {
         const { mandals } = getLocationCandidates(rec.details, rec.location);
         if (!mandals.some((m) => divisionMandalKeySet.has(normKey(m)))) return false;
@@ -227,11 +241,11 @@ export function SupervisorCommandDashboard() {
       if (commodityFilter !== 'all' && rec.commodity !== commodityFilter) return false;
       return true;
     });
-  }, [allRecords, districtFilter, mandalFilter, divisionMandalKeySet, fyFilter, commodityFilter]);
+  }, [allRecords, effectiveDistrictFilter, effectiveMandalFilter, divisionMandalKeySet, fyFilter, commodityFilter]);
 
   const filteredDocs = useMemo(() => {
     return documents.filter((doc) => {
-      if (!matchesLocationFilters(doc.metadata_json, null, districtFilter, mandalFilter)) return false;
+      if (!matchesLocationFilters(doc.metadata_json, null, effectiveDistrictFilter, effectiveMandalFilter)) return false;
       if (divisionMandalKeySet) {
         const { mandals } = getLocationCandidates(doc.metadata_json, null);
         if (!mandals.some((m) => divisionMandalKeySet.has(normKey(m)))) return false;
@@ -246,7 +260,7 @@ export function SupervisorCommandDashboard() {
       }
       return true;
     });
-  }, [documents, districtFilter, mandalFilter, divisionMandalKeySet, fyFilter, commodityFilter]);
+  }, [documents, effectiveDistrictFilter, effectiveMandalFilter, divisionMandalKeySet, fyFilter, commodityFilter]);
 
   const kpis = useMemo(() => {
     let samples = 0;
@@ -690,9 +704,9 @@ export function SupervisorCommandDashboard() {
       <div className="mx-auto max-w-4xl space-y-4 p-6">
         <BackButton onClick={() => navigate('/officer-toolkit')} />
         <div className="rounded-2xl border border-amber-200 bg-amber-50 p-6 text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
-          <h2 className="text-lg font-bold">{t('Supervisor Access Required', 'సూపర్‌వైజర్ అనుమతి అవసరం')}</h2>
+          <h2 className="text-lg font-bold">{t('Access Required', 'అనుమతి అవసరం')}</h2>
           <p className="mt-1 text-sm">
-            {t('This command dashboard is available to Administrators and Elevated Officers (ADA / DAO).', 'ఈ కమాండ్ డ్యాష్‌బోర్డ్ అడ్మిన్ మరియు ఉన్నతాధికారులకు మాత్రమే అందుబాటులో ఉంది.')}
+            {t('This command dashboard is available to Administrators, Elevated Officers, and registered Officers.', 'ఈ కమాండ్ డ్యాష్‌బోర్డ్ అడ్మిన్, ఉన్నతాధికారులు మరియు నమోదైన అధికారులకు అందుబాటులో ఉంది.')}
           </p>
         </div>
       </div>
@@ -722,6 +736,24 @@ export function SupervisorCommandDashboard() {
           </button>
         }
       />
+
+      {/* Jurisdiction Restriction Notice for Regular Officers */}
+      {isRegularOfficer && (
+        <div className="rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm text-blue-900 dark:border-blue-800 dark:bg-blue-950/40 dark:text-blue-200">
+          <div className="flex items-start gap-3">
+            <MapPin className="h-5 w-5 mt-0.5 shrink-0 text-blue-600 dark:text-blue-400" />
+            <div>
+              <p className="font-bold">{t('Viewing Your Jurisdiction Only', 'మీ పరిధి మాత్రమే చూడ befestారు')}</p>
+              <p className="mt-1 text-xs">
+                {t(
+                  `You are viewing data for ${officerDistrict} → ${officerDivision || 'All Divisions'} → ${officerMandal}.`,
+                  `${officerDistrict} → ${officerDivision || 'అన్ని డివిజన్లు'} → ${officerMandal} డేటా చూడ tenei.`
+                )}
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Command Center View Tabs */}
       <div className="inline-flex w-full sm:w-auto flex-wrap items-center gap-1.5 rounded-2xl border border-slate-300/80 bg-slate-200/75 p-1.5 shadow-inner dark:border-slate-700 dark:bg-slate-900">

@@ -139,9 +139,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         .select('status')
         .eq('id', targetUser.id)
         .maybeSingle();
-      return data?.status === 'suspended' || data?.status === 'pending' || data?.status === 'rejected' || data?.status === 'inactive';
+      // If no profile found, treat as suspended (fail-closed for security)
+      if (!data) return true;
+      return data.status === 'suspended' || data.status === 'pending' || data.status === 'rejected' || data.status === 'inactive';
     } catch {
-      return false;
+      // On any error, treat as suspended (fail-closed for security)
+      return true;
     }
   }, []);
 
@@ -191,12 +194,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       console.warn('Could not query officer_profiles table:', err);
     }
 
-    // Fallback: If officer metadata exists or is portal admin, synthesize profile
-    if (isExplicitOfficer || isCurrentAdmin) {
+    // Fallback: Only for admin users, NOT for regular officers
+    // Regular officers without a database profile are treated as a security risk
+    if (isCurrentAdmin) {
       const fallbackProfile: OfficerProfile = {
         id: targetUser.id,
-        full_name: (targetUser.user_metadata?.full_name as string) || (isCurrentAdmin ? 'K. Vinay Reddy' : 'Agriculture Officer'),
-        designation: (targetUser.user_metadata?.designation as string) || (isCurrentAdmin ? 'MAO' : 'AEO'),
+        full_name: (targetUser.user_metadata?.full_name as string) || 'K. Vinay Reddy',
+        designation: (targetUser.user_metadata?.designation as string) || 'MAO',
         hrms_id: (targetUser.user_metadata?.hrms_id as string) || '',
         qualification: (targetUser.user_metadata?.qualification as string) || '',
         district: (targetUser.user_metadata?.district as string) || 'Kumurambheem Asifabad',
@@ -204,11 +208,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         division: (targetUser.user_metadata?.division as string) || '',
         phone: (targetUser.user_metadata?.phone as string) || '',
         email: targetUser.email || '',
-        role: isCurrentAdmin ? 'admin' : 'officer',
+        role: 'admin',
         status: 'active',
       };
       setOfficerProfile(fallbackProfile);
       setIsOfficerUserFlag(true);
+    } else if (isExplicitOfficer) {
+      // Regular officer without database profile = security risk, block them
+      console.warn('Officer user without database profile:', targetUser.email);
+      safeStorage.setItem('agri_auth_notice', 'Your profile could not be verified. Please contact the AGRONIX Administrator.');
+      void supabase.auth.signOut();
+      return;
     } else {
       setOfficerProfile(null);
       setIsOfficerUserFlag(false);
