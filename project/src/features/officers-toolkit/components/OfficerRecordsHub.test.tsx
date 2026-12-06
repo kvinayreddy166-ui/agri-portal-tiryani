@@ -2,7 +2,17 @@ import React from 'react';
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { renderToString } from 'react-dom/server';
 import type { Session, User } from '@supabase/supabase-js';
-import { OfficerRecordsHub, getDocumentSavedCategory, getEnforcementTrackerHref, getRecordSavedCategory } from './OfficerRecordsHub';
+import {
+  OfficerRecordsHub,
+  deriveRecordsFromArchivedDocuments,
+  getDocumentSavedCategory,
+  getEnforcementTrackerHref,
+  getLabOrEnforcementGroupTitle,
+  getRecordSavedCategory,
+  matchesLocationFilters,
+  matchesQuickDateFilter,
+  parseRecordsHubDate,
+} from './OfficerRecordsHub';
 import * as AuthContextModule from '../../../shared/context/AuthContext';
 import * as LanguageContextModule from '../../../shared/context/LanguageContext';
 import { OfficerDocumentArchiveService } from '../services/officerDocumentArchiveService';
@@ -109,7 +119,7 @@ describe('OfficerRecordsHub (Enhanced Cloudflare R2 Archive)', () => {
   it('renders records header correctly without redundant officer jurisdiction strip', () => {
     const html = renderToString(<OfficerRecordsHub />);
 
-    expect(html).toContain('Records &amp; Downloads');
+    expect(html).toContain('Downloads');
     expect(html).not.toContain('Cloudflare R2 Active');
   });
 
@@ -188,9 +198,9 @@ describe('OfficerRecordsHub (Enhanced Cloudflare R2 Archive)', () => {
   });
 
   it('maps enforcement categories to the relevant tracker tabs', () => {
-    expect(getEnforcementTrackerHref('stop_sales')).toBe('/officer-toolkit/enforcement-tracker?tab=scorecards');
-    expect(getEnforcementTrackerHref('seizures')).toBe('/officer-toolkit/enforcement-tracker?tab=scorecards');
-    expect(getEnforcementTrackerHref('scn_memos')).toBe('/officer-toolkit/enforcement-tracker?tab=deadlines');
+    expect(getEnforcementTrackerHref('stop_sales')).toBe('/officer-toolkit/supervisor-dashboard?view=tracker&tab=scorecards');
+    expect(getEnforcementTrackerHref('seizures')).toBe('/officer-toolkit/supervisor-dashboard?view=tracker&tab=scorecards');
+    expect(getEnforcementTrackerHref('scn_memos')).toBe('/officer-toolkit/supervisor-dashboard?view=tracker&tab=scn');
     expect(getEnforcementTrackerHref('sample')).toBeNull();
   });
 
@@ -226,5 +236,154 @@ describe('OfficerRecordsHub (Enhanced Cloudflare R2 Archive)', () => {
 
     const html = renderToString(<OfficerRecordsHub />);
     expect(html).toBeDefined();
+  });
+
+  it('excludes Chandur and missing-mandal items when filtering by Chennur', () => {
+    expect(matchesLocationFilters({ mandal: 'Chandur', district: 'Nalgonda' }, null, 'all', 'Chennur')).toBe(false);
+    expect(matchesLocationFilters({ location: 'Chandur, Nizamabad' }, null, 'all', 'Chennur')).toBe(false);
+    expect(matchesLocationFilters({}, 'Field Inspection', 'all', 'Chennur')).toBe(false);
+    expect(matchesLocationFilters({ district: 'Mancherial' }, null, 'Mancherial', 'Chennur')).toBe(false);
+
+    expect(matchesLocationFilters({ mandal: 'Chennur', district: 'Mancherial' }, null, 'Mancherial', 'Chennur')).toBe(true);
+    expect(matchesLocationFilters({ payload: { mandal: 'Chennur (Mandal)' } }, null, 'all', 'Chennur')).toBe(true);
+    expect(matchesLocationFilters({}, 'Chennur, Mancherial', 'Mancherial', 'Chennur')).toBe(true);
+  });
+
+  it('excludes Chandur and unknown-location items when filtering by Mancherial district', () => {
+    expect(matchesLocationFilters({ mandal: 'Chandur' }, null, 'Mancherial', 'all')).toBe(false);
+    expect(matchesLocationFilters({}, null, 'Mancherial', 'all')).toBe(false);
+    expect(matchesLocationFilters({ mandal: 'Chennur' }, null, 'Mancherial', 'all')).toBe(true);
+  });
+
+  it('parses DD-MM-YYYY and YYYY-MM-DD dates accurately and filters today by calendar day', () => {
+    const dmy = parseRecordsHubDate('06-12-2026');
+    expect(new Date(dmy).getFullYear()).toBe(2026);
+    expect(new Date(dmy).getMonth()).toBe(11);
+    expect(new Date(dmy).getDate()).toBe(6);
+
+    const ymd = parseRecordsHubDate('2026-12-06');
+    expect(new Date(ymd).getFullYear()).toBe(2026);
+    expect(new Date(ymd).getMonth()).toBe(11);
+    expect(new Date(ymd).getDate()).toBe(6);
+
+    const earlyMorningToday = new Date(2026, 11, 6, 4, 0, 0).getTime();
+    const yesterday = new Date(2026, 11, 5, 0, 0, 0).getTime();
+    const todayStart = new Date(2026, 11, 6, 0, 0, 0).getTime();
+    expect(matchesQuickDateFilter(yesterday, 'today', earlyMorningToday)).toBe(false);
+    expect(matchesQuickDateFilter(todayStart, 'today', earlyMorningToday)).toBe(true);
+    expect(matchesQuickDateFilter(yesterday, '7days', earlyMorningToday)).toBe(true);
+  });
+
+  it('uses Enforcement title only for stop-sale and revoke records, keeping Lab Details for others', () => {
+    const base: UnifiedOfficerRecord = {
+      id: 'rec-title',
+      source: 'cloud',
+      category: 'order',
+      subType: 'stop_sale',
+      commodity: 'fertilizer',
+      title: 'STOP SALE',
+      referenceNumber: 'SS-1',
+      entityName: 'Dealer',
+      recordDate: '2026-12-06',
+      location: 'Chennur, Mancherial',
+      details: {},
+      synced: true,
+      createdAt: '2026-12-06T10:00:00Z',
+    };
+
+    expect(getLabOrEnforcementGroupTitle({ ...base, subType: 'stop_sale' }).title).toBe('Enforcement');
+    expect(getLabOrEnforcementGroupTitle({ ...base, subType: 'stop_sale_revocation' }).title).toBe('Enforcement');
+    expect(getLabOrEnforcementGroupTitle({ ...base, subType: 'revoke' }).title).toBe('Enforcement');
+    expect(getLabOrEnforcementGroupTitle({ ...base, subType: 'seizure' }).title).toBe('Lab Details');
+    expect(getLabOrEnforcementGroupTitle({ ...base, subType: 'show_cause' }).title).toBe('Lab Details');
+    expect(getLabOrEnforcementGroupTitle({ ...base, category: 'sample', subType: 'fertilizer' }).title).toBe('Lab Details');
+    expect(getLabOrEnforcementGroupTitle({ ...base, category: 'inspection', subType: 'seed' }).title).toBe('Lab Details');
+  });
+
+  it('derives missing records from non-covering-letter archived documents and excludes covering letters', () => {
+    const baseDoc: OfficerDocumentArchiveRecord = {
+      id: 'doc-1',
+      user_id: 'officer-1',
+      document_name: '4284_2026-27_FormJ.pdf',
+      original_filename: '4284_2026-27_FormJ.pdf',
+      document_category: 'sample',
+      document_number: null,
+      document_date: '2026-11-12',
+      source_module: 'fertilizer_statutory',
+      object_key: 'k1',
+      file_format: 'pdf',
+      mime_type: 'application/pdf',
+      original_size: 1000,
+      stored_size: 800,
+      compression_status: 'compressed',
+      version_number: 1,
+      upload_status: 'saved_to_cloud',
+      content_hash: 'h1',
+      metadata_json: {
+        codeNo: '4284/2026-27',
+        firmName: 'FR Lahoti and Sons',
+        commodity: 'fertilizer',
+        payload: { mandal: 'Chennur', district: 'Mancherial' },
+      },
+      created_at: '2026-11-12T10:00:00Z',
+      updated_at: '2026-11-12T10:00:00Z',
+    };
+
+    const docs: OfficerDocumentArchiveRecord[] = [
+      baseDoc,
+      // Duplicate PDF for same sample code should be deduped
+      { ...baseDoc, id: 'doc-2', document_name: '4284_2026-27_FormK.pdf' },
+      // Covering letter must be excluded
+      {
+        ...baseDoc,
+        id: 'doc-cov',
+        document_name: 'Covering_Letter.pdf',
+        source_module: 'covering_letter',
+        metadata_json: { sampleProducts: [{ label: 'Urea' }], mandal: 'Chennur' },
+      },
+      // Stop sale order already in existingRecords (should be deduped)
+      {
+        ...baseDoc,
+        id: 'doc-ss-1',
+        document_name: 'SSN-F-2026-27.pdf',
+        document_category: 'order',
+        document_number: 'SSN/F/2026-27',
+        source_module: 'stop_sale',
+        metadata_json: { orderNumber: 'SSN/F/2026-27', firmName: 'Sri Ayyappa Traders Chennur', mandal: 'Chennur', district: 'Mancherial', commodity: 'fertilizer' },
+      },
+      // Second firm with same orderNumber (should be included)
+      {
+        ...baseDoc,
+        id: 'doc-ss-2',
+        document_name: 'SSN-F-2026-27.pdf',
+        document_category: 'order',
+        document_number: 'SSN/F/2026-27',
+        source_module: 'stop_sale',
+        metadata_json: { orderNumber: 'SSN/F/2026-27', firmName: 'MGC Chennur', mandal: 'Chennur', district: 'Mancherial', commodity: 'fertilizer' },
+      },
+    ];
+
+    const existing: UnifiedOfficerRecord[] = [
+      {
+        id: 'existing-ss-1',
+        source: 'cloud',
+        category: 'order',
+        subType: 'stop_sale',
+        commodity: 'fertilizer',
+        title: 'STOP SALE - FERTILIZER',
+        referenceNumber: 'SSN/F/2026-27',
+        entityName: 'Sri Ayyappa Traders Chennur',
+        recordDate: '2026-12-05',
+        location: 'Chennur, Mancherial',
+        details: {},
+        synced: true,
+        createdAt: '2026-12-05T10:00:00Z',
+      },
+    ];
+
+    const derived = deriveRecordsFromArchivedDocuments(docs, existing);
+    expect(derived).toHaveLength(2);
+    expect(derived.map((r) => r.referenceNumber)).toEqual(['4284/2026-27', 'SSN/F/2026-27']);
+    expect(derived[1].entityName).toBe('MGC Chennur');
   });
 });

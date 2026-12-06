@@ -3,6 +3,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Bug, Calculator, Eye, FileText, HelpCircle, RotateCcw, Save, UserCheck, Store, Package, Factory } from 'lucide-react';
 import { PesticideCoveringLetterModal } from './PesticideCoveringLetterModal';
 import { PesticideInstructionModal } from './PesticideInstructionModal';
+import { patchEmptyOfficerFields, useOfficerJurisdictionAutofill } from '../../officers-toolkit/hooks/useOfficerJurisdictionAutofill';
 import {
   generateAllPesticideStatutoryPdf,
   generatePesticideStatutoryPdf,
@@ -246,6 +247,20 @@ export function PesticideStatutoryPdfTool({ onClose }: { onClose: () => void }) 
   const [showInstructionModal, setShowInstructionModal] = useState(true);
   const [showCoveringLetterModal, setShowCoveringLetterModal] = useState(false);
   const [showStockCalcModal, setShowStockCalcModal] = useState(false);
+
+  useOfficerJurisdictionAutofill((defaults) => {
+    setValues((prev) =>
+      patchEmptyOfficerFields(prev as unknown as Record<string, unknown>, defaults, {
+        officerName: 'officerName',
+        designation: 'designation',
+        qualification: 'qualification',
+        phone: 'officerPhone',
+        district: 'district',
+        division: 'division',
+        mandal: 'mandal',
+      }) as unknown as PesticidePdfValues
+    );
+  });
   const [values, setValues] = useState<PesticidePdfValues>(() => {
     try {
       const saved = safeStorage.getItem(STORAGE_KEY);

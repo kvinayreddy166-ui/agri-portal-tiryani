@@ -26,7 +26,6 @@ import { useLanguage } from '../../../shared/context/LanguageContext';
 import { MandalOverview } from '../../../shared/types/database';
 import { MandiPricesWidget } from '../components/MandiPricesWidget';
 import { WeatherWidget } from '../components/WeatherWidget';
-import { OfficerEnforcementStrip } from '../components/OfficerEnforcementStrip';
 import { OfficerTargetsCard } from '../components/OfficerTargetsCard';
 import { OfficerActivityCharts } from '../components/OfficerActivityCharts';
 const TargetAllocationModal = lazy(() =>
@@ -399,10 +398,6 @@ export const Dashboard = React.memo(function Dashboard() {
       <div className="dashboard-rise dashboard-delay-1 grid grid-cols-1 gap-4 xl:grid-cols-2">
         <WeatherWidget />
         <MandiPricesWidget />
-      </div>
-
-      <div className="dashboard-rise dashboard-delay-2">
-        <OfficerEnforcementStrip />
       </div>
 
       {!isAdminUser && officerProfile && (

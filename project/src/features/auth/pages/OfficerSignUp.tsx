@@ -23,6 +23,7 @@ import { DivisionPicker } from '../../../shared/components/ui/DivisionPicker';
 import { LanguageToggle } from '../../../shared/components/ui/LanguageToggle';
 import { useAuth } from '../../../shared/context/AuthContext';
 import { useLanguage } from '../../../shared/context/LanguageContext';
+import { supabase } from '../../../shared/lib/supabase';
 import { ResendOtpService } from '../services/resendOtpService';
 import { getMandalsForDistrict, QUALIFICATION_OPTIONS } from '../../../shared/data/telanganaDistrictMandalData';
 import {
@@ -64,6 +65,7 @@ export function OfficerSignUp() {
     mandal: 'Tiryani',
     division: '',
     divisionOther: '',
+    assignedCluster: '',
     email: '',
   });
 
@@ -107,8 +109,10 @@ export function OfficerSignUp() {
     const fullName = form.fullName.trim();
     const email = form.email.trim().toLowerCase();
     const phone = form.phone.trim().replace(/\D/g, '');
+    const isAeo = form.designation === 'AEO';
+    const assignedCluster = isAeo ? form.assignedCluster.trim() : '';
 
-    if (!fullName || !email || !phone || !form.district || (showsMandal && !form.mandal) || (showsDivision && !resolvedDivision) || !resolvedQualification) {
+    if (!fullName || !email || !phone || !form.district || (showsMandal && !form.mandal) || (showsDivision && !resolvedDivision) || (isAeo && !assignedCluster) || !resolvedQualification) {
       setError(t('Please fill in all mandatory fields.', 'దయచేసి అన్ని తప్పనిసరి వివరాలను పూరించండి.'));
       return;
     }
@@ -127,6 +131,38 @@ export function OfficerSignUp() {
 
 
     setLoading(true);
+    try {
+      const { data: dupRows, error: dupErr } = await (supabase.rpc as unknown as (
+        fn: string,
+        args: Record<string, unknown>
+      ) => Promise<{ data: Array<{ is_duplicate?: boolean; message?: string }> | { is_duplicate?: boolean; message?: string } | null; error: unknown }>)(
+        'check_officer_jurisdiction_duplicate',
+        {
+          p_district: form.district.trim(),
+          p_division: showsDivision ? resolvedDivision : '',
+          p_mandal: showsMandal ? form.mandal.trim() : 'District HQ',
+          p_designation: form.designation.trim(),
+          p_cluster: assignedCluster,
+        }
+      );
+      if (!dupErr) {
+        const dup = Array.isArray(dupRows) ? dupRows[0] : dupRows;
+        if (dup?.is_duplicate) {
+          setLoading(false);
+          setError(
+            dup.message ||
+              t(
+                'An officer is already registered for this designation and jurisdiction. Please contact the AGRONIX Administrator.',
+                'ఈ హోదా మరియు పరిధికి ఇప్పటికే ఒక అధికారి నమోదు చేయబడ్డారు. దయచేసి AGRONIX నిర్వాహకుడిని సంప్రదించండి.'
+              )
+          );
+          return;
+        }
+      }
+    } catch {
+      // Edge function enforces duplicate guard as well
+    }
+
     const res = await ResendOtpService.sendOtp({
       email,
       fullName,
@@ -140,6 +176,7 @@ export function OfficerSignUp() {
         district: form.district,
         mandal: showsMandal ? form.mandal : 'District HQ',
         division: showsDivision ? resolvedDivision : '',
+        assignedCluster,
         phone,
       },
     });
@@ -224,6 +261,7 @@ export function OfficerSignUp() {
       district: form.district.trim(),
       mandal: showsMandal ? form.mandal.trim() : 'District HQ',
       division: showsDivision ? resolvedDivision : '',
+      assigned_cluster: form.designation === 'AEO' ? form.assignedCluster.trim() : '',
       phone: form.phone.trim(),
       email: form.email.trim().toLowerCase(),
       password: trimmedPassword,
@@ -499,6 +537,25 @@ export function OfficerSignUp() {
                   </div>
                   )}
 
+                  {form.designation === 'AEO' && (
+                  <div>
+                    <label className="mb-1 block text-xs font-bold text-slate-700 dark:text-slate-300">
+                      {t('Assigned Cluster', 'కేటాయించిన క్లస్టర్')} *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={form.assignedCluster}
+                      onChange={(e) => setForm({ ...form, assignedCluster: e.target.value })}
+                      placeholder={t('e.g. Chintepalli / Cluster-1', 'ఉదా. చింతెపల్లి / క్లస్టర్-1')}
+                      className="w-full rounded-xl border border-slate-200 bg-white dark:bg-slate-800/80 py-2.5 px-3 text-xs sm:text-sm text-slate-900 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 dark:border-slate-700 dark:bg-slate-800/60 dark:text-white"
+                    />
+                    <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
+                      {t('Required for AEOs so multiple AEOs in the same mandal map to distinct clusters.', 'ఒకే మండలంలో బహుళ AEOలు వేర్వేరు క్లస్టర్లకు నమోదు కావడానికి అవసరం.')}
+                    </p>
+                  </div>
+                  )}
+
                   <div>
                     <label className="mb-1 block text-xs font-bold text-slate-700 dark:text-slate-300">
                       {t('Email Address', 'ఇమెయిల్ చిరునామా')} *
@@ -733,10 +790,10 @@ export function OfficerSignUp() {
 
                 <div>
                   <h2 className="text-xl font-black text-slate-900 dark:text-white">
-                    {t('Registration Completed & Password Set!', 'నమోదు పూర్తయింది & పాస్‌వర్డ్ సెట్ చేయబడింది!')}
+                    {t('Registration Submitted — Pending Admin Approval', 'నమోదు సమర్పించబడింది — అడ్మిన్ ఆమోదం కోసం వేచి ఉంది')}
                   </h2>
                   <p className="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-                    {t('Your official account is verified. You can now login anytime using your email and password.', 'మీ అధికారిక ఖాతా ధృవీకరించబడింది. మీరు ఇప్పుడు మీ ఇమెయిల్ మరియు పాస్‌వర్డ్ ఉపయోగించి ఎప్పుడైనా లాగిన్ అవ్వవచ్చు.')}
+                    {t('Your email is verified and your registration has been queued for AGRONIX Administrator verification. You will be able to sign in once approved.', 'మీ ఇమెయిల్ ధృవీకరించబడింది మరియు మీ నమోదు AGRONIX నిర్వాహకుల ఆమోదం కోసం పంపబడింది. ఆమోదించిన తర్వాత మీరు లాగిన్ అవ్వగలరు.')}
                   </p>
                 </div>
 
@@ -750,6 +807,18 @@ export function OfficerSignUp() {
                     <strong className="text-slate-900 dark:text-white font-bold">
                       {form.designation} ({[showsMandal ? form.mandal : '', form.district].filter(Boolean).join(', ')})
                     </strong>
+                  </div>
+                  {form.designation === 'AEO' && form.assignedCluster && (
+                    <div className="flex justify-between">
+                      <span className="text-slate-500 dark:text-slate-400">{t('Assigned Cluster:', 'కేటాయించిన క్లస్టర్:')}</span>
+                      <strong className="text-slate-900 dark:text-white font-bold">{form.assignedCluster}</strong>
+                    </div>
+                  )}
+                  <div className="flex justify-between">
+                    <span className="text-slate-500 dark:text-slate-400">{t('Status:', 'స్థితి:')}</span>
+                    <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+                      {t('Pending Approval', 'ఆమోదం పెండింగ్')}
+                    </span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-500 dark:text-slate-400">{t('Registered Email:', 'నమోదైన ఇమెయిల్:')}</span>

@@ -1,6 +1,7 @@
 import { supabase } from '../../../shared/lib/supabase';
 import { fetchAllRows } from '../../../shared/lib/pagedFetch';
 import { safeStorage } from '../../../shared/lib/safeStorage';
+import { enrichMetadataWithJurisdiction, fetchCurrentOfficerProfile } from './officerJurisdictionService';
 import type {
   StatutoryOrderType,
   StatutoryCommodity,
@@ -59,7 +60,7 @@ export const OFFICER_LOCAL_STORAGE_KEYS = {
   },
 };
 
-function isCoveringLetterSamplePayload(payload: unknown): boolean {
+export function isCoveringLetterSamplePayload(payload: unknown): boolean {
   if (!payload || typeof payload !== 'object') return false;
   const p = payload as Record<string, unknown>;
   if (Array.isArray(p.sampleProducts)) return true;
@@ -279,12 +280,14 @@ export class OfficerCloudSyncService {
     overrides?: { orderNumber?: string; orderDate?: string; respectTombstone?: boolean }
   ): Promise<SyncResult> {
     const officerId = await this.getCurrentOfficerId();
-    const id = (data.id as string) || `ord-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
-    const orderNumber = overrides?.orderNumber ?? String(data.orderNumber || data.noticeNumber || data.memoNumber || data.refNumber || id);
-    const orderDate = this.normalizeIsoDate(overrides?.orderDate ?? (data.noticeDate || data.orderDate || data.seizureDate || data.revokeDate));
-    const firmName = String(data.firmName || 'Unknown Dealer');
-    const mandal = String(data.mandal || data.manualMandal || '');
-    const district = String(data.district || data.manualDistrict || '');
+    const profile = officerId ? await fetchCurrentOfficerProfile(officerId) : null;
+    const enrichedData = enrichMetadataWithJurisdiction(data, profile);
+    const id = (enrichedData.id as string) || `ord-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+    const orderNumber = overrides?.orderNumber ?? String(enrichedData.orderNumber || enrichedData.noticeNumber || enrichedData.memoNumber || enrichedData.refNumber || id);
+    const orderDate = this.normalizeIsoDate(overrides?.orderDate ?? (enrichedData.noticeDate || enrichedData.orderDate || enrichedData.seizureDate || enrichedData.revokeDate));
+    const firmName = String(enrichedData.firmName || 'Unknown Dealer');
+    const mandal = String(enrichedData.mandal || enrichedData.manualMandal || '');
+    const district = String(enrichedData.district || enrichedData.manualDistrict || '');
 
     const isOnline = typeof navigator !== 'undefined' ? navigator.onLine : true;
 
@@ -310,7 +313,7 @@ export class OfficerCloudSyncService {
           firm_name: firmName,
           mandal,
           district,
-          payload_json: { ...data, id },
+          payload_json: { ...enrichedData, id },
         };
 
         const { error } = await supabase
@@ -356,13 +359,15 @@ export class OfficerCloudSyncService {
     options?: { respectTombstone?: boolean }
   ): Promise<SyncResult> {
     const officerId = await this.getCurrentOfficerId();
-    const id = (data.id as string) || `insp-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+    const profile = officerId ? await fetchCurrentOfficerProfile(officerId) : null;
+    const enrichedData = enrichMetadataWithJurisdiction(data, profile);
+    const id = (enrichedData.id as string) || `insp-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
     // DraftRecord payloads nest the form under `form` — resolve dealer fields
     // from either the top level or the nested form object.
-    const nested = (data.form && typeof data.form === 'object' ? data.form : {}) as Record<string, unknown>;
-    const firmName = String(data.firmName || data.dealerName || nested.dealerName || nested.firmName || 'Dealer Inspection');
-    const licenseNumber = String(data.licenseNumber || data.licenseNo || data.licenceNo || nested.licenseNumber || nested.licenceNo || '');
-    const inspectionDate = this.normalizeIsoDate(data.inspectionDate || data.date || nested.inspectionDate);
+    const nested = (enrichedData.form && typeof enrichedData.form === 'object' ? enrichedData.form : {}) as Record<string, unknown>;
+    const firmName = String(enrichedData.firmName || enrichedData.dealerName || nested.dealerName || nested.firmName || 'Dealer Inspection');
+    const licenseNumber = String(enrichedData.licenseNumber || enrichedData.licenseNo || enrichedData.licenceNo || nested.licenseNumber || nested.licenceNo || '');
+    const inspectionDate = this.normalizeIsoDate(enrichedData.inspectionDate || enrichedData.date || nested.inspectionDate);
 
     const isOnline = typeof navigator !== 'undefined' ? navigator.onLine : true;
 
@@ -395,7 +400,7 @@ export class OfficerCloudSyncService {
             ...((existing.findings_json && typeof existing.findings_json === 'object'
               ? existing.findings_json
               : {}) as Record<string, unknown>),
-            ...data,
+            ...enrichedData,
             id,
           };
           const { error } = await supabase
@@ -430,7 +435,7 @@ export class OfficerCloudSyncService {
             firm_name: firmName,
             license_number: licenseNumber,
             inspection_date: inspectionDate,
-            findings_json: { ...data, id },
+            findings_json: { ...enrichedData, id },
           };
 
           const { error } = await supabase
@@ -478,12 +483,14 @@ export class OfficerCloudSyncService {
       return { success: true, syncedToCloud: false };
     }
     const officerId = await this.getCurrentOfficerId();
-    const id = (data.id as string) || `smp-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
-    const sampleCode = String(data.sampleCode || data.codeNumber || id);
-    const firmName = String(data.firmName || data.dealerName || 'Sample Source');
-    const dateOfSampling = this.normalizeIsoDate(data.dateOfSampling || data.samplingDate);
-    const batchNo = String(data.batchNo || data.batchNumber || '');
-    const labStatus = (data.labStatus as OfficerSampleDbRecord['lab_status']) || 'DISPATCHED';
+    const profile = officerId ? await fetchCurrentOfficerProfile(officerId) : null;
+    const enrichedData = enrichMetadataWithJurisdiction(data, profile);
+    const id = (enrichedData.id as string) || `smp-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+    const sampleCode = String(enrichedData.sampleCode || enrichedData.codeNumber || id);
+    const firmName = String(enrichedData.firmName || enrichedData.dealerName || 'Sample Source');
+    const dateOfSampling = this.normalizeIsoDate(enrichedData.dateOfSampling || enrichedData.samplingDate);
+    const batchNo = String(enrichedData.batchNo || enrichedData.batchNumber || '');
+    const labStatus = (enrichedData.labStatus as OfficerSampleDbRecord['lab_status']) || 'DISPATCHED';
 
     const isOnline = typeof navigator !== 'undefined' ? navigator.onLine : true;
 
@@ -518,7 +525,7 @@ export class OfficerCloudSyncService {
             ...((existing.covering_letter_json && typeof existing.covering_letter_json === 'object'
               ? existing.covering_letter_json
               : {}) as Record<string, unknown>),
-            ...data,
+            ...enrichedData,
             id: existing.id,
           };
           const updatePayload: Record<string, unknown> = {
@@ -549,7 +556,7 @@ export class OfficerCloudSyncService {
             firm_name: firmName,
             date_of_sampling: dateOfSampling,
             batch_no: batchNo,
-            covering_letter_json: { ...data, id },
+            covering_letter_json: { ...enrichedData, id },
             lab_status: labStatus,
           };
 

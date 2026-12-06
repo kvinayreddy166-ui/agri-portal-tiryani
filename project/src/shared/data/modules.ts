@@ -1,10 +1,10 @@
 import {
   LayoutDashboard, PackageCheck, UsersRound,
   Archive, BarChart3, Tractor, ScrollText,
-  FolderOpen, Database, BookOpen, Gavel, CalendarDays,
+  FolderOpen, Database, BookOpen, CalendarDays,
   Phone, FileCheck, Files, Users,
   ClipboardCheck, FlaskConical, Calculator, Stethoscope, Scale,
-  Globe, Store, MessageSquarePlus, MessageSquareWarning, type LucideIcon,
+  Globe, Store, Building2, MessageSquarePlus, MessageSquareWarning, type LucideIcon,
 } from 'lucide-react';
 
 export interface ModuleMenuItem {
@@ -23,12 +23,12 @@ export interface ModuleMenuItem {
 export const MODULE_MENU_ITEMS: ModuleMenuItem[] = [
   // Overview
   { id: 'stock-analytics', label: 'Command Center', icon: PackageCheck, adminOnly: true, desc: 'Live stock, receipts and sales command view', descTe: 'లైవ్ స్టాక్, రసీట్లు & అమ్మకాల కమాండ్ వీక్షణ' },
+  { id: 'supervisor-dashboard', label: 'Officer Command Center', icon: Building2, adminOnly: true, desc: 'District / Division / Mandal compliance scorecard and backfill sync', descTe: 'జిల్లా / డివిజన్ / మండల స్కోర్‌కార్డ్ & బ్యాక్‌ఫిల్ సింక్' },
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, hidden: true, desc: 'Your daily overview and quick actions', descTe: 'మీ రోజువారీ అవలోకనం & త్వరిత చర్యలు' },
   { id: 'analytics', label: 'Reports', icon: BarChart3, adminOnly: true, desc: 'Portal reports and analytics', descTe: 'పోర్టల్ నివేదికలు & విశ్లేషణలు' },
 
   // Quality Control
   { id: 'acts-and-orders', label: 'Acts & Orders', icon: Scale, desc: 'Acts, rules, orders and ready reckoners', descTe: 'చట్టాలు, నిబంధనలు, ఉత్తర్వులు & రెడీ రెకనర్లు' },
-  { id: 'enforcement-tracker', label: 'Enforcement Tracker', icon: Gavel, desc: 'Track notices, cases and enforcement actions', descTe: 'నోటీసులు, కేసులు & అమలు చర్యలను ట్రాక్ చేయండి' },
   { id: 'forms-library', label: 'Forms & Library', icon: FolderOpen, desc: 'Statutory forms and document library', descTe: 'చట్టబద్ధ ఫారాలు & పత్ర లైబ్రరీ' },
   { id: 'inspection-enforcement', label: 'Inspection & Compliance', icon: ClipboardCheck, desc: 'Dealer inspections and compliance hub', descTe: 'డీలర్ తనిఖీలు & అనువర్తనం హబ్' },
   { id: 'license-services', label: 'License Desk', icon: FileCheck, desc: 'License applications and services', descTe: 'లైసెన్స్ దరఖాస్తులు & సేవలు' },
@@ -56,7 +56,7 @@ export const MODULE_MENU_ITEMS: ModuleMenuItem[] = [
   // Records & Admin
   { id: 'file-directory', label: 'Document Repository', icon: FolderOpen, adminOnly: true, desc: 'Uploaded documents and files', descTe: 'అప్‌లోడ్ చేసిన పత్రాలు & ఫైళ్లు' },
   { id: 'excel', label: 'Office Records', icon: Archive, adminOnly: true, desc: 'Excel uploads and office records', descTe: 'ఎక్స్‌ల్స్ అప్‌లోడ్‌లు & కార్యాలయ రికార్డులు' },
-  { id: 'officer-records', label: 'Records & Downloads', icon: Archive, desc: 'Your saved records and cloud storage', descTe: 'మీ సేవ్ చేసిన రికార్డులు & క్లౌడ్ నిల్వ' },
+  { id: 'officer-records', label: 'Downloads', icon: Archive, desc: 'Your archived documents and cloud storage', descTe: 'మీ ఆర్కైవ్ చేసిన పత్రాలు & క్లౌడ్ నిల్వ' },
   { id: 'user-management', label: 'User Management', icon: Users, adminOnly: true, desc: 'Manage registered officer accounts', descTe: 'నమోదిత అధికారి ఖాతాలను నిర్వహించండి' },
   { id: 'feedback-admin', label: 'Feedback Admin', icon: MessageSquareWarning, adminOnly: true, desc: 'Manage and respond to user feedback', descTe: 'వినియోగదారు ఫీడ్‌బ్యాక్‌ను నిర్వహించండి & ప్రతిస్పందించండి' },
 ];
@@ -89,11 +89,11 @@ export function moduleSections(items: ModuleMenuItem[], t: (key: string, telugu:
   const sections = [
     {
       title: t('Overview', 'అవలోకనం'),
-      ids: ['stock-analytics', 'dashboard', 'analytics'],
+      ids: ['stock-analytics', 'supervisor-dashboard', 'dashboard', 'analytics'],
     },
     {
       title: t('Quality Control', 'నాణ్యత నియంత్రణ'),
-      ids: ['acts-and-orders', 'enforcement-tracker', 'forms-library', 'inspection-enforcement', 'license-services', 'forms'],
+      ids: ['acts-and-orders', 'forms-library', 'inspection-enforcement', 'license-services', 'forms'],
     },
     {
       title: t('Field Advisories', 'ఫీల్డ్ సలహాలు'),
@@ -148,6 +148,7 @@ export function translateMenu(label: string) {
     More: 'మరిన్ని',
     Dashboard: 'డ్యాష్‌బోర్డ్',
     'Command Center': 'కమాండ్ సెంటర్',
+    'Officer Command Center': 'ఆఫీసర్ కమాండ్ సెంటర్',
     'Stock Analytics': 'స్టాక్ విశ్లేషణలు',
     'Stock Receipts & Sales': 'స్టాక్ రసీట్లు & అమ్మకాలు',
     'Stock Inventory': 'స్టాక్ ఇన్వెంటరీ',
@@ -157,7 +158,7 @@ export function translateMenu(label: string) {
     'Dealer Stock Tracking': 'డీలర్ స్టాక్ ట్రాకింగ్',
     'Farmer Database': 'రైతుల డేటాబేస్',
     'Officer Toolkit': 'ఆఫీసర్ టూల్‌కిట్',
-    'Records & Downloads': 'రికార్డులు & డౌన్‌లోడ్‌లు',
+    'Downloads': 'డౌన్‌లోడ్‌లు',
     'Field Tools': 'క్షేత్ర పరికరాలు',
     'Field Tools Hub': 'క్షేత్ర పరికరాల హబ్',
     'Government Portals': 'ప్రభుత్వ పోర్టల్స్',

@@ -28,6 +28,7 @@ Deno.serve(async (req: Request) => {
       district,
       mandal,
       division,
+      assigned_cluster,
       phone,
       otp,
     } = body;
@@ -35,6 +36,12 @@ Deno.serve(async (req: Request) => {
     // Validate required fields
     if (!email || !password || !full_name || !designation || !district || !mandal || !phone) {
       return errorResponse('All required fields must be provided', 400);
+    }
+
+    const cleanDesignation = String(designation).trim().toUpperCase();
+    const cleanCluster = String(assigned_cluster || '').trim();
+    if (cleanDesignation === 'AEO' && !cleanCluster) {
+      return errorResponse('Assigned Cluster is required for AEO registration.', 400);
     }
 
     const otpCode = String(otp ?? '').trim();
@@ -77,6 +84,26 @@ Deno.serve(async (req: Request) => {
       return errorResponse('This email is already registered. Please sign in instead.', 409);
     }
 
+    // Server-side jurisdiction duplicate check before consuming OTP
+    const { data: dupRows, error: dupErr } = await supabase.rpc('check_officer_jurisdiction_duplicate', {
+      p_district: String(district).trim(),
+      p_division: String(division || '').trim(),
+      p_mandal: String(mandal).trim(),
+      p_designation: cleanDesignation,
+      p_cluster: cleanCluster,
+    });
+    if (dupErr) {
+      console.error('Failed to check jurisdiction duplicate:', dupErr);
+      return errorResponse('Failed to validate jurisdiction availability.', 500);
+    }
+    const dup = Array.isArray(dupRows) ? dupRows[0] : dupRows;
+    if (dup?.is_duplicate) {
+      return errorResponse(
+        dup.message || 'An officer is already registered for this designation and jurisdiction. Please contact the AGRONIX Administrator.',
+        409
+      );
+    }
+
     // Atomically verify & consume the registration OTP
     const { data: otpCheck, error: otpErr } = await supabase.rpc('consume_officer_email_otp', {
       p_email: normalizedEmail,
@@ -111,6 +138,7 @@ Deno.serve(async (req: Request) => {
         district: String(district).trim(),
         mandal: String(mandal).trim(),
         division: String(division || '').trim(),
+        assigned_cluster: cleanCluster,
         phone: String(phone).trim(),
       },
     });
@@ -127,34 +155,57 @@ Deno.serve(async (req: Request) => {
       return errorResponse('Failed to create user account', 500);
     }
 
-    // Create officer profile in database
+    // Create officer profile in database with Pending Admin Approval status
     const profileRow = {
       id: newUser.user.id,
       full_name: String(full_name).trim(),
-      designation: String(designation).trim(),
+      designation: cleanDesignation,
       hrms_id: String(hrms_id || '').trim(),
       qualification: String(qualification || '').trim(),
       district: String(district).trim(),
       mandal: String(mandal).trim(),
       division: String(division || '').trim(),
+      assigned_cluster: cleanCluster,
       phone: String(phone).trim(),
       email: normalizedEmail,
       role: 'officer',
-      status: 'active',
+      status: 'pending',
     };
 
     const { error: profileError } = await supabase
       .from('officer_profiles')
-      .upsert(profileRow);
+      .insert(profileRow);
 
     if (profileError) {
       console.error('Failed to create officer profile:', profileError);
-      // Don't fail the whole request - user is created, profile can be fixed later
+      // Roll back auth user on jurisdiction/trigger conflict so no orphan auth account remains
+      await supabase.auth.admin.deleteUser(newUser.user.id);
+      const isConflict = profileError.code === 'P0001' || /already registered/i.test(profileError.message || '');
+      return errorResponse(
+        isConflict
+          ? profileError.message
+          : 'Failed to create officer profile. Please try again.',
+        isConflict ? 409 : 500
+      );
     }
+
+    // Record initial registration event in audit history
+    await supabase.from('officer_registration_history').insert({
+      officer_id: newUser.user.id,
+      action: 'registered',
+      new_district: profileRow.district,
+      new_division: profileRow.division,
+      new_mandal: profileRow.mandal,
+      new_designation: profileRow.designation,
+      new_cluster: profileRow.assigned_cluster,
+      new_status: 'pending',
+      reason: 'Officer self-registration submitted (pending admin approval)',
+    });
 
     return json({
       success: true,
-      message: 'Officer account created successfully',
+      pendingApproval: true,
+      message: 'Registration submitted and is pending AGRONIX Administrator approval.',
       user: {
         id: newUser.user.id,
         email: normalizedEmail,

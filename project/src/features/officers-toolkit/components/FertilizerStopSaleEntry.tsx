@@ -12,6 +12,7 @@ import {
 import { ToastContainer, useToast } from '../../../shared/components/ui/Toast';
 import { ConfirmDialog } from '../../../shared/components/ui/ConfirmDialog';
 import { useConfirmDialog } from '../../../shared/components/ui/useConfirmDialog';
+import { patchEmptyOfficerFields, useOfficerJurisdictionAutofill } from '../hooks/useOfficerJurisdictionAutofill';
 import {
   buildNoticeWordDocument,
   designationOptionsFor,
@@ -356,6 +357,18 @@ export function FertilizerStopSaleEntry({ onRevoke }: { onRevoke?: (order: Saved
   const overLimitWarned = useRef(false);
   const { toasts, removeToast, showSaved, showLoaded, showDeleted, showReset, showSuccess, showInfo, showWarning } = useToast();
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+
+  useOfficerJurisdictionAutofill((defaults) => {
+    setForm((prev) =>
+      patchEmptyOfficerFields(prev as unknown as Record<string, unknown>, defaults, {
+        officerName: 'officerName',
+        designation: 'officerDesignation',
+        district: 'district',
+        division: 'division',
+        mandal: 'mandal',
+      }) as unknown as FertStopSaleFormState
+    );
+  });
 
   const updateStopDays = (value: string) => {
     updateForm({ stopDays: value });

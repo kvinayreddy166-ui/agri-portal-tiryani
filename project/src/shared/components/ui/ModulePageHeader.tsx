@@ -13,8 +13,8 @@ type ModulePageHeaderProps = {
 
 export function ModulePageHeader({ title, subtitle, icon: Icon, onBack, actions, className = '' }: ModulePageHeaderProps) {
   return (
-    <div className={`flex items-start justify-between gap-3 ${className}`}>
-      <div className="flex min-w-0 items-start gap-3">
+    <div className={`flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between ${className}`}>
+      <div className="flex min-w-0 flex-1 items-start gap-3">
         {onBack && <BackButton onClick={onBack} className="mt-1.5" />}
         {Icon && (
           <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:ring-emerald-800/60 sm:h-11 sm:w-11">
@@ -28,7 +28,7 @@ export function ModulePageHeader({ title, subtitle, icon: Icon, onBack, actions,
           )}
         </div>
       </div>
-      {actions && <div className="flex shrink-0 items-center gap-2 pt-0.5">{actions}</div>}
+      {actions && <div className="flex shrink-0 flex-wrap items-center gap-2 pt-0.5">{actions}</div>}
     </div>
   );
 }

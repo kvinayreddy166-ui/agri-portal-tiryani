@@ -16,6 +16,7 @@ import { exportDraftsFile, loadPersistedDrafts, loadPersistedForm, persistDraftR
 import { OfficerCloudSyncService } from '../services/officerCloudSyncService';
 import { confirmDiscardIfDirty, useDirtyGuard } from '../inspection/useDirtyGuard';
 import { OfficerDocumentArchiveService } from '../services/officerDocumentArchiveService';
+import { patchEmptyOfficerFields, useOfficerJurisdictionAutofill } from '../hooks/useOfficerJurisdictionAutofill';
 import { useDealers, dealerAddressLine } from '../../../shared/hooks/useDealers';
 import { DealerPartySelect } from '../../../shared/components/DealerPartySelect';
 import type { Dealer } from '../../../shared/types/database';
@@ -149,6 +150,14 @@ export function SeedDealerInspection({ embedded = false }: { embedded?: boolean 
   const { toasts, removeToast, showSaved, showLoaded, showDeleted, showReset, showSuccess, showInfo, showWarning } = useToast();
   const [confirmAction, setConfirmAction] = useState<{ title: string; message?: string; action: () => void } | null>(null);
   const [form, setForm] = useState<InspectionForm>(() => loadPersistedForm(FORM_KEY, initialForm, migrateForm));
+
+  useOfficerJurisdictionAutofill((defaults) => {
+    setForm((prev) =>
+      patchEmptyOfficerFields(prev as unknown as Record<string, unknown>, defaults, {
+        officerName: 'inspectorName',
+      }) as unknown as InspectionForm
+    );
+  });
   const [drafts, setDrafts] = useState<DraftRecord[]>(() => loadPersistedDrafts(DRAFTS_KEY, migrateForm));
   const { askConfirm, confirmDialog } = useConfirmDialog();
   const [activeDraftId, setActiveDraftId] = useState<string | null>(null);

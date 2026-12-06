@@ -35,6 +35,7 @@ import { ConfirmDialog } from '../../../shared/components/ui/ConfirmDialog';
 import { ToastContainer, useToast } from '../../../shared/components/ui/Toast';
 import {
   OfficerCloudSyncService,
+  isCoveringLetterSamplePayload,
   type UnifiedOfficerRecord,
 } from '../services/officerCloudSyncService';
 import { OfficerDocumentArchiveService } from '../services/officerDocumentArchiveService';
@@ -48,7 +49,7 @@ import type {
   UploadStatus,
 } from '../types/officerArchiveTypes';
 import type { StatutoryCommodity } from '../../auth/types/officerAuth';
-import { TELANGANA_DISTRICTS, TELANGANA_DISTRICT_MANDAL_MAPPING, normalizeDistrictName } from '../../../shared/data/telanganaDistrictMandalData';
+import { TELANGANA_DISTRICTS, TELANGANA_DISTRICT_MANDAL_MAPPING, getMandalsForDistrict, normalizeDistrictName } from '../../../shared/data/telanganaDistrictMandalData';
 
 type DocumentCommodity = StatutoryCommodity;
 
@@ -81,7 +82,7 @@ const COMMODITY_LABELS: Record<DocumentCommodity, { en: string; te: string }> = 
 };
 
 /** Resolves the commodity for a sample document from archive metadata or source module. */
-function getDocumentCommodity(doc: OfficerDocumentArchiveRecord): DocumentCommodity | null {
+export function getDocumentCommodity(doc: OfficerDocumentArchiveRecord): DocumentCommodity | null {
   const metaCommodity = String((doc.metadata_json as Record<string, unknown> | undefined)?.commodity ?? '').toLowerCase();
   if (metaCommodity === 'fertilizer' || metaCommodity === 'pesticide' || metaCommodity === 'seed') {
     return metaCommodity;
@@ -282,6 +283,9 @@ const normalizeSavedCategoryText = (value: unknown) =>
 const squashLocationKey = (value: unknown) =>
   String(value ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
 
+const normalizeMandalKey = (value: unknown) =>
+  squashLocationKey(String(value ?? '').replace(/\(\s*mandal\s*\)/gi, '')).replace(/mandal$/, '');
+
 const KNOWN_DISTRICT_KEYS = new Set(
   TELANGANA_DISTRICTS.map((d) => squashLocationKey(normalizeDistrictName(d)))
 );
@@ -289,7 +293,7 @@ const KNOWN_DISTRICT_KEYS = new Set(
 const KNOWN_MANDAL_KEYS = new Set(
   Object.values(TELANGANA_DISTRICT_MANDAL_MAPPING)
     .flat()
-    .map((m) => squashLocationKey(m).replace(/mandal$/, ''))
+    .map((m) => normalizeMandalKey(m))
 );
 
 // Canonical display name per mandal (first mapping entry wins, dedupes the
@@ -298,7 +302,7 @@ const MANDAL_DISPLAY_NAMES = new Map<string, string>();
 Object.values(TELANGANA_DISTRICT_MANDAL_MAPPING)
   .flat()
   .forEach((m) => {
-    const k = squashLocationKey(m).replace(/mandal$/, '');
+    const k = normalizeMandalKey(m);
     if (!MANDAL_DISPLAY_NAMES.has(k)) MANDAL_DISPLAY_NAMES.set(k, m);
   });
 
@@ -330,15 +334,19 @@ function collectLocationValues(source: unknown, keyPattern: RegExp, depth = 0): 
  * trusted when they resolve to a known Telangana district/mandal, so labels
  * like "Field Inspection" or "Local Storage" never produce false matches.
  */
-function getLocationCandidates(meta: unknown, location?: string | null) {
+export function getLocationCandidates(meta: unknown, location?: string | null) {
   const districts = collectLocationValues(meta, /district/i);
   const mandals = collectLocationValues(meta, /mandal/i);
-  if (location) {
-    for (const segment of location.split(',')) {
+  const extraLocations = [
+    ...collectLocationValues(meta, /^(location|place|premisesLocation|placeOfCollection|manualPlaceOfCollection)$/i),
+    ...(location ? [location] : []),
+  ];
+  for (const loc of extraLocations) {
+    for (const segment of loc.split(',')) {
       const seg = segment.trim();
       if (!seg) continue;
       if (isKnownDistrictName(seg)) districts.push(seg);
-      if (KNOWN_MANDAL_KEYS.has(squashLocationKey(seg).replace(/mandal$/, ''))) mandals.push(seg);
+      if (KNOWN_MANDAL_KEYS.has(normalizeMandalKey(seg))) mandals.push(seg);
     }
   }
   return { districts, mandals };
@@ -350,8 +358,266 @@ function districtMatchesFilter(candidates: string[], filter: string): boolean {
 }
 
 function mandalMatchesFilter(candidates: string[], filter: string): boolean {
-  const target = squashLocationKey(filter).replace(/mandal$/, '');
-  return candidates.some((c) => squashLocationKey(c).replace(/mandal$/, '') === target);
+  const target = normalizeMandalKey(filter);
+  return candidates.some((c) => normalizeMandalKey(c) === target);
+}
+
+export function matchesLocationFilters(
+  meta: unknown,
+  location: string | null | undefined,
+  districtFilter: string,
+  mandalFilter: string
+): boolean {
+  if (districtFilter === 'all' && mandalFilter === 'all') return true;
+  const { districts, mandals } = getLocationCandidates(meta, location);
+
+  if (mandalFilter !== 'all' && !mandalMatchesFilter(mandals, mandalFilter)) {
+    return false;
+  }
+
+  if (districtFilter !== 'all') {
+    if (districts.length > 0) {
+      if (!districtMatchesFilter(districts, districtFilter)) return false;
+    } else {
+      const allowedMandalKeys = new Set(getMandalsForDistrict(districtFilter).map(normalizeMandalKey));
+      const inferredInDistrict = mandals.some((m) => allowedMandalKeys.has(normalizeMandalKey(m)));
+      if (!inferredInDistrict) return false;
+    }
+  }
+
+  return true;
+}
+
+export function parseRecordsHubDate(value?: string | null): number {
+  if (!value) return 0;
+  const trimmed = value.trim();
+  if (!trimmed) return 0;
+  const dmy = trimmed.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/);
+  if (dmy) {
+    const day = Number(dmy[1]);
+    const month = Number(dmy[2]);
+    const year = Number(dmy[3]);
+    if (month >= 1 && month <= 12 && day >= 1 && day <= 31) {
+      return new Date(year, month - 1, day).getTime();
+    }
+  }
+  const ymd = trimmed.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (ymd) {
+    return new Date(Number(ymd[1]), Number(ymd[2]) - 1, Number(ymd[3])).getTime();
+  }
+  const parsed = new Date(trimmed).getTime();
+  return Number.isNaN(parsed) ? 0 : parsed;
+}
+
+export function matchesQuickDateFilter(
+  itemTime: number,
+  dateFilter: 'all' | 'today' | '7days' | '30days',
+  now = Date.now()
+): boolean {
+  if (dateFilter === 'all') return true;
+  if (!itemTime) return false;
+  const nowDate = new Date(now);
+  const startOfToday = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate()).getTime();
+  const oneDay = 24 * 60 * 60 * 1000;
+  if (dateFilter === 'today') return itemTime >= startOfToday && itemTime < startOfToday + oneDay;
+  if (dateFilter === '7days') return itemTime >= startOfToday - 6 * oneDay && itemTime < startOfToday + oneDay;
+  if (dateFilter === '30days') return itemTime >= startOfToday - 29 * oneDay && itemTime < startOfToday + oneDay;
+  return true;
+}
+
+export function getLabOrEnforcementGroupTitle(record: UnifiedOfficerRecord): { title: string; te: string } {
+  if (getRecordSavedCategory(record) === 'stop_sales') {
+    return { title: 'Enforcement', te: 'అమలు వివరాలు' };
+  }
+  return { title: 'Lab Details', te: 'ల్యాబ్ వివరాలు' };
+}
+
+/**
+ * Derives UnifiedOfficerRecord entries from archived non-covering-letter documents
+ * (statutory sample forms, orders, notices, inspections) that are not already
+ * represented in the cloud/local records tables.
+ */
+export function deriveRecordsFromArchivedDocuments(
+  documents: OfficerDocumentArchiveRecord[],
+  existingRecords: UnifiedOfficerRecord[]
+): UnifiedOfficerRecord[] {
+  const norm = (v: unknown) => String(v ?? '').trim().toLowerCase().replace(/\s+/g, ' ');
+  const pick = (...vals: unknown[]) => vals.map((v) => String(v ?? '').trim()).find(Boolean) || '';
+
+  const seenKeys = new Set<string>();
+  const registerKey = (
+    category: UnifiedOfficerRecord['category'],
+    subType: string,
+    commodity: string,
+    referenceNumber: string,
+    entityName: string,
+    recordDate: string
+  ) => {
+    const refNorm = norm(referenceNumber);
+    if (category === 'sample') {
+      if (refNorm && refNorm !== 'n/a') {
+        seenKeys.add(`sample:${commodity}:${refNorm}`);
+      }
+      seenKeys.add(`sample-entity:${commodity}:${refNorm}:${norm(entityName)}:${norm(recordDate)}`);
+      return;
+    }
+    if (category === 'order') {
+      seenKeys.add(`order:${norm(subType)}:${commodity}:${refNorm}:${norm(entityName)}`);
+      return;
+    }
+    seenKeys.add(`inspection:${commodity}:${refNorm}:${norm(entityName)}:${norm(recordDate)}`);
+  };
+
+  for (const rec of existingRecords) {
+    registerKey(rec.category, rec.subType, rec.commodity, rec.referenceNumber, rec.entityName, rec.recordDate);
+  }
+
+  const derived: UnifiedOfficerRecord[] = [];
+  for (const doc of documents) {
+    const mod = String(doc.source_module || '').toLowerCase();
+    const docNameLower = String(doc.document_name || '').toLowerCase();
+    if (
+      mod.includes('covering_letter') ||
+      mod.includes('coveringletter') ||
+      docNameLower.includes('covering_letter') ||
+      docNameLower.includes('covering letter') ||
+      isCoveringLetterSamplePayload(doc.metadata_json)
+    ) {
+      continue;
+    }
+
+    if (
+      doc.document_category !== 'sample' &&
+      doc.document_category !== 'order' &&
+      doc.document_category !== 'notice' &&
+      doc.document_category !== 'inspection'
+    ) {
+      continue;
+    }
+
+    const meta = (doc.metadata_json && typeof doc.metadata_json === 'object' ? doc.metadata_json : {}) as Record<string, unknown>;
+    const payload = (meta.payload && typeof meta.payload === 'object' ? meta.payload : {}) as Record<string, unknown>;
+    const commodity: StatutoryCommodity = getDocumentCommodity(doc) ?? 'fertilizer';
+    const { districts, mandals } = getLocationCandidates(meta, null);
+    const locationText = [mandals[0], districts[0]].filter(Boolean).join(', ');
+
+    if (doc.document_category === 'sample') {
+      const referenceNumber =
+        pick(doc.document_number, meta.codeNo, meta.sampleCode, payload.codeNumber, payload.sampleCode, payload.codeNo) ||
+        doc.document_name;
+      const entityName = pick(meta.firmName, meta.dealerName, payload.dealerName, payload.firmName) || 'N/A';
+      const recordDate =
+        pick(meta.samplingDate, payload.samplingDate, payload.date, doc.document_date) ||
+        String(doc.created_at || '').slice(0, 10);
+      const refNorm = norm(referenceNumber);
+      const dedupeKey =
+        refNorm && refNorm !== 'n/a' && refNorm !== norm(doc.document_name)
+          ? `sample:${commodity}:${refNorm}`
+          : `sample-entity:${commodity}:${refNorm}:${norm(entityName)}:${norm(recordDate)}`;
+      if (seenKeys.has(dedupeKey)) continue;
+      seenKeys.add(dedupeKey);
+
+      derived.push({
+        id: `archive-rec-${doc.id}`,
+        source: 'cloud',
+        category: 'sample',
+        subType: commodity,
+        commodity,
+        title: `${commodity.toUpperCase()} SAMPLE`,
+        referenceNumber,
+        entityName,
+        recordDate,
+        location: locationText || 'N/A',
+        details: meta,
+        synced: doc.upload_status === 'saved_to_cloud',
+        createdAt: doc.created_at || recordDate,
+        officerId: doc.user_id ?? null,
+      });
+      continue;
+    }
+
+    if (doc.document_category === 'inspection') {
+      const referenceNumber =
+        pick(
+          doc.document_number,
+          meta.licenceNumber,
+          meta.licenseNumber,
+          meta.licenceNo,
+          meta.licenseNo,
+          payload.licenceNumber,
+          payload.licenseNumber,
+          payload.licenceNo,
+          payload.licenseNo
+        ) || 'N/A';
+      const entityName = pick(meta.firmName, meta.dealerName, payload.firmName, payload.dealerName) || 'N/A';
+      const recordDate =
+        pick(doc.document_date, meta.inspectionDate, payload.inspectionDate) ||
+        String(doc.created_at || '').slice(0, 10);
+      const dedupeKey = `inspection:${commodity}:${norm(referenceNumber)}:${norm(entityName)}:${norm(recordDate)}`;
+      if (seenKeys.has(dedupeKey)) continue;
+      seenKeys.add(dedupeKey);
+
+      derived.push({
+        id: `archive-rec-${doc.id}`,
+        source: 'cloud',
+        category: 'inspection',
+        subType: commodity,
+        commodity,
+        title: `${commodity.toUpperCase()} DEALER INSPECTION`,
+        referenceNumber,
+        entityName,
+        recordDate,
+        location: locationText || 'Field Inspection',
+        details: meta,
+        synced: doc.upload_status === 'saved_to_cloud',
+        createdAt: doc.created_at || recordDate,
+        officerId: doc.user_id ?? null,
+      });
+      continue;
+    }
+
+    // Order / Notice
+    const savedCategory = getDocumentSavedCategory(doc);
+    const subType =
+      mod.includes('seizure') || savedCategory === 'seizures'
+        ? 'seizure'
+        : mod.includes('revoc')
+          ? 'revocation'
+          : mod.includes('stop_sale') || savedCategory === 'stop_sales'
+            ? 'stop_sale'
+            : doc.document_category === 'notice' || mod.includes('show_cause') || savedCategory === 'scn_memos'
+              ? 'show_cause'
+              : doc.source_module || 'stop_sale';
+    const referenceNumber =
+      pick(doc.document_number, meta.orderNumber, meta.noticeNumber, meta.memoNumber, meta.refNumber, payload.orderNumber, payload.noticeNumber) ||
+      doc.document_name;
+    const entityName = pick(meta.firmName, meta.dealerName, payload.firmName, payload.dealerName) || 'N/A';
+    const recordDate =
+      pick(doc.document_date, meta.noticeDate, meta.orderDate, payload.noticeDate, payload.orderDate) ||
+      String(doc.created_at || '').slice(0, 10);
+    const dedupeKey = `order:${norm(subType)}:${commodity}:${norm(referenceNumber)}:${norm(entityName)}`;
+    if (seenKeys.has(dedupeKey)) continue;
+    seenKeys.add(dedupeKey);
+
+    derived.push({
+      id: `archive-rec-${doc.id}`,
+      source: 'cloud',
+      category: 'order',
+      subType,
+      commodity,
+      title: `${subType.replace(/_/g, ' ').toUpperCase()} - ${commodity.toUpperCase()}`,
+      referenceNumber,
+      entityName,
+      recordDate,
+      location: locationText || 'N/A',
+      details: { ...meta, archivedDocumentId: doc.id },
+      synced: doc.upload_status === 'saved_to_cloud',
+      createdAt: doc.created_at || recordDate,
+      officerId: doc.user_id ?? null,
+    });
+  }
+
+  return derived;
 }
 
 export function getRecordSavedCategory(record: UnifiedOfficerRecord): string {
@@ -395,14 +661,14 @@ export function getDocumentSavedCategory(doc: OfficerDocumentArchiveRecord): str
 }
 
 export function getEnforcementTrackerHref(categoryFilter: string): string | null {
-  if (categoryFilter === 'scn_memos') return '/officer-toolkit/enforcement-tracker?tab=deadlines';
+  if (categoryFilter === 'scn_memos') return '/officer-toolkit/supervisor-dashboard?view=tracker&tab=scn';
   if (categoryFilter === 'stop_sales' || categoryFilter === 'seizures') {
-    return '/officer-toolkit/enforcement-tracker?tab=scorecards';
+    return '/officer-toolkit/supervisor-dashboard?view=tracker&tab=scorecards';
   }
   return null;
 }
 
-const RECORD_ADDRESS_KEY_RE =
+export const RECORD_ADDRESS_KEY_RE =
   /^(dealer_?address|firm_?address|party_?address|premises_?address|office_?address|address_?lines|address)$/i;
 const RECORD_ADDRESS_PREFERRED_KEYS = [
   'dealerAddress',
@@ -419,7 +685,7 @@ function stringifyAddressValue(val: unknown): string {
 }
 
 /** Finds the dealer/firm address inside a record's details (incl. nested form/data/payload). */
-function findRecordAddress(details: Record<string, unknown> | null | undefined): string {
+export function findRecordAddress(details: Record<string, unknown> | null | undefined): string {
   if (!details || typeof details !== 'object') return '';
   const objects: Record<string, unknown>[] = [details];
   for (const key of ['form', 'data', 'payload']) {
@@ -504,22 +770,22 @@ function findRecordField(
 }
 
 /** Finds the dealer licence/authorization number inside a record's details (incl. nested form/data/payload). */
-function findRecordLicence(details: Record<string, unknown> | null | undefined): { key: string; value: string } | null {
+export function findRecordLicence(details: Record<string, unknown> | null | undefined): { key: string; value: string } | null {
   return findRecordField(details, RECORD_LICENCE_PREFERRED_KEYS, RECORD_LICENCE_KEY_RE);
 }
 
 /** Finds the original stop-sale notice number referenced by a revocation record. */
-function findRecordNoticeNo(details: Record<string, unknown> | null | undefined): { key: string; value: string } | null {
+export function findRecordNoticeNo(details: Record<string, unknown> | null | undefined): { key: string; value: string } | null {
   return findRecordField(details, RECORD_NOTICE_PREFERRED_KEYS, RECORD_NOTICE_KEY_RE);
 }
 
 export function OfficerRecordsHub() {
-  const { user, officerProfile, isAdminUser } = useAuth();
+  const { user, officerProfile, isAdminUser, isElevatedOfficerUser } = useAuth();
   const { t } = useLanguage();
   const toast = useToast();
 
-  // View tabs: documents (archived files) vs records (statutory form records)
-  const [activeTab, setActiveTab] = useState<'documents' | 'records'>('documents');
+  // Documents view (Records moved to Officer Command Center)
+  const activeTab = 'documents' as 'documents' | 'records';
 
   // Display Mode: 'list' (default as requested) vs 'grid'
   const [viewMode, setViewMode] = useState<'list' | 'grid'>('grid');
@@ -696,9 +962,15 @@ export function OfficerRecordsHub() {
     }
   };
 
+  // Combine cloud/local records with non-covering-letter archived documents
+  const allRecords = useMemo(
+    () => [...records, ...deriveRecordsFromArchivedDocuments(documents, records)],
+    [documents, records]
+  );
+
   // Sync status for local (not-yet-cloud) form records
-  const pendingSyncCount = useMemo(() => records.filter((r) => !r.synced).length, [records]);
-  const cloudRecordCount = useMemo(() => records.filter((r) => r.synced).length, [records]);
+  const pendingSyncCount = useMemo(() => allRecords.filter((r) => !r.synced).length, [allRecords]);
+  const cloudRecordCount = useMemo(() => allRecords.filter((r) => r.synced).length, [allRecords]);
   const enforcementTrackerHref = getEnforcementTrackerHref(categoryFilter);
 
   // Manual "Sync now" — re-push every local-only record to Supabase
@@ -836,7 +1108,6 @@ export function OfficerRecordsHub() {
     if (!recordToDelete) return;
     const target = recordToDelete;
     setRecordToDelete(null);
-    setRecords((curr) => curr.filter((r) => r.id !== target.id));
     if (selectedRecord?.id === target.id) {
       setSelectedRecord(null);
     }
@@ -846,6 +1117,25 @@ export function OfficerRecordsHub() {
       next.delete(`rec-${target.id}`);
       return next;
     });
+    if (target.id.startsWith('archive-rec-')) {
+      const docId = target.id.slice('archive-rec-'.length);
+      const archivedDoc = documents.find((d) => d.id === docId);
+      setDocuments((prev) => prev.filter((d) => d.id !== docId));
+      try {
+        if (archivedDoc) {
+          await OfficerDocumentArchiveService.deleteDocument(
+            archivedDoc.id,
+            archivedDoc.object_key,
+            archivedDoc.original_sha256 || archivedDoc.content_hash
+          );
+          setStorageStats(await OfficerDocumentArchiveService.getStorageOverview());
+        }
+      } catch {
+        void loadAllData(true);
+      }
+      return;
+    }
+    setRecords((curr) => curr.filter((r) => r.id !== target.id));
     try {
       await OfficerCloudSyncService.deleteRecord(target);
     } catch {
@@ -883,7 +1173,7 @@ export function OfficerRecordsHub() {
         targets.push({ kind: 'document', doc: d, label: d.document_name });
       }
     });
-    records.forEach((r) => {
+    allRecords.forEach((r) => {
       if (selectedItemIds.has(`rec-${r.id}`)) {
         targets.push({ kind: 'record', record: r, label: r.referenceNumber || r.entityName || r.title });
       }
@@ -911,12 +1201,30 @@ export function OfficerRecordsHub() {
           }
           deletedDocIds.add(target.doc.id);
         } else if (target.kind === 'record' && target.record) {
-          const ok = await OfficerCloudSyncService.deleteRecord(target.record);
-          if (ok === false) {
-            failed += 1;
-            continue;
+          if (target.record.id.startsWith('archive-rec-')) {
+            const docId = target.record.id.slice('archive-rec-'.length);
+            const archivedDoc = documents.find((d) => d.id === docId);
+            if (archivedDoc) {
+              const ok = await OfficerDocumentArchiveService.deleteDocument(
+                archivedDoc.id,
+                archivedDoc.object_key,
+                archivedDoc.original_sha256 || archivedDoc.content_hash
+              );
+              if (ok === false) {
+                failed += 1;
+                continue;
+              }
+              deletedDocIds.add(archivedDoc.id);
+            }
+            deletedRecordIds.add(target.record.id);
+          } else {
+            const ok = await OfficerCloudSyncService.deleteRecord(target.record);
+            if (ok === false) {
+              failed += 1;
+              continue;
+            }
+            deletedRecordIds.add(target.record.id);
           }
-          deletedRecordIds.add(target.record.id);
         }
       } catch {
         failed += 1;
@@ -963,14 +1271,7 @@ export function OfficerRecordsHub() {
   };
 
   // Parse a record/document date string to a timestamp (supports ISO and DD-MM-YYYY / DD/MM/YYYY)
-  const parseItemDate = useCallback((value?: string | null): number => {
-    if (!value) return 0;
-    const iso = new Date(value).getTime();
-    if (!Number.isNaN(iso)) return iso;
-    const m = value.match(/(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);
-    if (m) return new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1])).getTime();
-    return 0;
-  }, []);
+  const parseItemDate = useCallback((value?: string | null): number => parseRecordsHubDate(value), []);
 
   // Available years (calendar + financial year) from documents and records
   const availableYears = useMemo(() => {
@@ -983,7 +1284,7 @@ export function OfficerRecordsHub() {
         if (fy) years.add(fy);
       }
     });
-    records.forEach((r) => {
+    allRecords.forEach((r) => {
       const ts = parseItemDate(r.recordDate);
       if (ts) {
         years.add(String(new Date(ts).getFullYear()));
@@ -993,7 +1294,7 @@ export function OfficerRecordsHub() {
     });
     if (years.size === 0) years.add(new Date().getFullYear().toString());
     return Array.from(years).sort(yearOptionSort);
-  }, [documents, records, parseItemDate]);
+  }, [documents, allRecords, parseItemDate]);
 
   // Districts/mandals actually present in the loaded documents & records —
   // the admin filter dropdowns only offer locations that have data. Mandal
@@ -1014,27 +1315,27 @@ export function OfficerRecordsHub() {
         }
       });
       mandals.forEach((m) => {
-        const k = squashLocationKey(m).replace(/mandal$/, '');
+        const k = normalizeMandalKey(m);
         if (KNOWN_MANDAL_KEYS.has(k)) mandalOptions.set(k, MANDAL_DISPLAY_NAMES.get(k) ?? m.trim());
       });
     };
 
     documents.forEach((d) => ingest(d.metadata_json, null));
-    records.forEach((r) => ingest(r.details, r.location));
+    allRecords.forEach((r) => ingest(r.details, r.location));
 
     let scopedMandals = mandalOptions;
     if (districtFilter !== 'all') {
+      const allowedMandalKeys = new Set(getMandalsForDistrict(districtFilter).map(normalizeMandalKey));
       scopedMandals = new Map<string, string>();
       for (const item of items) {
-        const inDistrict =
-          item.districts.length === 0 ||
-          item.districts.some((d) => districtMatchesFilter([d], districtFilter));
-        if (!inDistrict) continue;
+        if (item.districts.length > 0 && !item.districts.some((d) => districtMatchesFilter([d], districtFilter))) {
+          continue;
+        }
         item.mandals.forEach((m) => {
-          const k = squashLocationKey(m).replace(/mandal$/, '');
-          if (KNOWN_MANDAL_KEYS.has(k)) {
-            scopedMandals.set(k, MANDAL_DISPLAY_NAMES.get(k) ?? m.trim());
-          }
+          const k = normalizeMandalKey(m);
+          if (!KNOWN_MANDAL_KEYS.has(k)) return;
+          if (allowedMandalKeys.size > 0 && !allowedMandalKeys.has(k)) return;
+          scopedMandals.set(k, MANDAL_DISPLAY_NAMES.get(k) ?? m.trim());
         });
       }
     }
@@ -1044,7 +1345,7 @@ export function OfficerRecordsHub() {
       availableDistricts: Array.from(districtOptions.values()).sort(byName),
       availableMandals: Array.from(scopedMandals.values()).sort(byName),
     };
-  }, [documents, records, districtFilter]);
+  }, [documents, allRecords, districtFilter]);
 
   // Filtered Documents
   const filteredDocuments = useMemo(() => {
@@ -1061,12 +1362,8 @@ export function OfficerRecordsHub() {
 
       // District/Mandal filter (admin only) - scans all metadata keys
       // (district, manualDistrict, payload/details/form nested objects, ...).
-      // Items without any location data are kept so the filter never hides
-      // records whose location simply isn't stored.
-      if (isAdminUser && (districtFilter !== 'all' || mandalFilter !== 'all')) {
-        const { districts, mandals } = getLocationCandidates(doc.metadata_json, null);
-        if (districtFilter !== 'all' && districts.length > 0 && !districtMatchesFilter(districts, districtFilter)) return false;
-        if (mandalFilter !== 'all' && mandals.length > 0 && !mandalMatchesFilter(mandals, mandalFilter)) return false;
+      if (isAdminUser && !matchesLocationFilters(doc.metadata_json, null, districtFilter, mandalFilter)) {
+        return false;
       }
 
       // Year / Month / Quick-date filters — parse document_date (ISO or
@@ -1082,17 +1379,10 @@ export function OfficerRecordsHub() {
       if (monthFilter !== 'all') {
         if (!docTime || (new Date(docTime).getMonth() + 1).toString().padStart(2, '0') !== monthFilter) return false;
       }
-      if (dateFilter !== 'all') {
-        if (!docTime) return false;
-        const now = Date.now();
-        const oneDay = 24 * 60 * 60 * 1000;
-        if (dateFilter === 'today' && now - docTime > oneDay) return false;
-        if (dateFilter === '7days' && now - docTime > 7 * oneDay) return false;
-        if (dateFilter === '30days' && now - docTime > 30 * oneDay) return false;
-      }
+      if (!matchesQuickDateFilter(docTime, dateFilter)) return false;
 
       if (searchQuery.trim()) {
-        const q = searchQuery.toLowerCase();
+        const q = searchQuery.trim().toLowerCase();
         const nameMatch = doc.document_name.toLowerCase().includes(q);
         const origMatch = doc.original_filename?.toLowerCase().includes(q);
         const numMatch = doc.document_number ? doc.document_number.toLowerCase().includes(q) : false;
@@ -1108,17 +1398,15 @@ export function OfficerRecordsHub() {
 
   // Filtered Form Records
   const filteredRecords = useMemo(() => {
-    return records.filter((rec) => {
+    return allRecords.filter((rec) => {
       if (categoryFilter !== 'all' && getRecordSavedCategory(rec) !== categoryFilter) return false;
       if (commodityFilter !== 'all' && rec.commodity !== commodityFilter) return false;
 
       // District/Mandal filter (admin only) - scans record details (incl.
       // nested form/payload objects and manualDistrict/manualMandal) plus
       // known district/mandal segments of the display location string.
-      if (isAdminUser && (districtFilter !== 'all' || mandalFilter !== 'all')) {
-        const { districts, mandals } = getLocationCandidates(rec.details, rec.location);
-        if (districtFilter !== 'all' && districts.length > 0 && !districtMatchesFilter(districts, districtFilter)) return false;
-        if (mandalFilter !== 'all' && mandals.length > 0 && !mandalMatchesFilter(mandals, mandalFilter)) return false;
+      if (isAdminUser && !matchesLocationFilters(rec.details, rec.location, districtFilter, mandalFilter)) {
+        return false;
       }
 
       // Year / Month / Quick-date filters (recordDate may be ISO or DD-MM-YYYY).
@@ -1134,17 +1422,10 @@ export function OfficerRecordsHub() {
       if (monthFilter !== 'all') {
         if (!recTime || (new Date(recTime).getMonth() + 1).toString().padStart(2, '0') !== monthFilter) return false;
       }
-      if (dateFilter !== 'all') {
-        if (!recTime) return false;
-        const now = Date.now();
-        const oneDay = 24 * 60 * 60 * 1000;
-        if (dateFilter === 'today' && now - recTime > oneDay) return false;
-        if (dateFilter === '7days' && now - recTime > 7 * oneDay) return false;
-        if (dateFilter === '30days' && now - recTime > 30 * oneDay) return false;
-      }
+      if (!matchesQuickDateFilter(recTime, dateFilter)) return false;
 
       if (searchQuery.trim()) {
-        const query = searchQuery.toLowerCase();
+        const query = searchQuery.trim().toLowerCase();
         const matchesRef = (rec.referenceNumber || '').toLowerCase().includes(query);
         const matchesEntity = (rec.entityName || '').toLowerCase().includes(query);
         const matchesTitle = (rec.title || '').toLowerCase().includes(query);
@@ -1155,7 +1436,7 @@ export function OfficerRecordsHub() {
       }
       return true;
     });
-  }, [records, categoryFilter, commodityFilter, districtFilter, mandalFilter, isAdminUser, officerProfile, yearFilter, monthFilter, dateFilter, searchQuery, parseItemDate]);
+  }, [allRecords, categoryFilter, commodityFilter, districtFilter, mandalFilter, isAdminUser, officerProfile, yearFilter, monthFilter, dateFilter, searchQuery, parseItemDate]);
 
   // Merged view: documents + records interleaved, newest first
   const mergedItems = useMemo(() => {
@@ -1317,10 +1598,10 @@ export function OfficerRecordsHub() {
               </span>
               <div>
                 <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-                  {t('Records & Downloads', 'రికార్డులు & డౌన్‌లోడ్‌లు')}
+                  {t('Downloads', 'డౌన్‌లోడ్‌లు')}
                 </h2>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  {t('Archived documents and statutory records for agricultural officers.', 'అధికారుల భద్రపరచిన పత్రాలు & చట్టబద్ధ రికార్డులు.')}
+                  {t('Archived documents and downloads for agricultural officers.', 'అధికారుల భద్రపరచిన పత్రాలు & డౌన్‌లోడ్‌లు.')}
                 </p>
               </div>
             </div>
@@ -1339,6 +1620,16 @@ export function OfficerRecordsHub() {
                 <RefreshCw className={`h-4 w-4 ${retryingQueue ? 'animate-spin' : ''}`} />
                 <span>{retryingQueue ? t('Retrying...', 'రీట్రై అవుతోంది...') : `${t('Retry Pending', 'పెండింగ్ అప్‌లోడ్స్')} (${storageStats.pendingUploads})`}</span>
               </button>
+            )}
+
+            {(isAdminUser || isElevatedOfficerUser) && (
+              <Link
+                to="/officer-toolkit/supervisor-dashboard"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs font-bold text-emerald-800 transition hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300"
+              >
+                <ExternalLink className="h-4 w-4" />
+                <span>{t('Officer Command Center', 'ఆఫీసర్ కమాండ్ సెంటర్')}</span>
+              </Link>
             )}
 
             <button
@@ -1430,36 +1721,7 @@ export function OfficerRecordsHub() {
         </div>
       </div>
 
-      {/* View Tabs: All / Documents / Records */}
-      <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-3 dark:border-slate-800">
-        {([
-          { key: 'documents', label: t('Documents', 'పత్రాలు') },
-          { key: 'records', label: t('Records', 'రికార్డులు') },
-        ] as const).map((tab) => (
-          <button
-            key={tab.key}
-            type="button"
-            onClick={() => {
-              setActiveTab(tab.key);
-              setSelectedItemIds(new Set());
-            }}
-            className={`rounded-xl px-5 py-2.5 text-sm font-bold transition ${
-              activeTab === tab.key
-                ? 'bg-emerald-700 text-white shadow-sm'
-                : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800'
-            }`}
-          >
-            {tab.label}
-            <span className={`ml-1.5 rounded-full px-1.5 py-0.5 text-[10px] ${
-              activeTab === tab.key
-                ? 'bg-white/20 text-white'
-                : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'
-            }`}>
-              {tab.key === 'documents' ? filteredDocuments.length : filteredRecords.length}
-            </span>
-          </button>
-        ))}
-      </div>
+      {/* Documents View (Records are managed in Officer Command Center) */}
 
       {/* Filter and Search Bar */}
       <div className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
@@ -1698,8 +1960,8 @@ export function OfficerRecordsHub() {
           <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-3.5 py-1.5 text-[11px] font-black text-white shadow-sm dark:bg-emerald-500">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-200" />
             {(activeTab === 'documents' ? filteredDocuments.length : filteredRecords.length)}
-            {(activeTab === 'documents' ? filteredDocuments.length : filteredRecords.length) !== (activeTab === 'documents' ? documents.length : records.length) &&
-              ` / ${activeTab === 'documents' ? documents.length : records.length}`}
+            {(activeTab === 'documents' ? filteredDocuments.length : filteredRecords.length) !== (activeTab === 'documents' ? documents.length : allRecords.length) &&
+              ` / ${activeTab === 'documents' ? documents.length : allRecords.length}`}
           </span>
 
 
@@ -1786,7 +2048,7 @@ export function OfficerRecordsHub() {
                       : t('All records and documents are backed up to cloud', 'అన్ని రికార్డులు & పత్రాలు క్లౌడ్‌కు బ్యాకప్ అయ్యాయి')}
                   </span>
                   <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">
-                    ({cloudRecordCount}/{records.length} {t('records', 'రికార్డులు')} · {storageStats.successfullyUploaded}/{documents.length} {t('docs', 'పత్రాలు')} {t('in cloud', 'క్లౌడ్‌లో')})
+                    ({cloudRecordCount}/{allRecords.length} {t('records', 'రికార్డులు')} · {storageStats.successfullyUploaded}/{documents.length} {t('docs', 'పత్రాలు')} {t('in cloud', 'క్లౌడ్‌లో')})
                   </span>
                 </div>
                 {pendingSyncCount > 0 && (
@@ -2734,6 +2996,7 @@ export function OfficerRecordsHub() {
                 }
                 if (flatEntries.length === 0 && !stopDaysEntry) return null;
 
+                const labOrEnforcementGroup = getLabOrEnforcementGroupTitle(selectedRecord);
                 const GROUP_DEFS: { title: string; te: string; pattern: RegExp }[] = [
                   ...(isOrderRecord
                     ? []
@@ -2743,8 +3006,8 @@ export function OfficerRecordsHub() {
                         pattern: /^(?:no|.*(?:sample|sampling|batch|lot|code|product|fertiliz|pesticide|insecticide|seed|crop|variety|trade|technical|activeingredient|formulation|composition|micronutrient|watersoluble|physical.*condition|physicalcondition|quantity|grade|stock|commodity|schedule|specification|invoice|memo|order|notice|seizure|stop|mrp|price|bag|packet|expiry|manufactur|regist|drawn|collection|source|supply|pack)).*$/i,
                       }]),
                   {
-                    title: 'Lab Details',
-                    te: 'ల్యాబ్ వివరాలు',
+                    title: labOrEnforcementGroup.title,
+                    te: labOrEnforcementGroup.te,
                     pattern: /inspection|visit|sign|status|observ|finding|result|test|lab|report|dispatch|receiv|issue|deadline|enclosure|violation|clause|section|act/i,
                   },
                   ...(isPesticideRecord || isSeedRecord || isFertilizerRecord
@@ -2765,7 +3028,7 @@ export function OfficerRecordsHub() {
                   ...g,
                   entries: [] as [string, unknown][],
                 }));
-                const MATCH_PRIORITY = ['Officer Details', 'Sample / Product Details', 'Lab Details', 'Other Details'];
+                const MATCH_PRIORITY = ['Officer Details', 'Sample / Product Details', labOrEnforcementGroup.title, 'Other Details'];
                 for (const entry of flatEntries) {
                   const [key] = entry;
                   const group = MATCH_PRIORITY
@@ -2815,9 +3078,9 @@ export function OfficerRecordsHub() {
                 }
 
                 // Stop-sale orders: show the notice reference and stop period
-                // first inside the Lab Details card.
+                // first inside the Enforcement / Lab Details card.
                 if (noticeEntry || stopDaysEntry) {
-                  const enforcementGroup = grouped.find((g) => g.title === 'Lab Details');
+                  const enforcementGroup = grouped.find((g) => g.title === labOrEnforcementGroup.title);
                   if (enforcementGroup) {
                     const injected: [string, unknown][] = (
                       [noticeEntry, stopDaysEntry].filter(Boolean) as [string, unknown][]

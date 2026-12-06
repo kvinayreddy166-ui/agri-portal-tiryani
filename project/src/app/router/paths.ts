@@ -147,6 +147,7 @@ export const PAGE_PATHS: Record<string, string> = {
   'insecticide-dealer-inspection': '/officer-toolkit/insecticide-dealer-inspection',
   'inspection-enforcement': '/officer-toolkit/inspection-enforcement',
   'enforcement-tracker': '/officer-toolkit/enforcement-tracker',
+  'supervisor-dashboard': '/officer-toolkit/supervisor-dashboard',
   analytics: '/analytics',
   settings: '/settings',
   knowledge: '/knowledge',
@@ -191,7 +192,7 @@ export function getRouteBackFallback(pathname: string, isAuthenticated: boolean)
   if (pathname === '/officer-toolkit/tour-diary') {
     return isAuthenticated ? '/dashboard' : '/officer-toolkit';
   }
-  if (pathname === '/officer-toolkit/my-records' || pathname === '/officer-toolkit/enforcement-tracker' || pathname === '/enforcement-tracker') {
+  if (pathname === '/officer-toolkit/my-records' || pathname === '/officer-toolkit/enforcement-tracker' || pathname === '/enforcement-tracker' || pathname === '/officer-toolkit/supervisor-dashboard') {
     return '/dashboard';
   }
   if (
@@ -227,7 +228,7 @@ export function getRouteBackFallback(pathname: string, isAuthenticated: boolean)
 
 export function getPageBackFallback(page: string, isDealerUser: boolean, isAuthenticated = false) {
   if (page === 'all-modules') return 'dashboard';
-  if (page === 'officer-records' || page === 'enforcement-tracker') return 'dashboard';
+  if (page === 'officer-records' || page === 'enforcement-tracker' || page === 'supervisor-dashboard') return 'dashboard';
   if (page === 'field-tools' || page === 'government-portals') return 'dashboard';
   if (page === 'disclaimer' || page === 'privacy-policy' || page === 'terms-conditions' || page === 'security-trust') return 'landing';
   if (page === 'tour-diary-new' || page === 'tour-diary-resume') return 'tour-diary';
@@ -322,6 +323,7 @@ export const VALID_PAGES = new Set([
   'insecticide-dealer-inspection',
   'inspection-enforcement',
   'enforcement-tracker',
+  'supervisor-dashboard',
   'analytics',
   'settings',
   'knowledge',
@@ -372,6 +374,7 @@ const OFFICER_TOOLKIT_SUBPAGES = new Set([
   'insecticide-dealer-inspection',
   'inspection-enforcement',
   'enforcement-tracker',
+  'supervisor-dashboard',
 ]);
 const SUBPAGE_ALIASES: Record<string, string> = { 'smart-sampling': 'forms', 'sampling-hub': 'forms', 'statutory-forms': 'forms', 'legal-ready-reckoner': 'acts-and-orders', 'license-application-generator': 'license-services', 'crop-protection': 'crop-doctor', 'agrochemical-database': 'agrochemicals' };
 

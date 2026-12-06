@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
-import { Users, RefreshCw, Trash2, ShieldAlert, CheckCircle2, PauseCircle, PlayCircle, Download, Search, Bell, Send, X } from 'lucide-react';
+import { Users, RefreshCw, Trash2, ShieldAlert, CheckCircle2, PauseCircle, PlayCircle, Download, Search, Bell, Send, X, ArrowRightLeft, History, XCircle, MoreVertical } from 'lucide-react';
 import { supabase } from '../../../shared/lib/supabase';
 import { fetchAllRows } from '../../../shared/lib/pagedFetch';
 import { useAuth } from '../../../shared/context/AuthContext';
@@ -12,23 +12,17 @@ import { normalizeDistrictName } from '../../../shared/data/telanganaDistrictMan
 import { usePersistentState } from '../../../shared/hooks/usePersistentState';
 import { adminSendNotifications } from '../../feedback/services/feedbackService';
 import { downloadBlobFile } from '../../documents/lib/documentActions';
+import {
+  DuplicateAuditPanel,
+  OfficerHistoryModal,
+  OfficerTransferModal,
+  PostAssignmentsPanel,
+  findDuplicateOfficerGroups,
+  type OfficerAdminRow,
+  type PostAssignmentRow,
+} from '../components/OfficerJurisdictionAdminPanels';
 
-
-interface OfficerRow {
-  id: string;
-  full_name: string;
-  designation: string;
-  qualification?: string;
-  hrms_id?: string;
-  district: string;
-  mandal: string;
-  division?: string;
-  phone: string;
-  email: string;
-  role: string;
-  status: string;
-  created_at: string;
-}
+type OfficerRow = OfficerAdminRow;
 
 export function UserManagement() {
   const { isAdminUser, user } = useAuth();
@@ -41,6 +35,25 @@ export function UserManagement() {
   const [adminDeleteConfirmText, setAdminDeleteConfirmText] = useState('');
   const [adminDeleting, setAdminDeleting] = useState(false);
   const [suspendingId, setSuspendingId] = useState<string | null>(null);
+  const [reviewingId, setReviewingId] = useState<string | null>(null);
+  const [transferOfficer, setTransferOfficer] = useState<OfficerRow | null>(null);
+  const [historyOfficer, setHistoryOfficer] = useState<OfficerRow | null>(null);
+  const [postAssignments, setPostAssignments] = useState<PostAssignmentRow[]>([]);
+  const [openActionMenuId, setOpenActionMenuId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!openActionMenuId) return;
+    const close = () => setOpenActionMenuId(null);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpenActionMenuId(null);
+    };
+    window.addEventListener('click', close);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('click', close);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [openActionMenuId]);
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [bulkActing, setBulkActing] = useState(false);
   const [bulkDeleteOpen, setBulkDeleteOpen] = useState(false);
@@ -62,13 +75,28 @@ export function UserManagement() {
     if (!isAdminUser) return;
     setLoadingOfficers(true);
     try {
-      const { data, error } = await fetchAllRows<OfficerRow>({
-        table: 'officer_profiles',
-        columns: 'id, full_name, designation, qualification, hrms_id, district, mandal, division, phone, email, role, status, created_at',
-        order: [{ column: 'created_at', ascending: false }],
-      });
+      const [{ data, error }, postsRes] = await Promise.all([
+        fetchAllRows<OfficerRow>({
+          table: 'officer_profiles',
+          columns: 'id, full_name, designation, qualification, hrms_id, district, mandal, division, assigned_cluster, phone, email, role, status, rejection_reason, created_at',
+          order: [{ column: 'created_at', ascending: false }],
+        }),
+        (supabase.from as unknown as (tbl: string) => {
+          select: (cols: string) => {
+            order: (col: string, opts: { ascending: boolean }) => {
+              order: (col: string, opts: { ascending: boolean }) => Promise<{ data: PostAssignmentRow[] | null; error: unknown }>;
+            };
+          };
+        })('officer_post_assignments')
+          .select('*')
+          .order('district', { ascending: true })
+          .order('mandal', { ascending: true }),
+      ]);
       if (!error && data) {
         setAdminOfficers(data.filter((o) => o.id !== user?.id));
+      }
+      if (!postsRes.error && postsRes.data) {
+        setPostAssignments(postsRes.data);
       }
     } catch (e) {
       console.warn('Failed to load officer profiles:', e);
@@ -243,6 +271,47 @@ export function UserManagement() {
       setNotifySending(false);
     }
   };
+
+  const handleReviewRegistration = async (officer: OfficerRow, decision: 'approve' | 'reject') => {
+    let reason: string | null = null;
+    if (decision === 'reject') {
+      const confirmed = await askConfirm({
+        title: t(`Reject registration for ${officer.full_name}?`, `${officer.full_name} నమోదును తిరస్కరించాలా?`),
+        confirmLabel: t('Reject', 'తిరస్కరించు'),
+      });
+      if (!confirmed) return;
+      reason = 'Rejected by AGRONIX Administrator';
+    }
+    setReviewingId(officer.id);
+    try {
+      const { error } = await (supabase.rpc as unknown as (
+        fn: string,
+        args: Record<string, unknown>
+      ) => Promise<{ error: { message: string } | null }>)('review_officer_registration', {
+        p_officer_id: officer.id,
+        p_decision: decision,
+        p_reason: reason,
+      });
+      if (error) {
+        toast.showError(t('Review failed', 'సమీక్ష విఫలమైంది'), error.message);
+        return;
+      }
+      setActionSuccessMessage(
+        decision === 'approve'
+          ? t(`Approved ${officer.full_name} (${officer.designation}).`, `${officer.full_name} ఆమోదించబడ్డారు.`)
+          : t(`Rejected ${officer.full_name}.`, `${officer.full_name} తిరస్కరించబడ్డారు.`)
+      );
+      setTimeout(() => setActionSuccessMessage(null), 6000);
+      await loadOfficerAccounts();
+    } catch (err) {
+      toast.showError(t('Review failed', 'సమీక్ష విఫలమైంది'), (err as Error).message);
+    } finally {
+      setReviewingId(null);
+    }
+  };
+
+  const duplicateGroups = useMemo(() => findDuplicateOfficerGroups(adminOfficers), [adminOfficers]);
+  const officersById = useMemo(() => new Map(adminOfficers.map((o) => [o.id, o])), [adminOfficers]);
 
   const handleBulkStatus = async (nextStatus: 'active' | 'suspended') => {
     const targets = selectedOfficers.filter((o) => o.id !== user?.id);
@@ -560,7 +629,10 @@ export function UserManagement() {
             className="rounded-lg border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs font-semibold text-gray-700 dark:text-slate-200 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
           >
             <option value="all">{t('All Statuses', 'అన్ని స్థితులు')}</option>
-            <option value="active">{t('Active', 'యాక్టివ్')}</option>
+            <option value="pending">{t('Pending Approval', 'ఆమోదం పెండింగ్')}</option>
+            <option value="active">{t('Active (Approved)', 'యాక్టివ్')}</option>
+            <option value="rejected">{t('Rejected', 'తిరస్కరించబడింది')}</option>
+            <option value="inactive">{t('Inactive', 'నిష్క్రియం')}</option>
             <option value="suspended">{t('Suspended', 'సస్పెండ్ చేయబడింది')}</option>
           </select>
           {(districtFilter !== 'all' || mandalFilter !== 'all' || designationFilter !== 'all' || statusFilter !== 'all') && (
@@ -577,6 +649,12 @@ export function UserManagement() {
             {filteredOfficers.length !== adminOfficers.length ? ` ${t('of', 'మొత్తం')} ${adminOfficers.length}` : ''}
           </span>
         </div>
+
+        <DuplicateAuditPanel
+          groups={duplicateGroups}
+          onManageOfficer={(o) => setTransferOfficer(o)}
+          t={t}
+        />
 
         {selectedIds.size > 0 && (
           <div className="mb-4 flex flex-wrap items-center gap-2 rounded-lg border border-emerald-200 dark:border-emerald-800 bg-emerald-50/60 dark:bg-emerald-950/30 px-4 py-2.5">
@@ -682,7 +760,10 @@ export function UserManagement() {
                       </td>
                       <td className="py-2 px-3 text-xs text-gray-600 dark:text-slate-300">
                         <div>{officer.district}</div>
-                        <div className="text-gray-400 dark:text-slate-500">{officer.mandal}</div>
+                        <div className="text-gray-400 dark:text-slate-500">
+                          {officer.mandal}
+                          {officer.assigned_cluster ? ` · ${officer.assigned_cluster}` : ''}
+                        </div>
                       </td>
                       <td className="py-2 px-3 text-xs text-gray-600 dark:text-slate-300">
                         <div>{officer.email}</div>
@@ -691,51 +772,140 @@ export function UserManagement() {
                       <td className="py-2 px-3">
                         <span
                           className={`inline-block px-1.5 py-0.5 rounded text-[10px] font-medium uppercase ${
-                            officer.status === 'suspended'
-                              ? 'bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-300'
-                              : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300'
+                            officer.status === 'pending'
+                              ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300'
+                              : officer.status === 'rejected' || officer.status === 'suspended'
+                                ? 'bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-300'
+                                : officer.status === 'inactive'
+                                  ? 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
+                                  : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300'
                           }`}
                         >
                           {officer.status || 'Active'}
                         </span>
                       </td>
-                      <td className="py-2 px-3 text-right">
-                        {!isSelf && (
+                      <td className="py-2 px-3 text-right whitespace-nowrap">
+                        <div className="relative inline-block text-left" onClick={(e) => e.stopPropagation()}>
                           <button
                             type="button"
-                            onClick={() => handleToggleSuspend(officer)}
-                            disabled={suspendingId === officer.id}
-                            className={`inline-flex items-center gap-1.5 px-2 py-1 rounded-lg text-[11px] font-medium transition-colors border disabled:opacity-50 mr-2 ${
-                              officer.status === 'suspended'
-                                ? 'text-emerald-700 hover:text-emerald-800 hover:bg-emerald-50 dark:text-emerald-400 dark:hover:bg-emerald-950/40 border-emerald-200 dark:border-emerald-900/40'
-                                : 'text-amber-700 hover:text-amber-800 hover:bg-amber-50 dark:text-amber-400 dark:hover:bg-amber-950/40 border-amber-200 dark:border-amber-900/40'
-                            }`}
-                            title={officer.status === 'suspended' ? t('Reactivate account', 'ఖాతాను పునరుద్ధరించండి') : t('Suspend account', 'ఖాతాను సస్పెండ్ చేయండి')}
+                            onClick={() => setOpenActionMenuId((prev) => (prev === officer.id ? null : officer.id))}
+                            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 shadow-2xs transition hover:bg-slate-50 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white"
+                            aria-label={t('Actions', 'చర్యలు')}
+                            title={t('Actions', 'చర్యలు')}
+                            aria-haspopup="menu"
+                            aria-expanded={openActionMenuId === officer.id}
                           >
-                            {officer.status === 'suspended' ? (
-                              <PlayCircle className="w-3.5 h-3.5" />
-                            ) : (
-                              <PauseCircle className="w-3.5 h-3.5" />
-                            )}
-                            {suspendingId === officer.id
-                              ? '...'
-                              : officer.status === 'suspended'
-                                ? t('Reactivate', 'పునరుద్ధరించండి')
-                                : t('Suspend', 'సస్పెండ్ చేయండి')}
+                            <MoreVertical className="h-4 w-4" />
                           </button>
-                        )}
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setOfficerToDelete(officer);
-                            setAdminDeleteConfirmText('');
-                          }}
-                          className="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg text-[11px] font-medium text-red-600 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-950/40 dark:text-red-400 transition-colors border border-red-200 dark:border-red-900/40"
-                          title={isSelf ? t('Delete your own account', 'మీ స్వంత ఖాతాను తొలగించండి') : `${t('Delete', 'తొలగించండి')} ${officer.full_name}`}
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                          {t('Delete', 'తొలగించండి')}
-                        </button>
+
+                          {openActionMenuId === officer.id && (
+                            <div
+                              role="menu"
+                              className="absolute right-0 z-40 mt-1 w-48 rounded-xl border border-slate-200 bg-white py-1 text-left shadow-lg dark:border-slate-700 dark:bg-slate-800"
+                            >
+                              {officer.status === 'pending' && !isSelf && (
+                                <>
+                                  <button
+                                    type="button"
+                                    role="menuitem"
+                                    disabled={reviewingId === officer.id}
+                                    onClick={() => {
+                                      setOpenActionMenuId(null);
+                                      void handleReviewRegistration(officer, 'approve');
+                                    }}
+                                    className="flex w-full items-center gap-2 px-3 py-1.5 text-[11px] font-semibold text-emerald-700 hover:bg-emerald-50 dark:text-emerald-300 dark:hover:bg-emerald-950/40 disabled:opacity-50"
+                                  >
+                                    <CheckCircle2 className="h-3.5 w-3.5" />
+                                    <span>{t('Approve Registration', 'ఆమోదించు')}</span>
+                                  </button>
+                                  <button
+                                    type="button"
+                                    role="menuitem"
+                                    disabled={reviewingId === officer.id}
+                                    onClick={() => {
+                                      setOpenActionMenuId(null);
+                                      void handleReviewRegistration(officer, 'reject');
+                                    }}
+                                    className="flex w-full items-center gap-2 px-3 py-1.5 text-[11px] font-semibold text-rose-700 hover:bg-rose-50 dark:text-rose-300 dark:hover:bg-rose-950/40 disabled:opacity-50"
+                                  >
+                                    <XCircle className="h-3.5 w-3.5" />
+                                    <span>{t('Reject Registration', 'తిరస్కరించు')}</span>
+                                  </button>
+                                  <div className="my-1 border-t border-slate-100 dark:border-slate-700" />
+                                </>
+                              )}
+
+                              {!isSelf && (
+                                <>
+                                  <button
+                                    type="button"
+                                    role="menuitem"
+                                    onClick={() => {
+                                      setOpenActionMenuId(null);
+                                      setTransferOfficer(officer);
+                                    }}
+                                    className="flex w-full items-center gap-2 px-3 py-1.5 text-[11px] font-medium text-sky-700 hover:bg-sky-50 dark:text-sky-300 dark:hover:bg-sky-950/40"
+                                  >
+                                    <ArrowRightLeft className="h-3.5 w-3.5" />
+                                    <span>{t('Transfer / Posting', 'బదిలీ / పోస్టింగ్')}</span>
+                                  </button>
+                                  <button
+                                    type="button"
+                                    role="menuitem"
+                                    onClick={() => {
+                                      setOpenActionMenuId(null);
+                                      setHistoryOfficer(officer);
+                                    }}
+                                    className="flex w-full items-center gap-2 px-3 py-1.5 text-[11px] font-medium text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-700/60"
+                                  >
+                                    <History className="h-3.5 w-3.5" />
+                                    <span>{t('Registration History', 'నమోదు చరిత్ర')}</span>
+                                  </button>
+                                  <button
+                                    type="button"
+                                    role="menuitem"
+                                    disabled={suspendingId === officer.id}
+                                    onClick={() => {
+                                      setOpenActionMenuId(null);
+                                      void handleToggleSuspend(officer);
+                                    }}
+                                    className={`flex w-full items-center gap-2 px-3 py-1.5 text-[11px] font-medium disabled:opacity-50 ${
+                                      officer.status === 'suspended'
+                                        ? 'text-emerald-700 hover:bg-emerald-50 dark:text-emerald-300 dark:hover:bg-emerald-950/40'
+                                        : 'text-amber-700 hover:bg-amber-50 dark:text-amber-300 dark:hover:bg-amber-950/40'
+                                    }`}
+                                  >
+                                    {officer.status === 'suspended' ? (
+                                      <PlayCircle className="h-3.5 w-3.5" />
+                                    ) : (
+                                      <PauseCircle className="h-3.5 w-3.5" />
+                                    )}
+                                    <span>
+                                      {officer.status === 'suspended'
+                                        ? t('Reactivate Account', 'పునరుద్ధరించండి')
+                                        : t('Suspend Account', 'సస్పెండ్ చేయండి')}
+                                    </span>
+                                  </button>
+                                  <div className="my-1 border-t border-slate-100 dark:border-slate-700" />
+                                </>
+                              )}
+
+                              <button
+                                type="button"
+                                role="menuitem"
+                                onClick={() => {
+                                  setOpenActionMenuId(null);
+                                  setOfficerToDelete(officer);
+                                  setAdminDeleteConfirmText('');
+                                }}
+                                className="flex w-full items-center gap-2 px-3 py-1.5 text-[11px] font-medium text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/40"
+                              >
+                                <Trash2 className="h-3.5 w-3.5" />
+                                <span>{t('Delete Account', 'తొలగించండి')}</span>
+                              </button>
+                            </div>
+                          )}
+                        </div>
                       </td>
                     </tr>
                   );
@@ -744,7 +914,38 @@ export function UserManagement() {
             </table>
           </div>
         )}
+
+        {postAssignments.length > 0 && (
+          <PostAssignmentsPanel
+            posts={postAssignments}
+            officersById={officersById}
+            t={t}
+          />
+        )}
       </div>
+
+      {transferOfficer && (
+        <OfficerTransferModal
+          officer={transferOfficer}
+          allOfficers={adminOfficers}
+          onClose={() => setTransferOfficer(null)}
+          onSuccess={(msg) => {
+            setTransferOfficer(null);
+            setActionSuccessMessage(msg);
+            setTimeout(() => setActionSuccessMessage(null), 6000);
+            void loadOfficerAccounts();
+          }}
+          t={t}
+        />
+      )}
+
+      {historyOfficer && (
+        <OfficerHistoryModal
+          officer={historyOfficer}
+          onClose={() => setHistoryOfficer(null)}
+          t={t}
+        />
+      )}
 
       {/* Admin Delete Officer Confirmation Modal */}
       {officerToDelete && (

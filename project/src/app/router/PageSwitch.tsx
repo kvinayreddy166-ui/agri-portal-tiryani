@@ -15,6 +15,7 @@ import {
   DealerStockPortal,
   Disclaimer,
   EnforcementTracker,
+  SupervisorCommandDashboard,
   ExcelUploads,
   FarmCalculators,
   FarmerDatabase,
@@ -222,6 +223,14 @@ export function PageSwitch({ currentPage, isAdminUser, isTestUser, isOfficerUser
         <SafeSuspense fallback={<PageLoader />}>
           <EnforcementTracker />
         </SafeSuspense>
+      );
+    case 'supervisor-dashboard':
+      return (isAdminUser || isElevatedOfficerUser) ? (
+        <SafeSuspense fallback={<PageLoader />}>
+          <SupervisorCommandDashboard />
+        </SafeSuspense>
+      ) : (
+        <Dashboard />
       );
     case 'analytics':
       return isElevatedOfficerUser ? <Analytics /> : <Dashboard />;

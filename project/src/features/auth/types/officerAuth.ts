@@ -9,10 +9,14 @@ export interface OfficerProfile {
   district: string;
   mandal: string;
   division?: string;
+  assigned_cluster?: string;
   phone: string;
   email: string;
   role: 'officer' | 'admin';
-  status: 'active' | 'pending' | 'suspended';
+  status: 'active' | 'pending' | 'rejected' | 'inactive' | 'suspended';
+  approved_at?: string | null;
+  approved_by?: string | null;
+  rejection_reason?: string | null;
   created_at?: string;
   updated_at?: string;
 }
@@ -25,6 +29,7 @@ export interface OfficerRegistrationData {
   district: string;
   mandal: string;
   division?: string;
+  assigned_cluster?: string;
   phone: string;
   email: string;
   password?: string;

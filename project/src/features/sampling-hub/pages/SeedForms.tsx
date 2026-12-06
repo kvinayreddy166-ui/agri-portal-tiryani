@@ -20,6 +20,7 @@ import { applyDeterministicPdfMetadata } from '../../../shared/lib/pdfDeterminis
 
 import { safeStorage } from '../../../shared/lib/safeStorage';
 import { useAuth } from '../../../shared/context/AuthContext';
+import { patchEmptyOfficerFields, useOfficerJurisdictionAutofill } from '../../officers-toolkit/hooks/useOfficerJurisdictionAutofill';
 import { OfficerDocumentArchiveService } from '../../officers-toolkit/services/officerDocumentArchiveService';
 import { getDefaultCoveringLetterFinancialYear } from '../hooks/useCoveringLetterMetadata';
 import { upsertCoveringLetterSample } from '../services/coveringLetterQueue';
@@ -158,6 +159,20 @@ export function SeedForms({
   const [showCoveringLetterModal, setShowCoveringLetterModal] = useState(false);
   const [showDownloadAllDialog, setShowDownloadAllDialog] = useState(false);
   const [addToCoveringLetterChecked, setAddToCoveringLetterChecked] = useState(true);
+
+  useOfficerJurisdictionAutofill((defaults) => {
+    setForm((prev: any) =>
+      patchEmptyOfficerFields(prev as Record<string, unknown>, defaults, {
+        officerName: 'officerName',
+        designation: 'designation',
+        qualification: 'qualification',
+        phone: 'officerPhone',
+        district: 'district',
+        division: 'division',
+        mandal: 'mandal',
+      })
+    );
+  });
   const [form, setForm] = useState(() => {
     try {
       const saved = safeStorage.getItem(STORAGE_KEY);

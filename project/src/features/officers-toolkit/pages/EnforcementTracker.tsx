@@ -22,6 +22,7 @@ import { ModulePageHeader } from '../../../shared/components/ui/ModulePageHeader
 import { useLanguage } from '../../../shared/context/LanguageContext';
 import { useAuth } from '../../../shared/context/AuthContext';
 import { ConfirmDialog } from '../../../shared/components/ui/ConfirmDialog';
+import { PaginationBar } from '../components/PaginationBar';
 import {
   EnforcementTrackerService,
   type EnforcementData,
@@ -33,7 +34,7 @@ import {
   getStatutoryNonComplianceInfo,
 } from '../services/enforcementTrackerService';
 import type { StatutoryCommodity, StatutoryOrderType } from '../../auth/types/officerAuth';
-import { normalizeDistrictName, resolveDistrictForMandal } from '../../../shared/data/telanganaDistrictMandalData';
+import { getMandalsForDivision, normalizeDistrictName, resolveDistrictForMandal } from '../../../shared/data/telanganaDistrictMandalData';
 import { DealerProfileDrawer } from '../components/DealerProfileDrawer';
 
 type TrackerTab = 'inspections' | 'scorecards' | 'samples' | 'stop_sale' | 'seizure' | 'scn';
@@ -143,7 +144,21 @@ const COMMODITY_LABELS: Record<StatutoryCommodity | 'mixed', { en: string; te: s
   mixed: { en: 'Mixed', te: 'మిశ్రమం' },
 };
 
-export function EnforcementTracker({ embedded = false }: { embedded?: boolean }) {
+export interface EnforcementExternalFilters {
+  district: string;
+  division: string;
+  mandal: string;
+  commodity: 'all' | StatutoryCommodity;
+  fy: string;
+}
+
+export function EnforcementTracker({
+  embedded = false,
+  externalFilters,
+}: {
+  embedded?: boolean;
+  externalFilters?: EnforcementExternalFilters;
+}) {
   const { t } = useLanguage();
   const { isAdminUser } = useAuth();
   const navigate = useNavigate();
@@ -155,6 +170,13 @@ export function EnforcementTracker({ embedded = false }: { embedded?: boolean })
     }
     return 'scorecards';
   });
+
+  useEffect(() => {
+    const tabParam = searchParams.get('tab') as TrackerTab | null;
+    if (tabParam && ['inspections', 'scorecards', 'samples', 'stop_sale', 'seizure', 'scn'].includes(tabParam)) {
+      setActiveTab(tabParam);
+    }
+  }, [searchParams]);
   const [data, setData] = useState<EnforcementData | null>(null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -188,6 +210,42 @@ export function EnforcementTracker({ embedded = false }: { embedded?: boolean })
   const [orderYearFilter, setOrderYearFilter] = useState<string>('all');
   const [locationDistrict, setLocationDistrict] = useState<string>('all');
   const [locationMandal, setLocationMandal] = useState<string>('all');
+  const [trackerPage, setTrackerPage] = useState(1);
+  const [trackerPageSize, setTrackerPageSize] = useState(25);
+
+  useEffect(() => {
+    if (!externalFilters) return;
+    setLocationDistrict(externalFilters.district);
+    setLocationMandal(externalFilters.mandal);
+    setOrderCommodityFilter(externalFilters.commodity);
+    setInspectionCommodityFilter(externalFilters.commodity);
+    setSampleCommodityFilter(externalFilters.commodity);
+    setScoreCommodityFilter(externalFilters.commodity);
+    setOrderYearFilter(externalFilters.fy);
+    setInspectionYearFilter(externalFilters.fy);
+    setSampleYearFilter(externalFilters.fy);
+  }, [externalFilters]);
+
+  useEffect(() => {
+    setTrackerPage(1);
+  }, [
+    activeTab,
+    searchQuery,
+    locationDistrict,
+    locationMandal,
+    inspectionCommodityFilter,
+    inspectionYearFilter,
+    sampleCommodityFilter,
+    sampleYearFilter,
+    sampleStatusFilter,
+    sampleOverdueFilter,
+    scoreRiskFilter,
+    scoreCommodityFilter,
+    orderCommodityFilter,
+    orderTypeFilter,
+    orderReplyFilter,
+    orderYearFilter,
+  ]);
 
   // Deep-link support: ?dealer=<name> lands on Scorecards filtered to that
   // dealer (used by the Dealer 360° drawer's "Open in Enforcement Tracker").
@@ -348,13 +406,22 @@ export function EnforcementTracker({ embedded = false }: { embedded?: boolean })
     }
     return Array.from(set).sort((a, b) => a.localeCompare(b));
   }, [data, samplePipeline, locationDistrict, orderLocation, inspectionLocation, sampleLocationDistrict]);
+  const divisionMandalSet = useMemo(() => {
+    const div = externalFilters?.division;
+    if (!div || div === 'all') return null;
+    return new Set(getMandalsForDivision(div).map(normLoc));
+  }, [externalFilters?.division]);
+
   const matchesLocation = useCallback((district?: string | null, mandal?: string | null) => {
     if (locationDistrict !== 'all' && normDistrict(district) !== normDistrict(locationDistrict)) return false;
+    if (divisionMandalSet && locationMandal === 'all') {
+      if (!divisionMandalSet.has(normLoc(mandal))) return false;
+    }
     if (locationMandal !== 'all' && normLoc(mandal) !== normLoc(locationMandal)) return false;
     return true;
-  }, [locationDistrict, locationMandal]);
+  }, [locationDistrict, locationMandal, divisionMandalSet]);
   const locationDealerNames = useMemo(() => {
-    if (locationDistrict === 'all' && locationMandal === 'all') return null;
+    if (locationDistrict === 'all' && locationMandal === 'all' && !divisionMandalSet) return null;
     const names = new Set<string>();
     for (const o of data?.orders ?? []) {
       const loc = orderLocation(o);
@@ -658,7 +725,7 @@ export function EnforcementTracker({ embedded = false }: { embedded?: boolean })
         />
       </div>
 
-      {isAdminUser && locationDistricts.length > 0 && (
+      {isAdminUser && !externalFilters && locationDistricts.length > 0 && (
         <div className="mb-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
           <select
             value={locationDistrict}
@@ -691,7 +758,9 @@ export function EnforcementTracker({ embedded = false }: { embedded?: boolean })
         <div className="space-y-2">
           {/* Order filters */}
           <div className="mb-3 space-y-2">
+            {(!externalFilters || activeTab === 'stop_sale') && (
             <div className="flex flex-wrap items-center gap-1.5">
+              {!externalFilters && (
               <select
                 value={orderCommodityFilter}
                 onChange={(e) => setOrderCommodityFilter(e.target.value as 'all' | StatutoryCommodity)}
@@ -703,6 +772,7 @@ export function EnforcementTracker({ embedded = false }: { embedded?: boolean })
                   <option key={commodity} value={commodity}>{t(COMMODITY_LABELS[commodity].en, COMMODITY_LABELS[commodity].te)}</option>
                 ))}
               </select>
+              )}
               {activeTab === 'stop_sale' && (
                 <select
                   value={orderTypeFilter}
@@ -716,6 +786,7 @@ export function EnforcementTracker({ embedded = false }: { embedded?: boolean })
                 </select>
               )}
             </div>
+            )}
             <div className="flex flex-wrap items-center gap-1.5">
               <button
                 type="button"
@@ -742,6 +813,7 @@ export function EnforcementTracker({ embedded = false }: { embedded?: boolean })
                   {rs.replace('_', ' ')}
                 </button>
               ))}
+              {!externalFilters && (
               <select
                 value={orderYearFilter}
                 onChange={(e) => setOrderYearFilter(e.target.value)}
@@ -753,7 +825,8 @@ export function EnforcementTracker({ embedded = false }: { embedded?: boolean })
                   <option key={year} value={year}>{year.includes('-') ? `FY ${year}` : year}</option>
                 ))}
               </select>
-              <span className="rounded-full bg-slate-100 px-3 py-1.5 text-[11px] font-black text-slate-600 ring-1 ring-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700">
+              )}
+              <span className={`${externalFilters ? 'ml-auto ' : ''}rounded-full bg-slate-100 px-3 py-1.5 text-[11px] font-black text-slate-600 ring-1 ring-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700`}>
                 {filteredOrders.length} {t('orders', 'ఆర్డర్లు')}
                 {filteredOrders.length !== activeTabOrderTotal && ` / ${activeTabOrderTotal}`}
               </span>
@@ -765,7 +838,9 @@ export function EnforcementTracker({ embedded = false }: { embedded?: boolean })
               <p className="mt-2 text-sm font-bold text-slate-500">{t('No orders found.', 'ఆర్డర్లు కనుగొనబడలేదు.')}</p>
             </div>
           )}
-          {filteredOrders.map((order) => (
+          {filteredOrders
+            .slice((trackerPage - 1) * trackerPageSize, trackerPage * trackerPageSize)
+            .map((order) => (
             <div key={order.id} className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div className="min-w-0">
@@ -837,6 +912,20 @@ export function EnforcementTracker({ embedded = false }: { embedded?: boolean })
               </div>
             </div>
           ))}
+          {filteredOrders.length > 0 && (
+            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+              <PaginationBar
+                totalItems={filteredOrders.length}
+                page={trackerPage}
+                pageSize={trackerPageSize}
+                onPageChange={setTrackerPage}
+                onPageSizeChange={(size) => {
+                  setTrackerPageSize(size);
+                  setTrackerPage(1);
+                }}
+              />
+            </div>
+          )}
         </div>
       )}
 
@@ -845,6 +934,7 @@ export function EnforcementTracker({ embedded = false }: { embedded?: boolean })
         <div className="space-y-2">
           {/* Inspection filters */}
           <div className="mb-3 flex flex-wrap items-center gap-1.5">
+            {!externalFilters && (
             <select
               value={inspectionCommodityFilter}
               onChange={(e) => setInspectionCommodityFilter(e.target.value as 'all' | StatutoryCommodity)}
@@ -856,6 +946,8 @@ export function EnforcementTracker({ embedded = false }: { embedded?: boolean })
                 <option key={commodity} value={commodity}>{t(COMMODITY_LABELS[commodity].en, COMMODITY_LABELS[commodity].te)}</option>
               ))}
             </select>
+            )}
+            {!externalFilters && (
             <select
               value={inspectionYearFilter}
               onChange={(e) => setInspectionYearFilter(e.target.value)}
@@ -867,7 +959,8 @@ export function EnforcementTracker({ embedded = false }: { embedded?: boolean })
                 <option key={year} value={year}>{year.includes('-') ? `FY ${year}` : year}</option>
               ))}
             </select>
-            <span className="rounded-full bg-slate-100 px-3 py-1.5 text-[11px] font-black text-slate-600 ring-1 ring-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700">
+            )}
+            <span className={`${externalFilters ? 'ml-auto ' : ''}rounded-full bg-slate-100 px-3 py-1.5 text-[11px] font-black text-slate-600 ring-1 ring-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700`}>
               {filteredInspections.length} {t('inspections', 'తనిఖీలు')}
               {filteredInspections.length !== inspectionItems.length && ` / ${inspectionItems.length}`}
             </span>
@@ -878,7 +971,9 @@ export function EnforcementTracker({ embedded = false }: { embedded?: boolean })
               <p className="mt-2 text-sm font-bold text-slate-500">{t('No inspections found.', 'తనిఖీలు కనుగొనబడలేదు.')}</p>
             </div>
           )}
-          {filteredInspections.map((insp) => (
+          {filteredInspections
+            .slice((trackerPage - 1) * trackerPageSize, trackerPage * trackerPageSize)
+            .map((insp) => (
             <div key={insp.id} className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div className="min-w-0">
@@ -928,6 +1023,20 @@ export function EnforcementTracker({ embedded = false }: { embedded?: boolean })
               </div>
             </div>
           ))}
+          {filteredInspections.length > 0 && (
+            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+              <PaginationBar
+                totalItems={filteredInspections.length}
+                page={trackerPage}
+                pageSize={trackerPageSize}
+                onPageChange={setTrackerPage}
+                onPageSizeChange={(size) => {
+                  setTrackerPageSize(size);
+                  setTrackerPage(1);
+                }}
+              />
+            </div>
+          )}
         </div>
       )}
 
@@ -947,6 +1056,7 @@ export function EnforcementTracker({ embedded = false }: { embedded?: boolean })
                 <option key={level} value={level}>{level}</option>
               ))}
             </select>
+            {!externalFilters && (
             <select
               value={scoreCommodityFilter}
               onChange={(e) => setScoreCommodityFilter(e.target.value as 'all' | StatutoryCommodity | 'mixed')}
@@ -958,6 +1068,7 @@ export function EnforcementTracker({ embedded = false }: { embedded?: boolean })
                 <option key={commodity} value={commodity}>{t(COMMODITY_LABELS[commodity].en, COMMODITY_LABELS[commodity].te)}</option>
               ))}
             </select>
+            )}
             <span className="ml-auto rounded-full bg-slate-100 px-3 py-1.5 text-[11px] font-black text-slate-600 ring-1 ring-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700">
               {filteredScorecards.length} {t('scorecards', 'స్కోర్‌కార్డులు')}
               {filteredScorecards.length !== scorecards.length && ` / ${scorecards.length}`}
@@ -969,7 +1080,9 @@ export function EnforcementTracker({ embedded = false }: { embedded?: boolean })
               <p className="mt-2 text-sm font-bold text-slate-500">{t('No dealer activity recorded yet.', 'ఇంకా డీలర్ యాక్టివిటీ రికార్డ్ కాలేదు.')}</p>
             </div>
           )}
-          {filteredScorecards.map((s) => {
+          {filteredScorecards
+            .slice((trackerPage - 1) * trackerPageSize, trackerPage * trackerPageSize)
+            .map((s) => {
             const meta = RISK_META[s.riskLevel];
             const initials = s.dealerName
               .split(/\s+/)
@@ -1034,6 +1147,20 @@ export function EnforcementTracker({ embedded = false }: { embedded?: boolean })
               </div>
             );
           })}
+          {filteredScorecards.length > 0 && (
+            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+              <PaginationBar
+                totalItems={filteredScorecards.length}
+                page={trackerPage}
+                pageSize={trackerPageSize}
+                onPageChange={setTrackerPage}
+                onPageSizeChange={(size) => {
+                  setTrackerPageSize(size);
+                  setTrackerPage(1);
+                }}
+              />
+            </div>
+          )}
         </div>
       )}
 
@@ -1041,6 +1168,7 @@ export function EnforcementTracker({ embedded = false }: { embedded?: boolean })
       {activeTab === 'samples' && (
         <div className="space-y-3">
           {/* Commodity filter */}
+          {!externalFilters && (
           <div className="flex flex-wrap items-center gap-1.5">
             <select
               value={sampleCommodityFilter}
@@ -1054,6 +1182,7 @@ export function EnforcementTracker({ embedded = false }: { embedded?: boolean })
               ))}
             </select>
           </div>
+          )}
 
           {/* Status + Year filters */}
           <div className="flex flex-wrap items-center gap-1.5">
@@ -1093,6 +1222,7 @@ export function EnforcementTracker({ embedded = false }: { embedded?: boolean })
             >
               {t('Overdue 7d+', 'గడువు దాటిన (7+)')}
             </button>
+            {!externalFilters && (
             <select
               value={sampleYearFilter}
               onChange={(e) => setSampleYearFilter(e.target.value)}
@@ -1104,13 +1234,19 @@ export function EnforcementTracker({ embedded = false }: { embedded?: boolean })
                 <option key={year} value={year}>{year.includes('-') ? `FY ${year}` : year}</option>
               ))}
             </select>
-            <span className="rounded-full bg-slate-100 px-3 py-1.5 text-[11px] font-black text-slate-600 ring-1 ring-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700">
+            )}
+            <span className={`${externalFilters ? 'ml-auto ' : ''}rounded-full bg-slate-100 px-3 py-1.5 text-[11px] font-black text-slate-600 ring-1 ring-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700`}>
               {filteredSamples.length} {t('samples', 'నమూనాలు')}
               {filteredSamples.length !== samplePipeline.length && ` / ${samplePipeline.length}`}
             </span>
           </div>
-          {LAB_STATUS_ORDER.map((status) => {
-            const items = filteredSamples.filter((s) => s.labStatus === status);
+          {(() => {
+            const pagedSamples = filteredSamples.slice(
+              (trackerPage - 1) * trackerPageSize,
+              trackerPage * trackerPageSize
+            );
+            return LAB_STATUS_ORDER.map((status) => {
+              const items = pagedSamples.filter((s) => s.labStatus === status);
             if (items.length === 0) return null;
             const statusStyle = LAB_STATUS_STYLES[status] ?? LAB_STATUS_STYLES.DRAFT;
             return (
@@ -1293,7 +1429,22 @@ export function EnforcementTracker({ embedded = false }: { embedded?: boolean })
                 </div>
               </div>
             );
-          })}
+          });
+          })()}
+          {filteredSamples.length > 0 && (
+            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+              <PaginationBar
+                totalItems={filteredSamples.length}
+                page={trackerPage}
+                pageSize={trackerPageSize}
+                onPageChange={setTrackerPage}
+                onPageSizeChange={(size) => {
+                  setTrackerPageSize(size);
+                  setTrackerPage(1);
+                }}
+              />
+            </div>
+          )}
           {filteredSamples.length === 0 && (
             <div className="rounded-2xl border border-dashed border-slate-300 bg-white/60 p-8 text-center dark:border-slate-700 dark:bg-slate-900/60">
               <FlaskConical className="mx-auto h-10 w-10 text-slate-300 dark:text-slate-600" />

@@ -16,6 +16,7 @@ import {
   resolveFertilizerTypeGrade,
 } from '../lib/statutoryFertilizerPdf';
 import { FertilizerInstructionModal } from './FertilizerInstructionModal';
+import { patchEmptyOfficerFields, useOfficerJurisdictionAutofill } from '../../officers-toolkit/hooks/useOfficerJurisdictionAutofill';
 import { ToastContainer, useToast } from '../../../shared/components/ui/Toast';
 import { ConfirmDialog } from '../../../shared/components/ui/ConfirmDialog';
 import { DateClearButton } from '../../../shared/components/ui/DateInput';
@@ -667,6 +668,20 @@ export function FertilizerStatutoryPdfTool({ onClose }: { onClose: () => void })
 
   const [showDownloadAllDialog, setShowDownloadAllDialog] = useState(false);
   const [addToCoveringLetterChecked, setAddToCoveringLetterChecked] = useState(true);
+
+  useOfficerJurisdictionAutofill((defaults) => {
+    setValues((prev) =>
+      patchEmptyOfficerFields(prev as unknown as Record<string, unknown>, defaults, {
+        officerName: 'officerName',
+        designation: 'designation',
+        qualification: 'qualification',
+        phone: 'officerPhone',
+        district: 'district',
+        division: 'division',
+        mandal: 'mandal',
+      }) as unknown as FertilizerPdfValues
+    );
+  });
   const [values, setValues] = useState<FertilizerPdfValues>(() => {
     try {
       const saved = safeStorage.getItem(STORAGE_KEY);

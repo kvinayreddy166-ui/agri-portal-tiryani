@@ -139,7 +139,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         .select('status')
         .eq('id', targetUser.id)
         .maybeSingle();
-      return data?.status === 'suspended';
+      return data?.status === 'suspended' || data?.status === 'pending' || data?.status === 'rejected' || data?.status === 'inactive';
     } catch {
       return false;
     }
@@ -164,9 +164,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
       if (data && !error) {
         const profile = data as OfficerProfile;
-        if (profile.status === 'suspended' && !isCurrentAdmin) {
-          console.warn('Suspended officer account blocked:', targetUser.email);
-          safeStorage.setItem('agri_auth_notice', SUSPENDED_MESSAGE);
+        if (profile.status !== 'active' && !isCurrentAdmin) {
+          console.warn('Non-active officer account blocked:', targetUser.email, profile.status);
+          const notice =
+            profile.status === 'pending'
+              ? 'Your officer registration is pending AGRONIX Administrator approval. Please try signing in after approval.'
+              : profile.status === 'rejected'
+                ? `Your officer registration was rejected${profile.rejection_reason ? `: ${profile.rejection_reason}` : '. Please contact the AGRONIX Administrator.'}`
+                : profile.status === 'inactive'
+                  ? 'Your officer posting is currently marked inactive. Please contact the AGRONIX Administrator.'
+                  : SUSPENDED_MESSAGE;
+          safeStorage.setItem('agri_auth_notice', notice);
           void supabase.auth.signOut();
           return;
         }
@@ -450,6 +458,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           district: data.district.trim(),
           mandal: data.mandal.trim(),
           division: data.division?.trim() || '',
+          assigned_cluster: data.assigned_cluster?.trim() || '',
           phone: data.phone.trim(),
           otp: data.otp?.trim() || '',
           captchaToken,

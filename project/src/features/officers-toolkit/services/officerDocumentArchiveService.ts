@@ -4,6 +4,8 @@ import { compressForArchive, restoreArchivedDocument } from './documentCompressi
 import { computeCanonicalContentHash } from './documentCryptoService';
 import { OfficerDocumentQueue, type QueuedDocument } from './officerDocumentQueue';
 import { OfficerCloudSyncService } from './officerCloudSyncService';
+import { syncArchivedDocumentToStructuredRecord } from './officerArchiveSyncPipeline';
+import { enrichMetadataWithJurisdiction, fetchCurrentOfficerProfile } from './officerJurisdictionService';
 import { safeStorage } from '../../../shared/lib/safeStorage';
 import type {
   CompressionMethod,
@@ -297,10 +299,14 @@ export class OfficerDocumentArchiveService {
     // document even when PDF trailer metadata (/ID, /CreationDate) differs.
     // Stored inside metadata_json so duplicate detection needs no schema change.
     const canonicalHash = await computeCanonicalContentHash(rawBytes);
-    const archiveMetadata: Record<string, unknown> = {
-      ...(input.metadata || {}),
-      __canonical_sha256: canonicalHash,
-    };
+    const officerProfile = user ? await fetchCurrentOfficerProfile(user.id) : null;
+    const archiveMetadata: Record<string, unknown> = enrichMetadataWithJurisdiction(
+      {
+        ...(input.metadata || {}),
+        __canonical_sha256: canonicalHash,
+      },
+      officerProfile
+    );
 
     // Build folder-style R2 object key:
     // officers/{user_id}/{category}/{commodity}/{year}/{month}/{document_id}.{extension}
@@ -571,6 +577,10 @@ export class OfficerDocumentArchiveService {
         uploadError = err instanceof Error ? err.message : String(err);
         console.warn('Auto cloud upload attempt failed:', uploadError);
       }
+
+      // Best-effort auto-sync of non-covering-letter statutory documents into
+      // structured records tables (`officer_samples`, `officer_statutory_orders`, `officer_inspections`).
+      void syncArchivedDocumentToStructuredRecord(canonicalRecord).catch(() => undefined);
     }
 
     // Layer 4: Cloud Database Metadata (Supabase) if authenticated and not already uploaded

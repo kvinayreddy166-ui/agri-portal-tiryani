@@ -122,7 +122,7 @@ describe('OfficersToolkit — Public vs Authenticated Visibility', () => {
     expect(html).not.toContain('Government Portals');
 
     // Authenticated officer sees their records & cloud archive
-    expect(html).toContain('Records &amp; Downloads');
+    expect(html).toContain('Downloads');
     expect(html).toContain('Synced to cloud storage');
   });
 
@@ -184,7 +184,7 @@ describe('OfficersToolkit — Public vs Authenticated Visibility', () => {
     // Switcher should have all modules except Enforcement Tracker
     expect(html).toContain('Field Tools');
     expect(html).not.toContain('Enforcement Tracker');
-    expect(html).toContain('Records &amp; Downloads');
+    expect(html).toContain('Downloads');
     expect(html).toContain('Government Portals');
 
     // Field Tools card grid should NOT have Enforcement Tracker
