@@ -162,17 +162,17 @@ export function SupervisorCommandDashboard() {
   const shouldShowOfficerData = !isAeo;
 
   // Apply jurisdiction filters based on designation
-  // DAO/ADA: district-wide access
+  // DAO/ADA: district-wide access (all divisions and mandals in their district)
   // MAO: mandal-only access
   // AEO: no officer data access
   const effectiveDistrictFilter = isRegularOfficer
     ? (isDaoOrAda || isMao ? officerDistrict : 'all')
     : districtFilter;
   const effectiveDivisionFilter = isRegularOfficer
-    ? (isDaoOrAda ? officerDivision : (isMao ? officerDivision : 'all'))
+    ? (isMao ? officerDivision : 'all')
     : divisionFilter;
   const effectiveMandalFilter = isRegularOfficer
-    ? (isMao ? officerMandal : (isDaoOrAda ? 'all' : 'all'))
+    ? (isMao ? officerMandal : 'all')
     : mandalFilter;
 
   // Regular officers can access with jurisdiction filtering
@@ -862,9 +862,9 @@ export function SupervisorCommandDashboard() {
                 }}
                 aria-label={t('Filter by division', 'డివిజన్ ఫిల్టర్')}
                 className={pillClass(divisionFilter !== 'all')}
-                disabled={isRegularOfficer && isDaoOrAda}
+                disabled={isRegularOfficer && isMao}
               >
-                {isRegularOfficer && isDaoOrAda ? (
+                {isRegularOfficer && isMao ? (
                   <option value={officerDivision}>{officerDivision}</option>
                 ) : (
                   <>
