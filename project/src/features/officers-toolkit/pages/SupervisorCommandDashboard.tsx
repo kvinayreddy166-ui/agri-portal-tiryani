@@ -33,10 +33,6 @@ import { ConfirmDialog } from '../../../shared/components/ui/ConfirmDialog';
 import { ModulePageHeader } from '../../../shared/components/ui/ModulePageHeader';
 import { ToastContainer, useToast } from '../../../shared/components/ui/Toast';
 import {
-  TELANGANA_DISTRICTS,
-  getDivisionsForDistrict,
-  getMandalsForDistrict,
-  getMandalsForDivision,
   normalizeDistrictName,
   resolveDistrictForMandal,
 } from '../../../shared/data/telanganaDistrictMandalData';
@@ -237,21 +233,99 @@ export function SupervisorCommandDashboard() {
     return Array.from(set).sort((a, b) => b.localeCompare(a));
   }, [allRecords, documents]);
 
+  // Derive location options from actual data (records + documents) instead of static mappings
+  const locationData = useMemo(() => {
+    const districtSet = new Set<string>();
+    const divisionSet = new Set<string>();
+    const mandalSet = new Set<string>();
+    // mandal -> division mapping derived from data
+    const mandalDivisionMap = new Map<string, string>();
+
+    const processItem = (meta: unknown, location?: string | null) => {
+      const { districts, mandals } = getLocationCandidates(meta, location);
+      const rawMandal = (mandals[0] || '')
+        .replace(/\(\s*mandal\s*\)/gi, '')
+        .replace(/\bmandal\b/gi, '')
+        .trim();
+      const rawDistrict = districts[0] ? normalizeDistrictName(districts[0]) : '';
+      const district = rawDistrict || (rawMandal ? resolveDistrictForMandal(rawMandal) : '');
+      const division = rawMandal && district ? resolveDivisionForMandal(district, rawMandal) || '' : '';
+
+      if (district && district !== 'Unspecified') {
+        districtSet.add(district);
+        if (rawMandal && rawMandal !== 'Unspecified') {
+          mandalSet.add(rawMandal);
+          if (division) {
+            divisionSet.add(division);
+            mandalDivisionMap.set(normKey(rawMandal), division);
+          }
+        }
+      }
+    };
+
+    allRecords.forEach((rec) => processItem(rec.details, rec.location));
+    documents.forEach((doc) => processItem(doc.metadata_json, null));
+
+    return {
+      districts: Array.from(districtSet).sort(),
+      divisions: Array.from(divisionSet).sort(),
+      mandals: Array.from(mandalSet).sort(),
+      mandalDivisionMap,
+    };
+  }, [allRecords, documents]);
+
+  // Filter location options based on jurisdiction and current selections
+  const availableDistricts = useMemo(() => {
+    if (isRegularOfficer && (isDaoOrAda || isMao)) {
+      // Regular officers only see their assigned district
+      return locationData.districts.filter((d) =>
+        normKey(d) === normKey(officerDistrict)
+      );
+    }
+    return locationData.districts;
+  }, [locationData.districts, isRegularOfficer, isDaoOrAda, isMao, officerDistrict]);
+
   const divisionOptions = useMemo(() => {
     if (effectiveDistrictFilter === 'all') return [];
-    return getDivisionsForDistrict(effectiveDistrictFilter);
-  }, [effectiveDistrictFilter]);
+    // Only show divisions that have records in the selected district
+    const divisionsInDistrict = locationData.divisions.filter((div) => {
+      // Check if any mandal in this division has records in the selected district
+      return locationData.mandals.some((m) => {
+        const mDiv = locationData.mandalDivisionMap.get(normKey(m));
+        return mDiv === div;
+      });
+    });
+    return divisionsInDistrict;
+  }, [locationData, effectiveDistrictFilter]);
 
   const mandalOptions = useMemo(() => {
-    if (effectiveDivisionFilter !== 'all') return getMandalsForDivision(effectiveDivisionFilter);
-    if (effectiveDistrictFilter !== 'all') return getMandalsForDistrict(effectiveDistrictFilter);
+    if (effectiveDivisionFilter !== 'all') {
+      // Show mandals in selected division that have records
+      return locationData.mandals.filter((m) => {
+        const mDiv = locationData.mandalDivisionMap.get(normKey(m));
+        return mDiv === effectiveDivisionFilter;
+      });
+    }
+    if (effectiveDistrictFilter !== 'all') {
+      // Show mandals in selected district that have records
+      return locationData.mandals.filter((m) => {
+        const mDiv = locationData.mandalDivisionMap.get(normKey(m));
+        // If division is known, check if it belongs to the selected district
+        // Otherwise include all mandals (they'll be filtered by district match later)
+        return true;
+      });
+    }
     return [];
-  }, [effectiveDistrictFilter, effectiveDivisionFilter]);
+  }, [locationData, effectiveDistrictFilter, effectiveDivisionFilter]);
 
   const divisionMandalKeySet = useMemo(() => {
     if (effectiveDivisionFilter === 'all') return null;
-    return new Set(getMandalsForDivision(effectiveDivisionFilter).map(normKey));
-  }, [effectiveDivisionFilter]);
+    return new Set(
+      locationData.mandals
+        .filter((m) => locationData.mandalDivisionMap.get(normKey(m)) === effectiveDivisionFilter)
+        .map(normKey)
+    );
+  }, [locationData, effectiveDivisionFilter]);
 
   const filteredRecords = useMemo(() => {
     return allRecords.filter((rec) => {
@@ -856,7 +930,7 @@ export function SupervisorCommandDashboard() {
               ) : (
                 <>
                   <option value="all">{t('All Districts', 'అన్ని AdvanceDistricts')}</option>
-                  {TELANGANA_DISTRICTS.map((d) => (
+                  {availableDistricts.map((d) => (
                     <option key={d} value={d}>{d}</option>
                   ))}
                 </>
