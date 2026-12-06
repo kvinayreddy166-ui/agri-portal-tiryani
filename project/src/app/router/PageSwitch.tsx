@@ -225,7 +225,7 @@ export function PageSwitch({ currentPage, isAdminUser, isTestUser, isOfficerUser
         </SafeSuspense>
       );
     case 'supervisor-dashboard':
-      return (isAdminUser || isElevatedOfficerUser) ? (
+      return (isAdminUser || isElevatedOfficerUser || isOfficerUser) ? (
         <SafeSuspense fallback={<PageLoader />}>
           <SupervisorCommandDashboard />
         </SafeSuspense>
