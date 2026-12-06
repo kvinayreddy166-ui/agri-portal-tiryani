@@ -179,15 +179,6 @@ export function SupervisorCommandDashboard() {
   // Elevated officers and admins see district-wide data
   const canAccess = isAdminUser || isElevatedOfficerUser || (isOfficerUser && shouldShowOfficerData);
 
-  // Debug logging
-  useEffect(() => {
-    console.log('[CommandCenter] officerProfile:', officerProfile);
-    console.log('[CommandCenter] designation:', officerDesignation, 'isDaoOrAda:', isDaoOrAda, 'isMao:', isMao, 'isAeo:', isAeo);
-    console.log('[CommandCenter] effectiveFilters:', { effectiveDistrictFilter, effectiveDivisionFilter, effectiveMandalFilter });
-    console.log('[CommandCenter] isRegularOfficer:', isRegularOfficer, 'isOfficerUser:', isOfficerUser, 'isAdminUser:', isAdminUser, 'isElevatedOfficerUser:', isElevatedOfficerUser);
-    console.log('[CommandCenter] records count:', allRecords.length, 'docs count:', documents.length);
-  }, [officerProfile, officerDesignation, isDaoOrAda, isMao, isAeo, effectiveDistrictFilter, effectiveDivisionFilter, effectiveMandalFilter, isRegularOfficer, isOfficerUser, isAdminUser, isElevatedOfficerUser, allRecords.length, documents.length]);
-
   const loadData = useCallback(async (isRefresh = false) => {
     if (isRefresh) setRefreshing(true);
     else setLoading(true);
@@ -221,6 +212,15 @@ export function SupervisorCommandDashboard() {
     () => [...rawRecords, ...deriveRecordsFromArchivedDocuments(documents, rawRecords)],
     [documents, rawRecords]
   );
+
+  // Debug logging
+  useEffect(() => {
+    console.log('[CommandCenter] officerProfile:', officerProfile);
+    console.log('[CommandCenter] designation:', officerDesignation, 'isDaoOrAda:', isDaoOrAda, 'isMao:', isMao, 'isAeo:', isAeo);
+    console.log('[CommandCenter] effectiveFilters:', { effectiveDistrictFilter, effectiveDivisionFilter, effectiveMandalFilter });
+    console.log('[CommandCenter] isRegularOfficer:', isRegularOfficer, 'isOfficerUser:', isOfficerUser, 'isAdminUser:', isAdminUser, 'isElevatedOfficerUser:', isElevatedOfficerUser);
+    console.log('[CommandCenter] records count:', allRecords.length, 'docs count:', documents.length);
+  }, [officerProfile, officerDesignation, isDaoOrAda, isMao, isAeo, effectiveDistrictFilter, effectiveDivisionFilter, effectiveMandalFilter, isRegularOfficer, isOfficerUser, isAdminUser, isElevatedOfficerUser, allRecords.length, documents.length]);
 
   const availableFys = useMemo(() => {
     const set = new Set<string>();
