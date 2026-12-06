@@ -146,21 +146,38 @@ export function SupervisorCommandDashboard() {
   const [commodityFilter, setCommodityFilter] = useState<'all' | 'fertilizer' | 'pesticide' | 'seed'>('all');
   const [fyFilter, setFyFilter] = useState<string>('all');
 
-  // Jurisdiction-based filtering for regular officers
-  // Regular officers see only their mandal, elevated officers see district-wide
+  // Designation-based jurisdiction filtering
   const officerDistrict = officerProfile?.district || '';
   const officerDivision = officerProfile?.division || '';
   const officerMandal = officerProfile?.mandal || '';
+  const officerDesignation = officerProfile?.designation?.toUpperCase() || '';
   const isRegularOfficer = isOfficerUser && !isAdminUser && !isElevatedOfficerUser;
 
-  // Regular officers are restricted to their own jurisdiction
-  const effectiveDistrictFilter = isRegularOfficer ? officerDistrict : districtFilter;
-  const effectiveDivisionFilter = isRegularOfficer ? officerDivision : divisionFilter;
-  const effectiveMandalFilter = isRegularOfficer ? officerMandal : mandalFilter;
+  // Determine jurisdiction scope based on designation
+  const isDaoOrAda = officerDesignation === 'DAO' || officerDesignation === 'ADA';
+  const isMao = officerDesignation === 'MAO';
+  const isAeo = officerDesignation === 'AEO';
+
+  // AEO accounts should not see officer-related data in Command Center
+  const shouldShowOfficerData = !isAeo;
+
+  // Apply jurisdiction filters based on designation
+  // DAO/ADA: district-wide access
+  // MAO: mandal-only access
+  // AEO: no officer data access
+  const effectiveDistrictFilter = isRegularOfficer
+    ? (isDaoOrAda || isMao ? officerDistrict : 'all')
+    : districtFilter;
+  const effectiveDivisionFilter = isRegularOfficer
+    ? (isDaoOrAda ? officerDivision : (isMao ? officerDivision : 'all'))
+    : divisionFilter;
+  const effectiveMandalFilter = isRegularOfficer
+    ? (isMao ? officerMandal : (isDaoOrAda ? 'all' : 'all'))
+    : mandalFilter;
 
   // Regular officers can access with jurisdiction filtering
   // Elevated officers and admins see district-wide data
-  const canAccess = isAdminUser || isElevatedOfficerUser || isOfficerUser;
+  const canAccess = isAdminUser || isElevatedOfficerUser || (isOfficerUser && shouldShowOfficerData);
 
   const loadData = useCallback(async (isRefresh = false) => {
     if (isRefresh) setRefreshing(true);
@@ -823,13 +840,19 @@ export function SupervisorCommandDashboard() {
               }}
               aria-label={t('Filter by district', 'జిల్లా ఫిల్టర్')}
               className={pillClass(districtFilter !== 'all')}
+              disabled={isRegularOfficer && (isDaoOrAda || isMao)}
             >
-              <option value="all">{t('All Districts', 'అన్ని జిల్లాలు')}</option>
-              {TELANGANA_DISTRICTS.map((d) => (
-                <option key={d} value={d}>{d}</option>
-              ))}
+              {isRegularOfficer && (isDaoOrAda || isMao) ? (
+                <option value={officerDistrict}>{officerDistrict}</option>
+              ) : (
+                <>
+                  <option value="all">{t('All Districts', 'అన్ని AdvanceDistricts')}</option>
+                  {TELANGANA_DISTRICTS.map((d) => (
+                    <option key={d} value={d}>{d}</option>
+                  ))}
+                </>
+              )}
             </select>
-
             {divisionOptions.length > 0 && (
               <select
                 value={divisionFilter}
@@ -839,11 +862,18 @@ export function SupervisorCommandDashboard() {
                 }}
                 aria-label={t('Filter by division', 'డివిజన్ ఫిల్టర్')}
                 className={pillClass(divisionFilter !== 'all')}
+                disabled={isRegularOfficer && isDaoOrAda}
               >
-                <option value="all">{t('All Divisions', 'అన్ని డివిజన్లు')}</option>
-                {divisionOptions.map((div) => (
-                  <option key={div} value={div}>{div}</option>
-                ))}
+                {isRegularOfficer && isDaoOrAda ? (
+                  <option value={officerDivision}>{officerDivision}</option>
+                ) : (
+                  <>
+                    <option value="all">{t('All Divisions', 'అన్ని AdvanceDivisions')}</option>
+                    {divisionOptions.map((div) => (
+                      <option key={div} value={div}>{div}</option>
+                    ))}
+                  </>
+                )}
               </select>
             )}
 
@@ -853,21 +883,27 @@ export function SupervisorCommandDashboard() {
                 onChange={(e) => setMandalFilter(e.target.value)}
                 aria-label={t('Filter by mandal', 'మండలం ఫిల్టర్')}
                 className={pillClass(mandalFilter !== 'all')}
+                disabled={isRegularOfficer && isMao}
               >
-                <option value="all">{t('All Mandals', 'అన్ని మండలాలు')}</option>
-                {mandalOptions.map((m) => (
-                  <option key={m} value={m}>{m}</option>
-                ))}
+                {isRegularOfficer && isMao ? (
+                  <option value={officerMandal}>{officerMandal}</option>
+                ) : (
+                  <>
+                    <option value="all">{t('All Mandals', 'అన్ని AdvanceMandals')}</option>
+                    {mandalOptions.map((m) => (
+                      <option key={m} value={m}>{m}</option>
+                    ))}
+                  </>
+                )}
               </select>
             )}
-
             <select
               value={commodityFilter}
               onChange={(e) => setCommodityFilter(e.target.value as 'all' | 'fertilizer' | 'pesticide' | 'seed')}
               aria-label={t('Filter by commodity', 'వస్తువు ఫిల్టర్')}
               className={pillClass(commodityFilter !== 'all')}
             >
-              <option value="all">{t('All Commodities', 'అన్ని వస్తువులు')}</option>
+              <option value="all">{t('All Commodities', 'అన్ని AdvanceCommodities')}</option>
               <option value="fertilizer">{t('Fertilizer', 'ఎరువు')}</option>
               <option value="pesticide">{t('Pesticide', 'పురుగుమందు')}</option>
               <option value="seed">{t('Seed', 'విత్తనం')}</option>
@@ -909,9 +945,9 @@ export function SupervisorCommandDashboard() {
         <EnforcementTracker
           embedded
           externalFilters={{
-            district: districtFilter,
-            division: divisionFilter,
-            mandal: mandalFilter,
+            district: effectiveDistrictFilter,
+            division: effectiveDivisionFilter,
+            mandal: effectiveMandalFilter,
             commodity: commodityFilter,
             fy: fyFilter,
           }}
