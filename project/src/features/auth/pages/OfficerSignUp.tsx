@@ -550,9 +550,6 @@ export function OfficerSignUp() {
                       placeholder={t('e.g. Chintepalli / Cluster-1', 'ఉదా. చింతెపల్లి / క్లస్టర్-1')}
                       className="w-full rounded-xl border border-slate-200 bg-white dark:bg-slate-800/80 py-2.5 px-3 text-xs sm:text-sm text-slate-900 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 dark:border-slate-700 dark:bg-slate-800/60 dark:text-white"
                     />
-                    <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
-                      {t('Required for AEOs so multiple AEOs in the same mandal map to distinct clusters.', 'ఒకే మండలంలో బహుళ AEOలు వేర్వేరు క్లస్టర్లకు నమోదు కావడానికి అవసరం.')}
-                    </p>
                   </div>
                   )}
 

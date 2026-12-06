@@ -20,6 +20,7 @@ import {
   LayoutGrid,
   List,
   Loader2,
+  MapPin,
   Printer,
   RefreshCw,
   RotateCcw,
@@ -32,6 +33,7 @@ import {
 import { useAuth } from '../../../shared/context/AuthContext';
 import { useLanguage } from '../../../shared/context/LanguageContext';
 import { ConfirmDialog } from '../../../shared/components/ui/ConfirmDialog';
+import { PaginationBar } from './PaginationBar';
 import { ToastContainer, useToast } from '../../../shared/components/ui/Toast';
 import {
   OfficerCloudSyncService,
@@ -49,7 +51,7 @@ import type {
   UploadStatus,
 } from '../types/officerArchiveTypes';
 import type { StatutoryCommodity } from '../../auth/types/officerAuth';
-import { TELANGANA_DISTRICTS, TELANGANA_DISTRICT_MANDAL_MAPPING, getMandalsForDistrict, normalizeDistrictName } from '../../../shared/data/telanganaDistrictMandalData';
+import { TELANGANA_DISTRICTS, TELANGANA_DISTRICT_MANDAL_MAPPING, getDivisionsForDistrict, getMandalsForDistrict, getMandalsForDivision, normalizeDistrictName } from '../../../shared/data/telanganaDistrictMandalData';
 
 type DocumentCommodity = StatutoryCommodity;
 
@@ -824,7 +826,10 @@ export function OfficerRecordsHub() {
   const [monthFilter, setMonthFilter] = useState<string>('all');
   const [commodityFilter, setCommodityFilter] = useState<'all' | StatutoryCommodity>('all');
   const [districtFilter, setDistrictFilter] = useState<string>('all');
+  const [divisionFilter, setDivisionFilter] = useState<string>('all');
   const [mandalFilter, setMandalFilter] = useState<string>('all');
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(24);
   const [syncFilter, setSyncFilter] = useState<'all' | 'cloud' | 'pending'>('all');
 
   // Modals
@@ -1155,7 +1160,7 @@ export function OfficerRecordsHub() {
 
   const toggleSelectAllVisible = () => {
     setSelectedItemIds((prev) => {
-      const ids = visibleItems.map((i) => i.id);
+      const ids = pagedVisibleItems.map((i) => i.id);
       const allSelected = ids.length > 0 && ids.every((id) => prev.has(id));
       if (allSelected) {
         const next = new Set(prev);
@@ -1324,11 +1329,16 @@ export function OfficerRecordsHub() {
     allRecords.forEach((r) => ingest(r.details, r.location));
 
     let scopedMandals = mandalOptions;
-    if (districtFilter !== 'all') {
-      const allowedMandalKeys = new Set(getMandalsForDistrict(districtFilter).map(normalizeMandalKey));
+    if (districtFilter !== 'all' || divisionFilter !== 'all') {
+      const allowedMandalKeys = new Set(
+        (divisionFilter !== 'all'
+          ? getMandalsForDivision(divisionFilter)
+          : getMandalsForDistrict(districtFilter)
+        ).map(normalizeMandalKey)
+      );
       scopedMandals = new Map<string, string>();
       for (const item of items) {
-        if (item.districts.length > 0 && !item.districts.some((d) => districtMatchesFilter([d], districtFilter))) {
+        if (districtFilter !== 'all' && item.districts.length > 0 && !item.districts.some((d) => districtMatchesFilter([d], districtFilter))) {
           continue;
         }
         item.mandals.forEach((m) => {
@@ -1345,7 +1355,17 @@ export function OfficerRecordsHub() {
       availableDistricts: Array.from(districtOptions.values()).sort(byName),
       availableMandals: Array.from(scopedMandals.values()).sort(byName),
     };
-  }, [documents, allRecords, districtFilter]);
+  }, [documents, allRecords, districtFilter, divisionFilter]);
+
+  const divisionOptions = useMemo(() => {
+    if (districtFilter === 'all') return [];
+    return getDivisionsForDistrict(districtFilter);
+  }, [districtFilter]);
+
+  const divisionMandalKeySet = useMemo(() => {
+    if (divisionFilter === 'all') return null;
+    return new Set(getMandalsForDivision(divisionFilter).map(normalizeMandalKey));
+  }, [divisionFilter]);
 
   // Filtered Documents
   const filteredDocuments = useMemo(() => {
@@ -1364,6 +1384,10 @@ export function OfficerRecordsHub() {
       // (district, manualDistrict, payload/details/form nested objects, ...).
       if (isAdminUser && !matchesLocationFilters(doc.metadata_json, null, districtFilter, mandalFilter)) {
         return false;
+      }
+      if (isAdminUser && divisionMandalKeySet && mandalFilter === 'all') {
+        const { mandals } = getLocationCandidates(doc.metadata_json, null);
+        if (!mandals.some((m) => divisionMandalKeySet.has(normalizeMandalKey(m)))) return false;
       }
 
       // Year / Month / Quick-date filters — parse document_date (ISO or
@@ -1394,7 +1418,7 @@ export function OfficerRecordsHub() {
 
       return true;
     });
-  }, [documents, syncFilter, categoryFilter, commodityFilter, districtFilter, mandalFilter, isAdminUser, officerProfile, yearFilter, monthFilter, dateFilter, searchQuery, parseItemDate]);
+  }, [documents, syncFilter, categoryFilter, commodityFilter, districtFilter, divisionMandalKeySet, mandalFilter, isAdminUser, officerProfile, yearFilter, monthFilter, dateFilter, searchQuery, parseItemDate]);
 
   // Filtered Form Records
   const filteredRecords = useMemo(() => {
@@ -1461,6 +1485,28 @@ export function OfficerRecordsHub() {
     if (activeTab === 'documents') return mergedItems.filter((i) => i.kind === 'document');
     return mergedItems.filter((i) => i.kind === 'record');
   }, [mergedItems, activeTab]);
+
+  useEffect(() => {
+    setPage(1);
+  }, [
+    searchQuery,
+    syncFilter,
+    districtFilter,
+    divisionFilter,
+    mandalFilter,
+    categoryFilter,
+    commodityFilter,
+    yearFilter,
+    monthFilter,
+    dateFilter,
+  ]);
+
+  const totalPages = Math.max(1, Math.ceil(visibleItems.length / pageSize));
+  const safePage = Math.min(Math.max(1, page), totalPages);
+  const pagedVisibleItems = useMemo(
+    () => visibleItems.slice((safePage - 1) * pageSize, safePage * pageSize),
+    [visibleItems, safePage, pageSize]
+  );
 
   // Export Report to Excel or PDF
   const handleExport = async (type: 'excel' | 'pdf') => {
@@ -1618,7 +1664,7 @@ export function OfficerRecordsHub() {
                 className="inline-flex items-center gap-1.5 rounded-xl border border-orange-300 bg-orange-50 px-3.5 py-2.5 text-xs font-bold text-orange-800 transition hover:bg-orange-100 disabled:opacity-50 dark:border-orange-800 dark:bg-orange-950/40 dark:text-orange-300"
               >
                 <RefreshCw className={`h-4 w-4 ${retryingQueue ? 'animate-spin' : ''}`} />
-                <span>{retryingQueue ? t('Retrying...', 'రీట్రై అవుతోంది...') : `${t('Retry Pending', 'పెండింగ్ అప్‌లోడ్స్')} (${storageStats.pendingUploads})`}</span>
+                <span>{retryingQueue ? t('Retrying...', 'రీట్రై అవుతోంది...') : `${t('Retry', 'రీట్రై')} (${storageStats.pendingUploads})`}</span>
               </button>
             )}
 
@@ -1639,7 +1685,7 @@ export function OfficerRecordsHub() {
               className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-bold text-slate-700 transition hover:bg-slate-100 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
             >
               <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} />
-              <span>{refreshing ? t('Refreshing...', 'రిఫ్రెష్ అవుతోంది...') : t('Refresh Records', 'రిఫ్రెష్')}</span>
+              <span>{refreshing ? t('Refreshing...', 'రిఫ్రెష్ అవుతోంది...') : t('Refresh', 'రిఫ్రెష్')}</span>
             </button>
           </div>
         </div>
@@ -1739,6 +1785,31 @@ export function OfficerRecordsHub() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          {(() => {
+            const activeCount = [
+              syncFilter !== 'all',
+              isAdminUser && districtFilter !== 'all',
+              isAdminUser && divisionFilter !== 'all',
+              isAdminUser && mandalFilter !== 'all',
+              categoryFilter !== 'all',
+              commodityFilter !== 'all',
+              yearFilter !== 'all',
+              monthFilter !== 'all',
+              dateFilter !== 'all',
+            ].filter(Boolean).length;
+            return (
+              <div className="flex items-center gap-1.5 text-xs font-black text-slate-700 dark:text-slate-200 mr-1">
+                <MapPin className="h-4 w-4 text-emerald-600" />
+                <span>{t('Filters', 'ఫిల్టర్లు')}</span>
+                {activeCount > 0 && (
+                  <span className="rounded-full bg-emerald-700 px-1.5 py-0.5 text-[10px] font-black text-white">
+                    {activeCount}
+                  </span>
+                )}
+              </div>
+            );
+          })()}
+
           {/* Sync status pills — documents only; records auto-sync to cloud */}
           {activeTab === 'documents' && (
           <div className="inline-flex rounded-full bg-slate-100 p-1 dark:bg-slate-800">
@@ -1759,27 +1830,54 @@ export function OfficerRecordsHub() {
           </div>
           )}
 
-          {/* Admin-only district/mandal filters */}
-
+          {/* Admin-only district/division/mandal filters */}
           {isAdminUser && (
             <>
               <select
                 value={districtFilter}
                 onChange={(e) => {
                   setDistrictFilter(e.target.value);
+                  setDivisionFilter('all');
                   setMandalFilter('all');
                 }}
-                className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-black text-slate-700 outline-none transition focus:border-emerald-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                className={`rounded-full border px-3 py-1.5 text-[11px] font-black outline-none transition ${
+                  districtFilter !== 'all'
+                    ? 'border-emerald-500 bg-emerald-50/80 text-emerald-900 ring-1 ring-emerald-500/30 dark:border-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-200'
+                    : 'border-slate-200 bg-white text-slate-700 focus:border-emerald-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+                }`}
               >
                 <option value="all">{t('All Districts', 'అన్ని జిల్లాలు')}</option>
                 {availableDistricts.map((district) => (
                   <option key={district} value={district}>{district}</option>
                 ))}
               </select>
+              {divisionOptions.length > 0 && (
+                <select
+                  value={divisionFilter}
+                  onChange={(e) => {
+                    setDivisionFilter(e.target.value);
+                    setMandalFilter('all');
+                  }}
+                  className={`rounded-full border px-3 py-1.5 text-[11px] font-black outline-none transition ${
+                    divisionFilter !== 'all'
+                      ? 'border-emerald-500 bg-emerald-50/80 text-emerald-900 ring-1 ring-emerald-500/30 dark:border-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-200'
+                      : 'border-slate-200 bg-white text-slate-700 focus:border-emerald-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+                  }`}
+                >
+                  <option value="all">{t('All Divisions', 'అన్ని డివిజన్లు')}</option>
+                  {divisionOptions.map((div) => (
+                    <option key={div} value={div}>{div}</option>
+                  ))}
+                </select>
+              )}
               <select
                 value={mandalFilter}
                 onChange={(e) => setMandalFilter(e.target.value)}
-                className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-black text-slate-700 outline-none transition focus:border-emerald-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                className={`rounded-full border px-3 py-1.5 text-[11px] font-black outline-none transition ${
+                  mandalFilter !== 'all'
+                    ? 'border-emerald-500 bg-emerald-50/80 text-emerald-900 ring-1 ring-emerald-500/30 dark:border-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-200'
+                    : 'border-slate-200 bg-white text-slate-700 focus:border-emerald-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+                }`}
               >
                 <option value="all">{t('All Mandals', 'అన్ని మండలం')}</option>
                 {availableMandals.map((mandal) => (
@@ -1793,7 +1891,11 @@ export function OfficerRecordsHub() {
           <select
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value as SavedRecordsCategoryFilter)}
-            className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-black text-slate-700 outline-none transition focus:border-emerald-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+            className={`rounded-full border px-3 py-1.5 text-[11px] font-black outline-none transition ${
+              categoryFilter !== 'all'
+                ? 'border-emerald-500 bg-emerald-50/80 text-emerald-900 ring-1 ring-emerald-500/30 dark:border-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-200'
+                : 'border-slate-200 bg-white text-slate-700 focus:border-emerald-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+            }`}
           >
             <option value="all">{t('All Categories', 'అన్ని విభాగాలు')}</option>
             <option value="stop_sales">{t('Stop Sales', 'స్టాప్ సేల్‌లు')}</option>
@@ -1808,7 +1910,11 @@ export function OfficerRecordsHub() {
           <select
             value={commodityFilter}
             onChange={(e) => setCommodityFilter(e.target.value as typeof commodityFilter)}
-            className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-black text-slate-700 outline-none transition focus:border-emerald-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+            className={`rounded-full border px-3 py-1.5 text-[11px] font-black outline-none transition ${
+              commodityFilter !== 'all'
+                ? 'border-emerald-500 bg-emerald-50/80 text-emerald-900 ring-1 ring-emerald-500/30 dark:border-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-200'
+                : 'border-slate-200 bg-white text-slate-700 focus:border-emerald-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+            }`}
           >
             <option value="all">{t('All Commodities', 'అన్ని వస్తువులు')}</option>
             <option value="fertilizer">{t('Fertilizer', 'ఎరువు')}</option>
@@ -1831,7 +1937,11 @@ export function OfficerRecordsHub() {
             <select
               value={yearFilter}
               onChange={(e) => setYearFilter(e.target.value)}
-              className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-black text-slate-700 outline-none transition focus:border-emerald-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+              className={`rounded-full border px-3 py-1.5 text-[11px] font-black outline-none transition ${
+                yearFilter !== 'all'
+                  ? 'border-emerald-500 bg-emerald-50/80 text-emerald-900 ring-1 ring-emerald-500/30 dark:border-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-200'
+                  : 'border-slate-200 bg-white text-slate-700 focus:border-emerald-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+              }`}
             >
               <option value="all">{t('All Years', 'అన్ని సంవత్సరాలు')}</option>
               {availableYears.map((yr) => (
@@ -1847,7 +1957,11 @@ export function OfficerRecordsHub() {
             <select
               value={monthFilter}
               onChange={(e) => setMonthFilter(e.target.value)}
-              className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-black text-slate-700 outline-none transition focus:border-emerald-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+              className={`rounded-full border px-3 py-1.5 text-[11px] font-black outline-none transition ${
+                monthFilter !== 'all'
+                  ? 'border-emerald-500 bg-emerald-50/80 text-emerald-900 ring-1 ring-emerald-500/30 dark:border-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-200'
+                  : 'border-slate-200 bg-white text-slate-700 focus:border-emerald-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+              }`}
             >
               <option value="all">{t('All Months', 'అన్ని నెలలు')}</option>
               <option value="01">01 - {t('Jan', 'జన')}</option>
@@ -1869,7 +1983,11 @@ export function OfficerRecordsHub() {
           <select
             value={dateFilter}
             onChange={(e) => setDateFilter(e.target.value as typeof dateFilter)}
-            className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-black text-slate-700 outline-none transition focus:border-emerald-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+            className={`rounded-full border px-3 py-1.5 text-[11px] font-black outline-none transition ${
+              dateFilter !== 'all'
+                ? 'border-emerald-500 bg-emerald-50/80 text-emerald-900 ring-1 ring-emerald-500/30 dark:border-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-200'
+                : 'border-slate-200 bg-white text-slate-700 focus:border-emerald-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+            }`}
           >
             <option value="all">{t('All Quick Dates', 'అన్ని తేదీలు')}</option>
             <option value="today">{t('Today', 'ఈ రోజు')}</option>
@@ -1941,6 +2059,7 @@ export function OfficerRecordsHub() {
               window.setTimeout(() => setClearSpinning(false), 600);
               setSearchQuery('');
               setDistrictFilter('all');
+              setDivisionFilter('all');
               setMandalFilter('all');
               setSyncFilter('all');
               setCategoryFilter('all');
@@ -2082,7 +2201,7 @@ export function OfficerRecordsHub() {
                 <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-bold text-red-800 dark:text-red-200">
                   <input
                     type="checkbox"
-                    checked={visibleItems.length > 0 && visibleItems.every((i) => selectedItemIds.has(i.id))}
+                    checked={pagedVisibleItems.length > 0 && pagedVisibleItems.every((i) => selectedItemIds.has(i.id))}
                     onChange={toggleSelectAllVisible}
                     className="h-4 w-4 accent-red-600"
                   />
@@ -2129,7 +2248,7 @@ export function OfficerRecordsHub() {
         ) : viewMode === 'list' ? (
           // Merged List View
           <div className="space-y-2.5">
-            {visibleItems.map((item) => {
+            {pagedVisibleItems.map((item) => {
               if (item.kind === 'record') {
                 const record = item.record;
                 const isOrder = record.category === 'order';
@@ -2357,7 +2476,7 @@ export function OfficerRecordsHub() {
           </div>
         ) : (
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {visibleItems.map((item) => {
+            {pagedVisibleItems.map((item) => {
               if (item.kind === 'record') {
                 const record = item.record;
                 const isOrder = record.category === 'order';
@@ -2576,6 +2695,21 @@ export function OfficerRecordsHub() {
                 </div>
               );
             })}
+          </div>
+        )}
+        {visibleItems.length > 0 && (
+          <div className="mt-4 overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+            <PaginationBar
+              totalItems={visibleItems.length}
+              page={safePage}
+              pageSize={pageSize}
+              pageSizeOptions={[12, 24, 48, 96]}
+              onPageChange={setPage}
+              onPageSizeChange={(size) => {
+                setPageSize(size);
+                setPage(1);
+              }}
+            />
           </div>
         )}
         </>

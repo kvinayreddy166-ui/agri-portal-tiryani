@@ -905,8 +905,8 @@ export function SupervisorCommandDashboard() {
       ) : activeView === 'records' ? (
         <div className="space-y-4">
           {/* Records Filter Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-slate-900">
-            <div className="relative flex-1 min-w-[220px]">
+          <div className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-slate-900">
+            <div className="relative w-full">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
               <input
                 type="text"
@@ -915,8 +915,8 @@ export function SupervisorCommandDashboard() {
                   setRecordSearch(e.target.value);
                   setRecordsPage(1);
                 }}
-                placeholder={t('Search ref no., firm/dealer, location or product…', 'రిఫరెన్స్ నం., సంస్థ, ప్రాంతం లేదా ఉత్పత్తి వెతకండి…')}
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-xs font-medium text-slate-800 outline-none focus:border-emerald-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                placeholder={t('Search ref no., firm or location…', 'రిఫరెన్స్, సంస్థ లేదా ప్రాంతం వెతకండి…')}
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-xs font-medium text-slate-800 outline-none placeholder:text-ellipsis focus:border-emerald-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
               />
             </div>
 

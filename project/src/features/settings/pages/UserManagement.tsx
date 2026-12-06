@@ -588,8 +588,8 @@ export function UserManagement() {
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder={t('Search by name, email, designation, district, mandal, phone or HRMS ID...', 'పేరు, ఈమెయిల్, హోదా, జిల్లా, మండలం, ఫోన్ లేదా HRMS ఐడీ ద్వారా వెతకండి...')}
-            className="w-full rounded-lg border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 pl-9 pr-8 py-2 text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-slate-500 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+            placeholder={t('Search name, email, mandal or HRMS…', 'పేరు, ఈమెయిల్, మండలం లేదా HRMS వెతకండి…')}
+            className="w-full rounded-lg border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 pl-9 pr-8 py-2 text-xs sm:text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-slate-500 placeholder:text-ellipsis focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
           />
           {searchQuery && (
             <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-gray-400 dark:text-slate-500">
