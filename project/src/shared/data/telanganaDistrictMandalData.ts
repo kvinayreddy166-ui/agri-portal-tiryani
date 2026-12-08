@@ -123,12 +123,32 @@ function getMandalToDistrictCache(): Map<string, string> {
   return mandalToDistrictCache;
 }
 
+const MANDAL_ALIAS_MAP: Record<string, string> = {
+  sirkonda: 'Sirikonda',
+};
+
+/**
+ * Normalizes known Telangana mandal spelling variations to the canonical mandal name
+ * (e.g. "Sirkonda" / "Sirikonda (Mandal)" -> "Sirikonda").
+ */
+export function normalizeMandalName(mandal: string | null | undefined): string {
+  const cleaned = String(mandal ?? '')
+    .trim()
+    .replace(/\(\s*mandal\s*\)/gi, '')
+    .replace(/\bmandal\b/gi, '')
+    .trim();
+  if (!cleaned) return '';
+  const key = cleaned.toLowerCase().replace(/[^a-z0-9]/g, '');
+  return MANDAL_ALIAS_MAP[key] || cleaned;
+}
+
 /**
  * Resolves the canonical Telangana district that contains a given mandal/place
  * (e.g., "Kazipet", "Madikonda", "Hanumakonda" -> "Hanamkonda").
  */
 export function resolveDistrictForMandal(mandal: string | null | undefined): string {
-  const key = String(mandal ?? '').replace(/\([^)]*\)/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const normalized = normalizeMandalName(mandal);
+  const key = normalized.replace(/\([^)]*\)/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
   if (!key) return '';
   return getMandalToDistrictCache().get(key) || '';
 }

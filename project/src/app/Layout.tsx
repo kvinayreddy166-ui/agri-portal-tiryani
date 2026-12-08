@@ -537,7 +537,7 @@ function getPageMeta(page: string, t: (key: string, telugu: string) => string): 
     'insecticide-dealer-inspection': { title: t('Pesticide Dealer Inspection', 'పురుగుమందుల డీలర్ తనిఖీ'), breadcrumbs: [dashboard, inspectionsHub] },
     'inspection-enforcement': { title: t('Inspection & Compliance', 'తనిఖీ & అనువర్తనం'), breadcrumbs: [dashboard] },
     'enforcement-tracker': { title: t('Enforcement Tracker', 'ఎన్‌ఫోర్స్‌మెంట్ ట్రాకర్'), breadcrumbs: [dashboard] },
-    'supervisor-dashboard': { title: t('Officer Command Center', 'ఆఫీసర్ కమాండ్ సెంటర్'), breadcrumbs: [dashboard] },
+    'supervisor-dashboard': { title: t('QC Dashboard', 'క్యూసీ డ్యాష్‌బోర్డ్'), breadcrumbs: [dashboard] },
     'license-services': { title: t('License Desk', 'లైసెన్స్ డెస్క్'), breadcrumbs: [dashboard] },
     'tour-diary': { title: t('Tour Diary', 'టూర్ డైరీ'), breadcrumbs: [dashboard] },
     'officer-contacts': { title: t('Officer Contacts', 'అధికారుల పరిచయాలు'), breadcrumbs: [dashboard] },

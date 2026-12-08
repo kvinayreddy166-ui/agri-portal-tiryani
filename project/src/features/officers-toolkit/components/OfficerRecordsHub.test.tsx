@@ -10,6 +10,7 @@ import {
   getDocumentSavedCategory,
   getEnforcementTrackerHref,
   getLabOrEnforcementGroupTitle,
+  getLocationCandidates,
   getRecordSavedCategory,
   matchesDivisionFilter,
   matchesLocationFilters,
@@ -460,7 +461,7 @@ describe('OfficerRecordsHub (Enhanced Cloudflare R2 Archive)', () => {
     );
     expect(html).toContain('Officer Data Access Restricted');
     expect(html).not.toContain('Filter by District');
-    expect(html).not.toContain('Officer Command Center');
+    expect(html).not.toContain('href="/officer-toolkit/supervisor-dashboard"');
   });
 
   it('locks District/Division for DAO with enabled Mandal dropdown and locks all 3 dropdowns for MAO', () => {
@@ -644,5 +645,12 @@ describe('OfficerRecordsHub (Enhanced Cloudflare R2 Archive)', () => {
     expect(filteredStats.pendingUploads).toBe(0);
     expect(filteredStats.failedUploads).toBe(0);
     expect(filteredStats.totalStoredBytes).toBe(1000);
+  });
+
+  it('normalizes Sirkonda and Sirikonda in Nizamabad across location extraction and filters', () => {
+    expect(getLocationCandidates({ district: 'Nizamabad', mandal: 'Sirkonda' }, null).mandals).toEqual(['Sirikonda']);
+    expect(matchesLocationFilters({ district: 'Nizamabad', mandal: 'Sirkonda' }, null, 'Nizamabad', 'Sirikonda')).toBe(true);
+    expect(matchesLocationFilters({ district: 'Nizamabad', mandal: 'Sirikonda' }, null, 'Nizamabad', 'Sirkonda')).toBe(true);
+    expect(matchesDivisionFilter({ district: 'Nizamabad', mandal: 'Sirkonda' }, null, 'Nizamabad Rural', 'Nizamabad')).toBe(true);
   });
 });

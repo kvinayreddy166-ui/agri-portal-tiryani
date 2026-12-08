@@ -57,6 +57,7 @@ import {
   getMandalsForDistrict,
   getMandalsForDivision,
   normalizeDistrictName,
+  normalizeMandalName,
   resolveDistrictForMandal,
 } from '../../../shared/data/telanganaDistrictMandalData';
 import {
@@ -296,8 +297,10 @@ const normalizeSavedCategoryText = (value: unknown) =>
 const squashLocationKey = (value: unknown) =>
   String(value ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
 
-const normalizeMandalKey = (value: unknown) =>
-  squashLocationKey(String(value ?? '').replace(/\(\s*mandal\s*\)/gi, '')).replace(/mandal$/, '');
+const normalizeMandalKey = (value: unknown) => {
+  const canonical = normalizeMandalName(String(value ?? ''));
+  return squashLocationKey(canonical);
+};
 
 const KNOWN_DISTRICT_KEYS = new Set(
   TELANGANA_DISTRICTS.map((d) => squashLocationKey(normalizeDistrictName(d)))
@@ -359,7 +362,9 @@ export function getLocationCandidates(meta: unknown, location?: string | null) {
   if (districts.length === 0) {
     districts.push(...collectLocationValues(meta, /district/i).filter(isValidLocationValue));
   }
-  const mandals = collectLocationValues(meta, /mandal/i).filter(isValidLocationValue);
+  const mandals = collectLocationValues(meta, /mandal/i)
+    .filter(isValidLocationValue)
+    .map((m) => normalizeMandalName(m));
   const extraLocations = [
     ...collectLocationValues(meta, /^(location|place|premisesLocation|placeOfCollection|manualPlaceOfCollection)$/i),
     ...(location ? [location] : []),
@@ -369,7 +374,7 @@ export function getLocationCandidates(meta: unknown, location?: string | null) {
       const seg = segment.trim();
       if (!isValidLocationValue(seg)) continue;
       if (isKnownDistrictName(seg)) districts.push(seg);
-      if (KNOWN_MANDAL_KEYS.has(normalizeMandalKey(seg))) mandals.push(seg);
+      if (KNOWN_MANDAL_KEYS.has(normalizeMandalKey(seg))) mandals.push(normalizeMandalName(seg));
     }
   }
   return { districts, mandals };
@@ -1921,8 +1926,8 @@ export function OfficerRecordsHub() {
         </h3>
         <p className="mt-1.5 text-xs text-slate-600 dark:text-slate-300">
           {t(
-            'AEO accounts cannot access officer command center records, officer dropdowns, or departmental downloads.',
-            'AEO ఖాతాలకు ఆఫీసర్ కమాండ్ సెంటర్ రికార్డులు, ఫిల్టర్లు మరియు డౌన్‌లోడ్‌లకు యాక్సెస్ లేదు.'
+            'AEO accounts cannot access QC Dashboard records, officer dropdowns, or departmental downloads.',
+            'AEO ఖాతాలకు క్యూసీ డ్యాష్‌బోర్డ్ రికార్డులు, ఫిల్టర్లు మరియు డౌన్‌లోడ్‌లకు యాక్సెస్ లేదు.'
           )}
         </p>
       </div>
@@ -1972,7 +1977,7 @@ export function OfficerRecordsHub() {
                 className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs font-bold text-emerald-800 transition hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300"
               >
                 <ExternalLink className="h-4 w-4" />
-                <span>{t('Officer Command Center', 'ఆఫీసర్ కమాండ్ సెంటర్')}</span>
+                <span>{t('QC Dashboard', 'క్యూసీ డ్యాష్‌బోర్డ్')}</span>
               </Link>
             )}
 

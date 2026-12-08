@@ -24,7 +24,7 @@ export interface ModuleMenuItem {
 export const MODULE_MENU_ITEMS: ModuleMenuItem[] = [
   // Overview
   { id: 'stock-analytics', label: 'Command Center', icon: PackageCheck, adminOnly: true, desc: 'Live stock, receipts and sales command view', descTe: 'లైవ్ స్టాక్, రసీట్లు & అమ్మకాల కమాండ్ వీక్షణ' },
-  { id: 'supervisor-dashboard', label: 'Officer Command Center', icon: Building2, adminOnly: true, officerAccess: true, desc: 'District / Division / Mandal compliance scorecard and backfill sync', descTe: 'జిల్లా / డివిజన్ / మండల స్కోర్‌కార్డ్ & బ్యాక్‌ఫిల్ సింక్' },
+  { id: 'supervisor-dashboard', label: 'QC Dashboard', icon: Building2, adminOnly: true, officerAccess: true, desc: 'District / Division / Mandal compliance scorecard and backfill sync', descTe: 'జిల్లా / డివిజన్ / మండల స్కోర్‌కార్డ్ & బ్యాక్‌ఫిల్ సింక్' },
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, hidden: true, desc: 'Your daily overview and quick actions', descTe: 'మీ రోజువారీ అవలోకనం & త్వరిత చర్యలు' },
   { id: 'analytics', label: 'Reports', icon: BarChart3, adminOnly: true, desc: 'Portal reports and analytics', descTe: 'పోర్టల్ నివేదికలు & విశ్లేషణలు' },
 
@@ -156,7 +156,7 @@ export function translateMenu(label: string) {
     More: 'మరిన్ని',
     Dashboard: 'డ్యాష్‌బోర్డ్',
     'Command Center': 'కమాండ్ సెంటర్',
-    'Officer Command Center': 'ఆఫీసర్ కమాండ్ సెంటర్',
+    'QC Dashboard': 'క్యూసీ డ్యాష్‌బోర్డ్',
     'Stock Analytics': 'స్టాక్ విశ్లేషణలు',
     'Stock Receipts & Sales': 'స్టాక్ రసీట్లు & అమ్మకాలు',
     'Stock Inventory': 'స్టాక్ ఇన్వెంటరీ',

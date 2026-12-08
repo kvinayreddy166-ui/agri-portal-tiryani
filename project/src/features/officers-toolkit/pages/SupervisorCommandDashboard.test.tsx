@@ -89,7 +89,7 @@ describe('SupervisorCommandDashboard designation access & location filters', () 
     });
   });
 
-  it('blocks AEO users from accessing Officer Command Center at all', () => {
+  it('blocks AEO users from accessing QC Dashboard at all', () => {
     vi.spyOn(AuthContextModule, 'useAuth').mockReturnValue(
       makeAuthState({
         officerProfile: {

@@ -4,6 +4,7 @@ import {
   DISTRICT_DIVISION_MAPPING,
   DIVISION_MANDAL_MAPPING,
   normalizeDistrictName,
+  normalizeMandalName,
   resolveDistrictForMandal,
 } from '../../../shared/data/telanganaDistrictMandalData';
 
@@ -20,8 +21,7 @@ export interface OfficerJurisdictionDefaults {
 }
 
 const normalizeKey = (value: unknown) =>
-  String(value ?? '')
-    .trim()
+  normalizeMandalName(String(value ?? ''))
     .toLowerCase()
     .replace(/[^a-z0-9]/g, '');
 
@@ -72,7 +72,7 @@ export function getOfficerJurisdictionDefaults(
       mandal: '',
     };
   }
-  const mandal = String(profile.mandal || '').trim();
+  const mandal = normalizeMandalName(profile.mandal);
   const rawDistrict = String(profile.district || '').trim();
   const district = rawDistrict
     ? normalizeDistrictName(rawDistrict)
@@ -155,7 +155,7 @@ export function getOfficerAccessPolicy(input: {
 
   const rawDistrict = String(officerProfile?.district || '').trim();
   const rawMandal = String(officerProfile?.mandal || '').trim();
-  const cleanMandal = isPlaceholderMandal(rawMandal) ? '' : rawMandal;
+  const cleanMandal = isPlaceholderMandal(rawMandal) ? '' : normalizeMandalName(rawMandal);
   const assignedDistrict = rawDistrict
     ? normalizeDistrictName(rawDistrict)
     : cleanMandal
@@ -390,7 +390,7 @@ export function enrichMetadataWithOfficerFallback(
 
   if (!hasDistrict && hasText(entry.district)) base.district = normalizeDistrictName(entry.district);
   if (!hasDivision && hasText(entry.division)) base.division = entry.division;
-  if (!hasMandal && hasText(entry.mandal)) base.mandal = entry.mandal;
+  if (!hasMandal && hasText(entry.mandal)) base.mandal = normalizeMandalName(entry.mandal);
 
   return base;
 }

@@ -1,4 +1,5 @@
 import { isAdmin, isElevatedOfficerUser, supabase } from '../../../shared/lib/supabase';
+import { normalizeMandalName } from '../../../shared/data/telanganaDistrictMandalData';
 import { fetchAllRows } from '../../../shared/lib/pagedFetch';
 import { safeStorage } from '../../../shared/lib/safeStorage';
 import { OFFICER_LOCAL_STORAGE_KEYS, OfficerCloudSyncService } from './officerCloudSyncService';
@@ -229,7 +230,7 @@ export class EnforcementTrackerService {
       return {
         ...o,
         district: o.district || String(enrichedPayload.district || '') || undefined,
-        mandal: o.mandal || String(enrichedPayload.mandal || '') || undefined,
+        mandal: normalizeMandalName(o.mandal || String(enrichedPayload.mandal || '')) || undefined,
         payload_json: enrichedPayload,
       };
     });
@@ -722,6 +723,7 @@ export class EnforcementTrackerService {
       const loc = (...keys: string[]) => keys.map((k) => str(json[k])).find(Boolean);
       const rawDistrict = loc('district', 'manualDistrict');
       const rawMandal = loc('mandal', 'manualMandal', 'placeOfCollectionMandal', 'manualPlaceOfCollection', 'placeOfCollection');
+      const resolvedMandal = rawMandal === 'Others' ? loc('manualMandal', 'manualPlaceOfCollection') ?? rawMandal : rawMandal;
       return {
         id: s.id,
         sampleCode: s.sample_code,
@@ -735,7 +737,7 @@ export class EnforcementTrackerService {
         daysInStage: daysBetween(stageAnchor(s)),
         labReportRef: s.lab_report_ref,
         failureFinding,
-        mandal: rawMandal === 'Others' ? loc('manualMandal', 'manualPlaceOfCollection') ?? rawMandal : rawMandal,
+        mandal: normalizeMandalName(resolvedMandal) || undefined,
         district: rawDistrict === 'Others' ? loc('manualDistrict') ?? rawDistrict : rawDistrict,
       };
     });

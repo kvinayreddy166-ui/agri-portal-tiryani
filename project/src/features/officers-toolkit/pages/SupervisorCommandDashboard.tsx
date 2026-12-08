@@ -34,6 +34,7 @@ import { ModulePageHeader } from '../../../shared/components/ui/ModulePageHeader
 import { ToastContainer, useToast } from '../../../shared/components/ui/Toast';
 import {
   normalizeDistrictName,
+  normalizeMandalName,
   resolveDistrictForMandal,
 } from '../../../shared/data/telanganaDistrictMandalData';
 import { OfficerCloudSyncService, type UnifiedOfficerRecord } from '../services/officerCloudSyncService';
@@ -70,9 +71,7 @@ interface MandalScorecardRow {
 }
 
 const normKey = (v: unknown) =>
-  String(v ?? '')
-    .replace(/\(\s*mandal\s*\)/gi, '')
-    .replace(/\bmandal\b/gi, '')
+  normalizeMandalName(String(v ?? ''))
     .trim()
     .toLowerCase()
     .replace(/[^a-z0-9]/g, '');
@@ -89,10 +88,7 @@ function financialYearLabelFromTime(ts: number): string | null {
 
 function extractLocationPair(meta: unknown, location?: string | null): { mandal: string; district: string } {
   const { districts, mandals } = getLocationCandidates(meta, location);
-  const rawMandal = (mandals[0] || '')
-    .replace(/\(\s*mandal\s*\)/gi, '')
-    .replace(/\bmandal\b/gi, '')
-    .trim();
+  const rawMandal = normalizeMandalName(mandals[0] || '');
   const rawDistrict = districts[0] ? normalizeDistrictName(districts[0]) : '';
   const district = rawDistrict || (rawMandal ? resolveDistrictForMandal(rawMandal) : '');
   return { mandal: rawMandal || 'Unspecified', district: district || 'Unspecified' };
@@ -246,10 +242,7 @@ export function SupervisorCommandDashboard() {
 
     const processItem = (meta: unknown, location?: string | null) => {
       const { districts, mandals } = getLocationCandidates(meta, location);
-      const rawMandal = (mandals[0] || '')
-        .replace(/\(\s*mandal\s*\)/gi, '')
-        .replace(/\bmandal\b/gi, '')
-        .trim();
+      const rawMandal = normalizeMandalName(mandals[0] || '');
       const rawDistrict = districts[0] ? normalizeDistrictName(districts[0]) : '';
       const district = rawDistrict || (rawMandal ? resolveDistrictForMandal(rawMandal) : '');
 
@@ -834,8 +827,8 @@ export function SupervisorCommandDashboard() {
           <p className="mt-1 text-sm">
             {accessPolicy.isAeo
               ? t(
-                  'AEO accounts do not have permission to access Officer Command Center or view officer-level analytics.',
-                  'AEO ఖాతాలకు ఆఫీసర్ కమాండ్ సెంటర్ మరియు అధికారుల డేటా చూసే అనుమతి లేదు.'
+                  'AEO accounts do not have permission to access QC Dashboard or view officer-level analytics.',
+                  'AEO ఖాతాలకు క్యూసీ డ్యాష్‌బోర్డ్ మరియు అధికారుల డేటా చూసే అనుమతి లేదు.'
                 )
               : t(
                   'This command dashboard is available to Administrators, Elevated Officers, and registered Officers.',
@@ -853,7 +846,7 @@ export function SupervisorCommandDashboard() {
 
       <ModulePageHeader
         icon={Building2}
-        title={t('Officer Command Center', 'ఆఫీసర్ కమాండ్ సెంటర్')}
+        title={t('QC Dashboard', 'క్యూసీ డ్యాష్‌బోర్డ్')}
         subtitle={t(
           'District → Division → Mandal compliance scorecard, lab pendency, enforcement queue, and archive sync.',
           'జిల్లా → డివిజన్ → మండల స్థాయి నివేదికలు, ల్యాబ్ పెండింగ్‌లు, ఎన్‌ఫోర్స్‌మెంట్ మరియు ఆర్కైవ్ సింక్.'
@@ -883,7 +876,7 @@ export function SupervisorCommandDashboard() {
           }`}
         >
           <Building2 className={`h-4 w-4 ${activeView === 'scorecard' ? 'text-white' : 'text-emerald-600 dark:text-emerald-400'}`} />
-          <span>{t('Jurisdiction Summary', 'పరిధి సారాంశం')}</span>
+          <span>{t('Summary', 'సారాంశం')}</span>
         </button>
         <button
           type="button"
@@ -1610,7 +1603,7 @@ export function SupervisorCommandDashboard() {
         {loading ? (
           <div className="flex items-center justify-center gap-2 py-8 text-xs text-slate-500">
             <Loader2 className="h-4 w-4 animate-spin text-emerald-600" />
-            <span>{t('Loading jurisdiction summary...', 'పరిధి సారాంశం లోడ్ అవుతోంది...')}</span>
+            <span>{t('Loading summary...', 'సారాంశం లోడ్ అవుతోంది...')}</span>
           </div>
         ) : filteredScorecardRows.length === 0 ? (
           <div className="py-8 text-center text-xs text-slate-500">

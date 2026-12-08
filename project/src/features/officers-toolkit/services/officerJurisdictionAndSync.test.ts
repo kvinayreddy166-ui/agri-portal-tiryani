@@ -8,7 +8,11 @@ import {
   resolveDivisionForMandal,
   type OfficerJurisdictionEntry,
 } from './officerJurisdictionService';
-import { normalizeDistrictName } from '../../../shared/data/telanganaDistrictMandalData';
+import {
+  normalizeDistrictName,
+  normalizeMandalName,
+  resolveDistrictForMandal,
+} from '../../../shared/data/telanganaDistrictMandalData';
 import {
   backfillMissingRecordsFromArchive,
   isArchivedCoveringLetter,
@@ -265,5 +269,28 @@ describe('officerJurisdictionService & officerArchiveSyncPipeline', () => {
     expect(adaEnriched.district).toBe('Kumurambheem Asifabad');
     expect(adaEnriched.division).toBe('Asifabad');
     expect(adaEnriched.mandal).toBeUndefined();
+  });
+
+  it('normalizes Sirikonda / Sirkonda spelling variations in Nizamabad jurisdiction lookups', () => {
+    expect(normalizeMandalName('Sirkonda')).toBe('Sirikonda');
+    expect(normalizeMandalName('Sirikonda (Mandal)')).toBe('Sirikonda');
+    expect(resolveDistrictForMandal('Sirkonda')).toBe('Adilabad');
+    expect(resolveDivisionForMandal('Nizamabad', 'Sirkonda')).toBe(
+      resolveDivisionForMandal('Nizamabad', 'Sirikonda')
+    );
+
+    const nzbMap = new Map<string, OfficerJurisdictionEntry>([
+      [
+        'officer-sirkonda',
+        {
+          district: 'Nizamabad District',
+          division: 'Nizamabad Rural',
+          mandal: 'Sirkonda',
+        },
+      ],
+    ]);
+    const enriched = enrichMetadataWithOfficerFallback({}, 'officer-sirkonda', nzbMap);
+    expect(enriched.district).toBe('Nizamabad');
+    expect(enriched.mandal).toBe('Sirikonda');
   });
 });

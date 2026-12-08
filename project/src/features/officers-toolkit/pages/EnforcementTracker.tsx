@@ -38,6 +38,7 @@ import type { StatutoryCommodity, StatutoryOrderType } from '../../auth/types/of
 import {
   getMandalsForDivision,
   normalizeDistrictName,
+  normalizeMandalName,
   resolveDistrictForMandal,
 } from '../../../shared/data/telanganaDistrictMandalData';
 import { getOfficerAccessPolicy, resolveDivisionForMandal } from '../services/officerJurisdictionService';
@@ -341,12 +342,9 @@ export function EnforcementTracker({
   }, [load]);
 
   const normLoc = (v?: string | null) =>
-    String(v ?? '')
-      .replace(/\(\s*mandal\s*\)/gi, '')
-      .replace(/\bmandal\b/gi, '')
-      .trim()
-      .toLowerCase();
-  const normKey = (v?: string | null) => String(v ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    normalizeMandalName(v).toLowerCase();
+  const normKey = (v?: string | null) =>
+    normalizeMandalName(v).toLowerCase().replace(/[^a-z0-9]/g, '');
   const normDistrict = (v?: string | null) => normalizeDistrictName(v).toLowerCase();
   const resolveTrackerDistrict = useCallback(
     (storedDistrict: string, mandal: string, ...hints: unknown[]) => {
@@ -373,7 +371,7 @@ export function EnforcementTracker({
       }
       return '';
     };
-    const mandal = locVal(o.mandal, payload.mandal, payload.manualMandal, nested.mandal, nested.manualMandal);
+    const mandal = normalizeMandalName(locVal(o.mandal, payload.mandal, payload.manualMandal, nested.mandal, nested.manualMandal));
     const storedDistrict = locVal(o.district, payload.district, payload.manualDistrict, nested.district, nested.manualDistrict);
     const division = locVal(payload.division, payload.manualDivision, nested.division);
     return {
@@ -397,11 +395,11 @@ export function EnforcementTracker({
       }
       return '';
     };
-    const mandal = locVal(
+    const mandal = normalizeMandalName(locVal(
       src.mandal, src.manualMandal,
       src.placeOfCollectionMandal, src.manualPlaceOfCollection,
       src.placeOfCollection, src.collectionPlace
-    );
+    ));
     const storedDistrict = locVal(src.district, src.manualDistrict);
     const division = locVal(src.division, src.manualDivision);
     return {
@@ -426,10 +424,10 @@ export function EnforcementTracker({
       }
       return '';
     };
-    const mandal = pickStr(
+    const mandal = normalizeMandalName(pickStr(
       cj.mandal, cj.manualMandal, cj.placeOfCollectionMandal, cj.manualPlaceOfCollection,
       payload.mandal, payload.manualMandal, payload.placeOfCollectionMandal
-    );
+    ));
     const storedDistrict = pickStr(cj.district, cj.manualDistrict, payload.district, payload.manualDistrict);
     const division = pickStr(cj.division, cj.manualDivision, payload.division);
     return {

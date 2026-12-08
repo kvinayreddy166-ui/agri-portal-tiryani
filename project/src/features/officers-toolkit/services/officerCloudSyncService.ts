@@ -1,4 +1,5 @@
 import { isAdmin, isElevatedOfficerUser, supabase } from '../../../shared/lib/supabase';
+import { normalizeMandalName } from '../../../shared/data/telanganaDistrictMandalData';
 import { fetchAllRows } from '../../../shared/lib/pagedFetch';
 import { safeStorage } from '../../../shared/lib/safeStorage';
 import {
@@ -292,7 +293,7 @@ export class OfficerCloudSyncService {
     const orderNumber = overrides?.orderNumber ?? String(enrichedData.orderNumber || enrichedData.noticeNumber || enrichedData.memoNumber || enrichedData.refNumber || id);
     const orderDate = this.normalizeIsoDate(overrides?.orderDate ?? (enrichedData.noticeDate || enrichedData.orderDate || enrichedData.seizureDate || enrichedData.revokeDate));
     const firmName = String(enrichedData.firmName || 'Unknown Dealer');
-    const mandal = String(enrichedData.mandal || enrichedData.manualMandal || '');
+    const mandal = normalizeMandalName(String(enrichedData.mandal || enrichedData.manualMandal || ''));
     const district = String(enrichedData.district || enrichedData.manualDistrict || '');
 
     const isOnline = typeof navigator !== 'undefined' ? navigator.onLine : true;
@@ -663,7 +664,7 @@ export class OfficerCloudSyncService {
               row.officer_id,
               jurisdictionsMap
             );
-            const resolvedMandal = String(row.mandal || enrichedDetails.mandal || '').trim();
+            const resolvedMandal = normalizeMandalName(String(row.mandal || enrichedDetails.mandal || '').trim());
             const resolvedDistrict = String(row.district || enrichedDetails.district || '').trim();
             records.push({
               id: row.id,
@@ -692,7 +693,7 @@ export class OfficerCloudSyncService {
               jurisdictionsMap
             );
             const formObj = (enrichedDetails.form && typeof enrichedDetails.form === 'object' ? enrichedDetails.form : {}) as Record<string, unknown>;
-            const resolvedMandal = String(enrichedDetails.mandal || formObj.mandal || '').trim();
+            const resolvedMandal = normalizeMandalName(String(enrichedDetails.mandal || formObj.mandal || '').trim());
             const resolvedDistrict = String(enrichedDetails.district || formObj.district || '').trim();
             records.push({
               id: row.id,
@@ -737,7 +738,7 @@ export class OfficerCloudSyncService {
               recordDate: row.date_of_sampling,
               location: (() => {
                 const payloadObj = (enrichedDetails.payload && typeof enrichedDetails.payload === 'object' ? enrichedDetails.payload : {}) as Record<string, unknown>;
-                const mandal = [
+                const rawMandal = [
                   enrichedDetails.mandal,
                   enrichedDetails.manualMandal,
                   enrichedDetails.placeOfCollectionMandal,
@@ -749,6 +750,7 @@ export class OfficerCloudSyncService {
                 ]
                   .map((v) => String(v ?? '').trim())
                   .find(Boolean) || '';
+                const mandal = normalizeMandalName(rawMandal);
                 const district = [
                   enrichedDetails.district,
                   enrichedDetails.manualDistrict,
@@ -826,7 +828,7 @@ export class OfficerCloudSyncService {
             referenceNumber: refNo || 'Draft',
             entityName: String(item.firmName || 'Local Draft'),
             recordDate: String(item.noticeDate || item.orderDate || item.savedAt || new Date().toISOString().slice(0, 10)),
-            location: String(item.mandal || item.district || 'Local Storage'),
+            location: normalizeMandalName(String(item.mandal || '')) || String(item.district || 'Local Storage'),
             details: item,
             synced: false,
             createdAt: String(item.savedAt || new Date().toISOString()),
@@ -864,7 +866,7 @@ export class OfficerCloudSyncService {
             referenceNumber: String(form.licenceNo || form.licenseNumber || draftId || 'Draft'),
             entityName: String(form.dealerName || form.firmName || 'Local Draft'),
             recordDate: String(form.inspectionDate || item.savedAt || new Date().toISOString().slice(0, 10)),
-            location: String(form.mandal || form.district || 'Local Storage'),
+            location: normalizeMandalName(String(form.mandal || '')) || String(form.district || 'Local Storage'),
             details: item,
             synced: false,
             createdAt: String(item.issuedAt || item.savedAt || new Date().toISOString()),
@@ -903,9 +905,10 @@ export class OfficerCloudSyncService {
             entityName: String(item.firmName || item.dealerName || 'Local Draft'),
             recordDate: String(item.dateOfSampling || item.samplingDate || new Date().toISOString().slice(0, 10)),
             location: (() => {
-              const mandal = [item.mandal, item.manualMandal, item.placeOfCollectionMandal, item.manualPlaceOfCollection, item.sampleDrawingMandal, item.place, item.premisesLocation]
+              const rawLocalMandal = [item.mandal, item.manualMandal, item.placeOfCollectionMandal, item.manualPlaceOfCollection, item.sampleDrawingMandal, item.place, item.premisesLocation]
                 .map((v) => String(v ?? '').trim())
                 .find(Boolean) || '';
+              const mandal = normalizeMandalName(rawLocalMandal);
               const district = [item.district, item.manualDistrict]
                 .map((v) => String(v ?? '').trim())
                 .find(Boolean) || '';

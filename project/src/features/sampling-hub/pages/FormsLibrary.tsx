@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { BookOpen, Download, Edit2, Eye, FileText, FolderOpen, Layers, Link, Loader2, Plus, Scale, Trash2, Upload, X, FlaskConical, Sprout, Bug, Search } from 'lucide-react';
+import { BookOpen, Download, Edit2, Eye, FileText, FolderOpen, Layers, Link, Loader2, MoreVertical, Plus, Scale, Trash2, Upload, X, FlaskConical, Sprout, Bug, Search } from 'lucide-react';
 import { ModulePageHeader } from '../../../shared/components/ui/ModulePageHeader';
 import { FilePreviewModal } from '../../../shared/components/ui/FilePreviewModal';
 import { supabase } from '../../../shared/lib/supabase';
@@ -58,6 +58,64 @@ async function withNetworkRetry<T>(fn: () => PromiseLike<T>, retries = 3): Promi
   }
 }
 
+interface FormActionMenuProps {
+  isOpen: boolean;
+  onToggle: () => void;
+  onEdit: () => void;
+  onDelete: () => void;
+  t: (en: string, te: string) => string;
+}
+
+/** Three-dots dropdown action menu housing Edit and Delete for a Forms & Library item. */
+export function FormActionMenu({ isOpen, onToggle, onEdit, onDelete, t }: FormActionMenuProps) {
+  return (
+    <div className="relative" data-form-action-menu>
+      <button
+        type="button"
+        onClick={onToggle}
+        className={`inline-flex h-9 w-9 items-center justify-center rounded-xl border transition ${
+          isOpen
+            ? 'border-emerald-400 bg-emerald-50 text-emerald-700 dark:border-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'
+            : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-300 dark:hover:bg-slate-700'
+        }`}
+        aria-label={t('Actions', 'చర్యలు')}
+        aria-haspopup="menu"
+        aria-expanded={isOpen}
+        title={t('Actions', 'చర్యలు')}
+      >
+        <MoreVertical className="h-4 w-4" />
+      </button>
+
+      {isOpen && (
+        <div
+          role="menu"
+          aria-label={t('Form actions', 'ఫారం చర్యలు')}
+          className="absolute right-0 top-full z-30 mt-1.5 w-36 overflow-hidden rounded-xl border border-slate-200 bg-white py-1 shadow-lg dark:border-slate-700 dark:bg-slate-800"
+        >
+          <button
+            type="button"
+            role="menuitem"
+            onClick={onEdit}
+            className="flex w-full items-center gap-2.5 px-3.5 py-2 text-left text-xs font-bold text-slate-700 transition hover:bg-blue-50 hover:text-blue-700 dark:text-slate-200 dark:hover:bg-blue-950/40 dark:hover:text-blue-300"
+          >
+            <Edit2 className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
+            <span>{t('Edit', 'సవరించు')}</span>
+          </button>
+          <button
+            type="button"
+            role="menuitem"
+            onClick={onDelete}
+            className="flex w-full items-center gap-2.5 px-3.5 py-2 text-left text-xs font-bold text-rose-600 transition hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/40"
+          >
+            <Trash2 className="h-3.5 w-3.5 text-rose-600 dark:text-rose-400" />
+            <span>{t('Delete', 'తొలగించు')}</span>
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function FormsLibrary() {
   const { isAdminUser } = useAuth();
   const [searchQuery, setSearchQuery] = useState('');
@@ -87,6 +145,28 @@ export function FormsLibrary() {
   const [previewBlobUrl, setPreviewBlobUrl] = useState<string | null>(null);
   const [previewLoadingId, setPreviewLoadingId] = useState<string | null>(null);
   const [downloadingFormId, setDownloadingFormId] = useState<string | null>(null);
+  const [openActionMenuId, setOpenActionMenuId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!openActionMenuId) return;
+    const handleOutsideClick = (event: MouseEvent) => {
+      if (
+        !(event.target instanceof Element) ||
+        !event.target.closest('[data-form-action-menu]')
+      ) {
+        setOpenActionMenuId(null);
+      }
+    };
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpenActionMenuId(null);
+    };
+    document.addEventListener('mousedown', handleOutsideClick);
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick);
+      document.removeEventListener('keydown', handleEscape);
+    };
+  }, [openActionMenuId]);
 
   useEffect(() => {
     fetchForms();
@@ -417,10 +497,13 @@ export function FormsLibrary() {
   };
 
   const renderFormCard = (form: FormDownload) => {
+    const isMenuOpen = openActionMenuId === form.id;
     return (
       <div
         key={form.id}
-        className="group flex items-center justify-between gap-3 rounded-2xl border border-slate-200/90 bg-white p-3 sm:p-4 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-500/40 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900"
+        className={`group flex items-center justify-between gap-3 rounded-2xl border border-slate-200/90 bg-white p-3 sm:p-4 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-500/40 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900 ${
+          isMenuOpen ? 'relative z-20' : ''
+        }`}
       >
         <div className="flex items-start gap-3 min-w-0 flex-1">
           <div className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl bg-slate-50 dark:bg-slate-800/80 ring-1 ring-slate-200/60 dark:ring-slate-700/60 shadow-2xs transition-transform duration-200 group-hover:scale-105">
@@ -473,26 +556,19 @@ export function FormsLibrary() {
             </>
           )}
           {isAdminUser && (
-            <>
-              <button
-                type="button"
-                onClick={() => openEditForm(form)}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-blue-600 dark:text-blue-300 transition hover:bg-blue-50 dark:hover:bg-blue-950/40"
-                aria-label={t('Edit form', 'ఫారం సవరించండి')}
-                title={t('Edit', 'సవరించు')}
-              >
-                <Edit2 className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setFormToDelete(form)}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-red-500 transition hover:bg-red-50 dark:hover:bg-red-950/40"
-                aria-label={t('Delete form', 'ఫారం తొలగించు')}
-                title={t('Delete', 'తొలగించు')}
-              >
-                <Trash2 className="h-4 w-4" />
-              </button>
-            </>
+            <FormActionMenu
+              isOpen={isMenuOpen}
+              onToggle={() => setOpenActionMenuId((prev) => (prev === form.id ? null : form.id))}
+              onEdit={() => {
+                setOpenActionMenuId(null);
+                openEditForm(form);
+              }}
+              onDelete={() => {
+                setOpenActionMenuId(null);
+                setFormToDelete(form);
+              }}
+              t={t}
+            />
           )}
         </div>
       </div>

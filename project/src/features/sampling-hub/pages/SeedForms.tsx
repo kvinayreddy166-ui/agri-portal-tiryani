@@ -63,7 +63,7 @@ const cropQuantityMapping: Record<string, string> = {
   'Greengram': '1000 Grams * 3',
 };
 const classOptions = ['Breeder Seed', 'Foundation Seed', 'Certified Seed', 'Truthfully Labelled Seed', 'Hybrid Seed', 'Other'];
-const testOptions = ['Purity, Moisture & Germination Test', 'BT Protein Test', 'Genetic Purity Test', 'Seed Health Test', 'Complete Analysis', 'Other'];
+const testOptions = ['Purity & Germination Test', 'Purity, Moisture & Germination Test', 'BT Protein Test', 'Genetic Purity Test', 'Seed Health Test', 'Other'];
 const labOptions = [
   {
     id: 'seed-testing',
