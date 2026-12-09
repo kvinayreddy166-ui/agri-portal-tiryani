@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ClipboardCheck, Eye, FileDown, FolderOpen, RotateCcw, Save, Search, Trash2 } from 'lucide-react';
 import { ToastContainer, useToast } from '../../../shared/components/ui/Toast';
+import { createOpenDownloadAction } from '../../documents/lib/documentActions';
 import { ActionButton as SharedActionButton } from '../../../shared/components/ui/DesignSystem';
 import { DateClearButton } from '../../../shared/components/ui/DateInput';
 import { ConfirmDialog } from '../../../shared/components/ui/ConfirmDialog';
@@ -345,7 +346,8 @@ export function FertilizerDealerInspection({ embedded = false }: { embedded?: bo
     try {
       const { exportInspectionExcel } = await import('../inspection/excelExport');
       const { items, subTables } = buildRows(form, stockTotal);
-      await exportInspectionExcel({
+      const excelFileName = `Fertilizer_Dealer_Inspection_${(form.dealerName || 'Dealer').replace(/[^a-z0-9]+/gi, '_')}_${form.inspectionDate || localTodayDate()}.xlsx`;
+      const excelBlob = await exportInspectionExcel({
         title: 'Fertilizer Dealer Inspection Report',
         items,
         subTables,
@@ -356,9 +358,9 @@ export function FertilizerDealerInspection({ embedded = false }: { embedded?: bo
           form.inspectorDesignation.split('&')[0].trim(),
           form.inspectorOffice.trim(),
         ].filter(Boolean),
-        fileName: `Fertilizer_Dealer_Inspection_${(form.dealerName || 'Dealer').replace(/[^a-z0-9]+/gi, '_')}_${form.inspectionDate || localTodayDate()}.xlsx`,
+        fileName: excelFileName,
       });
-      showSuccess('Excel downloaded');
+      showSuccess('Excel downloaded', excelFileName, 8000, createOpenDownloadAction({ blob: excelBlob, filename: excelFileName }));
     } catch (error) {
       console.error('Excel export failed:', error);
       setError('Excel could not be generated. Please try again.');
@@ -378,9 +380,10 @@ export function FertilizerDealerInspection({ embedded = false }: { embedded?: bo
       const doc = await buildPdf(form);
       await addEmblemImageWatermark(doc);
       const filename = `Fertilizer_Dealer_Inspection_${(form.dealerName || 'Dealer').replace(/[^a-z0-9]+/gi, '_')}_${form.inspectionDate || localTodayDate()}.pdf`;
+      const pdfBlob = doc.output('blob');
       doc.save(filename);
 
-      await OfficerDocumentArchiveService.archiveGeneratedDocument(doc.output('blob'), {
+      await OfficerDocumentArchiveService.archiveGeneratedDocument(pdfBlob, {
         filename,
         documentCategory: 'inspection',
         documentNumber: form.licenceNo || undefined,
@@ -396,7 +399,7 @@ export function FertilizerDealerInspection({ embedded = false }: { embedded?: bo
         },
       });
 
-      showSuccess('PDF downloaded');
+      showSuccess('PDF downloaded', filename, 8000, createOpenDownloadAction({ blob: pdfBlob, filename, mimeType: 'application/pdf' }));
     } catch (error) {
       console.error('PDF generation failed:', error);
       setError('PDF could not be generated. Please check your connection and try again.');

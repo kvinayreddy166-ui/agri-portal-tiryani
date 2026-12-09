@@ -18,6 +18,7 @@ import {
 import { FertilizerInstructionModal } from './FertilizerInstructionModal';
 import { patchEmptyOfficerFields, useOfficerJurisdictionAutofill } from '../../officers-toolkit/hooks/useOfficerJurisdictionAutofill';
 import { ToastContainer, useToast } from '../../../shared/components/ui/Toast';
+import { createOpenDownloadAction } from '../../documents/lib/documentActions';
 import { ConfirmDialog } from '../../../shared/components/ui/ConfirmDialog';
 import { DateClearButton } from '../../../shared/components/ui/DateInput';
 import { FilePreviewModal } from '../../../shared/components/ui/FilePreviewModal';
@@ -1350,7 +1351,13 @@ export function FertilizerStatutoryPdfTool({ onClose }: { onClose: () => void })
         officerName: documentValues.officerName || '',
         payload: documentValues,
       }, false);
-      showSuccess(`PDF Downloaded Successfully${archiveStatusNote(archiveResult)}`, fileName, 4000);
+      const pdfBlob = doc.output('blob');
+      showSuccess(
+        `PDF Downloaded Successfully${archiveStatusNote(archiveResult)}`,
+        fileName,
+        8000,
+        createOpenDownloadAction({ blob: pdfBlob, filename: fileName, mimeType: 'application/pdf' })
+      );
     } catch (error) {
       console.error('Unable to download fertilizer PDF:', error);
       setPreviewError('PDF could not download. Please try again.');
@@ -1400,7 +1407,13 @@ export function FertilizerStatutoryPdfTool({ onClose }: { onClose: () => void })
         officerName: documentValues.officerName || '',
         payload: documentValues,
       });
-      showSuccess(`All Forms PDF Downloaded Successfully${archiveStatusNote(archiveResult)}`, fileName, 4000);
+      const pdfBlob = doc.output('blob');
+      showSuccess(
+        `All Forms PDF Downloaded Successfully${archiveStatusNote(archiveResult)}`,
+        fileName,
+        8000,
+        createOpenDownloadAction({ blob: pdfBlob, filename: fileName, mimeType: 'application/pdf' })
+      );
     } catch (error) {
       console.error('Unable to download all fertilizer PDFs:', error);
       setPreviewError('All forms PDF could not download. Please try again.');

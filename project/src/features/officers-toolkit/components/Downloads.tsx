@@ -36,6 +36,7 @@ import { useLanguage } from '../../../shared/context/LanguageContext';
 import { ConfirmDialog } from '../../../shared/components/ui/ConfirmDialog';
 import { PaginationBar } from './PaginationBar';
 import { ToastContainer, useToast } from '../../../shared/components/ui/Toast';
+import { createOpenDownloadAction } from '../../documents/lib/documentActions';
 import {
   OfficerCloudSyncService,
   isCoveringLetterSamplePayload,
@@ -1182,7 +1183,13 @@ export function OfficerRecordsHub() {
 
   const handleDownload = async (doc: OfficerDocumentArchiveRecord) => {
     try {
-      await OfficerDocumentArchiveService.downloadDocument(doc);
+      const downloaded = await OfficerDocumentArchiveService.downloadDocument(doc);
+      toast.showSuccess(
+        t('Document downloaded successfully', 'పత్రం విజయవంతంగా డౌన్‌లోడ్ చేయబడింది'),
+        downloaded.filename,
+        8000,
+        createOpenDownloadAction(downloaded)
+      );
     } catch (error) {
       const errorMsg = error instanceof Error ? error.message : 'Unknown error';
       console.error('[Download Error]', error);

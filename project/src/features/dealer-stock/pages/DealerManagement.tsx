@@ -11,7 +11,7 @@ import { fetchAllRows } from '../../../shared/lib/pagedFetch';
 import { ToastContainer, useToast } from '../../../shared/components/ui/Toast';
 import { useConfirmDialog } from '../../../shared/components/ui/useConfirmDialog';
 import { PageHeader } from '../../../shared/components/ui/PageHeader';
-import { downloadBlobFile } from '../../documents/lib/documentActions';
+import { createOpenDownloadAction, downloadBlobFile } from '../../documents/lib/documentActions';
 import {
   TELANGANA_DISTRICTS,
   getDistrictFilterVariants,
@@ -685,10 +685,13 @@ export function DealerManagement({ scopeToCreator = false }: { scopeToCreator?: 
       const blob = new Blob([buffer], {
         type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
       });
-      downloadBlobFile(blob, `dealers-${activeTab}-${dateStr}.xlsx`);
+      const exportFileName = `dealers-${activeTab}-${dateStr}.xlsx`;
+      downloadBlobFile(blob, exportFileName);
       toast.showSuccess(
         'Export ready',
-        `${rows.length} ${tabLabel.toLowerCase()} dealer(s) exported to Excel.`
+        `${rows.length} ${tabLabel.toLowerCase()} dealer(s) exported to Excel.`,
+        8000,
+        createOpenDownloadAction({ blob, filename: exportFileName })
       );
     } catch (error) {
       toast.showError('Export failed', (error as { message?: string })?.message || 'Could not export dealers');

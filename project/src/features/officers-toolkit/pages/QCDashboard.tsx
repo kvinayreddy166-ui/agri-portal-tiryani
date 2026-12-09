@@ -128,6 +128,7 @@ export function SupervisorCommandDashboard() {
   const [recordCategoryFilter, setRecordCategoryFilter] = useState<string>('ALL');
   const [selectedRecord, setSelectedRecord] = useState<UnifiedOfficerRecord | null>(null);
   const [deletingRecordId, setDeletingRecordId] = useState<string | null>(null);
+  const [recordToDelete, setRecordToDelete] = useState<UnifiedOfficerRecord | null>(null);
   const [selectedRecordIds, setSelectedRecordIds] = useState<Set<string>>(() => new Set());
   const [bulkDeleteConfirmOpen, setBulkDeleteConfirmOpen] = useState(false);
   const [bulkDeleting, setBulkDeleting] = useState(false);
@@ -1369,32 +1370,7 @@ export function SupervisorCommandDashboard() {
                                 <button
                                   type="button"
                                   disabled={deletingRecordId === rec.id}
-                                  onClick={async () => {
-                                    setDeletingRecordId(rec.id);
-                                    try {
-                                      if (rec.id.startsWith('archive-rec-')) {
-                                        const docId = rec.id.replace('archive-rec-', '');
-                                        const archivedDoc = documents.find((d) => d.id === docId);
-                                        if (archivedDoc) {
-                                          await OfficerDocumentArchiveService.deleteDocument(
-                                            archivedDoc.id,
-                                            archivedDoc.object_key
-                                          );
-                                        }
-                                      } else {
-                                        await OfficerCloudSyncService.deleteRecord(rec);
-                                      }
-                                      toast.showSuccess(t('Record deleted', 'రికార్డు తొలగించబడింది'));
-                                      await loadData(true);
-                                    } catch (err) {
-                                      toast.showError(
-                                        t('Delete failed', 'తొలగింపు విఫలమైంది'),
-                                        err instanceof Error ? err.message : 'Failed to delete record'
-                                      );
-                                    } finally {
-                                      setDeletingRecordId(null);
-                                    }
-                                  }}
+                                  onClick={() => setRecordToDelete(rec)}
                                   className="inline-flex items-center gap-1 rounded-lg border border-rose-200 p-1.5 text-[11px] font-bold text-rose-600 hover:bg-rose-50 disabled:opacity-50 dark:border-rose-900/60 dark:text-rose-400 sm:px-2.5 sm:py-1.5"
                                   title={t('Delete record', 'రికార్డును తొలగించండి')}
                                 >
@@ -1770,6 +1746,53 @@ export function SupervisorCommandDashboard() {
       <OfficerRecordDetailModal
         record={selectedRecord}
         onClose={() => setSelectedRecord(null)}
+      />
+
+      <ConfirmDialog
+        open={Boolean(recordToDelete)}
+        title={t('Delete Record?', 'రికార్డును తొలగించాలా?')}
+        message={t(
+          `Are you sure you want to delete ${recordToDelete?.referenceNumber || 'this record'}? This action cannot be undone.`,
+          `మీరు ఖచ్చితంగా ${recordToDelete?.referenceNumber || 'ఈ రికార్డును'} తొలగించాలనుకుంటున్నారా? ఈ చర్యను రద్దు చేయలేరు.`
+        )}
+        confirmLabel={
+          deletingRecordId && recordToDelete && deletingRecordId === recordToDelete.id
+            ? t('Deleting…', 'తొలగిస్తోంది…')
+            : t('Delete Permanently', 'శాశ్వతంగా తొలగించు')
+        }
+        cancelLabel={t('Cancel', 'రద్దు')}
+        onConfirm={async () => {
+          if (!recordToDelete || deletingRecordId) return;
+          const target = recordToDelete;
+          setDeletingRecordId(target.id);
+          try {
+            if (target.id.startsWith('archive-rec-')) {
+              const docId = target.id.replace('archive-rec-', '');
+              const archivedDoc = documents.find((d) => d.id === docId);
+              if (archivedDoc) {
+                await OfficerDocumentArchiveService.deleteDocument(
+                  archivedDoc.id,
+                  archivedDoc.object_key
+                );
+              }
+            } else {
+              await OfficerCloudSyncService.deleteRecord(target);
+            }
+            setRecordToDelete(null);
+            toast.showSuccess(t('Record deleted', 'రికార్డు తొలగించబడింది'));
+            await loadData(true);
+          } catch (err) {
+            toast.showError(
+              t('Delete failed', 'తొలగింపు విఫలమైంది'),
+              err instanceof Error ? err.message : 'Failed to delete record'
+            );
+          } finally {
+            setDeletingRecordId(null);
+          }
+        }}
+        onCancel={() => {
+          if (!deletingRecordId) setRecordToDelete(null);
+        }}
       />
 
       <ConfirmDialog

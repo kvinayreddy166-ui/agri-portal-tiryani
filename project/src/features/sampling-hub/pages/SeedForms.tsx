@@ -3,6 +3,7 @@ import React, { useEffect, useState, useRef, useMemo } from 'react';
 import { Eye, FileText, RotateCcw, Save, UserCheck, Store, Microscope, Sprout } from 'lucide-react';
 import { SeedInstructionModal } from '../components/SeedInstructionModal';
 import { ToastContainer, useToast } from '../../../shared/components/ui/Toast';
+import { createOpenDownloadAction } from '../../documents/lib/documentActions';
 import { DateClearButton } from '../../../shared/components/ui/DateInput';
 import { ConfirmDialog } from '../../../shared/components/ui/ConfirmDialog';
 import { FilePreviewModal } from '../../../shared/components/ui/FilePreviewModal';
@@ -535,9 +536,16 @@ export function SeedForms({
       payload: form,
     };
     try {
-      const archiveResult = await downloadSeedDoc(doc, seedFileName(kind, form), metadata, kind === 'ALL');
+      const fileName = seedFileName(kind, form);
+      const archiveResult = await downloadSeedDoc(doc, fileName, metadata, kind === 'ALL');
       rememberSeedGeneratedData(form);
-      showSuccess(`PDF Downloaded Successfully${archiveStatusNote(archiveResult)}`, seedFileName(kind, form), 4000);
+      const pdfBlob = doc.output('blob');
+      showSuccess(
+        `PDF Downloaded Successfully${archiveStatusNote(archiveResult)}`,
+        fileName,
+        8000,
+        createOpenDownloadAction({ blob: pdfBlob, filename: fileName, mimeType: 'application/pdf' })
+      );
     } catch (error) {
       console.error('Download failed, opening in new tab:', error);
       const targetWindow = openBlankSeedPdfTab();

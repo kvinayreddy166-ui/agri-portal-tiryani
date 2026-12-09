@@ -9,11 +9,26 @@ import {
 
 export type ToastType = 'success' | 'info' | 'warning' | 'error';
 
+export interface ToastAction {
+  label: string;
+  onClick: () => void;
+}
+
+export interface ToastItem {
+  id: string;
+  type: ToastType;
+  title: string;
+  subtitle?: string;
+  duration?: number;
+  action?: ToastAction;
+}
+
 interface ToastProps {
   type: ToastType;
   title: string;
   subtitle?: string;
   duration?: number;
+  action?: ToastAction;
   onClose: () => void;
 }
 
@@ -44,7 +59,7 @@ const toastConfig: Record<ToastType, { icon: LucideIcon; bgColor: string; textCo
   },
 };
 
-export function Toast({ type, title, subtitle, duration = 8000, onClose }: ToastProps) {
+export function Toast({ type, title, subtitle, duration = 8000, action, onClose }: ToastProps) {
   const [isVisible, setIsVisible] = useState(false);
   const onCloseRef = useRef(onClose);
 
@@ -78,7 +93,16 @@ export function Toast({ type, title, subtitle, duration = 8000, onClose }: Toast
         <div className="flex-1 min-w-0">
           <h4 className={`text-sm font-semibold ${config.textColor}`}>{title}</h4>
           {subtitle && (
-            <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">{subtitle}</p>
+            <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400 break-words">{subtitle}</p>
+          )}
+          {action && (
+            <button
+              type="button"
+              onClick={action.onClick}
+              className="mt-2 inline-flex items-center gap-1 rounded-md bg-emerald-600 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-white shadow-xs transition-colors hover:bg-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+            >
+              {action.label}
+            </button>
           )}
         </div>
         <button
@@ -100,7 +124,7 @@ export function Toast({ type, title, subtitle, duration = 8000, onClose }: Toast
 
 // Toast container to manage multiple toasts
 interface ToastContainerProps {
-  toasts: Array<{ id: string; type: ToastType; title: string; subtitle?: string; duration?: number }>;
+  toasts: ToastItem[];
   removeToast: (id: string) => void;
 }
 
@@ -114,6 +138,7 @@ export function ToastContainer({ toasts, removeToast }: ToastContainerProps) {
             title={toast.title}
             subtitle={toast.subtitle}
             duration={toast.duration}
+            action={toast.action}
             onClose={() => removeToast(toast.id)}
           />
         </div>
@@ -124,7 +149,7 @@ export function ToastContainer({ toasts, removeToast }: ToastContainerProps) {
 
 // Hook for managing toasts
 export function useToast() {
-  const [toasts, setToasts] = useState<Array<{ id: string; type: ToastType; title: string; subtitle?: string; duration?: number }>>([]);
+  const [toasts, setToasts] = useState<ToastItem[]>([]);
   const timersRef = useRef<Record<string, ReturnType<typeof setTimeout>>>({});
 
   const removeToast = (id: string) => {
@@ -136,9 +161,9 @@ export function useToast() {
     setToasts((prev) => prev.filter((toast) => toast.id !== id));
   };
 
-  const showToast = (type: ToastType, title: string, subtitle?: string, duration = 8000) => {
+  const showToast = (type: ToastType, title: string, subtitle?: string, duration = 8000, action?: ToastAction) => {
     const id = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
-    setToasts((prev) => [...prev, { id, type, title, subtitle, duration }]);
+    setToasts((prev) => [...prev, { id, type, title, subtitle, duration, action }]);
     timersRef.current[id] = setTimeout(() => removeToast(id), duration + 200);
   };
 
@@ -149,20 +174,20 @@ export function useToast() {
     };
   }, []);
 
-  const showSuccess = (title: string, subtitle?: string, duration?: number) => {
-    showToast('success', title, subtitle, duration);
+  const showSuccess = (title: string, subtitle?: string, duration?: number, action?: ToastAction) => {
+    showToast('success', title, subtitle, duration, action);
   };
 
-  const showInfo = (title: string, subtitle?: string, duration?: number) => {
-    showToast('info', title, subtitle, duration);
+  const showInfo = (title: string, subtitle?: string, duration?: number, action?: ToastAction) => {
+    showToast('info', title, subtitle, duration, action);
   };
 
-  const showWarning = (title: string, subtitle?: string, duration?: number) => {
-    showToast('warning', title, subtitle, duration);
+  const showWarning = (title: string, subtitle?: string, duration?: number, action?: ToastAction) => {
+    showToast('warning', title, subtitle, duration, action);
   };
 
-  const showError = (title: string, subtitle?: string, duration?: number) => {
-    showToast('error', title, subtitle, duration);
+  const showError = (title: string, subtitle?: string, duration?: number, action?: ToastAction) => {
+    showToast('error', title, subtitle, duration, action);
   };
 
   // Backward-compatible methods (map to new types)
@@ -170,8 +195,8 @@ export function useToast() {
     showToast('warning', title, subtitle, duration);
   };
 
-  const showSaved = (title: string, subtitle?: string, duration?: number) => {
-    showToast('success', title, subtitle, duration);
+  const showSaved = (title: string, subtitle?: string, duration?: number, action?: ToastAction) => {
+    showToast('success', title, subtitle, duration, action);
   };
 
   const showDeleted = (title: string, subtitle?: string, duration?: number) => {
@@ -195,22 +220,22 @@ const TOAST_NOTIFY_EVENT = 'agri:toast-notify';
  * Fire a toast from non-React code (module-level helpers, callbacks).
  * Requires a mounted listener — `useToastBridge` wires one up inside a component.
  */
-export function notifyToast(type: ToastType, title: string, subtitle?: string, duration?: number) {
+export function notifyToast(type: ToastType, title: string, subtitle?: string, duration?: number, action?: ToastAction) {
   if (typeof window === 'undefined') return;
-  window.dispatchEvent(new CustomEvent(TOAST_NOTIFY_EVENT, { detail: { type, title, subtitle, duration } }));
+  window.dispatchEvent(new CustomEvent(TOAST_NOTIFY_EVENT, { detail: { type, title, subtitle, duration, action } }));
 }
 
 /** Subscribes a component's toast instance to `notifyToast` calls. */
 export function useToastBridge(toast: ReturnType<typeof useToast>) {
   useEffect(() => {
     const handler = (event: Event) => {
-      const detail = (event as CustomEvent<{ type: ToastType; title: string; subtitle?: string; duration?: number }>).detail;
+      const detail = (event as CustomEvent<{ type: ToastType; title: string; subtitle?: string; duration?: number; action?: ToastAction }>).detail;
       if (!detail?.title) return;
-      const { type, title, subtitle, duration } = detail;
-      if (type === 'success') toast.showSuccess(title, subtitle, duration);
-      else if (type === 'info') toast.showInfo(title, subtitle, duration);
-      else if (type === 'warning') toast.showWarning(title, subtitle, duration);
-      else toast.showError(title, subtitle, duration);
+      const { type, title, subtitle, duration, action } = detail;
+      if (type === 'success') toast.showSuccess(title, subtitle, duration, action);
+      else if (type === 'info') toast.showInfo(title, subtitle, duration, action);
+      else if (type === 'warning') toast.showWarning(title, subtitle, duration, action);
+      else toast.showError(title, subtitle, duration, action);
     };
     window.addEventListener(TOAST_NOTIFY_EVENT, handler);
     return () => window.removeEventListener(TOAST_NOTIFY_EVENT, handler);

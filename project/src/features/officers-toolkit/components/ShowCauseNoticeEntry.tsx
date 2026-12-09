@@ -12,6 +12,7 @@ import {
   getMandalsForDistrict,
 } from '../../../shared/data/telanganaDistrictMandalData';
 import { ToastContainer, useToast } from '../../../shared/components/ui/Toast';
+import { createOpenDownloadAction } from '../../documents/lib/documentActions';
 import { ConfirmDialog } from '../../../shared/components/ui/ConfirmDialog';
 import { useConfirmDialog } from '../../../shared/components/ui/useConfirmDialog';
 import { DateClearButton } from '../../../shared/components/ui/DateInput';
@@ -436,7 +437,7 @@ export function ShowCauseNoticeEntry({ lockedCategory }: { lockedCategory?: Noti
     bindIssuedPdfHash(persisted, pdfBlob);
     const filename = noticeFileName();
     doc.save(filename);
-    showSuccess('PDF downloaded', filename);
+    showSuccess('PDF downloaded', filename, 8000, createOpenDownloadAction({ blob: pdfBlob, filename, mimeType: 'application/pdf' }));
 
     // Auto-archive in background (non-blocking)
     await OfficerDocumentArchiveService.archiveGeneratedDocument(pdfBlob, {
@@ -463,7 +464,7 @@ export function ShowCauseNoticeEntry({ lockedCategory }: { lockedCategory?: Noti
       link.click();
       document.body.removeChild(link);
       window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
-      showSuccess('Word downloaded', filename);
+      showSuccess('Word downloaded', filename, 8000, createOpenDownloadAction({ blob, filename, mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }));
 
       // Auto-archive in background (non-blocking)
       await OfficerDocumentArchiveService.archiveGeneratedDocument(blob, {

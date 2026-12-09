@@ -417,7 +417,7 @@ export function OfficerRecordDetailModal({ record, onClose }: OfficerRecordDetai
             const STOP_DAYS_KEY_RE = /stop.*days?|stoppage.*days?|detention.*days?/i;
             let stopDaysEntry: [string, unknown] | null = null;
             const QUALIFICATION_KEY_RE = /^(?:officer_?|inspector_?|manual_?)?qualification$/i;
-            const PESTICIDE_DRAWN_DATE_KEY_RE = /^sample_?drawn_?date$/i;
+            const PESTICIDE_DRAWN_DATE_KEY_RE = /^sample_?drawn_?(?:date|day|year)$/i;
             let flatEntries = flatEntriesAll.filter(
               ([key]) =>
                 !RECORD_ADDRESS_KEY_RE.test(key) &&

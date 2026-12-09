@@ -11,7 +11,7 @@ import { PageHeader } from '../../../shared/components/ui/PageHeader';
 import { normalizeDistrictName } from '../../../shared/data/telanganaDistrictMandalData';
 import { usePersistentState } from '../../../shared/hooks/usePersistentState';
 import { adminSendNotifications } from '../../feedback/services/feedbackService';
-import { downloadBlobFile } from '../../documents/lib/documentActions';
+import { createOpenDownloadAction, downloadBlobFile } from '../../documents/lib/documentActions';
 import {
   DuplicateAuditPanel,
   OfficerHistoryModal,
@@ -491,8 +491,14 @@ export function UserManagement() {
       const blob = new Blob([buffer], {
         type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
       });
-      downloadBlobFile(blob, `officer-accounts-${dateStr}.xlsx`);
-      toast.showSuccess('Export ready', `${adminOfficers.length} officer account(s) exported to Excel.`);
+      const exportFileName = `officer-accounts-${dateStr}.xlsx`;
+      downloadBlobFile(blob, exportFileName);
+      toast.showSuccess(
+        'Export ready',
+        `${adminOfficers.length} officer account(s) exported to Excel.`,
+        8000,
+        createOpenDownloadAction({ blob, filename: exportFileName })
+      );
     } catch {
       toast.showError('Export failed', 'Could not export officer accounts.');
     }

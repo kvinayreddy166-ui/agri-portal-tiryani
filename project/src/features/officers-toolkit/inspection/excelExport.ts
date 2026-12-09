@@ -168,4 +168,5 @@ export async function exportInspectionExcel(options: InspectionExcelOptions) {
   link.click();
   link.remove();
   window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  return blob;
 }

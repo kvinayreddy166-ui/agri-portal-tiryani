@@ -894,7 +894,7 @@ export class OfficerDocumentArchiveService {
    * Downloads an archived document in its exact original-quality binary format.
    * Restores compressed streams, verifies original SHA-256 fingerprint, and preserves layout.
    */
-  static async downloadDocument(doc: OfficerDocumentArchiveRecord): Promise<void> {
+  static async downloadDocument(doc: OfficerDocumentArchiveRecord): Promise<{ blob: Blob; filename: string; mimeType: string }> {
     const downloadFilename = doc.original_filename || doc.document_name;
 
     // 1. Check local IndexedDB queue first
@@ -909,12 +909,13 @@ export class OfficerDocumentArchiveService {
           doc.original_sha256 || local.originalSha256
         );
 
+        const mimeType = doc.mime_type || 'application/pdf';
         const restoredBlob = new Blob([restoredBytes as unknown as BlobPart], {
-          type: doc.mime_type || 'application/pdf',
+          type: mimeType,
         });
         const url = URL.createObjectURL(restoredBlob);
         triggerBrowserDownload(url, downloadFilename);
-        return;
+        return { blob: restoredBlob, filename: downloadFilename, mimeType };
       }
     } catch (err) {
       console.warn('Could not read from local queue for download:', err);
@@ -954,11 +955,13 @@ export class OfficerDocumentArchiveService {
       doc.original_sha256
     );
 
+    const mimeType = doc.mime_type || 'application/pdf';
     const restoredBlob = new Blob([restoredBytes as unknown as BlobPart], {
-      type: doc.mime_type || 'application/pdf',
+      type: mimeType,
     });
     const url = URL.createObjectURL(restoredBlob);
     triggerBrowserDownload(url, downloadFilename);
+    return { blob: restoredBlob, filename: downloadFilename, mimeType };
   }
 
   /**

@@ -167,9 +167,10 @@ export async function savePdfDocument(
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   doc: { output: (type?: any) => any },
   fileName: string,
-): Promise<void> {
+): Promise<Blob> {
   const blob = doc.output('blob') as Blob;
   downloadBlobFile(blob, fileName);
+  return blob;
 }
 
 /**
@@ -183,9 +184,124 @@ export async function saveWorkbookFile(
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   workbook: any,
   fileName: string,
-): Promise<void> {
+): Promise<Blob> {
   const bookType = fileName.toLowerCase().endsWith('.xls') ? 'xls' : 'xlsx';
   const data = XLSX.write(workbook, { bookType, type: 'array' }) as ArrayBuffer | Uint8Array;
   const mime = bookType === 'xls' ? 'application/vnd.ms-excel' : 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
-  downloadBlobFile(new Blob([data as unknown as BlobPart], { type: mime }), fileName);
+  const blob = new Blob([data as unknown as BlobPart], { type: mime });
+  downloadBlobFile(blob, fileName);
+  return blob;
+}
+
+export interface OpenDownloadedFileSource {
+  blob?: Blob;
+  url?: string;
+  filename: string;
+  mimeType?: string;
+}
+
+const EXTENSION_MIME_MAP: Record<string, string> = {
+  pdf: 'application/pdf',
+  docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  xls: 'application/vnd.ms-excel',
+  jpg: 'image/jpeg',
+  jpeg: 'image/jpeg',
+  png: 'image/png',
+};
+
+export function inferDocumentMimeType(filename: string, explicitMime?: string): string {
+  if (explicitMime && explicitMime !== 'application/octet-stream') return explicitMime;
+  const ext = filename.split('.').pop()?.toLowerCase() || '';
+  return EXTENSION_MIME_MAP[ext] || explicitMime || 'application/octet-stream';
+}
+
+/**
+ * Opens a just-downloaded file (PDF, DOCX, XLSX, XLS, JPG, PNG) across
+ * desktop browsers, Android/iOS mobile browsers, and installed PWA mode.
+ * Falls back cleanly if direct opening is blocked or unsupported.
+ */
+export async function openDownloadedFile(source: OpenDownloadedFileSource): Promise<boolean> {
+  const mime = inferDocumentMimeType(source.filename, source.mimeType || source.blob?.type);
+  const rawBlob = source.blob
+    ? (source.blob.type === mime ? source.blob : new Blob([source.blob], { type: mime }))
+    : undefined;
+
+  const mobileOrPwa = isMobileDevice() || isStandalonePwa();
+  const isBrowserPreviewable = mime === 'application/pdf' || mime.startsWith('image/');
+
+  // Mobile / installed PWA: Web Share API opens the OS app chooser (PDF viewer, Word, Excel, Gallery).
+  if (mobileOrPwa && rawBlob) {
+    const nav = navigator as Navigator & {
+      canShare?: (data: ShareData) => boolean;
+      share?: (data: ShareData) => Promise<void>;
+    };
+    if (typeof nav.canShare === 'function' && typeof nav.share === 'function') {
+      try {
+        const file = new File([rawBlob], source.filename, { type: mime });
+        if (nav.canShare({ files: [file] })) {
+          await nav.share({ files: [file], title: source.filename });
+          return true;
+        }
+      } catch (error) {
+        if ((error as DOMException | undefined)?.name === 'AbortError') return true;
+        // Fall through to URL/download fallback below.
+      }
+    }
+  }
+
+  let createdUrl: string | null = null;
+  const targetUrl = rawBlob ? (createdUrl = URL.createObjectURL(rawBlob)) : source.url;
+  if (!targetUrl) return false;
+
+  const scheduleRevoke = () => {
+    if (createdUrl) {
+      const toRevoke = createdUrl;
+      window.setTimeout(() => URL.revokeObjectURL(toRevoke), REVOKE_DELAY_MS);
+    }
+  };
+
+  // Desktop previewable files (PDF, JPG, PNG) or remote authorized URLs: open in new tab.
+  if (isBrowserPreviewable || (!rawBlob && source.url)) {
+    try {
+      const win = window.open(targetUrl, '_blank', 'noopener,noreferrer');
+      if (win) {
+        scheduleRevoke();
+        return true;
+      }
+    } catch {
+      // Fall through to anchor fallback.
+    }
+  }
+
+  // Fallback for Office files (DOCX/XLSX/XLS) on desktop or when popup is blocked:
+  // trigger an anchor click (with download attribute for blobs) so the OS/browser opens/saves it.
+  try {
+    const link = document.createElement('a');
+    link.href = targetUrl;
+    if (rawBlob || !isBrowserPreviewable) {
+      link.download = source.filename;
+    } else {
+      link.target = '_blank';
+    }
+    link.rel = 'noopener noreferrer';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    scheduleRevoke();
+    return true;
+  } catch (error) {
+    console.error('Failed to open downloaded file:', error);
+    if (createdUrl) URL.revokeObjectURL(createdUrl);
+    return false;
+  }
+}
+
+export function createOpenDownloadAction(source: OpenDownloadedFileSource): { label: string; onClick: () => void } {
+  return {
+    label: 'OPEN',
+    onClick: () => {
+      void openDownloadedFile(source);
+    },
+  };
 }
