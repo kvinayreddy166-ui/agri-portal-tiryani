@@ -288,15 +288,15 @@
     "semantic_hash": "0ec05d151f38872a878a5ff08dcf1d58"
   },
   "project/src/app/App.tsx": {
-    "mtime": 1796195706.482136,
-    "seen": 1796195850.6905205,
-    "ast_hash": "240a7bc0110f1a704095a497063c1beb",
+    "mtime": 1796548247.3327951,
+    "seen": 1796799102.3118482,
+    "ast_hash": "b9d48349baedca282ed5983aa53497af",
     "semantic_hash": ""
   },
   "project/src/app/Layout.tsx": {
-    "mtime": 1796199364.0982795,
-    "seen": 1796199419.6717863,
-    "ast_hash": "b3208ea08d8efb3516bae92523bfba91",
+    "mtime": 1796748126.7122514,
+    "seen": 1796799102.3118594,
+    "ast_hash": "a47c5833eed631d407922bf3629bd856",
     "semantic_hash": ""
   },
   "project/src/app/components/ErrorBoundary.tsx": {
@@ -312,10 +312,10 @@
     "semantic_hash": "9144b8f0ca26c5757b2392816ef791be"
   },
   "project/src/app/components/ModuleDirectory.tsx": {
-    "mtime": 1796144631.090423,
-    "seen": 1796178406.9232345,
-    "ast_hash": "b6a9bf27a4730bcb7ef984433f23044d",
-    "semantic_hash": "b6a9bf27a4730bcb7ef984433f23044d"
+    "mtime": 1796548230.641389,
+    "seen": 1796799102.311889,
+    "ast_hash": "edfd623d30fd0f91a853e5948f01b8a4",
+    "semantic_hash": ""
   },
   "project/src/app/components/NotificationBell.tsx": {
     "mtime": 1796166443.3387716,
@@ -336,10 +336,10 @@
     "semantic_hash": "cfdcaea2ee4e3feefaa417aa9bbe3ccc"
   },
   "project/src/app/index.css": {
-    "mtime": 1796015458.9492974,
-    "seen": 1796178406.9232447,
-    "ast_hash": "37b74bafb4d39f27f1f3101f9d2c3a0f",
-    "semantic_hash": "37b74bafb4d39f27f1f3101f9d2c3a0f"
+    "mtime": 1796318690.6674035,
+    "seen": 1796799102.3119266,
+    "ast_hash": "d6b3ef229dd4b600c6cd2b8cd528f58d",
+    "semantic_hash": ""
   },
   "project/src/app/main.tsx": {
     "mtime": 1796144631.0996623,
@@ -348,21 +348,21 @@
     "semantic_hash": "fd1ea1e06d3c711070201a107b9e383d"
   },
   "project/src/app/router/PageSwitch.tsx": {
-    "mtime": 1796190124.676045,
-    "seen": 1796190176.5627959,
-    "ast_hash": "618fe014ec51c2f9212943059a9b85f1",
+    "mtime": 1796548231.414435,
+    "seen": 1796799102.311943,
+    "ast_hash": "3542cc2c34a602fc2de73879fc722bd0",
     "semantic_hash": ""
   },
   "project/src/app/router/lazyPages.ts": {
-    "mtime": 1796144631.1022997,
-    "seen": 1796178406.9232535,
-    "ast_hash": "0be76d2eda14b99b0d15accc718b7d8c",
-    "semantic_hash": "0be76d2eda14b99b0d15accc718b7d8c"
+    "mtime": 1796531559.2322438,
+    "seen": 1796799102.311951,
+    "ast_hash": "33d52dc96a497b6ed1a972a655fdb220",
+    "semantic_hash": ""
   },
   "project/src/app/router/loading.tsx": {
-    "mtime": 1796183032.0915954,
-    "seen": 1796183114.130574,
-    "ast_hash": "6125bdae8005f03f59defe62e14d9955",
+    "mtime": 1796797956.713645,
+    "seen": 1796799102.3119586,
+    "ast_hash": "1b21f6d2304c3f3b7a7842144b8d2284",
     "semantic_hash": ""
   },
   "project/src/app/router/navigation.ts": {
@@ -372,10 +372,10 @@
     "semantic_hash": "4c8f41776d4608426466483181a536b3"
   },
   "project/src/app/router/paths.ts": {
-    "mtime": 1795880473.6726642,
-    "seen": 1796178406.9232612,
-    "ast_hash": "9f4e002ea598f9078dcb6a7cf0be4e70",
-    "semantic_hash": "9f4e002ea598f9078dcb6a7cf0be4e70"
+    "mtime": 1796531559.3841674,
+    "seen": 1796799102.3119748,
+    "ast_hash": "0290f5db912e9cc2be0a3c13d34647ec",
+    "semantic_hash": ""
   },
   "project/src/features/agrochemicals/components/AgrochemicalCard.tsx": {
     "mtime": 1796180593.9902298,
@@ -450,10 +450,10 @@
     "semantic_hash": ""
   },
   "project/src/features/auth/components/FloatingActions.tsx": {
-    "mtime": 1796144631.19479,
-    "seen": 1796178406.9232936,
-    "ast_hash": "f7fb6af379b3cbf58e3deab6b982fff9",
-    "semantic_hash": "f7fb6af379b3cbf58e3deab6b982fff9"
+    "mtime": 1796311989.7572737,
+    "seen": 1796799102.3121207,
+    "ast_hash": "338608f957a4de1bb258638899ae9061",
+    "semantic_hash": ""
   },
   "project/src/features/auth/components/OfficerProfileAutofill.tsx": {
     "mtime": 1794055691.833047,
@@ -504,16 +504,16 @@
     "semantic_hash": "67be8ccf9c339329afcacb37e059a037"
   },
   "project/src/features/auth/lib/officerInspectorDefaults.ts": {
-    "mtime": 1794474457.9995253,
-    "seen": 1796178406.9233165,
-    "ast_hash": "4804415fb91c47ffed565a2863cebe4a",
-    "semantic_hash": "4804415fb91c47ffed565a2863cebe4a"
+    "mtime": 1796311986.1933923,
+    "seen": 1796799102.3122072,
+    "ast_hash": "23b37d2657adc32f669a45db8d3f4c9d",
+    "semantic_hash": ""
   },
   "project/src/features/auth/lib/officerProfileForm.ts": {
-    "mtime": 1794369501.2998023,
-    "seen": 1796178406.9233189,
-    "ast_hash": "6697789656c07324a3b6f6e699809874",
-    "semantic_hash": "6697789656c07324a3b6f6e699809874"
+    "mtime": 1796311983.933247,
+    "seen": 1796799102.3122156,
+    "ast_hash": "f2fd8cd855c67f2169f214b57ae21561",
+    "semantic_hash": ""
   },
   "project/src/features/auth/lib/passwordPolicy.ts": {
     "mtime": 1794119449.4543564,
@@ -540,16 +540,16 @@
     "semantic_hash": ""
   },
   "project/src/features/auth/pages/LandingPage.tsx": {
-    "mtime": 1796170383.4457636,
-    "seen": 1796178406.923333,
-    "ast_hash": "99848071f94c89e6dc55fde51db3452d",
-    "semantic_hash": "99848071f94c89e6dc55fde51db3452d"
+    "mtime": 1796799151.3898206,
+    "seen": 1796799637.068821,
+    "ast_hash": "884de72ff79348ae2b84231e84db57bc",
+    "semantic_hash": ""
   },
   "project/src/features/auth/pages/Login.tsx": {
-    "mtime": 1796170483.4592285,
-    "seen": 1796178406.9233353,
-    "ast_hash": "433ffd9110b016c37af093be7092d236",
-    "semantic_hash": "433ffd9110b016c37af093be7092d236"
+    "mtime": 1796797956.391712,
+    "seen": 1796799102.312271,
+    "ast_hash": "bebab9da773fefcae1959e204c0a421f",
+    "semantic_hash": ""
   },
   "project/src/features/auth/pages/LoginRegistrationOtp.test.tsx": {
     "mtime": 1794369230.1717153,
@@ -564,9 +564,9 @@
     "semantic_hash": "e308d431c280bfb3c187d241ae697e10"
   },
   "project/src/features/auth/pages/OfficerSignUp.tsx": {
-    "mtime": 1796188050.4912024,
-    "seen": 1796188088.60926,
-    "ast_hash": "3d519c65405b1cf01b0b4117177ec287",
+    "mtime": 1796538662.2347639,
+    "seen": 1796799102.312299,
+    "ast_hash": "e676a7fa79b30e6ad0c059fc0d799aab",
     "semantic_hash": ""
   },
   "project/src/features/auth/pages/PublicOfficerTools.test.ts": {
@@ -594,10 +594,10 @@
     "semantic_hash": "922722539ffb7a5653a46eddd5f8ba32"
   },
   "project/src/features/auth/types/officerAuth.ts": {
-    "mtime": 1796140080.9755895,
-    "seen": 1796178406.9233558,
-    "ast_hash": "d39159db46464a60481ca92ff6c819f4",
-    "semantic_hash": "d39159db46464a60481ca92ff6c819f4"
+    "mtime": 1796534270.7009988,
+    "seen": 1796799102.312347,
+    "ast_hash": "a8d3702a8c02381fd8ceabf0a19e27b3",
+    "semantic_hash": ""
   },
   "project/src/features/calculators/engine/farmCalculators.test.ts": {
     "mtime": 1794055674.1575158,
@@ -660,10 +660,10 @@
     "semantic_hash": "6c5c3ff7f18c1c7baccf05a7548f94a9"
   },
   "project/src/features/calculators/pages/AcreageCalculator.tsx": {
-    "mtime": 1795969423.484874,
-    "seen": 1796178406.9233835,
-    "ast_hash": "a5c3f1d4b7acb507ecfe2262582d565a",
-    "semantic_hash": "a5c3f1d4b7acb507ecfe2262582d565a"
+    "mtime": 1796318431.3889992,
+    "seen": 1796799102.3124669,
+    "ast_hash": "67adc2de7f268f4be5d1a4ad40d4ba7e",
+    "semantic_hash": ""
   },
   "project/src/features/calculators/pages/FarmCalculators.tsx": {
     "mtime": 1796062667.8968918,
@@ -678,46 +678,46 @@
     "semantic_hash": "dad49bed966df93d982589dbdca775ee"
   },
   "project/src/features/calculators/pages/FertilizerCalculator.tsx": {
-    "mtime": 1796166266.576082,
-    "seen": 1796178406.9233916,
-    "ast_hash": "e59108ebc14748767fe07a93ab89e387",
-    "semantic_hash": "e59108ebc14748767fe07a93ab89e387"
+    "mtime": 1796319013.0459158,
+    "seen": 1796799102.3124921,
+    "ast_hash": "3eea72455d5c68c5afbc6b21c2933174",
+    "semantic_hash": ""
   },
   "project/src/features/calculators/pages/IrrigationCalculator.tsx": {
-    "mtime": 1795972056.5692239,
-    "seen": 1796178406.9233942,
-    "ast_hash": "226b695c38e3dbc5208733da28b48fa4",
-    "semantic_hash": "226b695c38e3dbc5208733da28b48fa4"
+    "mtime": 1796318480.5128603,
+    "seen": 1796799102.3124993,
+    "ast_hash": "0ba783b003d7aa2dc41cb352a14c1dbb",
+    "semantic_hash": ""
   },
   "project/src/features/calculators/pages/PesticideCalculator.tsx": {
-    "mtime": 1795972037.2656388,
-    "seen": 1796178406.9233968,
-    "ast_hash": "cb4d08af2cb3bb087b4e4ab9546060ca",
-    "semantic_hash": "cb4d08af2cb3bb087b4e4ab9546060ca"
+    "mtime": 1796318448.066859,
+    "seen": 1796799102.3125067,
+    "ast_hash": "d74f83ce86e8ee6f88387c8ca0274118",
+    "semantic_hash": ""
   },
   "project/src/features/calculators/pages/PlantPopulationCalculator.tsx": {
-    "mtime": 1795972034.048632,
-    "seen": 1796178406.9233994,
-    "ast_hash": "e2e34474fe13bf7b539927d3e11d0269",
-    "semantic_hash": "e2e34474fe13bf7b539927d3e11d0269"
+    "mtime": 1796318457.4854536,
+    "seen": 1796799102.312514,
+    "ast_hash": "4157be16d8df52c7cc5934779da13086",
+    "semantic_hash": ""
   },
   "project/src/features/calculators/pages/ProfitabilityCalculator.tsx": {
-    "mtime": 1795972030.5364988,
-    "seen": 1796178406.9234018,
-    "ast_hash": "5cc8eea52b989a85b6e0deb18ac247b8",
-    "semantic_hash": "5cc8eea52b989a85b6e0deb18ac247b8"
+    "mtime": 1796318489.7116642,
+    "seen": 1796799102.3125217,
+    "ast_hash": "0d8112de31997ba20a35b43fa90d1d34",
+    "semantic_hash": ""
   },
   "project/src/features/calculators/pages/SeedRateCalculator.tsx": {
-    "mtime": 1795972026.9266913,
-    "seen": 1796178406.923404,
-    "ast_hash": "7f146961ce78f7572dd040af8232a3f9",
-    "semantic_hash": "7f146961ce78f7572dd040af8232a3f9"
+    "mtime": 1796318500.3645368,
+    "seen": 1796799102.312529,
+    "ast_hash": "d2268f95c05994e4ef49d5c32c8b7997",
+    "semantic_hash": ""
   },
   "project/src/features/calculators/pages/SoilHealthMeter.tsx": {
-    "mtime": 1795969481.094347,
-    "seen": 1796178406.9234066,
-    "ast_hash": "dbff02aaf939349251f5091577ed59a5",
-    "semantic_hash": "dbff02aaf939349251f5091577ed59a5"
+    "mtime": 1796318526.612448,
+    "seen": 1796799102.3125384,
+    "ast_hash": "ef293b48b6d83ece98a4743dd4b40038",
+    "semantic_hash": ""
   },
   "project/src/features/contacts/data/aeoDistricts.ts": {
     "mtime": 1794120381.0827904,
@@ -918,15 +918,15 @@
     "semantic_hash": "6dd01ee3c5357908652caa95f4b5620c"
   },
   "project/src/features/dashboard/pages/Dashboard.tsx": {
-    "mtime": 1796195749.081981,
-    "seen": 1796195850.6907134,
-    "ast_hash": "af27a9325d2477902daf43a56c1d66e8",
+    "mtime": 1796798130.9523828,
+    "seen": 1796799102.31286,
+    "ast_hash": "33ace5bd05726db2aa49a351865f4fb5",
     "semantic_hash": ""
   },
   "project/src/features/dashboard/pages/OfficerDashboardView.test.tsx": {
-    "mtime": 1796190134.638649,
-    "seen": 1796190176.5632577,
-    "ast_hash": "c1fe9a2955f09f8710e0c1ed5c2334f2",
+    "mtime": 1796798314.2528584,
+    "seen": 1796799102.3128676,
+    "ast_hash": "f9ccb013f5d22bbfdecdbd4280925e01",
     "semantic_hash": ""
   },
   "project/src/features/dashboard/services/mandiPrices.test.ts": {
@@ -1026,9 +1026,9 @@
     "semantic_hash": "e43d104e2770eca46e98285217d2f75f"
   },
   "project/src/features/dealer-stock/pages/DealerManagement.tsx": {
-    "mtime": 1796198550.1414719,
-    "seen": 1796198610.693472,
-    "ast_hash": "5581cbaf351765b2f3b7739d1f09d66a",
+    "mtime": 1796311999.484807,
+    "seen": 1796799102.3130524,
+    "ast_hash": "a853e90318dbde434e885c5e25bb8f4a",
     "semantic_hash": ""
   },
   "project/src/features/dealer-stock/pages/DealerStockPortal.tsx": {
@@ -1242,10 +1242,10 @@
     "semantic_hash": "ae17388659a7ae18ab3f73469c77d008"
   },
   "project/src/features/officers-toolkit/components/DealerProfileDrawer.tsx": {
-    "mtime": 1795609848.0270853,
-    "seen": 1796178406.9236372,
-    "ast_hash": "1d29d5b244901c426974b363c55e0905",
-    "semantic_hash": "1d29d5b244901c426974b363c55e0905"
+    "mtime": 1796319172.7152545,
+    "seen": 1796799102.3134198,
+    "ast_hash": "90af0d34431238b26a8e77d2e97c8130",
+    "semantic_hash": ""
   },
   "project/src/features/officers-toolkit/components/ExportActionsMenu.tsx": {
     "mtime": 1796190405.2121089,
@@ -1266,21 +1266,21 @@
     "semantic_hash": "560e2ea1dd829962a914ece54c8cba9b"
   },
   "project/src/features/officers-toolkit/components/FertilizerSeizureOrderEntry.tsx": {
-    "mtime": 1796190443.8963776,
-    "seen": 1796190500.2699347,
-    "ast_hash": "0f5a90e7dfbd5216f5b6826e533b2161",
+    "mtime": 1796531449.5554287,
+    "seen": 1796799102.313457,
+    "ast_hash": "1b7640b16358365981cf8bd9c65071bc",
     "semantic_hash": ""
   },
   "project/src/features/officers-toolkit/components/FertilizerStopSaleEntry.tsx": {
-    "mtime": 1796190443.9296248,
-    "seen": 1796190500.2699392,
-    "ast_hash": "df982530087556c30fde5a747b85cf42",
+    "mtime": 1796531449.440831,
+    "seen": 1796799102.313465,
+    "ast_hash": "c37f1b671b0379131d5f68f5b47b4fc5",
     "semantic_hash": ""
   },
   "project/src/features/officers-toolkit/components/FertilizerStopSaleRevokeEntry.tsx": {
-    "mtime": 1796190443.9346476,
-    "seen": 1796190500.2699447,
-    "ast_hash": "dc758df10b56ce2617def49592beb5d2",
+    "mtime": 1796531449.6498833,
+    "seen": 1796799102.313475,
+    "ast_hash": "7637c50b9924a715673adb8646a43f61",
     "semantic_hash": ""
   },
   "project/src/features/officers-toolkit/components/FieldError.tsx": {
@@ -1296,15 +1296,15 @@
     "semantic_hash": "46a4a4468a790f448c3d0df12c91bc8f"
   },
   "project/src/features/officers-toolkit/components/OfficerRecordsHub.test.tsx": {
-    "mtime": 1796049202.4608274,
-    "seen": 1796178406.923659,
-    "ast_hash": "eda9743c890c45861306c424ed6472c6",
-    "semantic_hash": "eda9743c890c45861306c424ed6472c6"
+    "mtime": 1796748804.8953655,
+    "seen": 1796799102.3135116,
+    "ast_hash": "aa33e51c124420817ca8d4764b40f7e7",
+    "semantic_hash": ""
   },
   "project/src/features/officers-toolkit/components/OfficerRecordsHub.tsx": {
-    "mtime": 1796200373.486174,
-    "seen": 1796200433.3733156,
-    "ast_hash": "c69f8ceb8a1eee16ecc08aa8d38f8726",
+    "mtime": 1796751405.2414396,
+    "seen": 1796799102.3135214,
+    "ast_hash": "47e17f18a3c303ad8e5c61ea9d18af87",
     "semantic_hash": ""
   },
   "project/src/features/officers-toolkit/components/PesticideSeizureOrderEntry.tsx": {
@@ -1482,15 +1482,15 @@
     "semantic_hash": ""
   },
   "project/src/features/officers-toolkit/pages/EnforcementTracker.tsx": {
-    "mtime": 1796199061.81196,
-    "seen": 1796199313.71582,
-    "ast_hash": "056ccada444c9ec8489c8f14207b147f",
+    "mtime": 1796748770.9995654,
+    "seen": 1796799102.3138635,
+    "ast_hash": "aa0329fc831efa4a2c69a043d24e0ad5",
     "semantic_hash": ""
   },
   "project/src/features/officers-toolkit/pages/FertilizerDealerInspection.tsx": {
-    "mtime": 1796195360.5166128,
-    "seen": 1796195459.7560022,
-    "ast_hash": "77356447ec0893e23016151cb743ef77",
+    "mtime": 1796531493.381255,
+    "seen": 1796799102.3138716,
+    "ast_hash": "c859a34a228d490a1cd3f5e40849c956",
     "semantic_hash": ""
   },
   "project/src/features/officers-toolkit/pages/FieldToolsPage.tsx": {
@@ -1506,9 +1506,9 @@
     "semantic_hash": "55cc25cb5ce6e45ea46f9314ef1f7580"
   },
   "project/src/features/officers-toolkit/pages/InsecticideDealerInspection.tsx": {
-    "mtime": 1796195367.3068037,
-    "seen": 1796195459.7560167,
-    "ast_hash": "5c3b893d58cb75031ec771fe7bf455d6",
+    "mtime": 1796531493.5742843,
+    "seen": 1796799102.3138986,
+    "ast_hash": "4e40a73ccac8b5ee18b67e6b51c9bcf5",
     "semantic_hash": ""
   },
   "project/src/features/officers-toolkit/pages/InspectionEnforcementHub.tsx": {
@@ -1518,21 +1518,21 @@
     "semantic_hash": "162e35f008e51c68e230f8087a93206d"
   },
   "project/src/features/officers-toolkit/pages/OfficersToolkit.tsx": {
-    "mtime": 1796141523.8328626,
-    "seen": 1796178406.92375,
-    "ast_hash": "76afae370a268a9942e75e383534c87f",
-    "semantic_hash": "76afae370a268a9942e75e383534c87f"
+    "mtime": 1796536284.280613,
+    "seen": 1796799102.3139162,
+    "ast_hash": "1ea3c28d7e142232ad380d8e8dc11935",
+    "semantic_hash": ""
   },
   "project/src/features/officers-toolkit/pages/OfficersToolkitVisibility.test.tsx": {
-    "mtime": 1796049339.2923396,
-    "seen": 1796178406.9237523,
-    "ast_hash": "d4df39400b55a10fd962664a47cecd49",
-    "semantic_hash": "d4df39400b55a10fd962664a47cecd49"
+    "mtime": 1796536332.6047566,
+    "seen": 1796799102.3139246,
+    "ast_hash": "e64a53bba43257104fbe9ced120fd94f",
+    "semantic_hash": ""
   },
   "project/src/features/officers-toolkit/pages/SeedDealerInspection.tsx": {
-    "mtime": 1796195374.8096411,
-    "seen": 1796195459.756045,
-    "ast_hash": "68cfa243708deafb0a9c6e70145f02e9",
+    "mtime": 1796531493.4667776,
+    "seen": 1796799102.3139322,
+    "ast_hash": "91db4c6f65f0814749d2cad8b6833550",
     "semantic_hash": ""
   },
   "project/src/features/officers-toolkit/services/documentCompressionService.test.ts": {
@@ -1554,9 +1554,9 @@
     "semantic_hash": "3f1e300333815fb872e3e9405deac590"
   },
   "project/src/features/officers-toolkit/services/enforcementTrackerService.ts": {
-    "mtime": 1796199244.289539,
-    "seen": 1796199313.7158716,
-    "ast_hash": "87ebe6d69d85f0a08f61f7cc8fc6db08",
+    "mtime": 1796748771.3029249,
+    "seen": 1796799102.313998,
+    "ast_hash": "5254eb62ad8fbf23e37dfcf9cc1af48f",
     "semantic_hash": ""
   },
   "project/src/features/officers-toolkit/services/enforcementTrackerStatutorySamples.test.ts": {
@@ -1572,9 +1572,9 @@
     "semantic_hash": "f72cf4343e4988274f66f3158fe85bc7"
   },
   "project/src/features/officers-toolkit/services/officerCloudSyncService.ts": {
-    "mtime": 1796195293.7195745,
-    "seen": 1796195459.756075,
-    "ast_hash": "67af7f25a1858dc51c32e963c32ad78b",
+    "mtime": 1796748771.5703616,
+    "seen": 1796799102.3140361,
+    "ast_hash": "3b33e95ae5381373aa06c7d12c1e8ca7",
     "semantic_hash": ""
   },
   "project/src/features/officers-toolkit/services/officerDocumentArchiveDb.test.ts": {
@@ -1590,9 +1590,9 @@
     "semantic_hash": ""
   },
   "project/src/features/officers-toolkit/services/officerDocumentArchiveService.ts": {
-    "mtime": 1796200347.0583906,
-    "seen": 1796200433.373423,
-    "ast_hash": "9e4fc19ffa9c6eb2306a6b896c0891c8",
+    "mtime": 1796548169.0566957,
+    "seen": 1796799102.3140724,
+    "ast_hash": "1045dc9c54dc629018fa87a238502ae2",
     "semantic_hash": ""
   },
   "project/src/features/officers-toolkit/services/officerDocumentQueue.test.ts": {
@@ -1656,10 +1656,10 @@
     "semantic_hash": "6cacdf5b795f055a728468c7b9852085"
   },
   "project/src/features/sampling-hub/components/FertilizerStatutoryPdfTool.tsx": {
-    "mtime": 1796144631.7266934,
-    "seen": 1796178406.9238052,
-    "ast_hash": "50ec12ba2202a13ca5b95ba35c0472bd",
-    "semantic_hash": "50ec12ba2202a13ca5b95ba35c0472bd"
+    "mtime": 1796531475.2186854,
+    "seen": 1796799102.3141952,
+    "ast_hash": "ec0a58200427bb35b08742c4ac643de6",
+    "semantic_hash": ""
   },
   "project/src/features/sampling-hub/components/PesticideCoveringLetterModal.tsx": {
     "mtime": 1796049484.3114395,
@@ -1674,22 +1674,22 @@
     "semantic_hash": "ad7e5266e2198b5fb409817b4bea7e1f"
   },
   "project/src/features/sampling-hub/components/PesticideStatutoryPdfTool.tsx": {
-    "mtime": 1796144631.7415662,
-    "seen": 1796178406.9238126,
-    "ast_hash": "fb39b33d11f42c07c3459160878f359b",
-    "semantic_hash": "fb39b33d11f42c07c3459160878f359b"
+    "mtime": 1796531475.3443766,
+    "seen": 1796799102.3142242,
+    "ast_hash": "8341d6d2293d19c672f905ca668b5d5a",
+    "semantic_hash": ""
   },
   "project/src/features/sampling-hub/components/SampleTargetSelect.tsx": {
-    "mtime": 1796144631.7456238,
-    "seen": 1796178406.923815,
-    "ast_hash": "f706a254bfb560bb592b132481713204",
-    "semantic_hash": "f706a254bfb560bb592b132481713204"
+    "mtime": 1796749712.544802,
+    "seen": 1796799102.3142328,
+    "ast_hash": "36dbad87fa78de496b440bfcc4a568d4",
+    "semantic_hash": ""
   },
   "project/src/features/sampling-hub/components/SampleTargetsModal.tsx": {
-    "mtime": 1796166229.4595697,
-    "seen": 1796178406.9238174,
-    "ast_hash": "78d129da2ace916297abfdb01222c6e7",
-    "semantic_hash": "78d129da2ace916297abfdb01222c6e7"
+    "mtime": 1796749663.475504,
+    "seen": 1796799102.3142502,
+    "ast_hash": "d173b32c248564495625d174c401b5c2",
+    "semantic_hash": ""
   },
   "project/src/features/sampling-hub/components/SeedCoveringLetterModal.tsx": {
     "mtime": 1796142372.3361387,
@@ -1776,10 +1776,10 @@
     "semantic_hash": "fb88756e409b07f172a57110c44fbbab"
   },
   "project/src/features/sampling-hub/lib/seedCoveringLetterPdf.ts": {
-    "mtime": 1796144631.760522,
-    "seen": 1796178406.9238555,
-    "ast_hash": "630af67af8f712c83e0899cdbb57eec4",
-    "semantic_hash": "630af67af8f712c83e0899cdbb57eec4"
+    "mtime": 1796799442.5667481,
+    "seen": 1796799637.0711997,
+    "ast_hash": "ecd79e9a43f8512fcd4964062ec59e2c",
+    "semantic_hash": ""
   },
   "project/src/features/sampling-hub/lib/statutoryFertilizerPdf.ts": {
     "mtime": 1796166249.0177946,
@@ -1812,16 +1812,16 @@
     "semantic_hash": "e527e129e10840e45af3e88bc1bcb17c"
   },
   "project/src/features/sampling-hub/pages/FormsLibrary.tsx": {
-    "mtime": 1796063515.848814,
-    "seen": 1796178406.923872,
-    "ast_hash": "54549f926090b853cda49a69856a362a",
-    "semantic_hash": "54549f926090b853cda49a69856a362a"
+    "mtime": 1796749337.787842,
+    "seen": 1796799102.3144956,
+    "ast_hash": "e60f895887f45fa3ae1ebedd4b4cb026",
+    "semantic_hash": ""
   },
   "project/src/features/sampling-hub/pages/LicenseServices.tsx": {
-    "mtime": 1796048928.9407797,
-    "seen": 1796178406.9238749,
-    "ast_hash": "bea5fd21f7da68abb8b0095883f04264",
-    "semantic_hash": "bea5fd21f7da68abb8b0095883f04264"
+    "mtime": 1796311994.7550693,
+    "seen": 1796799102.3145037,
+    "ast_hash": "828140665e985d15b7e6c84303c66bcc",
+    "semantic_hash": ""
   },
   "project/src/features/sampling-hub/pages/SamplingHub.tsx": {
     "mtime": 1796135910.6878278,
@@ -1830,10 +1830,10 @@
     "semantic_hash": "1de2c89c8eaec9cf2f0b32b758faa8c6"
   },
   "project/src/features/sampling-hub/pages/SeedForms.tsx": {
-    "mtime": 1796166240.3458405,
-    "seen": 1796178406.9238794,
-    "ast_hash": "469fb8ed19a701e335f8cba6a0d5df01",
-    "semantic_hash": "469fb8ed19a701e335f8cba6a0d5df01"
+    "mtime": 1796749486.0362017,
+    "seen": 1796799102.314523,
+    "ast_hash": "1cce1641b253a0a3b64b80f3c5c427c7",
+    "semantic_hash": ""
   },
   "project/src/features/sampling-hub/services/coveringLetterQueue.ts": {
     "mtime": 1796142329.9680076,
@@ -1854,22 +1854,22 @@
     "semantic_hash": ""
   },
   "project/src/features/settings/pages/UserManagement.tsx": {
-    "mtime": 1796142175.470397,
-    "seen": 1796178406.923889,
-    "ast_hash": "91c7e5e802cdcd05fe883c665d3b674a",
-    "semantic_hash": "91c7e5e802cdcd05fe883c665d3b674a"
+    "mtime": 1796538912.2786536,
+    "seen": 1796799102.3145797,
+    "ast_hash": "2fa63c2225e1691a306f613e7ec93cfd",
+    "semantic_hash": ""
   },
   "project/src/features/tour-diary/lib/diaryPdfStorage.ts": {
-    "mtime": 1796166258.6545653,
-    "seen": 1796178406.9238915,
-    "ast_hash": "4b38e5471d6d9c7e69f4028916b264ed",
-    "semantic_hash": "4b38e5471d6d9c7e69f4028916b264ed"
+    "mtime": 1796322455.1863513,
+    "seen": 1796799102.3145878,
+    "ast_hash": "15b8096e11dbeca1a0b2b29047e641ff",
+    "semantic_hash": ""
   },
   "project/src/features/tour-diary/lib/diaryStorage.ts": {
-    "mtime": 1796140667.3033848,
-    "seen": 1796178406.923894,
-    "ast_hash": "56c6791894a794c456f4253a1c96ac68",
-    "semantic_hash": "56c6791894a794c456f4253a1c96ac68"
+    "mtime": 1796322451.7984202,
+    "seen": 1796799102.3146048,
+    "ast_hash": "e5aa681b975be293ac7609d4fbb55e77",
+    "semantic_hash": ""
   },
   "project/src/features/tour-diary/lib/tourDiaryData.test.ts": {
     "mtime": 1796184609.667287,
@@ -1896,15 +1896,15 @@
     "semantic_hash": "4d73d28b3c85847bdea806addd2725f6"
   },
   "project/src/features/tour-diary/lib/tourDiaryPdf.ts": {
-    "mtime": 1796057090.035844,
-    "seen": 1796178406.9239063,
-    "ast_hash": "4a4da0d714e5d5adbea1ff3d16e975b6",
-    "semantic_hash": "4a4da0d714e5d5adbea1ff3d16e975b6"
+    "mtime": 1796365330.3612595,
+    "seen": 1796799102.3146513,
+    "ast_hash": "22c889bec970a4c46fd9a22de71fbc1a",
+    "semantic_hash": ""
   },
   "project/src/features/tour-diary/pages/TourDiary.tsx": {
-    "mtime": 1796187715.709571,
-    "seen": 1796187763.415883,
-    "ast_hash": "f860cc8d744c64cd441d9ae61a75a354",
+    "mtime": 1796322532.487112,
+    "seen": 1796799102.3146594,
+    "ast_hash": "a1b464de2c2ed98c61c500934b10209c",
     "semantic_hash": ""
   },
   "project/src/features/tour-diary/pages/TourDiaryNew.tsx": {
@@ -2022,10 +2022,10 @@
     "semantic_hash": "c89de78d44b64f38a24560585743a402"
   },
   "project/src/shared/components/ui/ModulePageHeader.tsx": {
-    "mtime": 1794243229.242346,
-    "seen": 1796178406.9239573,
-    "ast_hash": "4f6c3dd61d5d15b9b7faaebdc6f87beb",
-    "semantic_hash": "4f6c3dd61d5d15b9b7faaebdc6f87beb"
+    "mtime": 1796532741.214256,
+    "seen": 1796799102.3148494,
+    "ast_hash": "9adf5ca16eb0ed265a134fb952df1ea1",
+    "semantic_hash": ""
   },
   "project/src/shared/components/ui/PageHeader.tsx": {
     "mtime": 1794120396.7869759,
@@ -2070,9 +2070,9 @@
     "semantic_hash": "984d4b807bb425dceb4f76fd86970629"
   },
   "project/src/shared/context/AuthContext.tsx": {
-    "mtime": 1796195713.6818075,
-    "seen": 1796195850.691059,
-    "ast_hash": "677f0f830fe0cd288a5cc764b47cdae2",
+    "mtime": 1796550315.2885745,
+    "seen": 1796799102.3149698,
+    "ast_hash": "b83140cc5906407dbf5ff7a130100cc9",
     "semantic_hash": ""
   },
   "project/src/shared/context/LanguageContext.tsx": {
@@ -2094,15 +2094,15 @@
     "semantic_hash": "41871418f7847cc69dafc4c6f2e46d9a"
   },
   "project/src/shared/data/modules.ts": {
-    "mtime": 1796199470.6093073,
-    "seen": 1796199524.2030363,
-    "ast_hash": "b4eb1dffc6ebf8c93bfa84428c8e1787",
+    "mtime": 1796748125.9810379,
+    "seen": 1796799102.3150063,
+    "ast_hash": "7726abf003639e3884bda5dd3582c7f1",
     "semantic_hash": ""
   },
   "project/src/shared/data/telanganaDistrictMandalData.ts": {
-    "mtime": 1796198764.662724,
-    "seen": 1796198858.2495756,
-    "ast_hash": "701fe1c02128f7b8664f400ed0d5dcab",
+    "mtime": 1796748741.5694737,
+    "seen": 1796799102.3150227,
+    "ast_hash": "991bd98c2a508e96b1ee1a99c37a10ba",
     "semantic_hash": ""
   },
   "project/src/shared/hooks/useBackButtonOverlay.ts": {
@@ -2430,10 +2430,10 @@
     "semantic_hash": "2c7d56fbf7739c7a28151e581108945c"
   },
   "supabase/functions/register-officer/index.ts": {
-    "mtime": 1796140075.8422132,
-    "seen": 1796178406.924158,
-    "ast_hash": "f77a7b1b23efe50a7d1f4da93314daa0",
-    "semantic_hash": "f77a7b1b23efe50a7d1f4da93314daa0"
+    "mtime": 1796534271.032327,
+    "seen": 1796799102.315639,
+    "ast_hash": "1f187e43ac79c47cf42c16239d5c82db",
+    "semantic_hash": ""
   },
   "supabase/functions/reset-password/index.ts": {
     "mtime": 1796140078.7258127,
@@ -3306,10 +3306,10 @@
     "semantic_hash": "4bc112ee554ae72cdc3d4915abc5997b"
   },
   "project/index.html": {
-    "mtime": 1796050357.9224067,
-    "seen": 1796178406.9245281,
-    "ast_hash": "d84469862216418ef6fb9b951f96ff0a",
-    "semantic_hash": "d84469862216418ef6fb9b951f96ff0a"
+    "mtime": 1796797956.1539793,
+    "seen": 1796799102.3173091,
+    "ast_hash": "9a99539649d364e9157b10887b14561e",
+    "semantic_hash": ""
   },
   "supabase/migrations/20261243000000_postgres_advisors_remediation.sql": {
     "mtime": 1796179565.4964116,
@@ -3833,12 +3833,6 @@
     "ast_hash": "a1f83af60f3032622fa89482f01d4c53",
     "semantic_hash": ""
   },
-  "project/public/developer-profile.jpg": {
-    "mtime": 1794400483.9160094,
-    "seen": 1796179824.1833491,
-    "ast_hash": "e27da2b843f75d8c00c45995ae665c04",
-    "semantic_hash": ""
-  },
   "project/public/favicon.png": {
     "mtime": 1794055673.2216542,
     "seen": 1796179824.183356,
@@ -4101,6 +4095,144 @@
     "mtime": 1796182409.1277938,
     "seen": 1796182756.83808,
     "ast_hash": "094e767f55cb4d14d26fb08463f9b1a4",
+    "semantic_hash": ""
+  },
+  "project/src/features/calculators/components/CalculatorPrintHeader.tsx": {
+    "mtime": 1796318390.4622374,
+    "seen": 1796799102.3123567,
+    "ast_hash": "75bd8a91f4b39e3769c2aaefb2b67149",
+    "semantic_hash": ""
+  },
+  "project/src/features/google-drive/lib/googleDriveConfig.ts": {
+    "mtime": 1796462451.57822,
+    "seen": 1796799102.3132198,
+    "ast_hash": "b61dcc76bfaa5b95a784fad777b4f67a",
+    "semantic_hash": ""
+  },
+  "project/src/features/officers-toolkit/components/OfficerRecordDetailModal.tsx": {
+    "mtime": 1796535906.9349604,
+    "seen": 1796799102.313503,
+    "ast_hash": "cb8fe3063a6f072a026e3cb25e8bc46c",
+    "semantic_hash": ""
+  },
+  "project/src/features/officers-toolkit/components/PaginationBar.tsx": {
+    "mtime": 1796536615.298592,
+    "seen": 1796799102.3135295,
+    "ast_hash": "6a3233a65c2994f93e329e35ba88cd6c",
+    "semantic_hash": ""
+  },
+  "project/src/features/officers-toolkit/hooks/useOfficerJurisdictionAutofill.ts": {
+    "mtime": 1796531434.9942198,
+    "seen": 1796799102.313747,
+    "ast_hash": "b91a186683ceb98e764a3911c202c335",
+    "semantic_hash": ""
+  },
+  "project/src/features/officers-toolkit/pages/SupervisorCommandDashboard.test.tsx": {
+    "mtime": 1796748129.3620405,
+    "seen": 1796799102.313951,
+    "ast_hash": "86d5f45a6e0a21b55bd851b65de37f59",
+    "semantic_hash": ""
+  },
+  "project/src/features/officers-toolkit/pages/SupervisorCommandDashboard.tsx": {
+    "mtime": 1796749105.2467525,
+    "seen": 1796799102.3139598,
+    "ast_hash": "6755dcd4be04cc8f94d1c5f9d1aa4d79",
+    "semantic_hash": ""
+  },
+  "project/src/features/officers-toolkit/services/officerArchiveSyncPipeline.ts": {
+    "mtime": 1796531666.4922328,
+    "seen": 1796799102.314018,
+    "ast_hash": "ca01bda0f83ac97022db9329eb294cfd",
+    "semantic_hash": ""
+  },
+  "project/src/features/officers-toolkit/services/officerJurisdictionAndSync.test.ts": {
+    "mtime": 1796748804.6323571,
+    "seen": 1796799102.3141012,
+    "ast_hash": "68138a8f009c2ef65cf403858e16b81a",
+    "semantic_hash": ""
+  },
+  "project/src/features/officers-toolkit/services/officerJurisdictionService.ts": {
+    "mtime": 1796748741.7183473,
+    "seen": 1796799102.3141098,
+    "ast_hash": "78a33402c5b8ee0d58a6e30182711b5e",
+    "semantic_hash": ""
+  },
+  "project/src/features/sampling-hub/components/SampleTargets.test.tsx": {
+    "mtime": 1796749664.0334377,
+    "seen": 1796799102.3142412,
+    "ast_hash": "cd1b223fe76f24a9d499508582f3704c",
+    "semantic_hash": ""
+  },
+  "project/src/features/sampling-hub/pages/FormsLibrary.test.tsx": {
+    "mtime": 1796749337.9564133,
+    "seen": 1796799102.3144882,
+    "ast_hash": "064ad9aa41d5f162b38564828b01682a",
+    "semantic_hash": ""
+  },
+  "project/src/features/settings/components/OfficerJurisdictionAdminPanels.test.ts": {
+    "mtime": 1796534484.351385,
+    "seen": 1796799102.3145525,
+    "ast_hash": "38330b497b676e4b0fc039647b038796",
+    "semantic_hash": ""
+  },
+  "project/src/features/settings/components/OfficerJurisdictionAdminPanels.tsx": {
+    "mtime": 1796534567.6089227,
+    "seen": 1796799102.3145604,
+    "ast_hash": "508852d1174cbfc60b816dbfd4e9e0cb",
+    "semantic_hash": ""
+  },
+  "project/src/features/tour-diary/lib/diaryStorage.test.ts": {
+    "mtime": 1796323005.2051806,
+    "seen": 1796799102.3145967,
+    "ast_hash": "5282aaea72a0afa57dbdaadd57307a15",
+    "semantic_hash": ""
+  },
+  "project/src/shared/data/telanganaDistrictMandalData.test.ts": {
+    "mtime": 1796312080.1386323,
+    "seen": 1796799102.3150141,
+    "ast_hash": "cef0121085385a1fa45ece81be28400e",
+    "semantic_hash": ""
+  },
+  "supabase/migrations/20261244000000_jurisdiction_officer_registration.sql": {
+    "mtime": 1796534187.6438823,
+    "seen": 1796799102.3168976,
+    "ast_hash": "867f089b3d26220552059b79031852fe",
+    "semantic_hash": ""
+  },
+  "supabase/migrations/20261245000000_officer_jurisdiction_rls.sql": {
+    "mtime": 1796545744.8857193,
+    "seen": 1796799102.3169053,
+    "ast_hash": "392dc24d4ea4dbdbd395dcd4ae1c55b6",
+    "semantic_hash": ""
+  },
+  "supabase/migrations/20261246000000_fix_district_normalization.sql": {
+    "mtime": 1796546466.0238638,
+    "seen": 1796799102.3169203,
+    "ast_hash": "45dced38a1bd8109cf4d5396931c37a9",
+    "semantic_hash": ""
+  },
+  "supabase/migrations/20261247000000_fix_officer_access_admin_records.sql": {
+    "mtime": 1796547997.0992918,
+    "seen": 1796799102.3169281,
+    "ast_hash": "ba629fb00c9ff19a8264656e6b36b11d",
+    "semantic_hash": ""
+  },
+  "supabase/migrations/20261248000000_fix_designation_rls_and_documents.sql": {
+    "mtime": 1796548108.9839127,
+    "seen": 1796799102.3169355,
+    "ast_hash": "fe5db831e49877047e2e15e07ee0db57",
+    "semantic_hash": ""
+  },
+  "supabase/migrations/20261249000000_normalize_sirikonda_mandal.sql": {
+    "mtime": 1796748772.1184158,
+    "seen": 1796799102.3169432,
+    "ast_hash": "2c09718375b6f47ff8be7a2aa1506486",
+    "semantic_hash": ""
+  },
+  "project/public/images/developer-profile.webp": {
+    "mtime": 1796797956.005,
+    "seen": 1796799102.3186274,
+    "ast_hash": "039122ee83c2a69089f51b446b52040f",
     "semantic_hash": ""
   },
   "package-lock.json": {

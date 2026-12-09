@@ -33,8 +33,6 @@ const TargetAllocationModal = lazy(() =>
     default: m.TargetAllocationModal,
   }))
 );
-import { PortalLogo } from '../../../shared/components/ui/PortalLogo';
-import { Spinner } from '../../../shared/components/ui/Spinner';
 import { cachedSupabaseValue } from '../../../shared/lib/offlineCache';
 import { groupDistrictCounts } from '../lib/districts';
 import { normalizeTelanganaDistrict } from '../../auth/lib/officerInspectorDefaults';
@@ -348,16 +346,6 @@ export const Dashboard = React.memo(function Dashboard() {
   const dashboardRevenueVillages = 39;
   const highestFertilizerStock = Math.max(...fertilizers.map((item) => item.quantity_available), 1);
 
-  if (loading) {
-    return (
-      <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center gap-4 bg-[#f2f7f3] dark:bg-slate-950">
-        <PortalLogo size="xl" />
-        <Spinner size="xl" className="text-emerald-700 dark:text-emerald-400" label="Loading AGRONIX" />
-        <p className="text-sm font-semibold text-slate-600 dark:text-slate-400">{t('Loading AGRONIX...', 'AGRONIX లోడ్ అవుతోంది...')}</p>
-      </div>
-    );
-  }
-
   const hasAnyDashboardData =
     isElevatedOfficerUser ||
     Boolean(mandalData) ||
@@ -437,7 +425,12 @@ export const Dashboard = React.memo(function Dashboard() {
         <OfficerActivityCharts />
       </div>
 
-      {!hasAnyDashboardData ? (
+      {loading ? (
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2" aria-busy="true" aria-label={t('Loading dashboard analytics', 'డ్యాష్‌బోర్డ్ విశ్లేషణలు లోడ్ అవుతున్నాయి')}>
+          <div className="portal-card h-64 animate-pulse bg-slate-100/80 dark:bg-slate-800/60" />
+          <div className="portal-card h-64 animate-pulse bg-slate-100/80 dark:bg-slate-800/60" />
+        </div>
+      ) : !hasAnyDashboardData ? (
         isAdminUser ? (
           <div className="rounded-xl border border-dashed border-slate-200 bg-white p-6 text-center text-sm font-semibold text-slate-600 shadow-sm dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">
             {t('No data available', 'డేటా అందుబాటులో లేదు')}

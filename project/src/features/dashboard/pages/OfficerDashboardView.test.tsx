@@ -92,7 +92,7 @@ describe('Dashboard — Officer vs Admin view isolation', () => {
     expect(html).not.toContain('Government Schemes');
   });
 
-  it('renders loading splash when user is Admin while background data fetches initialize', () => {
+  it('renders dashboard shell and analytics skeleton without blocking widgets when user is Admin while background data fetches initialize', () => {
     mockUseAuth.mockReturnValue({
       user: { id: 'admin-1', email: 'k.vinayreddy166@gmail.com' },
       session: null,
@@ -124,8 +124,10 @@ describe('Dashboard — Officer vs Admin view isolation', () => {
       </MemoryRouter>
     );
 
-    // Admin dashboard initial data fetch state
-    expect(html).toContain('Loading AGRONIX...');
+    // Admin dashboard renders shell and weather/mandi widgets concurrently with analytics skeleton
+    expect(html).toContain('Weather Widget Mock');
+    expect(html).toContain('Mandi Prices Mock');
+    expect(html).toContain('Loading dashboard analytics');
   });
 
   it('filters Layout sidebar menu for officers to only show officer-approved items', () => {

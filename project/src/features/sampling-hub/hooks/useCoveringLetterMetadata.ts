@@ -34,14 +34,42 @@ export interface InputCoveringLetterDetails {
   officePhone?: string;
 }
 
-// C&DA memo details are managed once by admin and shared across all covering
-// letters (fertilizer, pesticide, seed) via a dedicated storage key.
+// C&DA memo details are managed per covering letter type (fertilizer, pesticide, seed)
+// with sensible defaults so they are never blank in the modal or generated PDFs.
 export const COVERING_LETTER_CDA_STORAGE_KEY = 'tiryani-covering-letter-cda-details';
 export const COVERING_LETTER_CDA_SETTINGS_KEY = 'covering_letter_cda_memo';
 
-function readSharedCdaDetails(): { cdaMemoNumber?: string; cdaMemoDate?: string } | null {
+type CdaMemoDetails = { cdaMemoNumber: string; cdaMemoDate: string };
+
+const DEFAULT_CDA_BY_SCOPE: Record<'fertilizer' | 'pesticide' | 'seed', CdaMemoDetails> = {
+  fertilizer: {
+    cdaMemoNumber: 'e-937125, COMAG-FERT/FQC/3/2026-FERT',
+    cdaMemoDate: '2026-06-22',
+  },
+  pesticide: {
+    cdaMemoNumber: 'PP/34/2026-27',
+    cdaMemoDate: '2026-05-21',
+  },
+  seed: {
+    cdaMemoNumber: 'COMAG-SRC/SAMP/1/2026-SRC',
+    cdaMemoDate: '2026-04-22',
+  },
+};
+
+function getCdaScope(storageKey: string): 'fertilizer' | 'pesticide' | 'seed' {
+  if (storageKey.includes('pesticide')) return 'pesticide';
+  if (storageKey.includes('seed')) return 'seed';
+  return 'fertilizer';
+}
+
+function nonEmpty(value?: string | null): string | undefined {
+  const trimmed = value?.trim();
+  return trimmed ? trimmed : undefined;
+}
+
+function readSharedCdaDetails(cdaStorageKey: string): { cdaMemoNumber?: string; cdaMemoDate?: string } | null {
   try {
-    const saved = safeStorage.getItem(COVERING_LETTER_CDA_STORAGE_KEY);
+    const saved = safeStorage.getItem(cdaStorageKey);
     return saved ? JSON.parse(saved) : null;
   } catch {
     return null;
@@ -83,13 +111,18 @@ export function useCoveringLetterMetadata<T extends BaseCoveringLetterMetadata =
   onMetadataChange?: (metadata: T) => void
 ) {
   const { isAdminUser } = useAuth();
+  const cdaScope = getCdaScope(storageKey);
+  const cdaStorageKey = `${COVERING_LETTER_CDA_STORAGE_KEY}-${cdaScope}`;
+  const cdaSettingsKey = `${COVERING_LETTER_CDA_SETTINGS_KEY}_${cdaScope}`;
+  const defaultCda = DEFAULT_CDA_BY_SCOPE[cdaScope];
+
   const [metadata, setMetadata] = useState<T>(() => {
     let storageData: any = null;
     try {
       const saved = safeStorage.getItem(storageKey);
       if (saved) storageData = JSON.parse(saved);
     } catch {}
-    const sharedCda = readSharedCdaDetails();
+    const sharedCda = readSharedCdaDetails(cdaStorageKey);
 
     const resolved: BaseCoveringLetterMetadata = {
       year: initialPropsDetails?.financialYear || initialPropsDetails?.year || storageData?.financialYear || storageData?.year || getDefaultCoveringLetterFinancialYear(),
@@ -98,8 +131,8 @@ export function useCoveringLetterMetadata<T extends BaseCoveringLetterMetadata =
       authorityType: initialPropsDetails?.authorityType || storageData?.authorityType || 'DAO',
       daoMemoNumber: initialPropsDetails?.memoNumber ?? initialPropsDetails?.daoMemoNumber ?? storageData?.memoNumber ?? storageData?.daoMemoNumber ?? '',
       daoMemoDate: initialPropsDetails?.memoDate ?? initialPropsDetails?.daoMemoDate ?? storageData?.memoDate ?? storageData?.daoMemoDate ?? '',
-      cdaMemoNumber: sharedCda?.cdaMemoNumber ?? initialPropsDetails?.cdaMemoNumber ?? storageData?.cdaMemoNumber ?? '',
-      cdaMemoDate: sharedCda?.cdaMemoDate ?? initialPropsDetails?.cdaMemoDate ?? storageData?.cdaMemoDate ?? '',
+      cdaMemoNumber: nonEmpty(sharedCda?.cdaMemoNumber) ?? nonEmpty(initialPropsDetails?.cdaMemoNumber) ?? nonEmpty(storageData?.cdaMemoNumber) ?? defaultCda.cdaMemoNumber,
+      cdaMemoDate: nonEmpty(sharedCda?.cdaMemoDate) ?? nonEmpty(initialPropsDetails?.cdaMemoDate) ?? nonEmpty(storageData?.cdaMemoDate) ?? defaultCda.cdaMemoDate,
       division: initialPropsDetails?.division ?? storageData?.division ?? '',
       officePhone: initialPropsDetails?.officerPhone ?? initialPropsDetails?.officePhone ?? storageData?.officerPhone ?? storageData?.officePhone ?? '',
     };
@@ -109,41 +142,50 @@ export function useCoveringLetterMetadata<T extends BaseCoveringLetterMetadata =
   const lastPropagatedMetadata = useRef<T | null>(null);
   const prevIsOpenRef = useRef(isOpen);
   const lastCdaSyncRef = useRef<{ n: string; d: string } | null>(null);
+  const remoteCdaLoadedRef = useRef(false);
 
   // Auto-save to localStorage only when modal is open
   useEffect(() => {
     if (isOpen) {
       safeStorage.setItem(storageKey, JSON.stringify(metadata));
       safeStorage.setItem(
-        COVERING_LETTER_CDA_STORAGE_KEY,
+        cdaStorageKey,
         JSON.stringify({
           cdaMemoNumber: (metadata as BaseCoveringLetterMetadata).cdaMemoNumber ?? '',
           cdaMemoDate: (metadata as BaseCoveringLetterMetadata).cdaMemoDate ?? '',
         })
       );
     }
-  }, [metadata, isOpen, storageKey]);
+  }, [metadata, isOpen, storageKey, cdaStorageKey]);
 
   // Load admin-managed C&DA memo details from Supabase when the modal opens.
   // Remote values win over localStorage so officers on any device see the
-  // latest admin entries; localStorage remains the offline fallback.
+  // latest admin entries; localStorage and per-letter defaults remain fallbacks.
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen) {
+      remoteCdaLoadedRef.current = false;
+      return;
+    }
     let cancelled = false;
     (async () => {
       try {
         const { data, error } = await supabase
           .from('settings')
           .select('setting_value')
-          .eq('setting_key', COVERING_LETTER_CDA_SETTINGS_KEY)
+          .eq('setting_key', cdaSettingsKey)
           .maybeSingle();
-        if (cancelled || error || !data?.setting_value) return;
+        if (cancelled) return;
+        if (error || !data?.setting_value) {
+          remoteCdaLoadedRef.current = true;
+          return;
+        }
         const remote = JSON.parse(data.setting_value) as { cdaMemoNumber?: string; cdaMemoDate?: string };
-        const n = remote?.cdaMemoNumber ?? '';
-        const d = remote?.cdaMemoDate ?? '';
+        const n = nonEmpty(remote?.cdaMemoNumber) ?? defaultCda.cdaMemoNumber;
+        const d = nonEmpty(remote?.cdaMemoDate) ?? defaultCda.cdaMemoDate;
         lastCdaSyncRef.current = { n, d };
+        remoteCdaLoadedRef.current = true;
         safeStorage.setItem(
-          COVERING_LETTER_CDA_STORAGE_KEY,
+          cdaStorageKey,
           JSON.stringify({ cdaMemoNumber: n, cdaMemoDate: d })
         );
         setMetadata(prev => {
@@ -151,14 +193,18 @@ export function useCoveringLetterMetadata<T extends BaseCoveringLetterMetadata =
           if (p.cdaMemoNumber === n && p.cdaMemoDate === d) return prev;
           return { ...prev, cdaMemoNumber: n, cdaMemoDate: d } as T;
         });
-      } catch {}
+      } catch {
+        if (!cancelled) remoteCdaLoadedRef.current = true;
+      }
     })();
     return () => { cancelled = true; };
-  }, [isOpen]);
+  }, [isOpen, cdaSettingsKey, cdaStorageKey, defaultCda.cdaMemoNumber, defaultCda.cdaMemoDate]);
 
-  // Persist C&DA memo details to Supabase — admin only (RLS enforces this too).
+  // Persist C&DA memo details to Supabase — admin only (RLS enforces this too),
+  // and only after initial remote load completes so opening the modal never
+  // overwrites saved Supabase values with stale initial state.
   useEffect(() => {
-    if (!isOpen || !isAdminUser) return;
+    if (!isOpen || !isAdminUser || !remoteCdaLoadedRef.current) return;
     const m = metadata as BaseCoveringLetterMetadata;
     const n = m.cdaMemoNumber ?? '';
     const d = m.cdaMemoDate ?? '';
@@ -169,7 +215,7 @@ export function useCoveringLetterMetadata<T extends BaseCoveringLetterMetadata =
       .from('settings')
       .upsert(
         {
-          setting_key: COVERING_LETTER_CDA_SETTINGS_KEY,
+          setting_key: cdaSettingsKey,
           setting_value: JSON.stringify({ cdaMemoNumber: n, cdaMemoDate: d }),
           updated_at: new Date().toISOString(),
         },
@@ -178,7 +224,7 @@ export function useCoveringLetterMetadata<T extends BaseCoveringLetterMetadata =
       .then(({ error }) => {
         if (error) console.error('Failed to sync C&DA memo details:', error);
       });
-  }, [metadata, isOpen, isAdminUser]);
+  }, [metadata, isOpen, isAdminUser, cdaSettingsKey]);
 
   // Propagate to parent when modal is open and values changed
   useEffect(() => {
@@ -212,7 +258,7 @@ export function useCoveringLetterMetadata<T extends BaseCoveringLetterMetadata =
           const saved = safeStorage.getItem(storageKey);
           if (saved) storageData = JSON.parse(saved);
         } catch {}
-        const sharedCda = readSharedCdaDetails();
+        const sharedCda = readSharedCdaDetails(cdaStorageKey);
 
         setMetadata(prev => {
           const resolved: BaseCoveringLetterMetadata = {
@@ -222,8 +268,8 @@ export function useCoveringLetterMetadata<T extends BaseCoveringLetterMetadata =
             authorityType: initialPropsDetails?.authorityType || storageData?.authorityType || prev.authorityType || 'DAO',
             daoMemoNumber: initialPropsDetails?.memoNumber ?? initialPropsDetails?.daoMemoNumber ?? storageData?.memoNumber ?? storageData?.daoMemoNumber ?? prev.daoMemoNumber ?? '',
             daoMemoDate: initialPropsDetails?.memoDate ?? initialPropsDetails?.daoMemoDate ?? storageData?.memoDate ?? storageData?.daoMemoDate ?? prev.daoMemoDate ?? '',
-            cdaMemoNumber: sharedCda?.cdaMemoNumber ?? initialPropsDetails?.cdaMemoNumber ?? storageData?.cdaMemoNumber ?? (prev as BaseCoveringLetterMetadata).cdaMemoNumber ?? '',
-            cdaMemoDate: sharedCda?.cdaMemoDate ?? initialPropsDetails?.cdaMemoDate ?? storageData?.cdaMemoDate ?? (prev as BaseCoveringLetterMetadata).cdaMemoDate ?? '',
+            cdaMemoNumber: nonEmpty(sharedCda?.cdaMemoNumber) ?? nonEmpty(initialPropsDetails?.cdaMemoNumber) ?? nonEmpty(storageData?.cdaMemoNumber) ?? nonEmpty((prev as BaseCoveringLetterMetadata).cdaMemoNumber) ?? defaultCda.cdaMemoNumber,
+            cdaMemoDate: nonEmpty(sharedCda?.cdaMemoDate) ?? nonEmpty(initialPropsDetails?.cdaMemoDate) ?? nonEmpty(storageData?.cdaMemoDate) ?? nonEmpty((prev as BaseCoveringLetterMetadata).cdaMemoDate) ?? defaultCda.cdaMemoDate,
             division: initialPropsDetails?.division ?? storageData?.division ?? prev.division ?? '',
             officePhone: initialPropsDetails?.officerPhone ?? initialPropsDetails?.officePhone ?? storageData?.officerPhone ?? storageData?.officePhone ?? prev.officePhone ?? '',
           };
@@ -232,7 +278,7 @@ export function useCoveringLetterMetadata<T extends BaseCoveringLetterMetadata =
       }
     }
     prevIsOpenRef.current = isOpen;
-  }, [isOpen, storageKey, initialPropsDetails]);
+  }, [isOpen, storageKey, initialPropsDetails, cdaStorageKey, defaultCda.cdaMemoNumber, defaultCda.cdaMemoDate]);
 
   return [metadata, setMetadata] as const;
 }

@@ -68,7 +68,7 @@ export function LandingPageSkeleton() {
               <span className="agronix-wordmark block truncate text-base font-extrabold tracking-[0.04em] text-[#14532D] sm:text-lg">
                 Agronix
               </span>
-              <p className="truncate text-[10px] font-semibold tracking-wide text-[#D89B18]">
+              <p className="truncate text-[10px] font-semibold tracking-wide text-[#8F6113]">
                 Agriculture Meets Intelligence
               </p>
             </div>

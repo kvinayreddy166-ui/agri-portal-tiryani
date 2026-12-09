@@ -948,7 +948,7 @@ export function OfficerRecordsHub() {
   const [divisionFilter, setDivisionFilter] = useState<string>('all');
   const [mandalFilter, setMandalFilter] = useState<string>('all');
   const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(24);
+  const [pageSize, setPageSize] = useState(25);
   const [syncFilter, setSyncFilter] = useState<'all' | 'cloud' | 'pending'>('all');
 
   // Modals
@@ -3045,7 +3045,7 @@ export function OfficerRecordsHub() {
               totalItems={visibleItems.length}
               page={safePage}
               pageSize={pageSize}
-              pageSizeOptions={[12, 24, 48, 96]}
+              pageSizeOptions={[25, 50, 100]}
               onPageChange={setPage}
               onPageSizeChange={(size) => {
                 setPageSize(size);

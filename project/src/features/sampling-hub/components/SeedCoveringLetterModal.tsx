@@ -7,7 +7,6 @@ import { DateClearButton } from '../../../shared/components/ui/DateInput';
 import { useCoveringLetterMetadata, COVERING_LETTER_FINANCIAL_YEARS, getDefaultCoveringLetterFinancialYear } from '../hooks/useCoveringLetterMetadata';
 
 import { safeStorage } from '../../../shared/lib/safeStorage';
-import { useAuth } from '../../../shared/context/AuthContext';
 import { OfficerCloudSyncService } from '../../officers-toolkit/services/officerCloudSyncService';
 import { OfficerDocumentArchiveService } from '../../officers-toolkit/services/officerDocumentArchiveService';
 import { buildSampleProductBadges, incrementSerialNumber } from '../services/coveringLetterQueue';
@@ -77,7 +76,6 @@ type SeedCoveringLetterModalProps = {
 
 
 export function SeedCoveringLetterModal({ isOpen, onClose, officerDetails, coveringLetterDetails, onMetadataChange, laboratoryAddress }: SeedCoveringLetterModalProps) {
-  const { isAdminUser } = useAuth();
   const [watermarkEnabled, setWatermarkEnabled] = useState(() => {
     try {
       const stored = safeStorage.getItem('tiryani-watermark-enabled');
@@ -586,36 +584,32 @@ export function SeedCoveringLetterModal({ isOpen, onClose, officerDetails, cover
                     className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                   />
                 </div>
-                {isAdminUser && (
-                  <>
-                    <div>
-                      <label className="mb-1 block text-xs font-bold text-slate-600 dark:text-slate-300">
-                        C&DA MEMO NO.
-                      </label>
-                      <input
-                        type="text"
-                        value={metadata.cdaMemoNumber}
-                        onChange={(e) => setMetadata({ ...metadata, cdaMemoNumber: e.target.value })}
-                        placeholder="Enter C&DA Memo Number"
-                        className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
-                      />
-                    </div>
-                    <div>
-                      <div className="mb-1 flex items-center justify-between gap-2">
-                        <label className="block text-xs font-bold text-slate-600 dark:text-slate-300">C&DA MEMO DATE</label>
-                        {metadata.cdaMemoDate ? (
-                          <DateClearButton onClick={() => setMetadata({ ...metadata, cdaMemoDate: '' })} />
-                        ) : null}
-                      </div>
-                      <input
-                        type="date"
-                        value={metadata.cdaMemoDate}
-                        onChange={(e) => setMetadata({ ...metadata, cdaMemoDate: e.target.value })}
-                        className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
-                      />
-                    </div>
-                  </>
-                )}
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-slate-600 dark:text-slate-300">
+                    C&DA MEMO NO.
+                  </label>
+                  <input
+                    type="text"
+                    value={metadata.cdaMemoNumber}
+                    onChange={(e) => setMetadata({ ...metadata, cdaMemoNumber: e.target.value })}
+                    placeholder="Enter C&DA Memo Number"
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                  />
+                </div>
+                <div>
+                  <div className="mb-1 flex items-center justify-between gap-2">
+                    <label className="block text-xs font-bold text-slate-600 dark:text-slate-300">C&DA MEMO DATE</label>
+                    {metadata.cdaMemoDate ? (
+                      <DateClearButton onClick={() => setMetadata({ ...metadata, cdaMemoDate: '' })} />
+                    ) : null}
+                  </div>
+                  <input
+                    type="date"
+                    value={metadata.cdaMemoDate}
+                    onChange={(e) => setMetadata({ ...metadata, cdaMemoDate: e.target.value })}
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                  />
+                </div>
                 <div>
                   <label className="mb-1 block text-xs font-bold text-slate-600 dark:text-slate-300">OFFICER PHONE NO.</label>
                   <input
