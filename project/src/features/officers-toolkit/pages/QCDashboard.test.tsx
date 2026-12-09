@@ -3,7 +3,7 @@ import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { renderToString } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import type { Session, User } from '@supabase/supabase-js';
-import { SupervisorCommandDashboard } from './SupervisorCommandDashboard';
+import { SupervisorCommandDashboard } from './QCDashboard';
 import * as AuthContextModule from '../../../shared/context/AuthContext';
 import * as LanguageContextModule from '../../../shared/context/LanguageContext';
 import { OfficerDocumentArchiveService } from '../services/officerDocumentArchiveService';

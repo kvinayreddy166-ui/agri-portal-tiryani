@@ -67,7 +67,7 @@ export const MODULE_MENU_ITEMS: ModuleMenuItem[] = [
 const ELEVATED_OFFICER_HIDDEN = new Set(['dealer-management', 'user-management', 'farm-mechanization', 'feedback-admin', 'file-directory', 'excel', 'knowledge']);
 
 // Modules moved off the admin dashboard — visible to the elevated officer only.
-const ADMIN_HIDDEN = new Set(['stock-analytics', 'analytics', 'dealers']);
+const ADMIN_HIDDEN = new Set(['analytics', 'dealers']);
 
 export function getVisibleModuleItems(
   isAdminUser: boolean,

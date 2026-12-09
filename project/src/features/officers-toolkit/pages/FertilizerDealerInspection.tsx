@@ -455,7 +455,7 @@ export function FertilizerDealerInspection({ embedded = false }: { embedded?: bo
     if (!confirmDiscardIfDirty(dirty)) return;
     const idx = (window.history.state as { idx?: number } | null)?.idx;
     if (typeof idx === 'number' && idx > 0) navigate(-1);
-    else navigate('/officer-toolkit/inspection-enforcement');
+    else navigate('/officer-toolkit/inspection-compliance');
   };
 
   return (

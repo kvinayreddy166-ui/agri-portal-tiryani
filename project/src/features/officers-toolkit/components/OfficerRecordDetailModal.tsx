@@ -18,7 +18,7 @@ import {
   findRecordLicence,
   findRecordNoticeNo,
   getLabOrEnforcementGroupTitle,
-} from './OfficerRecordsHub';
+} from './Downloads';
 
 interface OfficerRecordDetailModalProps {
   record: UnifiedOfficerRecord | null;

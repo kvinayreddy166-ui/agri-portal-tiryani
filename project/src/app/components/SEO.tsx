@@ -71,7 +71,7 @@ const PAGE_SEO: Record<string, { title: string; description: string }> = {
     title: 'Excel Uploads | AGRONIX',
     description: 'Upload and manage Excel data for farmer database, stock inventory, and agriculture records.',
   },
-  '/file-directory': {
+  '/document-repository': {
     title: 'File Directory | AGRONIX',
     description: 'Access agriculture department files, documents, and resources for Tiryani Mandal.',
   },
@@ -127,7 +127,7 @@ const PAGE_SEO: Record<string, { title: string; description: string }> = {
     title: 'Dealer Stock Portal | AGRONIX',
     description: 'Fertilizer dealer stock management, inventory tracking, and reporting system.',
   },
-  '/stock-analytics': {
+  '/command-center': {
     title: 'Stock Analytics | AGRONIX',
     description: 'Fertilizer stock analytics, trends, and inventory insights for Tiryani Mandal.',
   },

@@ -93,11 +93,10 @@ export const isTestUser = (email: string | undefined) => {
   return email?.trim().toLowerCase() === 'test@gmail.com';
 };
 
-// Officer who can VIEW all modules (except Dealer Management & User Management)
-// but keeps regular officer privileges — no admin write/upload actions.
-export const ELEVATED_OFFICER_EMAIL = 'agofficetiryani@gmail.com';
-export const isElevatedOfficerUser = (email: string | undefined) => {
-  return email?.trim().toLowerCase() === ELEVATED_OFFICER_EMAIL;
+// Elevated officer role removed: agofficetiryani@gmail.com now uses standard officer privileges.
+export const ELEVATED_OFFICER_EMAIL = '';
+export const isElevatedOfficerUser = (_email: string | undefined) => {
+  return false;
 };
 
 // auth.users.id of the portal admin — used to identify admin-created records.

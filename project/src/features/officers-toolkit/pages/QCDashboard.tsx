@@ -49,7 +49,7 @@ import {
   matchesDivisionFilter,
   matchesLocationFilters,
   parseRecordsHubDate,
-} from '../components/OfficerRecordsHub';
+} from '../components/Downloads';
 import { backfillMissingRecordsFromArchive } from '../services/officerArchiveSyncPipeline';
 import {
   getOfficerAccessPolicy,
@@ -883,17 +883,17 @@ export function SupervisorCommandDashboard() {
           onClick={openRecordsTab}
           className={`inline-flex flex-1 sm:flex-initial items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-extrabold transition ${
             activeView === 'records'
-              ? 'bg-gradient-to-r from-sky-700 to-blue-700 text-white shadow-md ring-1 ring-sky-900/20'
-              : 'bg-white/80 text-slate-700 shadow-2xs ring-1 ring-slate-200/80 hover:bg-white hover:text-sky-800 dark:bg-slate-800 dark:text-slate-200 dark:ring-slate-700 dark:hover:bg-slate-700'
+              ? 'bg-gradient-to-r from-teal-600 to-teal-700 text-white shadow-md ring-1 ring-teal-900/20'
+              : 'bg-white/80 text-slate-700 shadow-2xs ring-1 ring-slate-200/80 hover:bg-white hover:text-teal-800 dark:bg-slate-800 dark:text-slate-200 dark:ring-slate-700 dark:hover:bg-slate-700'
           }`}
         >
-          <Database className={`h-4 w-4 ${activeView === 'records' ? 'text-white' : 'text-sky-600 dark:text-sky-400'}`} />
+          <Database className={`h-4 w-4 ${activeView === 'records' ? 'text-white' : 'text-teal-600 dark:text-teal-400'}`} />
           <span>{t('Records', 'రికార్డులు')}</span>
           <span
             className={`rounded-full px-1.5 py-0.5 text-[10px] font-black ${
               activeView === 'records'
                 ? 'bg-white/20 text-white'
-                : 'bg-sky-100 text-sky-800 dark:bg-sky-950/60 dark:text-sky-300'
+                : 'bg-teal-100 text-teal-800 dark:bg-teal-950/60 dark:text-teal-300'
             }`}
           >
             {filteredRecords.length}
@@ -909,7 +909,7 @@ export function SupervisorCommandDashboard() {
           }`}
         >
           <Gavel className={`h-4 w-4 ${activeView === 'tracker' ? 'text-white' : 'text-amber-600 dark:text-amber-400'}`} />
-          <span>{t('Enforcement Tracker', 'ఎన్‌ఫోర్స్‌మెంట్ ట్రాకర్')}</span>
+          <span>{t('Tracking', 'ట్రాకింగ్')}</span>
         </button>
       </div>
 
@@ -1349,11 +1349,11 @@ export function SupervisorCommandDashboard() {
                                 <button
                                   type="button"
                                   onClick={() => setSelectedRecord(rec)}
-                                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2 py-1 text-[11px] font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 sm:px-2.5"
+                                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 p-1.5 text-[11px] font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 sm:px-2.5 sm:py-1.5"
                                   title={t('View details', 'వివరాలు చూడండి')}
                                   aria-label={t('View details', 'వివరాలు చూడండి')}
                                 >
-                                  <Eye className="h-3 w-3" />
+                                  <Eye className="h-5 w-5 shrink-0 sm:h-4 sm:w-4" />
                                   <span className="hidden sm:inline">{t('View', 'చూడండి')}</span>
                                 </button>
                                 {canDeleteRow && (
@@ -1386,13 +1386,13 @@ export function SupervisorCommandDashboard() {
                                       setDeletingRecordId(null);
                                     }
                                   }}
-                                  className="inline-flex items-center gap-1 rounded-lg border border-rose-200 px-2 py-1 text-[11px] font-bold text-rose-600 hover:bg-rose-50 disabled:opacity-50 dark:border-rose-900/60 dark:text-rose-400"
+                                  className="inline-flex items-center gap-1 rounded-lg border border-rose-200 p-1.5 text-[11px] font-bold text-rose-600 hover:bg-rose-50 disabled:opacity-50 dark:border-rose-900/60 dark:text-rose-400 sm:px-2.5 sm:py-1.5"
                                   title={t('Delete record', 'రికార్డును తొలగించండి')}
                                 >
                                   {deletingRecordId === rec.id ? (
-                                    <Loader2 className="h-3 w-3 animate-spin" />
+                                    <Loader2 className="h-5 w-5 shrink-0 animate-spin sm:h-4 sm:w-4" />
                                   ) : (
-                                    <Trash2 className="h-3 w-3" />
+                                    <Trash2 className="h-5 w-5 shrink-0 sm:h-4 sm:w-4" />
                                   )}
                                 </button>
                                 )}

@@ -16,7 +16,7 @@ import {
   matchesLocationFilters,
   matchesQuickDateFilter,
   parseRecordsHubDate,
-} from './OfficerRecordsHub';
+} from './Downloads';
 import * as AuthContextModule from '../../../shared/context/AuthContext';
 import * as LanguageContextModule from '../../../shared/context/LanguageContext';
 import { OfficerDocumentArchiveService } from '../services/officerDocumentArchiveService';
@@ -218,9 +218,9 @@ describe('OfficerRecordsHub (Enhanced Cloudflare R2 Archive)', () => {
   });
 
   it('maps enforcement categories to the relevant tracker tabs', () => {
-    expect(getEnforcementTrackerHref('stop_sales')).toBe('/officer-toolkit/supervisor-dashboard?view=tracker&tab=scorecards');
-    expect(getEnforcementTrackerHref('seizures')).toBe('/officer-toolkit/supervisor-dashboard?view=tracker&tab=scorecards');
-    expect(getEnforcementTrackerHref('scn_memos')).toBe('/officer-toolkit/supervisor-dashboard?view=tracker&tab=scn');
+    expect(getEnforcementTrackerHref('stop_sales')).toBe('/officer-toolkit/qc-dashboard?view=tracker&tab=scorecards');
+    expect(getEnforcementTrackerHref('seizures')).toBe('/officer-toolkit/qc-dashboard?view=tracker&tab=scorecards');
+    expect(getEnforcementTrackerHref('scn_memos')).toBe('/officer-toolkit/qc-dashboard?view=tracker&tab=scn');
     expect(getEnforcementTrackerHref('sample')).toBeNull();
   });
 
@@ -461,7 +461,7 @@ describe('OfficerRecordsHub (Enhanced Cloudflare R2 Archive)', () => {
     );
     expect(html).toContain('Officer Data Access Restricted');
     expect(html).not.toContain('Filter by District');
-    expect(html).not.toContain('href="/officer-toolkit/supervisor-dashboard"');
+    expect(html).not.toContain('href="/officer-toolkit/qc-dashboard"');
   });
 
   it('locks District/Division for DAO with enabled Mandal dropdown and locks all 3 dropdowns for MAO', () => {

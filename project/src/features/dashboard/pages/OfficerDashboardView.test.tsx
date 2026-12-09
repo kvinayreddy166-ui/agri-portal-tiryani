@@ -252,9 +252,9 @@ describe('Dashboard — Officer vs Admin view isolation', () => {
     expect(html).toContain('Farmer Database');
     expect(html).toContain('Farm Mechanization');
     expect(html).toContain('Knowledge Base');
+    expect(html).toContain('Command Center');
 
     // Items moved off admin to elevated officer
-    expect(html).not.toContain('Command Center');
     expect(html).not.toContain('Reports');
     expect(html).not.toContain('Dealers Directory');
   });

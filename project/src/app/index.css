@@ -1713,3 +1713,87 @@ input[type="date"][value=""]::-webkit-datetime-edit {
 @media (prefers-reduced-motion: reduce) {
   .agronix-letter { animation: none; }
 }
+
+/* Landing page motion — GPU-composited entrance, float, and scroll reveals */
+@keyframes landing-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes landing-float-slow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0) scale(1.03);
+  }
+}
+
+@keyframes landing-notice-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0) rotate(-2.5deg);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(-1deg);
+  }
+}
+
+@keyframes landing-tab-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.landing-fade-up {
+  animation: landing-fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.landing-float-slow {
+  animation: landing-float-slow 9s ease-in-out infinite;
+}
+
+.landing-notice-in {
+  animation: landing-notice-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+
+.landing-tab-enter {
+  animation: landing-tab-enter 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.landing-reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.landing-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-fade-up,
+  .landing-float-slow,
+  .landing-notice-in,
+  .landing-tab-enter {
+    animation: none !important;
+  }
+  .landing-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

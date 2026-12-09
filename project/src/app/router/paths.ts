@@ -37,6 +37,7 @@ export const PUBLIC_AUTH_ROUTES = new Set([
   '/officer-toolkit/seed-dealer-inspection',
   '/officer-toolkit/fertilizer-dealer-inspection',
   '/officer-toolkit/insecticide-dealer-inspection',
+  '/officer-toolkit/inspection-compliance',
   '/officer-toolkit/inspection-enforcement',
 ]);
 
@@ -106,19 +107,19 @@ export const PAGE_PATHS: Record<string, string> = {
   register: '/register',
   'officer-register': '/register',
   'forgot-password': '/forgot-password',
-  'stock-analytics': '/stock-analytics',
+  'stock-analytics': '/command-center',
   'stock-receipts-sales': '/stock-receipts-sales',
   'dealer-portal': '/dealer-portal',
   dealers: '/dealers',
   'dealer-management': '/dealer-management',
   'farmer-database': '/farmer-database',
-  forms: '/forms',
+  forms: '/smart-sampling',
   'forms-library': '/officer-toolkit/forms-library',
   'gos-circulars': '/gos-circulars',
   'farm-mechanization': '/farm-mechanization',
-  excel: '/excel',
-  'file-directory': '/file-directory',
-  'officer-records': '/officer-toolkit/my-records',
+  excel: '/office-records',
+  'file-directory': '/document-repository',
+  'officer-records': '/officer-toolkit/downloads',
   'officer-toolkit': '/officer-toolkit',
   'field-tools': '/field-tools',
   'government-portals': '/government-portals',
@@ -145,10 +146,10 @@ export const PAGE_PATHS: Record<string, string> = {
   'seed-dealer-inspection': '/officer-toolkit/seed-dealer-inspection',
   'fertilizer-dealer-inspection': '/officer-toolkit/fertilizer-dealer-inspection',
   'insecticide-dealer-inspection': '/officer-toolkit/insecticide-dealer-inspection',
-  'inspection-enforcement': '/officer-toolkit/inspection-enforcement',
+  'inspection-enforcement': '/officer-toolkit/inspection-compliance',
   'enforcement-tracker': '/officer-toolkit/enforcement-tracker',
-  'supervisor-dashboard': '/officer-toolkit/supervisor-dashboard',
-  analytics: '/analytics',
+  'supervisor-dashboard': '/officer-toolkit/qc-dashboard',
+  analytics: '/reports',
   settings: '/settings',
   knowledge: '/knowledge',
   'knowledge-library': '/knowledge/library',
@@ -192,7 +193,7 @@ export function getRouteBackFallback(pathname: string, isAuthenticated: boolean)
   if (pathname === '/officer-toolkit/tour-diary') {
     return isAuthenticated ? '/dashboard' : '/officer-toolkit';
   }
-  if (pathname === '/officer-toolkit/my-records' || pathname === '/officer-toolkit/enforcement-tracker' || pathname === '/enforcement-tracker' || pathname === '/officer-toolkit/supervisor-dashboard') {
+  if (pathname === '/officer-toolkit/downloads' || pathname === '/officer-toolkit/my-records' || pathname === '/officer-toolkit/enforcement-tracker' || pathname === '/enforcement-tracker' || pathname === '/officer-toolkit/qc-dashboard' || pathname === '/officer-toolkit/supervisor-dashboard') {
     return '/dashboard';
   }
   if (
@@ -212,12 +213,12 @@ export function getRouteBackFallback(pathname: string, isAuthenticated: boolean)
     pathname === '/officer-toolkit/fertilizer-dealer-inspection' ||
     pathname === '/officer-toolkit/insecticide-dealer-inspection'
   ) {
-    return '/officer-toolkit/inspection-enforcement';
+    return '/officer-toolkit/inspection-compliance';
   }
   if (pathname.startsWith('/officer-toolkit/')) {
     return isAuthenticated ? '/dashboard' : '/officer-toolkit';
   }
-  if (pathname === '/forms' || pathname === '/acreage-calculator' || pathname === '/agrochemicals') {
+  if (pathname === '/smart-sampling' || pathname === '/forms' || pathname === '/acreage-calculator' || pathname === '/agrochemicals') {
     return isAuthenticated ? '/dashboard' : '/officer-toolkit';
   }
   if (isAuthenticated && pathname !== '/dashboard' && pathname !== '/' && pathname !== '/login') {
@@ -372,11 +373,20 @@ const OFFICER_TOOLKIT_SUBPAGES = new Set([
   'seed-dealer-inspection',
   'fertilizer-dealer-inspection',
   'insecticide-dealer-inspection',
+  'inspection-compliance',
   'inspection-enforcement',
   'enforcement-tracker',
+  'qc-dashboard',
   'supervisor-dashboard',
 ]);
-const SUBPAGE_ALIASES: Record<string, string> = { 'smart-sampling': 'forms', 'sampling-hub': 'forms', 'statutory-forms': 'forms', 'legal-ready-reckoner': 'acts-and-orders', 'license-application-generator': 'license-services', 'crop-protection': 'crop-doctor', 'agrochemical-database': 'agrochemicals' };
+const SUBPAGE_ALIASES: Record<string, string> = { 'smart-sampling': 'forms', 'sampling-hub': 'forms', 'statutory-forms': 'forms', 'legal-ready-reckoner': 'acts-and-orders', 'license-application-generator': 'license-services', 'crop-protection': 'crop-doctor', 'agrochemical-database': 'agrochemicals', 'qc-dashboard': 'supervisor-dashboard', 'inspection-compliance': 'inspection-enforcement', 'downloads': 'officer-records', 'my-records': 'officer-records' };
+const TOP_LEVEL_ALIASES: Record<string, string> = {
+  'command-center': 'stock-analytics',
+  'smart-sampling': 'forms',
+  'office-records': 'excel',
+  'document-repository': 'file-directory',
+  'reports': 'analytics',
+};
 
 export function resolvePageFromLocation(location: { pathname: string; search: string; hash: string }): string {
   try {
@@ -387,11 +397,14 @@ export function resolvePageFromLocation(location: { pathname: string; search: st
 
     // Handle nested routes for officer toolkit
     let page = routePage !== 'dashboard' ? routePage : legacyPage || routePage || hashPage;
+    if (TOP_LEVEL_ALIASES[page]) {
+      page = TOP_LEVEL_ALIASES[page];
+    }
     if (page.startsWith(OFFICER_TOOLKIT_PAGE_PREFIX)) {
       const sub = page.slice(OFFICER_TOOLKIT_PAGE_PREFIX.length);
       const base = sub.split('/')[0];
-      // Records & Cloud Storage lives at /officer-toolkit/my-records
-      if (base === 'my-records') {
+      // Downloads & Cloud Storage lives at /officer-toolkit/downloads (legacy: /officer-toolkit/my-records)
+      if (base === 'my-records' || base === 'downloads') {
         page = 'officer-records';
       } else if (OFFICER_TOOLKIT_SUBPAGES.has(base)) {
         page = SUBPAGE_ALIASES[base] || base;

@@ -771,9 +771,9 @@ export function getDocumentSavedCategory(doc: OfficerDocumentArchiveRecord): str
 }
 
 export function getEnforcementTrackerHref(categoryFilter: string): string | null {
-  if (categoryFilter === 'scn_memos') return '/officer-toolkit/supervisor-dashboard?view=tracker&tab=scn';
+  if (categoryFilter === 'scn_memos') return '/officer-toolkit/qc-dashboard?view=tracker&tab=scn';
   if (categoryFilter === 'stop_sales' || categoryFilter === 'seizures') {
-    return '/officer-toolkit/supervisor-dashboard?view=tracker&tab=scorecards';
+    return '/officer-toolkit/qc-dashboard?view=tracker&tab=scorecards';
   }
   return null;
 }
@@ -1973,7 +1973,7 @@ export function OfficerRecordsHub() {
 
             {accessPolicy.canAccessCommandCenter && (
               <Link
-                to="/officer-toolkit/supervisor-dashboard"
+                to="/officer-toolkit/qc-dashboard"
                 className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs font-bold text-emerald-800 transition hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300"
               >
                 <ExternalLink className="h-4 w-4" />

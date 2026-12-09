@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { ModulePageHeader } from '../../../shared/components/ui/ModulePageHeader';
 import { useLocation } from 'react-router-dom';
-import { OfficerRecordsHub } from '../components/OfficerRecordsHub';
+import { OfficerRecordsHub } from '../components/Downloads';
 import { Calculator, ShieldCheck, FlaskConical, ExternalLink, Leaf, Globe2, PackageCheck, Database, Sprout, Scale, Phone, CalendarDays, FileCheck, Files, FolderOpen, Stethoscope, HandCoins, BarChart3, Landmark, CloudSunRain, Gavel, IndianRupee, Wheat, UserRound, UsersRound, ClipboardCheck, MapPin, Bug, Microscope, Archive, ChevronRight, type LucideIcon } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '../../../shared/context/LanguageContext';
@@ -78,7 +78,7 @@ const toolkitItems: ToolkitItem[] = [
   {
     title: 'Inspection & Compliance',
     description: 'Inspection proforma, memo & show cause notice, stop sale & seizure orders for seed, fertilizer & insecticide.',
-    path: '/officer-toolkit/inspection-enforcement',
+    path: '/officer-toolkit/inspection-compliance',
     icon: ClipboardCheck,
     category: 'internal',
     gradient: 'from-emerald-700 to-green-800',
@@ -427,7 +427,7 @@ export function OfficersToolkit({ isAdmin = false, isTestUser = false, isPublic 
   const [activeTab, setActiveTab] = useState<'tools' | 'records' | 'portals'>(fixedTab ?? initialTab);
 
   useEffect(() => {
-    if (location.pathname === '/officer-toolkit/my-records') {
+    if (location.pathname === '/officer-toolkit/downloads' || location.pathname === '/officer-toolkit/my-records') {
       if (canViewOfficerRecords) {
         setActiveTab('records');
       } else {
@@ -439,7 +439,7 @@ export function OfficersToolkit({ isAdmin = false, isTestUser = false, isPublic 
   const shouldHideHeader = isAdmin || isTestUser || !isPublic;
 
   const visibleToolkitItems = toolkitItems.filter((item) => {
-    if (!canViewOfficerRecords && item.path === '/officer-toolkit/my-records') {
+    if (!canViewOfficerRecords && (item.path === '/officer-toolkit/downloads' || item.path === '/officer-toolkit/my-records')) {
       return false;
     }
     return true;
@@ -467,7 +467,7 @@ export function OfficersToolkit({ isAdmin = false, isTestUser = false, isPublic 
               <div className="flex items-start justify-between gap-3">
                 <div className="flex min-w-0 flex-1 items-start gap-3 sm:gap-3.5">
                   <BackButton
-                    onClick={() => navigate(user ? '/officer-toolkit/my-records' : '/login')}
+                    onClick={() => navigate(user ? '/officer-toolkit/downloads' : '/login')}
                     colors="text-emerald-100 hover:text-white"
                     className="mt-1 shrink-0"
                   />
@@ -571,7 +571,7 @@ export function OfficersToolkit({ isAdmin = false, isTestUser = false, isPublic 
                   key={item.path}
                   item={item}
                   onClick={() => {
-                    if (item.path === '/officer-toolkit/my-records' && !fixedTab) {
+                    if ((item.path === '/officer-toolkit/downloads' || item.path === '/officer-toolkit/my-records') && !fixedTab) {
                       setActiveTab('records');
                     } else if (item.path) {
                       navigate(item.path);

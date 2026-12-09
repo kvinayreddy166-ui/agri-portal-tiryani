@@ -5,18 +5,18 @@ import {
   AgrochemicalDatabase,
   ActsAndOrders,
   AcreageCalculator,
-  Analytics,
+  Reports,
   CropAdminDashboard,
   CropManagement,
   CropPage,
-  CropProtectionTool,
+  CropDoctor,
   Dashboard,
   DealerManagement,
   DealerStockPortal,
   Disclaimer,
   EnforcementTracker,
-  SupervisorCommandDashboard,
-  ExcelUploads,
+  QCDashboard,
+  OfficeRecords,
   FarmCalculators,
   FarmerDatabase,
   Feedback,
@@ -24,10 +24,10 @@ import {
   FarmMechanization,
   FertilizerCalculator,
   FertilizerDealerInspection,
-  FileDirectory,
+  DocumentRepository,
   GosCirculars,
   InsecticideDealerInspection,
-  InspectionEnforcementHub,
+  InspectionCompliance,
   IrrigationCalculator,
   KnowledgeAnalytics,
   KnowledgeAssistant,
@@ -57,9 +57,9 @@ import {
   SecurityTrust,
   SoilHealthMeter,
   Settings,
-  StockAnalytics,
+  CommandCenter,
   StockReceiptsSales,
-  SamplingHub,
+  SmartSampling,
   FormsLibrary,
   PublicOfficerTools,
   TermsConditions,
@@ -112,9 +112,9 @@ export function PageSwitch({ currentPage, isAdminUser, isTestUser, isOfficerUser
     case 'dashboard':
       return <Dashboard />;
     case 'stock-analytics':
-      return isElevatedOfficerUser ? (
+      return canViewAdminModules ? (
         <SafeSuspense fallback={<PageLoader />}>
-          <StockAnalytics />
+          <CommandCenter />
         </SafeSuspense>
       ) : (
         <Dashboard />
@@ -152,7 +152,7 @@ export function PageSwitch({ currentPage, isAdminUser, isTestUser, isOfficerUser
     case 'crop-oilseeds':
       return <CropPage cropType="oilseeds" />;
     case 'forms':
-      return <SamplingHub />;
+      return <SmartSampling />;
     case 'forms-library':
       return <FormsLibrary />;
     case 'gos-circulars':
@@ -160,9 +160,9 @@ export function PageSwitch({ currentPage, isAdminUser, isTestUser, isOfficerUser
     case 'farm-mechanization':
       return isAdminUser ? <FarmMechanization /> : <Dashboard />;
     case 'excel':
-      return isAdminUser ? <ExcelUploads /> : <Dashboard />;
+      return isAdminUser ? <OfficeRecords /> : <Dashboard />;
     case 'file-directory':
-      return isAdminUser ? <FileDirectory /> : <Dashboard />;
+      return isAdminUser ? <DocumentRepository /> : <Dashboard />;
     case 'officer-toolkit':
     case 'field-tools':
       // Hub pages were removed from the authenticated menu — modules are top-level
@@ -183,7 +183,7 @@ export function PageSwitch({ currentPage, isAdminUser, isTestUser, isOfficerUser
     case 'fertilizer-calculator':
       return <FertilizerCalculator />;
     case 'crop-doctor':
-      return <CropProtectionTool />;
+      return <CropDoctor />;
     case 'pesticide-calculator':
       return <PesticideCalculator />;
     case 'plant-population-calculator':
@@ -221,7 +221,7 @@ export function PageSwitch({ currentPage, isAdminUser, isTestUser, isOfficerUser
     case 'insecticide-dealer-inspection':
       return <InsecticideDealerInspection />;
     case 'inspection-enforcement':
-      return <InspectionEnforcementHub />;
+      return <InspectionCompliance />;
     case 'enforcement-tracker':
       return (
         <SafeSuspense fallback={<PageLoader />}>
@@ -231,13 +231,13 @@ export function PageSwitch({ currentPage, isAdminUser, isTestUser, isOfficerUser
     case 'supervisor-dashboard':
       return (isAdminUser || isElevatedOfficerUser || (isOfficerUser && !isAeoOfficer)) ? (
         <SafeSuspense fallback={<PageLoader />}>
-          <SupervisorCommandDashboard />
+          <QCDashboard />
         </SafeSuspense>
       ) : (
         <Dashboard />
       );
     case 'analytics':
-      return isElevatedOfficerUser ? <Analytics /> : <Dashboard />;
+      return isElevatedOfficerUser ? <Reports /> : <Dashboard />;
     case 'settings':
       return <Settings />;
     case 'user-management':
@@ -410,7 +410,7 @@ export function PublicPageSwitch({ currentPage, onPublicShellHome }: PublicPageS
     case 'fertilizer-calculator':
       return <PublicToolkitPage hideLogo><FertilizerCalculator /></PublicToolkitPage>;
     case 'crop-doctor':
-      return <PublicToolkitPage><CropProtectionTool /></PublicToolkitPage>;
+      return <PublicToolkitPage><CropDoctor /></PublicToolkitPage>;
     case 'pesticide-calculator':
       return <PublicToolkitPage><PesticideCalculator /></PublicToolkitPage>;
     case 'plant-population-calculator':
@@ -440,7 +440,7 @@ export function PublicPageSwitch({ currentPage, onPublicShellHome }: PublicPageS
     case 'insecticide-dealer-inspection':
       return <PublicToolkitPage><InsecticideDealerInspection /></PublicToolkitPage>;
     case 'inspection-enforcement':
-      return <PublicToolkitPage><InspectionEnforcementHub /></PublicToolkitPage>;
+      return <PublicToolkitPage><InspectionCompliance /></PublicToolkitPage>;
     case 'disclaimer':
       return <PublicToolkitPage><Disclaimer /></PublicToolkitPage>;
     case 'privacy-policy':

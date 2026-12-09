@@ -81,7 +81,7 @@ const MODULE_HIGHLIGHTS: ModuleHighlight[] = [
     badge: 'Statutory',
     badgeTe: 'చట్టబద్ధం',
     badgeColor: 'emerald',
-    route: '/officer-toolkit/inspection-enforcement',
+    route: '/officer-toolkit/inspection-compliance',
   },
   {
     icon: FlaskConical,
@@ -264,6 +264,29 @@ export function LandingPage() {
   const [activeTab, setActiveTab] = useState<'officers' | 'dealers' | 'farmers'>('officers');
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+
+  // Scroll-triggered reveal for landing sections & cards
+  useEffect(() => {
+    const nodes = Array.from(document.querySelectorAll<HTMLElement>('.landing-reveal'));
+    if (!nodes.length) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      nodes.forEach((n) => n.classList.add('is-visible'));
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -32px 0px' }
+    );
+    nodes.forEach((n) => observer.observe(n));
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -520,14 +543,14 @@ export function LandingPage() {
       {/* ──────────────────────── Hero Section ──────────────────────── */}
       <section className="relative overflow-hidden border-b border-[#E2DAC4] bg-transparent text-[#17251E]">
         {/* Crop-drill rows + soft field light */}
-        <div className="pointer-events-none absolute -right-24 top-0 h-96 w-96 rounded-full bg-emerald-700/10 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-32 -left-24 h-96 w-96 rounded-full bg-[#D89B18]/10 blur-3xl" />
+        <div className="landing-float-slow pointer-events-none absolute -right-24 top-0 h-96 w-96 rounded-full bg-emerald-700/10 blur-3xl" />
+        <div className="landing-float-slow pointer-events-none absolute -bottom-32 -left-24 h-96 w-96 rounded-full bg-[#D89B18]/10 blur-3xl" style={{ animationDelay: '2.5s' }} />
 
         <div className="relative mx-auto max-w-7xl px-4 pb-14 pt-10 sm:px-6 sm:pb-16 sm:pt-14 lg:px-8 lg:pb-20 lg:pt-16">
           <div className="grid items-start gap-10 lg:grid-cols-12">
             {/* Left Column: Headlines & CTA */}
             <div className="space-y-6 lg:col-span-7">
-              <h1 className={`font-[var(--font-stylish)] text-3xl font-extrabold sm:text-4xl md:text-5xl ${language === 'te' ? 'leading-[1.45] tracking-normal' : 'leading-[1.08] tracking-tight'}`}>
+              <h1 className={`landing-fade-up font-[var(--font-stylish)] text-3xl font-extrabold sm:text-4xl md:text-5xl ${language === 'te' ? 'leading-[1.45] tracking-normal' : 'leading-[1.08] tracking-tight'}`}>
                 {t('Empowering Agriculture Through', 'వ్యవసాయానికి ఆధునిక సాంకేతికత')}
                 <br />
                 <ShinyText
@@ -540,7 +563,7 @@ export function LandingPage() {
                 />
               </h1>
 
-              <p className="max-w-2xl text-sm leading-relaxed text-justify text-[#3E4A42] sm:text-base">
+              <p className="landing-fade-up max-w-2xl text-sm leading-relaxed text-justify text-[#3E4A42] sm:text-base" style={{ animationDelay: '90ms' }}>
                 {t(
                   'A high-performance platform uniting Agriculture Officers, authorized Input Dealers, and Farmers. From statutory inspections (Seeds, Fertilizers, Insecticides) to precision farm calculators and AI diagnostic advisory — built to work 100% offline in the field.',
                   'వ్యవసాయ అధికారులు, అధీకృత డీలర్లు మరియు రైతులకు అనుసంధాన వేదిక. చట్టబద్ధ తనిఖీలు (విత్తనాలు, ఎరువులు, పురుగుమందులు), శాస్త్రీయ కాలిక్యులేటర్లు మరియు AI పంట సలహాలతో — క్షేత్రస్థాయిలో 100% ఆఫ్‌లైన్‌లో పనిచేసేలా రూపొందించబడింది.'
@@ -548,7 +571,7 @@ export function LandingPage() {
               </p>
 
               {/* Action Buttons */}
-              <div className="flex flex-wrap items-center gap-3 pt-2">
+              <div className="landing-fade-up flex flex-wrap items-center gap-3 pt-2" style={{ animationDelay: '180ms' }}>
                 <button
                   type="button"
                   onClick={() => navigate(user ? '/dashboard' : '/login')}
@@ -570,7 +593,7 @@ export function LandingPage() {
               </div>
 
               {/* Badges / Trust points */}
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-4 text-xs font-semibold text-[#4A5A50]">
+              <div className="landing-fade-up flex flex-wrap items-center gap-x-4 gap-y-2 pt-4 text-xs font-semibold text-[#4A5A50]" style={{ animationDelay: '260ms' }}>
                 <div className="flex items-center gap-1.5">
                   <CheckCircle2 className="h-4 w-4 shrink-0 text-[#16A34A]" />
                   <span>{t('FCO 1985, Seeds Act 1966, Insecticide Act 1968 Ready', 'FCO 1985, విత్తనాల చట్టం 1966, పురుగుమందుల చట్టం 1968 నిబంధనలు')}</span>
@@ -588,7 +611,7 @@ export function LandingPage() {
 
             {/* Right Column: Officer Registration + Specimen notice */}
             <div className="space-y-5 lg:col-span-5">
-              <div className="rounded-2xl border border-[#E2DAC4] bg-[#F0FDF4] p-5 shadow-sm">
+              <div className="landing-fade-up rounded-2xl border border-[#E2DAC4] bg-[#F0FDF4] p-5 shadow-sm transition-shadow duration-300 hover:shadow-md" style={{ animationDelay: '140ms' }}>
                 <div className="flex items-center gap-3">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#DCFCE7] text-[#166534] ring-1 ring-[#E2DAC4]">
                     <UserCheck className="h-5 w-5" />
@@ -620,7 +643,7 @@ export function LandingPage() {
               </div>
 
               {/* Specimen statutory notice — the artifact Agronix generates */}
-              <div className="relative -rotate-1 rounded-md border border-[#C9BFA3] bg-[#F0FDF4] p-5 shadow-[0_20px_45px_-20px_rgba(23,37,30,0.4)]">
+              <div className="landing-notice-in relative -rotate-1 rounded-md border border-[#C9BFA3] bg-[#F0FDF4] p-5 shadow-[0_20px_45px_-20px_rgba(23,37,30,0.4)] transition-all duration-300 hover:rotate-0 hover:-translate-y-1 hover:shadow-[0_24px_50px_-18px_rgba(23,37,30,0.45)]">
                 <div className="flex items-start justify-between gap-3 border-b border-[#E2DAC4] pb-3">
                   <div>
                     <p className="font-[var(--font-stylish)] text-sm font-extrabold tracking-wide text-[#17251E]">
@@ -686,8 +709,12 @@ export function LandingPage() {
       <section className="border-b border-[#E2DAC4] bg-[#F0FDF4]">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
           <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {STATS.map((s) => (
-              <div key={s.label} className="rounded-xl border border-[#E2DAC4] bg-[#F0FDF4] px-5 py-6 text-center shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#15803D]/40 hover:shadow-md">
+            {STATS.map((s, idx) => (
+              <div
+                key={s.label}
+                className="landing-reveal rounded-xl border border-[#E2DAC4] bg-[#F0FDF4] px-5 py-6 text-center shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#15803D]/40 hover:shadow-md"
+                style={{ transitionDelay: `${idx * 65}ms` }}
+              >
                 <dd className="font-[var(--font-stylish)] text-3xl font-extrabold tracking-tight text-[#166534] sm:text-4xl">
                   <ShinyText text={s.value} color="#15803D" shineColor="#D89B18" speed={3} shineWidth={60} trigger="view" />
                 </dd>
@@ -746,7 +773,7 @@ export function LandingPage() {
           </div>
 
           {/* Active Tab Showcase Card */}
-          <div className="mt-8 overflow-hidden rounded-2xl border border-[#E2DAC4] bg-[#F0FDF4] p-6 shadow-sm sm:p-10">
+          <div key={activeTab} className="landing-tab-enter mt-8 overflow-hidden rounded-2xl border border-[#E2DAC4] bg-[#F0FDF4] p-6 shadow-sm sm:p-10">
             <div className="grid items-center gap-8 md:grid-cols-12">
               <div className="space-y-4 md:col-span-7">
                 <div className="inline-flex items-center gap-2 rounded-full border border-emerald-800/20 bg-[#DCFCE7] px-3 py-1 text-xs font-bold text-[#166534]">
@@ -861,10 +888,11 @@ export function LandingPage() {
           </div>
 
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {MODULE_HIGHLIGHTS.map((mod) => (
+            {MODULE_HIGHLIGHTS.map((mod, idx) => (
               <div
                 key={mod.title}
-                className="group flex h-full flex-col rounded-xl border border-[#E2DAC4] bg-[#F0FDF4] p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#24A85C]/40 hover:shadow-md"
+                className="landing-reveal group flex h-full flex-col rounded-xl border border-[#E2DAC4] bg-[#F0FDF4] p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#24A85C]/45 hover:shadow-lg"
+                style={{ transitionDelay: `${(idx % 4) * 65}ms` }}
               >
                 <div className="flex items-start justify-between gap-3">
                   <div

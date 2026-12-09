@@ -1699,7 +1699,7 @@ export function EnforcementTracker({
                             )}
                             <button
                               type="button"
-                              onClick={() => navigate('/officer-toolkit/inspection-enforcement')}
+                              onClick={() => navigate('/officer-toolkit/inspection-compliance')}
                               className="rounded-lg bg-emerald-700 px-2 py-1 text-[10px] font-black text-white hover:bg-emerald-600"
                               title={t('Issue statutory show cause notice', 'షోకాజ్ నోటీస్ జారీ')}
                             >
