@@ -66,3 +66,25 @@ export function officerShowsMandal(designation: string): boolean {
 export function officerShowsDivision(designation: string): boolean {
   return !['DAO', 'DNO'].includes(designation);
 }
+
+/**
+ * Returns the jurisdiction label appropriate for an officer's designation:
+ * - AEO / MAO -> mandal
+ * - ADA -> "<division> Division" (never mandal / District HQ)
+ * - DAO / DNO -> "" (district-level)
+ */
+export function officerDisplayJurisdiction(profile: {
+  designation?: string | null;
+  mandal?: string | null;
+  division?: string | null;
+}): string {
+  const designation = profile.designation || '';
+  if (officerShowsMandal(designation)) {
+    return (profile.mandal || '').trim();
+  }
+  if (officerShowsDivision(designation)) {
+    const div = (profile.division || '').trim();
+    return div ? `${div} Division` : '';
+  }
+  return '';
+}

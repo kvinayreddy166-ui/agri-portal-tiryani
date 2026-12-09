@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { AlertTriangle, Ban, Bell, BellOff, Check, ClipboardCheck, FlaskConical, Loader2, PackageX, Send, ShieldAlert, ShieldCheck, X } from 'lucide-react';
 import { useLanguage } from '../../../shared/context/LanguageContext';
 import { useAuth } from '../../../shared/context/AuthContext';
+import { officerDisplayJurisdiction } from '../../auth/lib/officerProfileForm';
 import { safeStorage } from '../../../shared/lib/safeStorage';
 import {
   EnforcementTrackerService,
@@ -150,8 +151,9 @@ export function OfficerEnforcementStrip() {
   const sendSummaryToTelegram = async () => {
     if (!stats || tgStatus === 'sending') return;
     setTgStatus('sending');
+    const officerPlace = officerProfile ? officerDisplayJurisdiction(officerProfile) : '';
     const officerLabel = officerProfile
-      ? `${officerProfile.full_name} (${officerProfile.designation}${officerProfile.mandal ? `, ${officerProfile.mandal}` : ''})`
+      ? `${officerProfile.full_name} (${officerProfile.designation}${officerPlace ? `, ${officerPlace}` : ''})`
       : (user?.email ?? 'Officer');
     const text = [
       'AGRONIX — Enforcement Summary',

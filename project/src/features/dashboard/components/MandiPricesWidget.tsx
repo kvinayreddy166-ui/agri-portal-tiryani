@@ -20,6 +20,7 @@ import { useLanguage } from '../../../shared/context/LanguageContext';
 import { useAuth } from '../../../shared/context/AuthContext';
 import { ToastContainer, useToast } from '../../../shared/components/ui/Toast';
 import { useConfirmDialog } from '../../../shared/components/ui/useConfirmDialog';
+import { SearchClearButton } from '../../../shared/components/ui/SearchClearButton';
 import {
   ALL_ANDHRA_PRADESH_DISTRICTS,
   ALL_INDIAN_STATES,
@@ -348,61 +349,47 @@ export function MandiPricesWidget() {
 
   if (loading) {
     return (
-      <div className="portal-card overflow-hidden rounded-2xl border border-slate-200/90 shadow-sm dark:border-slate-800 min-h-[620px] animate-pulse">
+      <div className="portal-card overflow-hidden rounded-2xl border border-teal-200/80 shadow-sm dark:border-teal-900/50 min-h-[520px] animate-pulse">
         {/* Header Banner Skeleton */}
-        <div className="relative rounded-t-2xl bg-gradient-to-br from-emerald-900 via-teal-900 to-green-800 px-5 py-4 text-white">
+        <div className="rounded-t-2xl bg-gradient-to-br from-teal-800 via-teal-700 to-cyan-700 px-4 py-3.5 text-white sm:px-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-xl bg-white/20" />
+            <div className="flex items-center gap-2.5">
+              <div className="h-9 w-9 rounded-xl bg-white/20" />
               <div className="space-y-1.5">
-                <div className="h-5 w-48 rounded-md bg-white/30" />
-                <div className="h-3 w-32 rounded-md bg-emerald-200/20" />
+                <div className="h-4 w-44 rounded-md bg-white/30" />
+                <div className="h-3 w-28 rounded-md bg-cyan-200/30" />
               </div>
             </div>
-            <div className="flex items-center gap-2">
-              <div className="h-7 w-28 rounded-full bg-white/20" />
+            <div className="flex items-center gap-1.5">
+              <div className="h-7 w-24 rounded-full bg-white/20" />
               <div className="h-8 w-8 rounded-lg bg-white/20" />
             </div>
           </div>
         </div>
 
         {/* Content Skeleton */}
-        <div className="p-4 sm:p-5 space-y-4">
-          {/* Commodity Cards Skeleton */}
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <div className="h-24 rounded-xl bg-slate-100 dark:bg-slate-800/60" />
-            <div className="h-24 rounded-xl bg-slate-100 dark:bg-slate-800/60" />
-            <div className="h-24 rounded-xl bg-slate-100 dark:bg-slate-800/60" />
-            <div className="h-24 rounded-xl bg-slate-100 dark:bg-slate-800/60" />
+        <div className="p-4 space-y-3.5">
+          <div className="grid grid-cols-2 gap-2.5">
+            <div className="h-18 rounded-xl bg-teal-50/70 dark:bg-teal-950/30" />
+            <div className="h-18 rounded-xl bg-teal-50/70 dark:bg-teal-950/30" />
+            <div className="h-18 rounded-xl bg-teal-50/70 dark:bg-teal-950/30" />
+            <div className="h-18 rounded-xl bg-teal-50/70 dark:bg-teal-950/30" />
           </div>
 
-          {/* Filter Bar Skeleton */}
-          <div className="flex flex-wrap gap-2 pt-1">
-            <div className="h-9 w-48 rounded-xl bg-slate-100 dark:bg-slate-800/60" />
-            <div className="h-9 w-32 rounded-xl bg-slate-100 dark:bg-slate-800/60" />
-            <div className="h-9 w-32 rounded-xl bg-slate-100 dark:bg-slate-800/60" />
+          <div className="flex flex-wrap gap-2">
+            <div className="h-8 w-44 rounded-xl bg-slate-100 dark:bg-slate-800/60" />
+            <div className="h-8 w-28 rounded-xl bg-slate-100 dark:bg-slate-800/60" />
+            <div className="h-8 w-28 rounded-xl bg-slate-100 dark:bg-slate-800/60" />
           </div>
 
-          {/* Table Placeholder Skeleton */}
-          <div className="rounded-xl border border-slate-200/80 dark:border-slate-800 overflow-hidden">
-            <div className="h-10 bg-slate-100/80 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-800" />
+          <div className="rounded-xl border border-teal-100 dark:border-slate-800 overflow-hidden">
+            <div className="h-9 bg-teal-50/60 dark:bg-slate-800/80 border-b border-teal-100 dark:border-slate-800" />
             <div className="divide-y divide-slate-100 dark:divide-slate-800 p-2 space-y-2">
-              <div className="h-8 rounded bg-slate-50 dark:bg-slate-900/60" />
-              <div className="h-8 rounded bg-slate-50 dark:bg-slate-900/60" />
-              <div className="h-8 rounded bg-slate-50 dark:bg-slate-900/60" />
-              <div className="h-8 rounded bg-slate-50 dark:bg-slate-900/60" />
-              <div className="h-8 rounded bg-slate-50 dark:bg-slate-900/60" />
+              <div className="h-7 rounded bg-slate-50 dark:bg-slate-900/60" />
+              <div className="h-7 rounded bg-slate-50 dark:bg-slate-900/60" />
+              <div className="h-7 rounded bg-slate-50 dark:bg-slate-900/60" />
+              <div className="h-7 rounded bg-slate-50 dark:bg-slate-900/60" />
             </div>
-          </div>
-
-          <div className="flex items-center justify-center pt-2">
-            <p className="text-xs font-semibold text-slate-400 dark:text-slate-500">
-              {selectedState === 'Telangana'
-                ? t('Loading Telangana Mandi Prices...', 'తెలంగాణ మండి ధరలు లోడ్ అవుతున్నాయి...')
-                : selectedState === 'Andhra Pradesh'
-                  ? t('Loading Andhra Pradesh Mandi Prices...', 'ఆంధ్రప్రదేశ్ మండి ధరలు లోడ్ అవుతున్నాయి...')
-                  : t(`Loading ${selectedState} Mandi Prices...`, `${selectedState} మండి ధరలు లోడ్ అవుతున్నాయి...`)}
-            </p>
           </div>
         </div>
       </div>
@@ -410,78 +397,67 @@ export function MandiPricesWidget() {
   }
 
   return (
-    <div className="portal-card overflow-hidden rounded-2xl border border-slate-200/90 shadow-sm dark:border-slate-800">
+    <div className="portal-card overflow-hidden rounded-2xl border border-teal-200/80 shadow-sm dark:border-teal-900/50">
       {/* Header Banner */}
-      <div className="relative rounded-t-2xl bg-gradient-to-br from-emerald-900 via-teal-900 to-green-800 px-5 py-4 text-white">
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-gold-400/80 to-transparent" />
-
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="rounded-xl bg-white/10 p-2.5 ring-1 ring-white/15 backdrop-blur-sm">
-              <Store className="h-5 w-5 text-gold-300" />
+      <div className="rounded-t-2xl bg-gradient-to-br from-teal-800 via-teal-700 to-cyan-700 px-4 py-3.5 text-white sm:px-5">
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="rounded-xl bg-white/15 p-2 ring-1 ring-white/20 backdrop-blur-xs">
+              <Store className="h-4 w-4 text-cyan-100" />
             </div>
-            <div>
-              <h3 className="text-base font-black tracking-tight sm:text-lg">
-                {selectedState === 'Telangana'
-                  ? t('Mandi Prices — Telangana & Local Markets', 'మండి ధరలు — తెలంగాణ & స్థానిక మార్కెట్లు')
-                  : selectedState === 'Andhra Pradesh'
-                    ? t('Mandi Prices — Andhra Pradesh Markets', 'మండి ధరలు — ఆంధ్రప్రదేశ్ మార్కెట్లు')
-                    : t(`Mandi Prices — ${selectedState} Markets`, `మండి ధరలు — ${selectedState} మార్కెట్లు`)}
-              </h3>
-              <p className="text-xs text-emerald-100/90">
-                {t(
-                  'Daily wholesale prices (₹/quintal)',
-                  'రోజువారీ టోకు ధరలు (₹/క్వింటాల్)'
-                )}
+            <div className="min-w-0">
+              <div className="flex items-center gap-2">
+                <h3 className="truncate text-base font-black tracking-tight">
+                  {selectedState === 'Telangana'
+                    ? t('Mandi Prices — Telangana', 'మండి ధరలు — తెలంగాణ')
+                    : t(`Mandi Prices — ${selectedState}`, `మండి ధరలు — ${selectedState}`)}
+                </h3>
+                <span
+                  className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                    source === 'ogd-live'
+                      ? 'bg-white/20 text-cyan-100'
+                      : 'bg-amber-400/20 text-amber-100'
+                  }`}
+                >
+                  <span className={`h-1.5 w-1.5 rounded-full ${source === 'ogd-live' ? 'bg-cyan-300 animate-pulse' : 'bg-amber-300'}`} />
+                  {source === 'ogd-live' ? t('Live', 'లైవ్') : t('Indicative', 'సూచిక')}
+                </span>
+              </div>
+              <p className="text-xs text-cyan-100/85">
+                {t('Wholesale rates (₹/quintal)', 'టోకు ధరలు (₹/క్వింటాల్)')}
+                {selectedState === 'Telangana' && location.source === 'gps' && location.name
+                  ? ` · ${t('Near', 'దగ్గర')} ${location.name}`
+                  : ''}
               </p>
-              {selectedState === 'Telangana' && location.source === 'gps' && location.name && (
-                <p className="mt-0.5 text-[11px] font-semibold text-gold-200/90">
-                  {t('Near', 'దగ్గర')}: {location.name}
-                </p>
-              )}
             </div>
           </div>
 
-          {/* Header Badges & Actions */}
-          <div className="flex flex-wrap items-center gap-2">
-            <span
-              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-bold backdrop-blur-sm shadow-sm ${
-                source === 'ogd-live'
-                  ? 'border-emerald-400/40 bg-emerald-500/20 text-emerald-200'
-                  : 'border-gold-400/40 bg-gold-500/20 text-gold-200'
-              }`}
-            >
-              <span className={`h-2 w-2 rounded-full ${source === 'ogd-live' ? 'bg-emerald-400 animate-pulse' : 'bg-gold-400'}`} />
-              {source === 'ogd-live' ? t('Agmarknet Live', 'అగ్మార్క్‌నెట్ లైవ్') : t('Indicative Rates', 'సూచిక ధరలు')}
-            </span>
-
-            {/* Refresh Button */}
+          {/* Header Actions */}
+          <div className="flex items-center gap-1.5">
             <button
               onClick={() => loadPrices(true)}
               disabled={refreshing}
               title={t('Refresh mandi prices', 'మండి ధరలను రీఫ్రెష్ చేయండి')}
               aria-label={t('Refresh prices', 'ధరలు రీఫ్రెష్')}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 text-white transition hover:bg-white/20 active:scale-95 disabled:opacity-50"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-white/15 text-white transition hover:bg-white/25 active:scale-95 disabled:opacity-50"
             >
               <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} />
             </button>
 
-            {/* WhatsApp Share Button */}
             <button
               onClick={handleShareWhatsApp}
               title={t('Share Mandi Rates on WhatsApp', 'వాట్సాప్‌లో మండి ధరలు షేర్ చేయండి')}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600/80 px-2.5 py-1 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-600 active:scale-95 ring-1 ring-emerald-400/40"
+              className="inline-flex items-center gap-1 rounded-lg bg-white/15 px-2.5 py-1.5 text-xs font-bold text-white ring-1 ring-white/20 transition hover:bg-white/25 active:scale-95"
             >
               <Share2 className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">{t('WhatsApp', 'వాట్సాప్')}</span>
+              <span className="hidden sm:inline">{t('Share', 'షేర్')}</span>
             </button>
 
-            {/* Officer / Admin Update Button */}
             {isAdminUser && (
               <button
                 onClick={() => setIsUpdateModalOpen(true)}
                 title={t('Add today\'s local mandi price', 'ఈరోజు స్థానిక మండి ధరను నమోదు చేయండి')}
-                className="inline-flex items-center gap-1 rounded-lg bg-gold-500/20 px-2.5 py-1 text-xs font-bold text-gold-200 transition hover:bg-gold-500/30 ring-1 ring-gold-400/50"
+                className="inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1.5 text-xs font-bold text-teal-800 shadow-xs transition hover:bg-cyan-50 active:scale-95"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>{t('Log Rate', 'ధర నమోదు')}</span>
@@ -492,7 +468,7 @@ export function MandiPricesWidget() {
       </div>
 
       {/* Top Commodity Highlights Cards */}
-      <div className="grid grid-cols-2 gap-2.5 border-b border-slate-100 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-900/50">
+      <div className="grid grid-cols-2 gap-2 border-b border-teal-100 bg-teal-50/40 p-3 dark:border-teal-900/40 dark:bg-teal-950/20">
         {highlights.map((h) => {
           if (!h.data) return null;
           const isAboveMsp = h.data.msp && h.data.modal_price >= h.data.msp;
@@ -503,21 +479,21 @@ export function MandiPricesWidget() {
             <div
               key={h.key}
               onClick={() => setCommodityFilter(h.data?.commodity || '')}
-              className="w-full cursor-pointer rounded-xl border border-slate-200/80 bg-white p-3.5 shadow-xs transition hover:border-emerald-500/50 hover:shadow-sm dark:border-slate-800 dark:bg-slate-800/80"
+              className="w-full cursor-pointer rounded-xl border border-teal-200/70 bg-white p-2.5 shadow-2xs transition hover:border-teal-500/60 dark:border-teal-900/40 dark:bg-slate-900/80"
             >
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-0.5 min-w-0">
+              <div className="flex items-center justify-between gap-1">
+                <div className="flex items-center gap-1 min-w-0">
                   {isLive && (
-                    <span className="h-2 w-2 rounded-full bg-emerald-500 shrink-0" title={t('Live today', 'ఈరోజు లైవ్')} />
+                    <span className="h-1.5 w-1.5 rounded-full bg-teal-500 shrink-0" title={t('Live today', 'ఈరోజు లైవ్')} />
                   )}
-                  <span className="truncate text-xs font-bold text-slate-700 dark:text-slate-300">
+                  <span className="truncate text-xs font-bold text-slate-700 dark:text-slate-200">
                     {h.emoji} {h.title}
                   </span>
                 </div>
                 {diff !== null && diff !== 0 && !isLive && (
                   <span
                     className={`inline-flex items-center text-[10px] font-black ${
-                      isAboveMsp ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'
+                      isAboveMsp ? 'text-teal-700 dark:text-teal-400' : 'text-amber-600 dark:text-amber-400'
                     }`}
                   >
                     {isAboveMsp ? <TrendingUp className="mr-0.5 h-3 w-3" /> : <TrendingDown className="mr-0.5 h-3 w-3" />}
@@ -527,16 +503,16 @@ export function MandiPricesWidget() {
               </div>
 
               <div className="mt-1 flex items-baseline gap-1">
-                <span className="text-lg font-black text-slate-900 sm:text-xl dark:text-white">
+                <span className="text-lg font-black text-slate-900 dark:text-white">
                   ₹{h.data.modal_price.toLocaleString('en-IN')}
                 </span>
                 <span className="text-[10px] text-slate-400">/ qtl</span>
               </div>
 
-              <div className="mt-1 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+              <div className="mt-0.5 flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400">
                 <span className="min-w-0 truncate">{h.data.market}</span>
                 {h.data.msp && (
-                  <span className="font-semibold text-slate-400 text-[10px]">
+                  <span className="font-semibold text-teal-700/80 dark:text-teal-300/80">
                     MSP ₹{h.data.msp.toLocaleString('en-IN')}
                   </span>
                 )}
@@ -546,9 +522,9 @@ export function MandiPricesWidget() {
         })}
       </div>
 
-      <div className="p-4">
+      <div className="p-3.5 sm:p-4">
         {/* Quick Crop Pills */}
-        <div className="mb-3.5 flex flex-wrap items-center gap-1.5 overflow-x-auto pb-1">
+        <div className="mb-3 flex flex-wrap items-center gap-1.5 overflow-x-auto pb-1">
           <button
             onClick={() => {
               setCommodityFilter('');
@@ -556,7 +532,7 @@ export function MandiPricesWidget() {
             }}
             className={`rounded-full px-3 py-1 text-xs font-bold transition ${
               commodityFilter === '' && !liveOnly
-                ? 'bg-emerald-700 text-white shadow-xs'
+                ? 'bg-teal-700 text-white shadow-xs'
                 : 'border border-slate-200 bg-slate-100/80 text-slate-700 hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
             }`}
           >
@@ -571,11 +547,11 @@ export function MandiPricesWidget() {
               }}
               className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold transition ${
                 liveOnly
-                  ? 'bg-emerald-600 text-white shadow-xs ring-1 ring-emerald-400'
-                  : 'border border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+                  ? 'bg-teal-600 text-white shadow-xs ring-1 ring-teal-400'
+                  : 'border border-teal-300 bg-teal-50 text-teal-800 hover:bg-teal-100 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-300'
               }`}
             >
-              <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="h-1.5 w-1.5 rounded-full bg-teal-500 animate-pulse" />
               <span>{t('Live Today', 'ఈరోజు లైవ్')} ({liveCount})</span>
             </button>
           )}
@@ -598,8 +574,8 @@ export function MandiPricesWidget() {
                 onClick={() => handlePillClick(pill.filter)}
                 className={`rounded-full px-2.5 py-1 text-xs font-bold transition ${
                   active
-                    ? 'bg-emerald-700 text-white shadow-xs'
-                    : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
+                    ? 'bg-teal-700 text-white shadow-xs'
+                    : 'border border-slate-200 bg-white text-slate-700 hover:bg-teal-50/50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
                 }`}
               >
                 {pill.label}
@@ -617,8 +593,14 @@ export function MandiPricesWidget() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={t('Search commodity or market...', 'వస్తువు లేదా మార్కెట్‌ను శోధించండి...')}
-              className="w-full rounded-xl border border-slate-300 bg-white py-2 pl-9 pr-3 text-xs text-slate-900 shadow-xs focus:border-emerald-600 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+              className="w-full rounded-xl border border-slate-300 bg-white py-2 pl-9 pr-8 text-xs text-slate-900 shadow-xs focus:border-teal-600 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
             />
+            {searchQuery && (
+              <SearchClearButton
+                onClick={() => setSearchQuery('')}
+                label={t('Clear search', 'శోధనను క్లియర్ చేయండి')}
+              />
+            )}
           </div>
 
           {/* State Selector Dropdown (beside All Districts) in alphabetical order */}
@@ -686,7 +668,7 @@ export function MandiPricesWidget() {
           <table className="w-full text-left text-[10px]">
             <thead>
               <tr className="border-b border-slate-200 bg-slate-100/80 text-[11px] font-black tracking-wider text-slate-600 dark:border-slate-800 dark:bg-slate-800/80 dark:text-slate-300">
-                <th className="py-2 pl-3 pr-3">{t('Commodity', 'పంట')}</th>
+                <th className="sticky left-0 z-20 bg-slate-100 py-2 pl-3 pr-3 shadow-[2px_0_6px_-2px_rgba(15,23,42,0.08)] dark:bg-slate-800 dark:shadow-[2px_0_6px_-2px_rgba(0,0,0,0.4)]">{t('Commodity', 'పంట')}</th>
                 <th className="py-2 pr-3">{t('Market & District', 'మార్కెట్ & జిల్లా')}</th>
                 <th className="py-2 pr-3 text-right">{t('Price Range', 'ధర పరిధి')}</th>
                 <th className="py-2 pr-3 text-right">{t('Modal Price', 'మోడల్ ధర')}</th>
@@ -719,12 +701,18 @@ export function MandiPricesWidget() {
                 return (
                   <tr
                     key={r.id || `${r.market}-${r.commodity}-${i}`}
-                    className={`transition hover:bg-emerald-50/40 dark:hover:bg-emerald-950/20 ${
-                      r.isCustom ? 'bg-amber-50/40 dark:bg-amber-950/20' : ''
+                    className={`group transition hover:bg-teal-50/50 dark:hover:bg-teal-950/20 ${
+                      r.isCustom ? 'bg-amber-50/40 dark:bg-amber-950/20' : 'bg-white dark:bg-slate-900'
                     }`}
                   >
                     {/* Commodity */}
-                    <td className="py-2 pl-3 pr-3">
+                    <td
+                      className={`sticky left-0 z-10 py-2 pl-3 pr-3 shadow-[2px_0_6px_-2px_rgba(15,23,42,0.06)] transition dark:shadow-[2px_0_6px_-2px_rgba(0,0,0,0.35)] ${
+                        r.isCustom
+                          ? 'bg-amber-50 group-hover:bg-amber-100/80 dark:bg-amber-950 dark:group-hover:bg-amber-900/60'
+                          : 'bg-white group-hover:bg-teal-50 dark:bg-slate-900 dark:group-hover:bg-slate-800'
+                      }`}
+                    >
                       <div className="flex items-center gap-1.5">
                         <span className="font-bold text-slate-900 dark:text-white">
                           {r.commodity}

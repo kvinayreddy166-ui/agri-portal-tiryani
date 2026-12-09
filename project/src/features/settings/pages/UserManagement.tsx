@@ -9,6 +9,7 @@ import { ToastContainer, useToast } from '../../../shared/components/ui/Toast';
 import { useConfirmDialog } from '../../../shared/components/ui/useConfirmDialog';
 import { PageHeader } from '../../../shared/components/ui/PageHeader';
 import { normalizeDistrictName } from '../../../shared/data/telanganaDistrictMandalData';
+import { officerShowsDivision, officerShowsMandal } from '../../auth/lib/officerProfileForm';
 import { usePersistentState } from '../../../shared/hooks/usePersistentState';
 import { adminSendNotifications } from '../../feedback/services/feedbackService';
 import { createOpenDownloadAction, downloadBlobFile } from '../../documents/lib/documentActions';
@@ -197,7 +198,7 @@ export function UserManagement() {
       Array.from(
         new Set(
           adminOfficers
-            .filter((o) => districtFilter === 'all' || normalizeDistrictName(o.district) === districtFilter)
+            .filter((o) => officerShowsMandal(o.designation) && (districtFilter === 'all' || normalizeDistrictName(o.district) === districtFilter))
             .map((o) => o.mandal)
             .filter(Boolean)
         )
@@ -442,7 +443,7 @@ export function UserManagement() {
           o.qualification || '',
           o.hrms_id || '',
           o.district,
-          o.mandal,
+          officerShowsMandal(o.designation) ? o.mandal : '',
           o.division || '',
           o.email,
           o.phone,
@@ -733,7 +734,7 @@ export function UserManagement() {
                   </th>
                   <th className="py-2 px-3">{t('Officer Name', 'అధికారి పేరు')}</th>
                   <th className="py-2 px-3">{t('Designation', 'హోదా')}</th>
-                  <th className="py-2 px-3">{t('District / Mandal', 'జిల్లా / మండలం')}</th>
+                  <th className="py-2 px-3">{t('District / Mandal / Division', 'జిల్లా / మండలం / డివిజన్')}</th>
                   <th className="py-2 px-3">{t('Contact', 'సంప్రదింపు')}</th>
                   <th className="py-2 px-3">{t('Status', 'స్థితి')}</th>
                   <th className="py-2 px-3 text-right">{t('Actions', 'చర్యలు')}</th>
@@ -767,8 +768,23 @@ export function UserManagement() {
                       <td className="py-2 px-3 text-xs text-gray-600 dark:text-slate-300">
                         <div>{officer.district}</div>
                         <div className="text-gray-400 dark:text-slate-500">
-                          {officer.mandal}
-                          {officer.assigned_cluster ? ` · ${officer.assigned_cluster}` : ''}
+                          {officerShowsMandal(officer.designation)
+                            ? (
+                              <>
+                                {officer.mandal}
+                                {officer.division ? ` · ${officer.division}` : ''}
+                                {officer.assigned_cluster ? ` · ${officer.assigned_cluster}` : ''}
+                              </>
+                            )
+                            : officerShowsDivision(officer.designation)
+                              ? (
+                                <>
+                                  {officer.division
+                                    ? `${officer.division} ${t('Division', 'డివిజన్')}`
+                                    : t('Division not set', 'డివిజన్ నమోదు కాలేదు')}
+                                </>
+                              )
+                              : t('District Level', 'జిల్లా స్థాయి')}
                         </div>
                       </td>
                       <td className="py-2 px-3 text-xs text-gray-600 dark:text-slate-300">

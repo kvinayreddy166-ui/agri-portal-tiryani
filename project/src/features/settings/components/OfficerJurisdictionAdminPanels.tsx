@@ -15,6 +15,7 @@ import {
   OFFICER_DESIGNATION_OPTIONS,
   OFFICER_DISTRICTS,
   OFFICER_DISTRICT_TO_MANDAL_KEY,
+  officerDisplayJurisdiction,
   officerShowsDivision,
   officerShowsMandal,
 } from '../../auth/lib/officerProfileForm';
@@ -437,7 +438,8 @@ export function OfficerHistoryModal({
           <div className="rounded-xl bg-slate-50 p-4 text-xs text-slate-600 dark:bg-slate-800/40 dark:text-slate-300">
             <p className="font-semibold">{t('Initial Registration (Legacy Record)', 'ప్రారంభ నమోదు')}</p>
             <p className="mt-1">
-              {officer.designation} · {officer.district} / {officer.mandal}
+              {officer.designation} · {officer.district}
+              {officerDisplayJurisdiction(officer) ? ` / ${officerDisplayJurisdiction(officer)}` : ''}
               {officer.assigned_cluster ? ` (${officer.assigned_cluster})` : ''} — {new Date(officer.created_at).toLocaleString('en-IN')}
             </p>
           </div>
