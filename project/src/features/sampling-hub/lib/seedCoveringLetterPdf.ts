@@ -97,8 +97,6 @@ export async function generateSeedCoveringLetterPdf(
   
   drawFromToSections(cursor, officerDetails, laboratoryAddress);
   
-  cursor.y -= 6;
-  
   drawLetterDetails(cursor, metadata);
   cursor.y += LINE_HEIGHT;
   
@@ -259,6 +257,7 @@ function drawFromToSections(cursor: PdfCursor, officerDetails?: OfficerDetails, 
     doc.text(`Cell : ${phone}.`, leftColumnX, currentY);
     currentY += LINE_HEIGHT;
   }
+  const fromEndY = currentY;
   
   // To section - right column (left-aligned)
   doc.setFont(PDF_FONT, 'bold');
@@ -277,8 +276,9 @@ function drawFromToSections(cursor: PdfCursor, officerDetails?: OfficerDetails, 
     doc.text(line, rightColumnX, currentY);
     currentY += LINE_HEIGHT;
   });
+  const toEndY = currentY;
   
-  cursor.y = currentY + LINE_HEIGHT;
+  cursor.y = Math.max(fromEndY, toEndY);
 }
 
 function drawLetterDetails(cursor: PdfCursor, metadata: SeedCoveringLetterMetadata) {
@@ -342,6 +342,7 @@ function drawReference(cursor: PdfCursor, metadata: SeedCoveringLetterMetadata, 
   const refLabelX = PAGE.marginLeft + FIRST_LINE_INDENT;
   doc.text('Ref:', refLabelX, cursor.y);
   const refIndent = refLabelX + doc.getTextWidth('Ref: ');
+  const availableWidth = PAGE.marginLeft + PAGE.contentWidth - refIndent;
 
   doc.setFont(PDF_FONT, 'normal');
   const cdaMemoNumber = metadata.cdaMemoNumber?.trim();
@@ -349,16 +350,18 @@ function drawReference(cursor: PdfCursor, metadata: SeedCoveringLetterMetadata, 
   const ref1 = cdaMemoNumber || cdaMemoDate
     ? `1) C&DA, TS, Hyd Memo No. ${displayValue(cdaMemoNumber)}, Dt. ${displayValue(formatDate(cdaMemoDate || ''))}.`
     : '1) C&DA, TS, Hyd Memo No. COMAG-SRC/SAMP/1/2026-SRC, Dt: 22.04.2026.';
-  doc.text(ref1, refIndent, cursor.y);
-  cursor.y += LINE_HEIGHT;
+  const ref1Lines = doc.splitTextToSize(ref1, availableWidth);
+  doc.text(ref1Lines, refIndent, cursor.y);
+  cursor.y += ref1Lines.length * LINE_HEIGHT;
 
   const district = officerDetails?.district === 'Others' ? officerDetails?.manualDistrict : officerDetails?.district || officerDetails?.manualDistrict;
   const ref2Text = `2) DAO ${displayValue(district)} Memo No. ${displayValue(metadata.daoMemoNumber)}, Dt. ${displayValue(formatDate(metadata.daoMemoDate))}.`;
 
   doc.setFont(PDF_FONT, 'normal');
-  doc.text(ref2Text, refIndent, cursor.y);
+  const ref2Lines = doc.splitTextToSize(ref2Text, availableWidth);
+  doc.text(ref2Lines, refIndent, cursor.y);
   
-  cursor.y += LINE_HEIGHT + 1;
+  cursor.y += (ref2Lines.length * LINE_HEIGHT) + 1;
 }
 
 function drawBody(cursor: PdfCursor, officerDetails?: OfficerDetails, queue?: SeedCoveringLetterQueueItem[]) {
