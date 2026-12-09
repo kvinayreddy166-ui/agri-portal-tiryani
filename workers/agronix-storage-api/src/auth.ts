@@ -189,3 +189,46 @@ export function isUserAuthorizedForPath(
 
   return cleanKey.startsWith(expectedPrefix);
 }
+
+/**
+ * Checks whether a user can read/preview/download an object key:
+ * - Fast path: Admin or owner (`isUserAuthorizedForPath`).
+ * - Fallback for supervisors (DAO/ADA/MAO): verify via Supabase RLS on
+ *   `officer_document_archive` using the caller's own JWT.
+ */
+export async function canUserReadObjectKey(
+  request: Request,
+  env: Env,
+  user: AuthenticatedUser,
+  objectKey: string
+): Promise<boolean> {
+  if (isUserAuthorizedForPath(user, objectKey)) {
+    return true;
+  }
+
+  if (!env.SUPABASE_URL || !env.SUPABASE_ANON_KEY) {
+    return false;
+  }
+
+  const authHeader = request.headers.get('Authorization') || '';
+  const token = authHeader.startsWith('Bearer ') ? authHeader.substring(7).trim() : '';
+  if (!token) return false;
+
+  const cleanKey = objectKey.replace(/^\/+/, '');
+  try {
+    const res = await fetch(
+      `${env.SUPABASE_URL.replace(/\/+$/, '')}/rest/v1/officer_document_archive?object_key=eq.${encodeURIComponent(cleanKey)}&select=id&limit=1`,
+      {
+        headers: {
+          apikey: env.SUPABASE_ANON_KEY,
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+    if (!res.ok) return false;
+    const rows = (await res.json()) as Array<{ id?: string }>;
+    return Array.isArray(rows) && rows.length > 0;
+  } catch {
+    return false;
+  }
+}

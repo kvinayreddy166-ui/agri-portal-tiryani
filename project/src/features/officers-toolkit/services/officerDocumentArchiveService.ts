@@ -925,7 +925,7 @@ export class OfficerDocumentArchiveService {
     //    restoration below stays consistent for both storage backends.
     const user = await this.getCurrentUser();
     const workerUrl = this.getWorkerUrl();
-    const storedBlob = await this.fetchStoredBlob(doc, user, workerUrl, '/api/documents/download');
+    const { blob: storedBlob, failureDetails } = await this.fetchStoredBlobWithDetails(doc, user, workerUrl, '/api/documents/download');
 
     if (!storedBlob) {
       if (doc.upload_status === 'pending_retry') {
@@ -937,7 +937,8 @@ export class OfficerDocumentArchiveService {
       if (!workerUrl) errors.push('Cloudflare Worker not configured');
       if (workerUrl && !user) errors.push('Not authenticated');
       if (doc.object_key) errors.push(`Object key: ${doc.object_key}`);
-      errors.push('Both worker and Supabase storage failed');
+      errors.push(...failureDetails);
+      if (failureDetails.length === 0) errors.push('Both worker and Supabase storage failed');
       throw new Error(`Download failed: ${errors.join('; ')}`);
     }
 
@@ -1046,7 +1047,7 @@ export class OfficerDocumentArchiveService {
     //    bytes so client-side restoration stays consistent)
     const user = await this.getCurrentUser();
     const workerUrl = this.getWorkerUrl();
-    const storedBlob = await this.fetchStoredBlob(doc, user, workerUrl, '/api/documents/preview');
+    const { blob: storedBlob, failureDetails } = await this.fetchStoredBlobWithDetails(doc, user, workerUrl, '/api/documents/preview');
 
     if (!storedBlob) {
       if (doc.upload_status === 'pending_retry') {
@@ -1058,7 +1059,8 @@ export class OfficerDocumentArchiveService {
       if (!workerUrl) errors.push('Cloudflare Worker not configured');
       if (workerUrl && !user) errors.push('Not authenticated');
       if (doc.object_key) errors.push(`Object key: ${doc.object_key}`);
-      errors.push('Both worker and Supabase storage failed');
+      errors.push(...failureDetails);
+      if (failureDetails.length === 0) errors.push('Both worker and Supabase storage failed');
       throw new Error(`Preview failed: ${errors.join('; ')}`);
     }
 
@@ -1280,12 +1282,14 @@ export class OfficerDocumentArchiveService {
    * Fetches stored bytes trying every candidate key against the worker first,
    * then Supabase Storage, until a blob is found.
    */
-  private static async fetchStoredBlob(
+  private static async fetchStoredBlobWithDetails(
     doc: OfficerDocumentArchiveRecord,
     user: { id: string; email: string; token: string } | null,
     workerUrl: string,
     workerPath: string
-  ): Promise<Blob | null> {
+  ): Promise<{ blob: Blob | null; failureDetails: string[] }> {
+    let lastWorkerDetail = '';
+    let lastStorageDetail = '';
     for (const key of this.candidateObjectKeys(doc)) {
       if (user && workerUrl) {
         try {
@@ -1293,20 +1297,25 @@ export class OfficerDocumentArchiveService {
             headers: { Authorization: `Bearer ${user.token}` },
           });
           console.debug(`[Archive] Worker ${workerPath} response:`, res.status, key);
-          if (res.ok) return await res.blob();
+          if (res.ok) return { blob: await res.blob(), failureDetails: [] };
+          lastWorkerDetail = `Worker HTTP ${res.status}`;
         } catch (err) {
+          lastWorkerDetail = `Worker error: ${err instanceof Error ? err.message : String(err)}`;
           console.warn('Cloudflare Worker fetch error:', err, key);
         }
       }
       try {
         const { data, error } = await supabase.storage.from('uploads').download(key);
         console.debug('[Archive] Supabase Storage response:', error ? error.message : 'ok', key);
-        if (!error && data) return data;
+        if (!error && data) return { blob: data, failureDetails: [] };
+        if (error?.message) lastStorageDetail = `Supabase Storage: ${error.message}`;
       } catch (err) {
+        lastStorageDetail = `Supabase Storage: ${err instanceof Error ? err.message : String(err)}`;
         console.warn('Supabase storage fallback fetch error:', err, key);
       }
     }
-    return null;
+    const failureDetails = [lastWorkerDetail, lastStorageDetail].filter(Boolean);
+    return { blob: null, failureDetails };
   }
 
   /**

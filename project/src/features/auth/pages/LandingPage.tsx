@@ -85,7 +85,7 @@ const MODULE_HIGHLIGHTS: ModuleHighlight[] = [
   },
   {
     icon: FlaskConical,
-    title: 'Agrochemicals Database',
+    title: 'Agrochemicals',
     titleTe: 'వ్యవసాయ రసాయనాల భాండాగారం',
     desc: 'Exhaustive repository of fertilizers, insecticides, fungicides & herbicides with fertilizer standards, active formulations, and pre-harvest intervals.',
     descTe: 'ఎరువులు, పురుగుమందులు, శిలీంద్రనాశినులు & కలుపు మందుల సాంకేతిక ప్రమాణాలు, క్రియాశీల రసాయనాలు మరియు మోతాదులు.',
@@ -1295,7 +1295,7 @@ export function LandingPage() {
                 </li>
                 <li>
                   <button type="button" onClick={() => navigate(user ? '/officer-toolkit/agrochemicals' : '/login')} className="cursor-pointer font-semibold text-[#166534] hover:underline">
-                    {t('Agrochemicals Database', 'వ్యవసాయ రసాయనాల సమాచారం')}
+                    {t('Agrochemicals', 'వ్యవసాయ రసాయనాలు')}
                   </button>
                 </li>
                 <li>

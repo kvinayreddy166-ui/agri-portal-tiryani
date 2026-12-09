@@ -5,9 +5,13 @@ const RECENT_KEY = 'agronix-recent-modules';
 const UNPINNED_DEFAULTS_KEY = 'agronix-unpinned-default-modules';
 const MAX_RECENTS = 8;
 
-// Modules pinned by default in the All Modules directory. Users can still
-// unpin them — the dismissal is remembered separately so defaults don't return.
+// Modules permanently pinned by default in the All Modules directory — users cannot unpin them.
+const LOCKED_PINNED_MODULES = ['officer-records'];
 const DEFAULT_PINNED_MODULES = ['officer-records'];
+
+export function isModulePinLocked(id: string): boolean {
+  return LOCKED_PINNED_MODULES.includes(id);
+}
 
 function readIdList(key: string): string[] {
   try {
@@ -24,11 +28,14 @@ function writeIdList(key: string, ids: string[]) {
 
 export function getPinnedModules(): string[] {
   const dismissed = readIdList(UNPINNED_DEFAULTS_KEY);
-  const defaults = DEFAULT_PINNED_MODULES.filter((id) => !dismissed.includes(id));
-  return [...new Set([...defaults, ...readIdList(PINNED_KEY)])];
+  const defaults = DEFAULT_PINNED_MODULES.filter((id) => isModulePinLocked(id) || !dismissed.includes(id));
+  return [...new Set([...LOCKED_PINNED_MODULES, ...defaults, ...readIdList(PINNED_KEY)])];
 }
 
 export function togglePinnedModule(id: string): string[] {
+  if (isModulePinLocked(id)) {
+    return getPinnedModules();
+  }
   const stored = readIdList(PINNED_KEY);
   const dismissed = readIdList(UNPINNED_DEFAULTS_KEY);
   const isPinned = getPinnedModules().includes(id);

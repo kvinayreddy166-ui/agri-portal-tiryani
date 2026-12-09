@@ -1,4 +1,4 @@
-import { authenticateRequest, isUserAuthorizedForPath } from './auth';
+import { authenticateRequest, canUserReadObjectKey, isUserAuthorizedForPath } from './auth';
 import { deleteDocumentFromR2, getDocumentFromR2, probeR2Health, uploadDocumentToR2 } from './r2';
 import type { AuthenticatedUser, Env } from './types';
 
@@ -148,8 +148,8 @@ export default {
           return jsonResponse({ error: 'Missing object key parameter' }, 400, corsHeaders);
         }
 
-        // Officer tenant isolation
-        if (!isUserAuthorizedForPath(user, objectKey)) {
+        // Officer tenant / RLS read authorization
+        if (!(await canUserReadObjectKey(request, env, user, objectKey))) {
           return jsonResponse({ error: 'Forbidden: You do not have permission to access this document' }, 403, corsHeaders);
         }
 
@@ -205,8 +205,8 @@ export default {
           return jsonResponse({ error: 'Missing object key parameter' }, 400, corsHeaders);
         }
 
-        // Officer tenant isolation
-        if (!isUserAuthorizedForPath(user, objectKey)) {
+        // Officer tenant / RLS read authorization
+        if (!(await canUserReadObjectKey(request, env, user, objectKey))) {
           return jsonResponse({ error: 'Forbidden: You do not have permission to preview this document' }, 403, corsHeaders);
         }
 

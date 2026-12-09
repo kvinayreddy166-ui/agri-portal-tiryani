@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Search, Pin, Clock, X, ChevronRight, LayoutGrid } from 'lucide-react';
 import { useLanguage } from '../../shared/context/LanguageContext';
 import { getVisibleModuleItems, moduleSections, translateMenu, type ModuleMenuItem } from '../../shared/data/modules';
-import { getPinnedModules, getRecentModules, togglePinnedModule } from '../../shared/lib/modulePrefs';
+import { getPinnedModules, getRecentModules, isModulePinLocked, togglePinnedModule } from '../../shared/lib/modulePrefs';
 
 interface ModuleDirectoryProps {
   currentPage: string;
@@ -53,6 +53,7 @@ export function ModuleDirectory({ currentPage, isAdminUser, isOfficerUser = fals
   const renderCard = (item: ModuleMenuItem, compact = false) => {
     const isActive = currentPage === item.id;
     const isPinned = pinned.includes(item.id);
+    const pinLocked = isModulePinLocked(item.id);
     const Icon = item.icon;
     return (
       <div
@@ -95,13 +96,29 @@ export function ModuleDirectory({ currentPage, isAdminUser, isOfficerUser = fals
         <span className="flex shrink-0 items-center gap-1 self-center">
           <button
             type="button"
-            onClick={(e) => handlePin(e, item.id)}
-            aria-label={isPinned ? t('Unpin module', 'మాడ్యూల్ పిన్ తీసివేయండి') : t('Pin module', 'మాడ్యూల్ పిన్ చేయండి')}
+            disabled={pinLocked}
+            onClick={(e) => {
+              if (pinLocked) {
+                e.stopPropagation();
+                return;
+              }
+              handlePin(e, item.id);
+            }}
+            aria-label={
+              pinLocked
+                ? t('Pinned by default', 'డిఫాల్ట్‌గా పిన్ చేయబడింది')
+                : isPinned
+                  ? t('Unpin module', 'మాడ్యూల్ పిన్ తీసివేయండి')
+                  : t('Pin module', 'మాడ్యూల్ పిన్ చేయండి')
+            }
+            title={pinLocked ? t('Pinned by default', 'డిఫాల్ట్‌గా పిన్ చేయబడింది') : undefined}
             aria-pressed={isPinned}
             className={`flex h-7 w-7 items-center justify-center rounded-lg transition focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 ${
-              isPinned
-                ? 'bg-amber-100 text-amber-600 dark:bg-amber-900/40 dark:text-amber-400'
-                : 'text-slate-300 hover:bg-slate-100 hover:text-slate-500 dark:text-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-400'
+              pinLocked
+                ? 'cursor-default bg-amber-100 text-amber-600 dark:bg-amber-900/40 dark:text-amber-400'
+                : isPinned
+                  ? 'bg-amber-100 text-amber-600 dark:bg-amber-900/40 dark:text-amber-400'
+                  : 'text-slate-300 hover:bg-slate-100 hover:text-slate-500 dark:text-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-400'
             }`}
           >
             <Pin className={`h-3.5 w-3.5 ${isPinned ? 'fill-current' : ''}`} />
