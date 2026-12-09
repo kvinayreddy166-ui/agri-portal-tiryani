@@ -1290,25 +1290,38 @@ export class OfficerDocumentArchiveService {
   ): Promise<{ blob: Blob | null; failureDetails: string[] }> {
     let lastWorkerDetail = '';
     let lastStorageDetail = '';
+    const canUseSameOriginProxy =
+      typeof window !== 'undefined' &&
+      (window.location.protocol === 'http:' || window.location.protocol === 'https:');
+    const workerBases = [
+      ...(workerUrl ? [workerUrl] : []),
+      ...(canUseSameOriginProxy ? ['/r2-proxy'] : []),
+    ];
+
     for (const key of this.candidateObjectKeys(doc)) {
-      if (user && workerUrl) {
-        try {
-          const res = await fetch(`${workerUrl}${workerPath}?key=${encodeURIComponent(key)}&raw=true`, {
-            headers: { Authorization: `Bearer ${user.token}` },
-          });
-          console.debug(`[Archive] Worker ${workerPath} response:`, res.status, key);
-          if (res.ok) return { blob: await res.blob(), failureDetails: [] };
-          lastWorkerDetail = `Worker HTTP ${res.status}`;
-        } catch (err) {
-          lastWorkerDetail = `Worker error: ${err instanceof Error ? err.message : String(err)}`;
-          console.warn('Cloudflare Worker fetch error:', err, key);
+      if (user) {
+        for (const base of workerBases) {
+          try {
+            const res = await fetch(`${base}${workerPath}?key=${encodeURIComponent(key)}&raw=true`, {
+              headers: { Authorization: `Bearer ${user.token}` },
+            });
+            console.debug(`[Archive] Worker ${base}${workerPath} response:`, res.status, key);
+            if (res.ok) return { blob: await res.blob(), failureDetails: [] };
+            lastWorkerDetail = `Worker HTTP ${res.status}`;
+          } catch (err) {
+            lastWorkerDetail = `Worker error: ${err instanceof Error ? err.message : String(err)}`;
+            console.warn('Cloudflare Worker fetch error:', err, base, key);
+          }
         }
       }
       try {
         const { data, error } = await supabase.storage.from('uploads').download(key);
         console.debug('[Archive] Supabase Storage response:', error ? error.message : 'ok', key);
         if (!error && data) return { blob: data, failureDetails: [] };
-        if (error?.message) lastStorageDetail = `Supabase Storage: ${error.message}`;
+        if (error) {
+          const msg = error.message && error.message !== '{}' ? error.message : 'Not found in Supabase Storage';
+          lastStorageDetail = `Supabase Storage: ${msg}`;
+        }
       } catch (err) {
         lastStorageDetail = `Supabase Storage: ${err instanceof Error ? err.message : String(err)}`;
         console.warn('Supabase storage fallback fetch error:', err, key);

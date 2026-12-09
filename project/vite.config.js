@@ -8,6 +8,15 @@ const buildTimestamp = process.env.VITE_APP_BUILD_TIMESTAMP || new Date().toISOS
 export default defineConfig({
   base: '/',
   plugins: [react()],
+  server: {
+    proxy: {
+      '/r2-proxy': {
+        target: 'https://agronix-storage-api.agronix.workers.dev',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/r2-proxy/, ''),
+      },
+    },
+  },
   define: {
     'import.meta.env.VITE_APP_BUILD_TIMESTAMP': JSON.stringify(buildTimestamp),
     'import.meta.env.VITE_APP_VERSION': JSON.stringify(pkg.version + '-' + buildTimestamp),

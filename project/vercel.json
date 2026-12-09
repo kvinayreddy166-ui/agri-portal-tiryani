@@ -124,6 +124,10 @@
   ],
   "rewrites": [
     {
+      "source": "/r2-proxy/:path*",
+      "destination": "https://agronix-storage-api.agronix.workers.dev/:path*"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
