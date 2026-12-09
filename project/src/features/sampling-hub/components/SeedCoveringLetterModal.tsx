@@ -7,6 +7,8 @@ import { DateClearButton } from '../../../shared/components/ui/DateInput';
 import { useCoveringLetterMetadata, COVERING_LETTER_FINANCIAL_YEARS, getDefaultCoveringLetterFinancialYear } from '../hooks/useCoveringLetterMetadata';
 
 import { safeStorage } from '../../../shared/lib/safeStorage';
+import { useAuth } from '../../../shared/context/AuthContext';
+import { CdaMemoAdminControl } from './CdaMemoAdminControl';
 import { OfficerCloudSyncService } from '../../officers-toolkit/services/officerCloudSyncService';
 import { OfficerDocumentArchiveService } from '../../officers-toolkit/services/officerDocumentArchiveService';
 import { buildSampleProductBadges, incrementSerialNumber } from '../services/coveringLetterQueue';
@@ -76,6 +78,7 @@ type SeedCoveringLetterModalProps = {
 
 
 export function SeedCoveringLetterModal({ isOpen, onClose, officerDetails, coveringLetterDetails, onMetadataChange, laboratoryAddress }: SeedCoveringLetterModalProps) {
+  const { isAdminUser } = useAuth();
   const [watermarkEnabled, setWatermarkEnabled] = useState(() => {
     try {
       const stored = safeStorage.getItem('tiryani-watermark-enabled');
@@ -96,7 +99,7 @@ export function SeedCoveringLetterModal({ isOpen, onClose, officerDetails, cover
   }, []);
 
   const [editedQueue, setEditedQueue] = useState<SeedCoveringLetterQueueItem[]>([]);
-  const [metadata, setMetadata] = useCoveringLetterMetadata<SeedCoveringLetterMetadata>(
+  const [metadata, setMetadata, cdaActions] = useCoveringLetterMetadata<SeedCoveringLetterMetadata>(
     SEED_COVERING_LETTER_DETAILS_KEY,
     coveringLetterDetails,
     isOpen,
@@ -459,7 +462,7 @@ export function SeedCoveringLetterModal({ isOpen, onClose, officerDetails, cover
               <FileText className="h-5 w-5" />
             </div>
             <div className="min-w-0">
-              <h2 className="text-lg font-bold text-white">Covering Letter Generation</h2>
+              <h2 className="font-[var(--font-heading)] text-lg font-black tracking-tight text-white">Covering Letter Generation</h2>
               <p className="text-sm text-white/80">Review and edit sample details before generating</p>
             </div>
           </div>
@@ -482,7 +485,7 @@ export function SeedCoveringLetterModal({ isOpen, onClose, officerDetails, cover
 
             <div className="mb-4 rounded-xl border border-purple-200 bg-purple-50/50 p-3 sm:p-4 shadow-sm dark:border-purple-800/50 dark:bg-purple-950/30">
               <div className="flex items-center justify-between mb-3">
-                <h3 className="text-sm font-black text-purple-700 dark:text-purple-300">LETTER DETAILS</h3>
+                <h3 className="font-[var(--font-heading)] text-sm font-black tracking-wide text-purple-700 dark:text-purple-300">LETTER DETAILS</h3>
                 <button
                   type="button"
                   onClick={() => {
@@ -532,8 +535,8 @@ export function SeedCoveringLetterModal({ isOpen, onClose, officerDetails, cover
                     data-field-key="letterNumber"
                     value={metadata.letterNumber}
                     onChange={(e) => setMetadata({ ...metadata, letterNumber: e.target.value })}
-                    placeholder="Enter Letter Number"
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                    placeholder={`e.g. 01/MAO/TRN/SEED/${metadata.year || '2026-27'}`}
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 placeholder:text-[11px] placeholder:font-medium dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                   />
                   {letterType === 'BT Protein' && metadata.letterNumber && (
                     <p className="mt-1 text-[10px] text-emerald-600 font-medium">
@@ -565,8 +568,8 @@ export function SeedCoveringLetterModal({ isOpen, onClose, officerDetails, cover
                     data-field-key="daoMemoNumber"
                     value={metadata.daoMemoNumber}
                     onChange={(e) => setMetadata({ ...metadata, daoMemoNumber: e.target.value })}
-                    placeholder="Enter Memo Number"
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                    placeholder={`e.g. C1/Seed samples/234/${metadata.year || '2026-27'}`}
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 placeholder:text-[11px] placeholder:font-medium dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                   />
                 </div>
                 <div>
@@ -584,32 +587,14 @@ export function SeedCoveringLetterModal({ isOpen, onClose, officerDetails, cover
                     className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                   />
                 </div>
-                <div>
-                  <label className="mb-1 block text-xs font-bold text-slate-600 dark:text-slate-300">
-                    C&DA MEMO NO.
-                  </label>
-                  <input
-                    type="text"
-                    value={metadata.cdaMemoNumber}
-                    onChange={(e) => setMetadata({ ...metadata, cdaMemoNumber: e.target.value })}
-                    placeholder="Enter C&DA Memo Number"
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                {isAdminUser && (
+                  <CdaMemoAdminControl
+                    cdaMemoNumber={metadata.cdaMemoNumber}
+                    cdaMemoDate={metadata.cdaMemoDate}
+                    onSave={cdaActions.saveCdaMemo}
+                    onDelete={cdaActions.deleteCdaMemo}
                   />
-                </div>
-                <div>
-                  <div className="mb-1 flex items-center justify-between gap-2">
-                    <label className="block text-xs font-bold text-slate-600 dark:text-slate-300">C&DA MEMO DATE</label>
-                    {metadata.cdaMemoDate ? (
-                      <DateClearButton onClick={() => setMetadata({ ...metadata, cdaMemoDate: '' })} />
-                    ) : null}
-                  </div>
-                  <input
-                    type="date"
-                    value={metadata.cdaMemoDate}
-                    onChange={(e) => setMetadata({ ...metadata, cdaMemoDate: e.target.value })}
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
-                  />
-                </div>
+                )}
                 <div>
                   <label className="mb-1 block text-xs font-bold text-slate-600 dark:text-slate-300">OFFICER PHONE NO.</label>
                   <input
@@ -625,7 +610,7 @@ export function SeedCoveringLetterModal({ isOpen, onClose, officerDetails, cover
 
             <div className="rounded-xl shadow-sm border border-emerald-200 bg-emerald-50/50 p-2 sm:p-6 dark:border-emerald-800/50 dark:bg-emerald-950/30">
               <div className="flex items-center justify-between mb-2">
-                <h3 className="text-sm font-black text-emerald-700 dark:text-emerald-300">SAMPLE QUEUE</h3>
+                <h3 className="font-[var(--font-heading)] text-sm font-black tracking-wide text-emerald-700 dark:text-emerald-300">SAMPLE QUEUE</h3>
                 <div className="flex gap-2">
                   <button
                     type="button"
@@ -673,7 +658,7 @@ export function SeedCoveringLetterModal({ isOpen, onClose, officerDetails, cover
                               type="text"
                               value={item.seedName}
                               onChange={(e) => handleSeedNameChange(index, e.target.value)}
-                              className="w-full rounded border border-slate-300 px-2 py-1 text-xs dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
+                              className="w-full rounded border border-slate-300 px-2 py-1 text-xs placeholder:text-[10px] dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
                               placeholder="Crop Name"
                             />
                           </td>
@@ -682,7 +667,7 @@ export function SeedCoveringLetterModal({ isOpen, onClose, officerDetails, cover
                               type="text"
                               value={item.variety}
                               onChange={(e) => handleVarietyChange(index, e.target.value)}
-                              className="w-full rounded border border-slate-300 px-2 py-1 text-xs dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
+                              className="w-full rounded border border-slate-300 px-2 py-1 text-xs placeholder:text-[10px] dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
                               placeholder="Variety"
                             />
                           </td>
@@ -691,7 +676,7 @@ export function SeedCoveringLetterModal({ isOpen, onClose, officerDetails, cover
                               type="text"
                               value={item.sampleCode}
                               onChange={(e) => handleSampleCodeChange(index, e.target.value)}
-                              className={`w-full rounded border px-2 py-1 text-xs ${validationErrors[index] ? 'border-red-500 bg-red-50 dark:border-red-700 dark:bg-red-950/40' : 'border-slate-300 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100'}`}
+                              className={`w-full rounded border px-2 py-1 text-xs placeholder:text-[10px] ${validationErrors[index] ? 'border-red-500 bg-red-50 dark:border-red-700 dark:bg-red-950/40' : 'border-slate-300 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100'}`}
                               placeholder="Sample Code"
                             />
                             {validationErrors[index] && (
@@ -703,7 +688,7 @@ export function SeedCoveringLetterModal({ isOpen, onClose, officerDetails, cover
                               type="text"
                               value={item.quantity}
                               onChange={(e) => handleQuantityChange(index, e.target.value)}
-                              className="w-full rounded border border-slate-300 px-2 py-1 text-xs dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
+                              className="w-full rounded border border-slate-300 px-2 py-1 text-xs placeholder:text-[10px] dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
                               placeholder="Quantity"
                             />
                           </td>
@@ -788,7 +773,7 @@ export function SeedCoveringLetterModal({ isOpen, onClose, officerDetails, cover
         <div className="fixed inset-0 z-[110] flex items-center justify-center bg-slate-950/70 p-2 backdrop-blur-sm sm:p-4">
           <div role="dialog" aria-modal="true" className="flex h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl dark:bg-slate-900">
             <header className="flex shrink-0 items-center justify-between border-b border-slate-200 px-4 py-3 dark:border-slate-700">
-              <h3 className="text-sm font-black text-slate-900 dark:text-white">Covering Letter Preview</h3>
+              <h3 className="font-[var(--font-heading)] text-sm font-black tracking-tight text-slate-900 dark:text-white">Covering Letter Preview</h3>
               <button
                 type="button"
                 onClick={closePreviewDialog}

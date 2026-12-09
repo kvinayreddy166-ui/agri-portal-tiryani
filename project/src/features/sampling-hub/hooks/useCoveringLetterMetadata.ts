@@ -200,18 +200,13 @@ export function useCoveringLetterMetadata<T extends BaseCoveringLetterMetadata =
     return () => { cancelled = true; };
   }, [isOpen, cdaSettingsKey, cdaStorageKey, defaultCda.cdaMemoNumber, defaultCda.cdaMemoDate]);
 
-  // Persist C&DA memo details to Supabase — admin only (RLS enforces this too),
-  // and only after initial remote load completes so opening the modal never
-  // overwrites saved Supabase values with stale initial state.
-  useEffect(() => {
-    if (!isOpen || !isAdminUser || !remoteCdaLoadedRef.current) return;
-    const m = metadata as BaseCoveringLetterMetadata;
-    const n = m.cdaMemoNumber ?? '';
-    const d = m.cdaMemoDate ?? '';
-    const last = lastCdaSyncRef.current;
-    if (last && last.n === n && last.d === d) return;
-    lastCdaSyncRef.current = { n, d };
-    void supabase
+  // Explicit admin-only save/delete actions for C&DA memo details (called after
+  // user confirmation so existing values are never overwritten accidentally).
+  const saveCdaMemo = async (nextNumber: string, nextDate: string) => {
+    if (!isAdminUser) return;
+    const n = nextNumber.trim();
+    const d = nextDate.trim();
+    const { error } = await supabase
       .from('settings')
       .upsert(
         {
@@ -220,11 +215,30 @@ export function useCoveringLetterMetadata<T extends BaseCoveringLetterMetadata =
           updated_at: new Date().toISOString(),
         },
         { onConflict: 'setting_key' }
-      )
-      .then(({ error }) => {
-        if (error) console.error('Failed to sync C&DA memo details:', error);
-      });
-  }, [metadata, isOpen, isAdminUser, cdaSettingsKey]);
+      );
+    if (error) {
+      console.error('Failed to save C&DA memo details:', error);
+      throw error;
+    }
+    lastCdaSyncRef.current = { n, d };
+    safeStorage.setItem(cdaStorageKey, JSON.stringify({ cdaMemoNumber: n, cdaMemoDate: d }));
+    setMetadata(prev => ({ ...prev, cdaMemoNumber: n, cdaMemoDate: d } as T));
+  };
+
+  const deleteCdaMemo = async () => {
+    if (!isAdminUser) return;
+    const { error } = await supabase
+      .from('settings')
+      .delete()
+      .eq('setting_key', cdaSettingsKey);
+    if (error) {
+      console.error('Failed to delete C&DA memo details:', error);
+      throw error;
+    }
+    lastCdaSyncRef.current = { n: '', d: '' };
+    safeStorage.removeItem(cdaStorageKey);
+    setMetadata(prev => ({ ...prev, cdaMemoNumber: '', cdaMemoDate: '' } as T));
+  };
 
   // Propagate to parent when modal is open and values changed
   useEffect(() => {
@@ -280,5 +294,5 @@ export function useCoveringLetterMetadata<T extends BaseCoveringLetterMetadata =
     prevIsOpenRef.current = isOpen;
   }, [isOpen, storageKey, initialPropsDetails, cdaStorageKey, defaultCda.cdaMemoNumber, defaultCda.cdaMemoDate]);
 
-  return [metadata, setMetadata] as const;
+  return [metadata, setMetadata, { saveCdaMemo, deleteCdaMemo }] as const;
 }

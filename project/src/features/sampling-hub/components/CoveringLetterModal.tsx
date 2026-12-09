@@ -7,6 +7,8 @@ import { DateClearButton } from '../../../shared/components/ui/DateInput';
 import { useCoveringLetterMetadata, COVERING_LETTER_FINANCIAL_YEARS, getDefaultCoveringLetterFinancialYear } from '../hooks/useCoveringLetterMetadata';
 
 import { safeStorage } from '../../../shared/lib/safeStorage';
+import { useAuth } from '../../../shared/context/AuthContext';
+import { CdaMemoAdminControl } from './CdaMemoAdminControl';
 import { OfficerCloudSyncService } from '../../officers-toolkit/services/officerCloudSyncService';
 import { OfficerDocumentArchiveService } from '../../officers-toolkit/services/officerDocumentArchiveService';
 import { buildSampleProductBadges, incrementSerialNumber } from '../services/coveringLetterQueue';
@@ -86,6 +88,7 @@ type CoveringLetterModalProps = {
 };
 
 export function CoveringLetterModal({ isOpen, onClose, officerDetails, coveringLetterDetails, onMetadataChange }: CoveringLetterModalProps) {
+  const { isAdminUser } = useAuth();
   const [watermarkEnabled, setWatermarkEnabled] = useState(() => {
     try {
       const stored = safeStorage.getItem('tiryani-watermark-enabled');
@@ -106,7 +109,7 @@ export function CoveringLetterModal({ isOpen, onClose, officerDetails, coveringL
   }, []);
 
   const [editedQueue, setEditedQueue] = useState<CoveringLetterQueueItem[]>([]);
-  const [metadata, setMetadata] = useCoveringLetterMetadata<CoveringLetterMetadata>(
+  const [metadata, setMetadata, cdaActions] = useCoveringLetterMetadata<CoveringLetterMetadata>(
     COVERING_LETTER_DETAILS_KEY,
     coveringLetterDetails,
     isOpen,
@@ -433,7 +436,7 @@ export function CoveringLetterModal({ isOpen, onClose, officerDetails, coveringL
                 <FileText className="h-5 w-5" />
               </div>
               <div className="min-w-0">
-                <h2 className="text-lg font-bold text-white">Covering Letter Generation</h2>
+                <h2 className="font-[var(--font-heading)] text-lg font-black tracking-tight text-white">Covering Letter Generation</h2>
                 <p className="text-sm text-white/80">Review and edit sample details before generating</p>
               </div>
             </div>
@@ -459,7 +462,7 @@ export function CoveringLetterModal({ isOpen, onClose, officerDetails, coveringL
 
             <div className="mb-4 rounded-xl border border-purple-200 bg-purple-50/50 p-3 sm:p-4 shadow-sm dark:border-purple-800/50 dark:bg-purple-950/30">
               <div className="flex items-center justify-between mb-3">
-                <h3 className="text-sm font-black text-purple-700 dark:text-purple-300">LETTER DETAILS</h3>
+                <h3 className="font-[var(--font-heading)] text-sm font-black tracking-wide text-purple-700 dark:text-purple-300">LETTER DETAILS</h3>
                 <button
                   type="button"
                   onClick={() => {
@@ -509,8 +512,8 @@ export function CoveringLetterModal({ isOpen, onClose, officerDetails, coveringL
                     data-field-key="letterNumber"
                     value={metadata.letterNumber}
                     onChange={(e) => setMetadata({ ...metadata, letterNumber: e.target.value })}
-                    placeholder="Enter Letter Number"
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                    placeholder={`e.g. 01/MAO/TRN/FRT/${metadata.year || '2026-27'}`}
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 placeholder:text-[11px] placeholder:font-medium dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                   />
                   {letterType === 'safe-custody' && metadata.letterNumber && (
                     <p className="mt-1 text-[10px] text-emerald-600 font-medium">
@@ -542,8 +545,8 @@ export function CoveringLetterModal({ isOpen, onClose, officerDetails, coveringL
                     data-field-key="daoMemoNumber"
                     value={metadata.daoMemoNumber}
                     onChange={(e) => setMetadata({ ...metadata, daoMemoNumber: e.target.value })}
-                    placeholder="Enter Memo Number"
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                    placeholder={`e.g. C1/FERT/21/${metadata.year || '2026-27'}`}
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 placeholder:text-[11px] placeholder:font-medium dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                   />
                 </div>
                 <div>
@@ -561,32 +564,14 @@ export function CoveringLetterModal({ isOpen, onClose, officerDetails, coveringL
                     className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                   />
                 </div>
-                <div>
-                  <label className="mb-1 block text-xs font-bold text-slate-600 dark:text-slate-300">
-                    C&DA MEMO NO.
-                  </label>
-                  <input
-                    type="text"
-                    value={metadata.cdaMemoNumber}
-                    onChange={(e) => setMetadata({ ...metadata, cdaMemoNumber: e.target.value })}
-                    placeholder="Enter C&DA Memo Number"
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                {isAdminUser && (
+                  <CdaMemoAdminControl
+                    cdaMemoNumber={metadata.cdaMemoNumber}
+                    cdaMemoDate={metadata.cdaMemoDate}
+                    onSave={cdaActions.saveCdaMemo}
+                    onDelete={cdaActions.deleteCdaMemo}
                   />
-                </div>
-                <div>
-                  <div className="mb-1 flex items-center justify-between gap-2">
-                    <label className="block text-xs font-bold text-slate-600 dark:text-slate-300">C&DA MEMO DATE</label>
-                    {metadata.cdaMemoDate ? (
-                      <DateClearButton onClick={() => setMetadata({ ...metadata, cdaMemoDate: '' })} />
-                    ) : null}
-                  </div>
-                  <input
-                    type="date"
-                    value={metadata.cdaMemoDate}
-                    onChange={(e) => setMetadata({ ...metadata, cdaMemoDate: e.target.value })}
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
-                  />
-                </div>
+                )}
                 <div>
                   <label className="mb-1 block text-xs font-bold text-slate-600 dark:text-slate-300">OFFICER PHONE NO.</label>
                   <input
@@ -602,7 +587,7 @@ export function CoveringLetterModal({ isOpen, onClose, officerDetails, coveringL
 
             <div className="rounded-xl shadow-sm border border-red-200 bg-red-50/50 p-2 sm:p-6 dark:border-red-800/50 dark:bg-red-950/30">
               <div className="flex items-center justify-between mb-2">
-                <h3 className="text-sm font-black text-red-700 dark:text-red-300">SAMPLE QUEUE</h3>
+                <h3 className="font-[var(--font-heading)] text-sm font-black tracking-wide text-red-700 dark:text-red-300">SAMPLE QUEUE</h3>
                 <div className="flex gap-2">
                   <button
                     type="button"
@@ -647,7 +632,7 @@ export function CoveringLetterModal({ isOpen, onClose, officerDetails, coveringL
                               type="text"
                               value={item.fertilizerName}
                               onChange={(e) => handleFertilizerNameChange(index, e.target.value)}
-                              className="w-full px-1.5 py-1 border border-gray-300 rounded-md text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
+                              className="w-full px-1.5 py-1 border border-gray-300 rounded-md text-xs placeholder:text-[10px] focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
                               placeholder="Enter Fertilizer Name"
                             />
                           </td>
@@ -656,7 +641,7 @@ export function CoveringLetterModal({ isOpen, onClose, officerDetails, coveringL
                               type="text"
                               value={item.sampleCode}
                               onChange={(e) => handleSampleCodeChange(index, e.target.value)}
-                              className={`w-full px-1.5 py-1 border rounded-md text-xs focus:outline-none focus:ring-2 ${
+                              className={`w-full px-1.5 py-1 border rounded-md text-xs placeholder:text-[10px] focus:outline-none focus:ring-2 ${
                                 validationErrors[index]
                                   ? 'border-red-300 focus:ring-red-500 bg-red-50 dark:border-red-700 dark:bg-red-950/40'
                                   : 'border-gray-300 focus:ring-emerald-500 focus:border-emerald-500 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100'
@@ -672,7 +657,7 @@ export function CoveringLetterModal({ isOpen, onClose, officerDetails, coveringL
                               type="text"
                               value={item.quantity}
                               onChange={(e) => handleQuantityChange(index, e.target.value)}
-                              className="w-full px-1.5 py-1 border border-gray-300 rounded-md text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
+                              className="w-full px-1.5 py-1 border border-gray-300 rounded-md text-xs placeholder:text-[10px] focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
                               placeholder="Enter Quantity"
                             />
                           </td>
@@ -758,7 +743,7 @@ export function CoveringLetterModal({ isOpen, onClose, officerDetails, coveringL
                 <FileText className="h-4 w-4 sm:h-5 sm:w-5" />
               </div>
               <div>
-                <h2 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white">Covering Letter Preview</h2>
+                <h2 className="font-[var(--font-heading)] text-base sm:text-lg font-black tracking-tight text-gray-900 dark:text-white">Covering Letter Preview</h2>
                 <p className="text-xs sm:text-sm text-gray-600 dark:text-slate-300">Review the document before downloading</p>
               </div>
             </div>
