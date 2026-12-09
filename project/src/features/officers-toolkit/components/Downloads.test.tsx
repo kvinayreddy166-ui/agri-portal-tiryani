@@ -459,23 +459,20 @@ describe('OfficerRecordsHub (Enhanced Cloudflare R2 Archive)', () => {
         <OfficerRecordsHub />
       </MemoryRouter>
     );
-    expect(html).toContain('Officer Data Access Restricted');
+    expect(html).not.toContain('Officer Data Access Restricted');
     expect(html).not.toContain('Filter by District');
     expect(html).not.toContain('href="/officer-toolkit/qc-dashboard"');
   });
 
-  it('locks District/Division for DAO with enabled Mandal dropdown and locks all 3 dropdowns for MAO', () => {
+  it('hides District/Division/Mandal dropdowns for officers (only Admin sees location filters)', () => {
     const maoHtml = renderToString(
       <MemoryRouter>
         <OfficerRecordsHub />
       </MemoryRouter>
     );
-    expect(maoHtml).toContain('aria-label="Filter by District"');
-    expect(maoHtml).toMatch(/<select[^>]*disabled=""[^>]*aria-label="Filter by District"/);
-    expect(maoHtml).toMatch(/<select[^>]*disabled=""[^>]*aria-label="Filter by Division"/);
-    expect(maoHtml).toMatch(/<select[^>]*disabled=""[^>]*aria-label="Filter by Mandal"/);
-    expect(maoHtml).toContain('Kumurambheem Asifabad');
-    expect(maoHtml).toContain('Tiryani');
+    expect(maoHtml).not.toContain('aria-label="Filter by District"');
+    expect(maoHtml).not.toContain('aria-label="Filter by Division"');
+    expect(maoHtml).not.toContain('aria-label="Filter by Mandal"');
 
     vi.spyOn(AuthContextModule, 'useAuth').mockReturnValueOnce({
       user: { id: 'dao-1', email: 'dao@telangana.gov.in' } as unknown as User,
@@ -518,12 +515,9 @@ describe('OfficerRecordsHub (Enhanced Cloudflare R2 Archive)', () => {
         <OfficerRecordsHub />
       </MemoryRouter>
     );
-    expect(daoHtml).toMatch(/<select[^>]*disabled=""[^>]*aria-label="Filter by District"/);
-    expect(daoHtml).toMatch(/<select[^>]*disabled=""[^>]*aria-label="Filter by Division"/);
-    expect(daoHtml).not.toMatch(/<select[^>]*disabled=""[^>]*aria-label="Filter by Mandal"/);
-    expect(daoHtml).toContain('Mancherial');
-    expect(daoHtml).toContain('All Mandals');
-    expect(daoHtml).not.toContain('Tiryani');
+    expect(daoHtml).not.toContain('aria-label="Filter by District"');
+    expect(daoHtml).not.toContain('aria-label="Filter by Division"');
+    expect(daoHtml).not.toContain('aria-label="Filter by Mandal"');
   });
 
   it('enables district/division/mandal dropdowns for Admin users showing only locations with data', () => {

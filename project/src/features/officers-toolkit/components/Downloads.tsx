@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { PortalLogo } from '../../../shared/components/ui/PortalLogo';
+import { SearchClearButton } from '../../../shared/components/ui/SearchClearButton';
 import {
   Archive,
   AlertTriangle,
@@ -1007,7 +1008,7 @@ export function OfficerRecordsHub() {
     else setLoading(true);
 
     try {
-      if (!accessPolicy.canViewOfficerData) {
+      if (!user && !isAdminUser && !isOfficerUser) {
         setDocuments([]);
         setRecords([]);
         setStorageStats({
@@ -1036,16 +1037,24 @@ export function OfficerRecordsHub() {
         OfficerCloudSyncService.fetchAllOfficerRecords(),
       ]);
 
-      setDocuments(docsData);
-      setStorageStats(statsData);
-      setRecords(formsData);
+      // Admin sees all records; officers see only their own records/documents.
+      const scopedDocs = isAdminUser
+        ? docsData
+        : docsData.filter((doc) => Boolean(user?.id) && doc.user_id === user?.id);
+      const scopedRecords = isAdminUser
+        ? formsData
+        : formsData.filter((rec) => Boolean(user?.id) && rec.officerId === user?.id);
+
+      setDocuments(scopedDocs);
+      setStorageStats(isAdminUser ? statsData : computeStorageOverviewFromDocuments(scopedDocs));
+      setRecords(scopedRecords);
     } catch (err) {
       console.error('Failed to load officer archives:', err);
     } finally {
       setLoading(false);
       setRefreshing(false);
     }
-  }, [accessPolicy.canViewOfficerData]);
+  }, [isAdminUser, isOfficerUser, user]);
 
   useEffect(() => {
     OfficerDocumentArchiveService.initBackgroundSync();
@@ -1441,21 +1450,11 @@ export function OfficerRecordsHub() {
   // Districts/mandals actually present in the loaded documents & records —
   // the admin filter dropdowns only offer locations that have data. Mandal
   // options are scoped to the selected district when one is chosen.
-  // Effective location filter values enforcing designation boundaries
-  const effectiveDistrictFilter = accessPolicy.districtDisabled
-    ? (accessPolicy.assignedDistrict || 'all')
-    : districtFilter;
-  const effectiveDivisionFilter = accessPolicy.divisionDisabled
-    ? 'all'
-    : divisionFilter;
-  const effectiveMandalFilter = accessPolicy.mandalDisabled
-    ? (accessPolicy.assignedMandal || 'all')
-    : mandalFilter;
+  const effectiveDistrictFilter = districtFilter;
+  const effectiveDivisionFilter = divisionFilter;
+  const effectiveMandalFilter = mandalFilter;
 
   const { availableDistricts, divisionOptions, availableMandals } = useMemo(() => {
-    if (!accessPolicy.canViewOfficerData) {
-      return { availableDistricts: [], divisionOptions: [], availableMandals: [] };
-    }
 
     const districtOptions = new Map<string, string>();
     const allDivisions = new Map<string, string>();
@@ -1528,29 +1527,17 @@ export function OfficerRecordsHub() {
     const byName = (a: string, b: string) => a.localeCompare(b);
     const sortedValues = (m?: Map<string, string>) => (m ? Array.from(m.values()).sort(byName) : []);
 
-    let resolvedDistricts: string[];
-    if (accessPolicy.districtDisabled) {
-      const assigned = accessPolicy.assignedDistrict
-        ? normalizeDistrictName(accessPolicy.assignedDistrict)
-        : '';
-      resolvedDistricts = assigned ? [assigned] : [];
-    } else {
-      resolvedDistricts = sortedValues(districtOptions);
-    }
+    const resolvedDistricts = sortedValues(districtOptions);
 
     let resolvedDivisions: string[];
-    if (accessPolicy.divisionDisabled) {
-      resolvedDivisions = accessPolicy.assignedDivision ? [accessPolicy.assignedDivision] : [];
-    } else if (effectiveDistrictFilter !== 'all') {
+    if (effectiveDistrictFilter !== 'all') {
       resolvedDivisions = sortedValues(divisionsByDistrict.get(squashLocationKey(normalizeDistrictName(effectiveDistrictFilter))));
     } else {
       resolvedDivisions = sortedValues(allDivisions);
     }
 
     let resolvedMandals: string[];
-    if (accessPolicy.mandalDisabled) {
-      resolvedMandals = accessPolicy.assignedMandal ? [accessPolicy.assignedMandal] : [];
-    } else if (effectiveDivisionFilter !== 'all') {
+    if (effectiveDivisionFilter !== 'all') {
       const eDivKey = squashLocationKey(effectiveDivisionFilter);
       const map =
         effectiveDistrictFilter !== 'all'
@@ -1569,13 +1556,6 @@ export function OfficerRecordsHub() {
       availableMandals: resolvedMandals,
     };
   }, [
-    accessPolicy.assignedDistrict,
-    accessPolicy.assignedDivision,
-    accessPolicy.assignedMandal,
-    accessPolicy.canViewOfficerData,
-    accessPolicy.districtDisabled,
-    accessPolicy.divisionDisabled,
-    accessPolicy.mandalDisabled,
     allRecords,
     documents,
     effectiveDistrictFilter,
@@ -1584,7 +1564,6 @@ export function OfficerRecordsHub() {
 
   // Filtered Documents
   const filteredDocuments = useMemo(() => {
-    if (!accessPolicy.canViewOfficerData) return [];
     return documents.filter((doc) => {
       if (syncFilter === 'cloud' && doc.upload_status !== 'saved_to_cloud') return false;
       if (syncFilter === 'pending' && doc.upload_status === 'saved_to_cloud') return false;
@@ -1654,7 +1633,6 @@ export function OfficerRecordsHub() {
 
   // Filtered Form Records
   const filteredRecords = useMemo(() => {
-    if (!accessPolicy.canViewOfficerData) return [];
     return allRecords.filter((rec) => {
       if (categoryFilter !== 'all' && getRecordSavedCategory(rec) !== categoryFilter) return false;
       if (commodityFilter !== 'all' && rec.commodity !== commodityFilter) return false;
@@ -1721,21 +1699,20 @@ export function OfficerRecordsHub() {
       yearFilter !== 'all' ||
       monthFilter !== 'all' ||
       dateFilter !== 'all' ||
-      (!accessPolicy.districtDisabled && districtFilter !== 'all') ||
-      (!accessPolicy.divisionDisabled && divisionFilter !== 'all') ||
-      (!accessPolicy.mandalDisabled && mandalFilter !== 'all')
+      (isAdminUser && (
+        districtFilter !== 'all' ||
+        divisionFilter !== 'all' ||
+        mandalFilter !== 'all'
+      ))
   );
 
   // Live filtered data card statistics so KPI cards react to all location/date/category filters
   const displayedStorageStats = useMemo<StorageOverviewStats>(() => {
-    if (!accessPolicy.canViewOfficerData) {
-      return computeStorageOverviewFromDocuments([]);
-    }
     if (documents.length === 0 && !hasActiveUserFilters) {
       return storageStats;
     }
     return computeStorageOverviewFromDocuments(filteredDocuments);
-  }, [accessPolicy.canViewOfficerData, documents.length, filteredDocuments, hasActiveUserFilters, storageStats]);
+  }, [documents.length, filteredDocuments, hasActiveUserFilters, storageStats]);
 
   const filteredPendingSyncCount = useMemo(
     () => filteredRecords.filter((r) => !r.synced).length,
@@ -1915,25 +1892,6 @@ export function OfficerRecordsHub() {
       />
     ) : null;
 
-  if (accessPolicy.isAeo) {
-    return (
-      <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-6 text-center dark:border-amber-900/50 dark:bg-amber-950/30">
-        <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-100 text-amber-700 dark:bg-amber-900/60 dark:text-amber-300">
-          <Archive className="h-6 w-6" />
-        </div>
-        <h3 className="text-base font-bold text-slate-900 dark:text-white">
-          {t('Officer Data Access Restricted', 'అధికారుల డేటా యాక్సెస్ పరిమితం చేయబడింది')}
-        </h3>
-        <p className="mt-1.5 text-xs text-slate-600 dark:text-slate-300">
-          {t(
-            'AEO accounts cannot access QC Dashboard records, officer dropdowns, or departmental downloads.',
-            'AEO ఖాతాలకు క్యూసీ డ్యాష్‌బోర్డ్ రికార్డులు, ఫిల్టర్లు మరియు డౌన్‌లోడ్‌లకు యాక్సెస్ లేదు.'
-          )}
-        </p>
-      </div>
-    );
-  }
-
   return (
     <div className="space-y-6">
       {/* Header and Officer Jurisdiction Banner */}
@@ -2082,8 +2040,9 @@ export function OfficerRecordsHub() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={t('Search name, firm or product...', 'పేరు, డీలర్ లేదా ఉత్పత్తి వెతకండి...')}
-            className="w-full rounded-2xl border border-slate-200 bg-slate-50 py-3 pl-11 pr-4 text-sm text-slate-900 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-100 dark:border-slate-700 dark:bg-slate-800/60 dark:text-white dark:focus:ring-emerald-900/40"
+            className="w-full rounded-2xl border border-slate-200 bg-slate-50 py-3 pl-11 pr-9 text-sm text-slate-900 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-100 dark:border-slate-700 dark:bg-slate-800/60 dark:text-white dark:focus:ring-emerald-900/40"
           />
+          {searchQuery && <SearchClearButton onClick={() => setSearchQuery('')} />}
         </div>
         </div>
 
@@ -2091,9 +2050,9 @@ export function OfficerRecordsHub() {
           {(() => {
             const activeCount = [
               syncFilter !== 'all',
-              !accessPolicy.districtDisabled && districtFilter !== 'all',
-              !accessPolicy.divisionDisabled && divisionFilter !== 'all',
-              !accessPolicy.mandalDisabled && mandalFilter !== 'all',
+              isAdminUser && districtFilter !== 'all',
+              isAdminUser && divisionFilter !== 'all',
+              isAdminUser && mandalFilter !== 'all',
               categoryFilter !== 'all',
               commodityFilter !== 'all',
               yearFilter !== 'all',
@@ -2133,58 +2092,43 @@ export function OfficerRecordsHub() {
           </div>
           )}
 
-          {/* Designation-scoped district/division/mandal filters (hidden for AEO) */}
-          {accessPolicy.canViewOfficerData && (
+          {/* District/Division/Mandal filters (Admin only — officers only see their own documents) */}
+          {isAdminUser && (
             <>
               <select
                 value={effectiveDistrictFilter}
-                disabled={accessPolicy.districtDisabled}
                 aria-label={t('Filter by District', 'జిల్లా ద్వారా ఫిల్టర్')}
                 onChange={(e) => {
-                  if (accessPolicy.districtDisabled) return;
                   setDistrictFilter(e.target.value);
                   setDivisionFilter('all');
                   setMandalFilter('all');
                 }}
-                className={`rounded-full border px-3 py-1.5 text-[11px] font-black outline-none transition disabled:cursor-not-allowed disabled:opacity-75 ${
+                className={`rounded-full border px-3 py-1.5 text-[11px] font-black outline-none transition ${
                   effectiveDistrictFilter !== 'all'
                     ? 'border-emerald-500 bg-emerald-50/80 text-emerald-900 ring-1 ring-emerald-500/30 dark:border-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-200'
                     : 'border-slate-200 bg-white text-slate-700 focus:border-emerald-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
                 }`}
               >
-                {!accessPolicy.districtDisabled && (
-                  <option value="all">{t('All Districts', 'అన్ని జిల్లాలు')}</option>
-                )}
-                {accessPolicy.districtDisabled && availableDistricts.length === 0 && (
-                  <option value="all">{t('Assigned District', 'కేటాయించిన జిల్లా')}</option>
-                )}
+                <option value="all">{t('All Districts', 'అన్ని జిల్లాలు')}</option>
                 {availableDistricts.map((district) => (
                   <option key={district} value={district}>{district}</option>
                 ))}
               </select>
 
               <select
-                value={accessPolicy.divisionDisabled ? (accessPolicy.assignedDivision || 'all') : divisionFilter}
-                disabled={accessPolicy.divisionDisabled}
+                value={divisionFilter}
                 aria-label={t('Filter by Division', 'డివిజన్ ద్వారా ఫిల్టర్')}
                 onChange={(e) => {
-                  if (accessPolicy.divisionDisabled) return;
                   setDivisionFilter(e.target.value);
                   setMandalFilter('all');
                 }}
-                className={`rounded-full border px-3 py-1.5 text-[11px] font-black outline-none transition disabled:cursor-not-allowed disabled:opacity-75 ${
-                  (accessPolicy.divisionDisabled ? Boolean(accessPolicy.assignedDivision) : divisionFilter !== 'all')
+                className={`rounded-full border px-3 py-1.5 text-[11px] font-black outline-none transition ${
+                  divisionFilter !== 'all'
                     ? 'border-emerald-500 bg-emerald-50/80 text-emerald-900 ring-1 ring-emerald-500/30 dark:border-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-200'
                     : 'border-slate-200 bg-white text-slate-700 focus:border-emerald-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
                 }`}
               >
-                {!accessPolicy.divisionDisabled ? (
-                  <option value="all">{t('All Divisions', 'అన్ని డివిజన్లు')}</option>
-                ) : (
-                  !accessPolicy.assignedDivision && (
-                    <option value="all">{t('All Divisions (District-wide)', 'అన్ని డివిజన్లు (జిల్లా వ్యాప్తంగా)')}</option>
-                  )
-                )}
+                <option value="all">{t('All Divisions', 'అన్ని డివిజన్లు')}</option>
                 {divisionOptions.map((div) => (
                   <option key={div} value={div}>{div}</option>
                 ))}
@@ -2192,24 +2136,17 @@ export function OfficerRecordsHub() {
 
               <select
                 value={effectiveMandalFilter}
-                disabled={accessPolicy.mandalDisabled}
                 aria-label={t('Filter by Mandal', 'మండలం ద్వారా ఫిల్టర్')}
                 onChange={(e) => {
-                  if (accessPolicy.mandalDisabled) return;
                   setMandalFilter(e.target.value);
                 }}
-                className={`rounded-full border px-3 py-1.5 text-[11px] font-black outline-none transition disabled:cursor-not-allowed disabled:opacity-75 ${
+                className={`rounded-full border px-3 py-1.5 text-[11px] font-black outline-none transition ${
                   effectiveMandalFilter !== 'all'
                     ? 'border-emerald-500 bg-emerald-50/80 text-emerald-900 ring-1 ring-emerald-500/30 dark:border-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-200'
                     : 'border-slate-200 bg-white text-slate-700 focus:border-emerald-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
                 }`}
               >
-                {!accessPolicy.mandalDisabled && (
-                  <option value="all">{t('All Mandals', 'అన్ని మండలం')}</option>
-                )}
-                {accessPolicy.mandalDisabled && availableMandals.length === 0 && (
-                  <option value="all">{t('Assigned Mandal', 'కేటాయించిన మండలం')}</option>
-                )}
+                <option value="all">{t('All Mandals', 'అన్ని మండలం')}</option>
                 {availableMandals.map((mandal) => (
                   <option key={mandal} value={mandal}>{mandal}</option>
                 ))}
@@ -2388,9 +2325,9 @@ export function OfficerRecordsHub() {
               setClearSpinning(true);
               window.setTimeout(() => setClearSpinning(false), 600);
               setSearchQuery('');
-              if (!accessPolicy.districtDisabled) setDistrictFilter('all');
-              if (!accessPolicy.divisionDisabled) setDivisionFilter('all');
-              if (!accessPolicy.mandalDisabled) setMandalFilter('all');
+              setDistrictFilter('all');
+              setDivisionFilter('all');
+              setMandalFilter('all');
               setSyncFilter('all');
               setCategoryFilter('all');
               setCommodityFilter('all');

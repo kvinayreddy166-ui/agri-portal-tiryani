@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { FolderOpen, Loader2, RefreshCw, Eye, Power, PowerOff, Trash2, Search, ChevronLeft, ChevronRight, FileText, RotateCw } from 'lucide-react';
 import { PageHeader } from '../../../shared/components/ui/PageHeader';
+import { SearchClearButton } from '../../../shared/components/ui/SearchClearButton';
 import { ToastContainer, useToast } from '../../../shared/components/ui/Toast';
 import { useConfirmDialog } from '../../../shared/components/ui/useConfirmDialog';
 import { useAuth } from '../../../shared/context/AuthContext';
@@ -101,11 +102,19 @@ export function KnowledgeDocumentLibrary() {
         <div className="relative min-w-[200px] flex-1">
           <Search className="absolute left-2 top-2.5 h-4 w-4 text-slate-400" />
           <input
-            className="w-full rounded-xl border border-slate-300 py-2 pl-8 pr-3 text-sm font-semibold dark:border-slate-700 dark:bg-slate-900"
+            className="w-full rounded-xl border border-slate-300 py-2 pl-8 pr-8 text-sm font-semibold dark:border-slate-700 dark:bg-slate-900"
             placeholder="Search by title..."
             value={search}
             onChange={(e) => { setSearch(e.target.value); setPage(1); }}
           />
+          {search && (
+            <SearchClearButton
+              onClick={() => {
+                setSearch('');
+                setPage(1);
+              }}
+            />
+          )}
         </div>
         <select value={statusFilter} onChange={(e) => { setStatusFilter(e.target.value); setPage(1); }} className="rounded-xl border border-slate-300 px-2 py-2 text-sm font-semibold dark:border-slate-700 dark:bg-slate-900">
           <option value="">All statuses</option>

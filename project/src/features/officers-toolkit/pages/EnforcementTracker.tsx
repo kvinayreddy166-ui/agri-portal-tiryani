@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { localTodayDate } from '../../../shared/utils/dateUtils';
+import { SearchClearButton } from '../../../shared/components/ui/SearchClearButton';
 import {
   AlertTriangle,
   Ban,
@@ -995,8 +996,9 @@ export function EnforcementTracker({
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder={t('Search dealer or sample code...', 'డీలర్ లేదా నమూనా కోడ్ వెతకండి...')}
-          className="w-full rounded-xl border border-slate-200/90 bg-white py-2.5 pl-10 pr-4 text-xs sm:text-sm text-slate-900 shadow-2xs outline-none focus:border-emerald-500 dark:border-slate-800 dark:bg-slate-900 dark:text-white"
+          className="w-full rounded-xl border border-slate-200/90 bg-white py-2.5 pl-10 pr-9 text-xs sm:text-sm text-slate-900 shadow-2xs outline-none focus:border-emerald-500 dark:border-slate-800 dark:bg-slate-900 dark:text-white"
         />
+        {searchQuery && <SearchClearButton onClick={() => setSearchQuery('')} />}
       </div>
 
       {!externalFilters && (

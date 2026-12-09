@@ -1,4 +1,5 @@
 import { localTodayDate } from '../../../shared/utils/dateUtils';
+import { SearchClearButton } from '../../../shared/components/ui/SearchClearButton';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ClipboardCheck, Eye, FileDown, FolderOpen, RotateCcw, Save, Search, Trash2 } from 'lucide-react';
@@ -760,8 +761,9 @@ export function FertilizerDealerInspection({ embedded = false }: { embedded?: bo
                 value={draftsSearch}
                 onChange={(event) => setDraftsSearch(event.target.value)}
                 placeholder="Search saved inspections"
-                className="w-full rounded-lg border border-slate-200 dark:border-slate-700 py-2 pl-9 pr-3 text-sm outline-none focus:border-sky-500 focus:ring-4 focus:ring-sky-100"
+                className="w-full rounded-lg border border-slate-200 dark:border-slate-700 py-2 pl-9 pr-8 text-sm outline-none focus:border-sky-500 focus:ring-4 focus:ring-sky-100"
               />
+              {draftsSearch && <SearchClearButton onClick={() => setDraftsSearch('')} />}
             </div>
           </div>
           {drafts.length === 0 ? (

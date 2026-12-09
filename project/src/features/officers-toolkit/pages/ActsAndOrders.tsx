@@ -1,5 +1,6 @@
 import React, { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { SearchClearButton } from '../../../shared/components/ui/SearchClearButton';
 import {
   AlertTriangle,
   ArrowRight,
@@ -676,8 +677,9 @@ function InsecticideFormsPanel({ search, onSearchChange, onViewForm, accent = 'a
             value={search}
             onChange={(event) => onSearchChange(event.target.value)}
             placeholder={t('Search form, clause or register...', 'ఫారమ్, క్లాజు లేదా రిజిస్టర్‌ను వెతకండి...')}
-            className={`w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-9 pr-3 text-sm outline-none ${acc.focus} focus:ring-4 dark:border-slate-700 dark:bg-slate-950 dark:text-white`}
+            className={`w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-9 pr-8 text-sm outline-none ${acc.focus} focus:ring-4 dark:border-slate-700 dark:bg-slate-950 dark:text-white`}
           />
+          {search && <SearchClearButton onClick={() => onSearchChange('')} />}
         </div>
       </div>
       <div className="grid gap-2 md:grid-cols-2">
@@ -801,8 +803,9 @@ function FertilizerClausesPanel({
             value={search}
             onChange={(event) => onSearchChange(event.target.value)}
             placeholder={searchPlaceholder}
-            className={`w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-9 pr-3 text-sm outline-none ${acc.focus} focus:ring-4 dark:border-slate-700 dark:bg-slate-950 dark:text-white`}
+            className={`w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-9 pr-8 text-sm outline-none ${acc.focus} focus:ring-4 dark:border-slate-700 dark:bg-slate-950 dark:text-white`}
           />
+          {search && <SearchClearButton onClick={() => onSearchChange('')} />}
         </div>
       </div>
       {cards.length > 0 ? (
@@ -853,8 +856,9 @@ function FertilizerSchedulesPanel({ search, onSearchChange }: { search: string; 
             value={search}
             onChange={(event) => onSearchChange(event.target.value)}
             placeholder={t('Search schedule or tolerance...', 'షెడ్యూల్ లేదా టాలరెన్స్‌ను వెతకండి...')}
-            className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-9 pr-3 text-sm outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+            className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-9 pr-8 text-sm outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
           />
+          {search && <SearchClearButton onClick={() => onSearchChange('')} />}
         </div>
       </div>
       <div className="grid gap-2 md:grid-cols-2">
@@ -1600,8 +1604,9 @@ function FertilizerFormsPanel({
             value={search}
             onChange={(event) => onSearchChange(event.target.value)}
             placeholder={isTe ? 'ఫారమ్ నంబర్ లేదా క్లాజును వెతకండి...' : 'Search form no. or clause...'}
-            className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-9 pr-3 text-sm outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+            className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-9 pr-8 text-sm outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
           />
+          {search && <SearchClearButton onClick={() => onSearchChange('')} />}
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-1.5">
           {fertilizerFormCategories.map((item) => (
@@ -1947,8 +1952,9 @@ function EnforcementDutiesPanel({ config }: { config: EnforcementDutiesConfig })
                   value={offenceSearch}
                   onChange={(event) => setOffenceSearch(event.target.value)}
                   placeholder={isTe ? (config.accent === 'amber' ? 'నేరం లేదా సెక్షన్ 29 ని వెతకండి...' : 'నేరం లేదా నిబంధనను వెతకండి...') : config.offenceSearchPlaceholder}
-                  className={`w-full rounded-lg border border-slate-200 bg-white py-2.5 pl-9 pr-3 text-sm outline-none ${t.focus} focus:ring-4 dark:border-slate-700 dark:bg-slate-950 dark:text-white`}
+                  className={`w-full rounded-lg border border-slate-200 bg-white py-2.5 pl-9 pr-8 text-sm outline-none ${t.focus} focus:ring-4 dark:border-slate-700 dark:bg-slate-950 dark:text-white`}
                 />
+                {offenceSearch && <SearchClearButton onClick={() => setOffenceSearch('')} />}
               </div>
               <FcoOffencesSection
                 entries={filteredOffences}

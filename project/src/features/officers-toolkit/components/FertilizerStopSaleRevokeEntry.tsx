@@ -1,4 +1,5 @@
 import { localTodayDate } from '../../../shared/utils/dateUtils';
+import { SearchClearButton } from '../../../shared/components/ui/SearchClearButton';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Edit3, Eye, FolderOpen, Plus, RotateCcw, Save, Search, Trash2, X } from 'lucide-react';
 import { ActionButton } from '../../../shared/components/ui/DesignSystem';
@@ -802,8 +803,9 @@ export function FertilizerStopSaleRevokeEntry({ prefill }: { prefill?: SavedFert
               value={savedSearch}
               onChange={(event) => setSavedSearch(event.target.value)}
               placeholder="Search saved orders"
-              className="w-full rounded-lg border border-slate-200 dark:border-slate-700 py-2 pl-9 pr-3 text-sm outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100"
+              className="w-full rounded-lg border border-slate-200 dark:border-slate-700 py-2 pl-9 pr-8 text-sm outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100"
             />
+            {savedSearch && <SearchClearButton onClick={() => setSavedSearch('')} />}
           </div>
         <div className="overflow-x-auto rounded-lg border border-slate-100 dark:border-slate-800">
           <table className="w-full min-w-[640px] text-left text-sm">

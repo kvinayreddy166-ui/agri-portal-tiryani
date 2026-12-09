@@ -8,6 +8,7 @@ import { useLanguage } from '../../../shared/context/LanguageContext';
 import { FERTILIZER_TYPES } from '../lib/fertilizerConstants';
 import { cachedSupabaseRows } from '../../../shared/lib/offlineCache';
 import { IconButton } from '../../../shared/components/ui/DesignSystem';
+import { SearchClearButton } from '../../../shared/components/ui/SearchClearButton';
 import { totalValue } from '../lib/excelTotals';
 import { addTableSheet, createExcelWorkbook, saveStyledWorkbook, type ExcelCellValue } from '../../../shared/utils/styledExcel';
 import {
@@ -430,8 +431,9 @@ export function StockInventory() {
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
               placeholder="Search dealer, product, invoice"
-              className="w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm font-semibold text-slate-950 outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+              className="w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-8 text-sm font-semibold text-slate-950 outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
             />
+            {searchInput && <SearchClearButton onClick={() => setSearchInput('')} />}
           </div>
         </div>
         <button

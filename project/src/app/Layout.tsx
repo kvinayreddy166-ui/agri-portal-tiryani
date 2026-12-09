@@ -120,6 +120,7 @@ export function Layout({ children, currentPage, onNavigate, onBack }: LayoutProp
 
   const userMeta = (user?.user_metadata ?? {}) as { name?: string; full_name?: string; display_name?: string; designation?: string };
   const profileName = officerProfile?.full_name || userMeta.full_name || userMeta.name || userMeta.display_name || user?.email?.split('@')[0] || 'User';
+  const profileInitial = profileName.trim().charAt(0).toUpperCase() || user?.email?.charAt(0).toUpperCase() || 'U';
   const profileRole = officerProfile?.designation || userMeta.designation || (isAdminUser ? t('Administrator', 'నిర్వాహకుడు') : isDealerUser ? dealerName || t('Dealer', 'డీలర్') : isOfficer ? t('Agriculture Officer', 'వ్యవసాయ అధికారి') : t('View access', 'చూడే ప్రవేశం'));
 
   const menuItemIds = useMemo(() => new Set(MODULE_MENU_ITEMS.map((item) => item.id)), []);
@@ -215,7 +216,7 @@ export function Layout({ children, currentPage, onNavigate, onBack }: LayoutProp
                 aria-haspopup="menu"
               >
                 <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-gold-400 to-gold-600 text-[11px] font-black text-white ring-2 ring-white/25">
-                  {user?.email?.charAt(0).toUpperCase()}
+                  {profileInitial}
                 </span>
                 {profileOpen && <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-gold-400" aria-hidden />}
               </button>
@@ -232,7 +233,7 @@ export function Layout({ children, currentPage, onNavigate, onBack }: LayoutProp
                 >
                   <div className="flex items-center gap-2.5 border-b border-slate-100 px-3.5 py-3 dark:border-slate-800">
                     <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-gold-400 to-gold-600 text-sm font-black text-white ring-2 ring-gold-100 dark:ring-slate-700">
-                      {user?.email?.charAt(0).toUpperCase()}
+                      {profileInitial}
                     </div>
                     <div className="min-w-0">
                       <p className="truncate text-sm font-black">{profileName}</p>
@@ -373,7 +374,7 @@ export function Layout({ children, currentPage, onNavigate, onBack }: LayoutProp
         <div className="border-t border-slate-200 bg-slate-50 p-3 pb-[calc(0.75rem_+_env(safe-area-inset-bottom))] dark:border-slate-800 dark:bg-slate-900/70">
           <div className="mb-2 flex items-center gap-2.5 rounded-xl border border-white bg-white px-2.5 py-2 shadow-sm dark:border-slate-800 dark:bg-slate-950">
             <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 text-xs font-black text-white shadow-sm">
-              {profileName.charAt(0).toUpperCase()}
+              {profileInitial}
             </div>
             <div className="min-w-0 flex-1">
               <p className="truncate text-xs font-black text-slate-900 dark:text-white">{profileName}</p>

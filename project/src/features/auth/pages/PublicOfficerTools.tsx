@@ -13,6 +13,7 @@ import {
   Sprout,
 } from 'lucide-react';
 import { BackButton } from '../../../shared/components/ui/BackButton';
+import { SearchClearButton } from '../../../shared/components/ui/SearchClearButton';
 import { ModulePageHeader } from '../../../shared/components/ui/ModulePageHeader';
 import { FileTypeIcon } from '../../../shared/components/ui/FileTypeIcon';
 import { PortalLogo } from '../../../shared/components/ui/PortalLogo';
@@ -742,14 +743,15 @@ export function PublicOfficerTools() {
 
           {formsLibraryOpen && (
             <div className="mt-4 space-y-3">
-              <div>
+              <div className="relative">
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder={t('🔍 Search forms, acts or manuals...', '🔍 ఫారాలు, చట్టాలు వెతకండి...')}
-                  className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-2.5 text-sm font-semibold text-slate-950 dark:text-white outline-none transition focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100"
+                  className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 py-2.5 pl-4 pr-9 text-sm font-semibold text-slate-950 dark:text-white outline-none transition focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100"
                 />
+                {searchQuery && <SearchClearButton onClick={() => setSearchQuery('')} />}
               </div>
 
               {/* Sub-group filter tabs */}

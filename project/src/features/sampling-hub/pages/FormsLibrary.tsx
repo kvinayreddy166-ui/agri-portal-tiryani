@@ -646,7 +646,6 @@ export function FormsLibrary() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3.5">
           {folders.map((folder) => {
             const isSelected = selectedFolder === folder.id;
-            const count = folderCounts[folder.id] || 0;
             const FolderIcon = folder.icon;
 
             return (
@@ -677,9 +676,6 @@ export function FormsLibrary() {
                   <div className="min-w-0">
                     <span className="block truncate text-sm font-black font-[var(--font-heading)]">
                       {language === 'te' ? folder.telugu : folder.label}
-                    </span>
-                    <span className={`block text-[11px] font-semibold ${isSelected ? 'text-emerald-200' : 'text-slate-400 dark:text-slate-500'}`}>
-                      {count} {t(count === 1 ? 'file' : 'files', count === 1 ? 'ఫైల్' : 'ఫైళ్లు')}
                     </span>
                   </div>
                 </div>

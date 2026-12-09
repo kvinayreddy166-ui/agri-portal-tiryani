@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { SearchClearButton } from '../../../shared/components/ui/SearchClearButton';
 import { ChevronDown, Edit3, Eye, FileText, FolderOpen, Plus, RotateCcw, Save, Search, Trash2, X } from 'lucide-react';
 import { ActionButton } from '../../../shared/components/ui/DesignSystem';
 import { ExportActionsMenu } from './ExportActionsMenu';
@@ -861,8 +862,9 @@ export function ShowCauseNoticeEntry({ lockedCategory }: { lockedCategory?: Noti
                 value={savedSearch}
                 onChange={(event) => setSavedSearch(event.target.value)}
                 placeholder="Search saved notices"
-                className="w-full rounded-lg border border-slate-200 dark:border-slate-700 py-2 pl-9 pr-3 text-sm outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100"
+                className="w-full rounded-lg border border-slate-200 dark:border-slate-700 py-2 pl-9 pr-8 text-sm outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100"
               />
+              {savedSearch && <SearchClearButton onClick={() => setSavedSearch('')} />}
             </div>
             <div className="overflow-x-auto rounded-lg border border-slate-100 dark:border-slate-800">
               <table className="w-full min-w-[760px] text-left text-sm">

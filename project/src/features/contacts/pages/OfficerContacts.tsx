@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { Phone, Search, User, Building2, Filter, MessageCircle, Loader2, Users } from 'lucide-react';
 import { ModulePageHeader } from '../../../shared/components/ui/ModulePageHeader';
 import { ToolkitPageHeader } from '../../../shared/components/ui/ToolkitPageHeader';
+import { SearchClearButton } from '../../../shared/components/ui/SearchClearButton';
 import { useAuth } from '../../../shared/context/AuthContext';
 import { useLanguage } from '../../../shared/context/LanguageContext';
 import { AEO_DISTRICTS } from '../data/aeoDistricts';
@@ -492,8 +493,9 @@ export function OfficerContacts() {
             placeholder={t('Search contacts...', 'పరిచయాలను వెతకండి...')}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full rounded-lg border border-emerald-200/60 bg-white py-2 pl-9 pr-3 text-sm font-semibold text-slate-900 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 dark:border-emerald-800/50 dark:bg-slate-900/80 dark:text-white dark:focus:ring-emerald-900/30"
+            className="w-full rounded-lg border border-emerald-200/60 bg-white py-2 pl-9 pr-8 text-sm font-semibold text-slate-900 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 dark:border-emerald-800/50 dark:bg-slate-900/80 dark:text-white dark:focus:ring-emerald-900/30"
           />
+          {searchQuery && <SearchClearButton onClick={() => setSearchQuery('')} />}
         </div>
 
         {/* Filter Grid */}

@@ -3,6 +3,7 @@ import { CheckCircle2, Plus, RefreshCw, Search, Trash2, Upload, Phone, User, Bui
 import { supabase } from '../../../shared/lib/supabase';
 import { fetchAllRows } from '../../../shared/lib/pagedFetch';
 import { DivisionPicker } from '../../../shared/components/ui/DivisionPicker';
+import { SearchClearButton } from '../../../shared/components/ui/SearchClearButton';
 import { useConfirmDialog } from '../../../shared/components/ui/useConfirmDialog';
 import { useLanguage } from '../../../shared/context/LanguageContext';
 
@@ -306,8 +307,9 @@ export function OfficerContactsAdmin() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder={t('Search contacts...', 'సంప్రదింపులను వెతకండి...')}
-              className="w-full rounded-lg border border-slate-200 py-2 pl-9 pr-3 text-sm font-semibold dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+              className="w-full rounded-lg border border-slate-200 py-2 pl-9 pr-8 text-sm font-semibold dark:border-slate-700 dark:bg-slate-950 dark:text-white"
             />
+            {search && <SearchClearButton onClick={() => setSearch('')} />}
           </div>
         </div>
       </section>

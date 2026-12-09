@@ -4,6 +4,7 @@ import { supabase } from '../../../shared/lib/supabase';
 import { useAuth } from '../../../shared/context/AuthContext';
 import { useLanguage } from '../../../shared/context/LanguageContext';
 import { PageHeader } from '../../../shared/components/ui/PageHeader';
+import { SearchClearButton } from '../../../shared/components/ui/SearchClearButton';
 import { FileActionButtons } from '../../../shared/components/ui/FileActionButtons';
 import { FileTypeIcon } from '../../../shared/components/ui/FileTypeIcon';
 import { inferFileTypeFromName, getFileTypeLabel } from '../../../shared/lib/fileTypes';
@@ -438,12 +439,13 @@ export function FileDirectory() {
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
           <input
-            type="search"
+            type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={t('Search files or folders...', 'ఫైళ్లు లేదా ఫోల్డర్లు వెతకండి...')}
-            className="w-full rounded-xl border border-slate-300 py-3 pl-10 pr-4 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+            className="w-full rounded-xl border border-slate-300 py-3 pl-10 pr-9 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
           />
+          {search && <SearchClearButton onClick={() => setSearch('')} />}
         </div>
         <select
           value={filterType}

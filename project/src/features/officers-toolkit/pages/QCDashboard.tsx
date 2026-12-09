@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import { SearchClearButton } from '../../../shared/components/ui/SearchClearButton';
 import {
   Activity,
   AlertTriangle,
@@ -856,7 +857,7 @@ export function SupervisorCommandDashboard() {
             type="button"
             onClick={() => void loadData(true)}
             disabled={refreshing}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-3.5 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-emerald-800 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300 bg-white px-3.5 py-2 text-xs font-bold text-emerald-800 shadow-xs transition hover:bg-emerald-50 disabled:opacity-50 dark:border-emerald-700 dark:bg-slate-900 dark:text-emerald-300 dark:hover:bg-emerald-950/40"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`} />
             <span>{t('Refresh', 'రిఫ్రెష్')}</span>
@@ -904,11 +905,11 @@ export function SupervisorCommandDashboard() {
           onClick={() => setSearchParams({ view: 'tracker', tab: searchParams.get('tab') || 'scorecards' })}
           className={`inline-flex flex-1 sm:flex-initial items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-extrabold transition ${
             activeView === 'tracker'
-              ? 'bg-gradient-to-r from-amber-600 to-orange-600 text-white shadow-md ring-1 ring-amber-900/20'
-              : 'bg-white/80 text-slate-700 shadow-2xs ring-1 ring-slate-200/80 hover:bg-white hover:text-amber-800 dark:bg-slate-800 dark:text-slate-200 dark:ring-slate-700 dark:hover:bg-slate-700'
+              ? 'bg-gradient-to-r from-[#B47B11] to-[#8F6113] text-white shadow-md ring-1 ring-[#6D4A12]/30'
+              : 'bg-white/80 text-slate-700 shadow-2xs ring-1 ring-slate-200/80 hover:bg-white hover:text-[#7A510A] dark:bg-slate-800 dark:text-slate-200 dark:ring-slate-700 dark:hover:bg-slate-700'
           }`}
         >
-          <Gavel className={`h-4 w-4 ${activeView === 'tracker' ? 'text-white' : 'text-amber-600 dark:text-amber-400'}`} />
+          <Gavel className={`h-4 w-4 ${activeView === 'tracker' ? 'text-white' : 'text-[#9A670E] dark:text-amber-300'}`} />
           <span>{t('Tracking', 'ట్రాకింగ్')}</span>
         </button>
       </div>
@@ -1087,8 +1088,16 @@ export function SupervisorCommandDashboard() {
                   setRecordsPage(1);
                 }}
                 placeholder={t('Search ref no., firm or location…', 'రిఫరెన్స్, సంస్థ లేదా ప్రాంతం వెతకండి…')}
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-xs font-medium text-slate-800 outline-none placeholder:text-ellipsis focus:border-emerald-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-8 text-xs font-medium text-slate-800 outline-none placeholder:text-ellipsis focus:border-emerald-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
               />
+              {recordSearch && (
+                <SearchClearButton
+                  onClick={() => {
+                    setRecordSearch('');
+                    setRecordsPage(1);
+                  }}
+                />
+              )}
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
@@ -1175,7 +1184,7 @@ export function SupervisorCommandDashboard() {
                     setExportingRecordsExcel(false);
                   }
                 }}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-3 py-1.5 text-[11px] font-bold text-white shadow-xs transition hover:bg-emerald-800 disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-green-600 px-3 py-1.5 text-[11px] font-bold text-white shadow-xs transition hover:bg-green-700 disabled:opacity-50"
               >
                 {exportingRecordsExcel ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -1573,7 +1582,7 @@ export function SupervisorCommandDashboard() {
                 type="button"
                 onClick={() => void handleExportExcel()}
                 disabled={filteredScorecardRows.length === 0 || exportingExcel}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-3 py-1.5 text-[11px] font-bold text-white shadow-xs transition hover:bg-emerald-800 disabled:opacity-40"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-green-600 px-3 py-1.5 text-[11px] font-bold text-white shadow-xs transition hover:bg-green-700 disabled:opacity-40"
               >
                 {exportingExcel ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -1595,8 +1604,16 @@ export function SupervisorCommandDashboard() {
                 setScorecardPage(1);
               }}
               placeholder={t('Search district, division, mandal…', 'జిల్లా, డివిజన్, మండలం వెతకండి…')}
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-xs font-medium text-slate-800 outline-none focus:border-emerald-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-8 text-xs font-medium text-slate-800 outline-none focus:border-emerald-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
             />
+            {scorecardSearch && (
+              <SearchClearButton
+                onClick={() => {
+                  setScorecardSearch('');
+                  setScorecardPage(1);
+                }}
+              />
+            )}
           </div>
         </div>
 

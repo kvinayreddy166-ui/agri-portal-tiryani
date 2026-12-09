@@ -9,6 +9,7 @@ import {
   financialYearRange,
 } from '../lib/stockInventory';
 import { IconButton } from '../../../shared/components/ui/DesignSystem';
+import { SearchClearButton } from '../../../shared/components/ui/SearchClearButton';
 import { appendSheetWithTotals, appendSummarySheet, totalValue } from '../lib/excelTotals';
 import { createExcelWorkbook, saveStyledWorkbook } from '../../../shared/utils/styledExcel';
 import { Spinner } from '../../../shared/components/ui/Spinner';
@@ -286,10 +287,11 @@ export default function StockReceiptsSales() {
             <option value="receipt">{t('Receipt', 'రసీదు')}</option>
             <option value="sale">{t('Sale', 'అమ్మకం')}</option>
           </select>
-          <label className="relative md:col-span-2">
+          <div className="relative md:col-span-2">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-slate-500" />
-            <input value={searchTerm} onChange={(event) => setSearchTerm(event.target.value)} placeholder={t('Search dealer, product, batch', 'డీలర్, ఉత్పత్తి, బ్యాచ్ వెతకండి')} className="w-full rounded-lg border border-slate-300 dark:border-slate-600 py-2 pl-9 pr-3 text-sm font-bold" />
-          </label>
+            <input value={searchTerm} onChange={(event) => setSearchTerm(event.target.value)} placeholder={t('Search dealer, product, batch', 'డీలర్, ఉత్పత్తి, బ్యాచ్ వెతకండి')} className="w-full rounded-lg border border-slate-300 dark:border-slate-600 py-2 pl-9 pr-8 text-sm font-bold" />
+            {searchTerm && <SearchClearButton onClick={() => setSearchTerm('')} />}
+          </div>
         </div>
       </section>
 
