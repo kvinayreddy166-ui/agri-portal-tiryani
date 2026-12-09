@@ -3,6 +3,7 @@ import { Navigate } from 'react-router-dom';
 import { PageLoader, PublicReadOnlyShell, SafeSuspense } from './loading';
 import {
   AgrochemicalDatabase,
+  AgriInputs,
   ActsAndOrders,
   AcreageCalculator,
   Reports,
@@ -176,6 +177,8 @@ export function PageSwitch({ currentPage, isAdminUser, isTestUser, isOfficerUser
       return <LicenseServices />;
     case 'agrochemicals':
       return <AgrochemicalDatabase />;
+    case 'agri-inputs':
+      return <AgriInputs />;
     case 'farm-calculators':
       return <FarmCalculators />;
     case 'acreage-calculator':
@@ -403,6 +406,8 @@ export function PublicPageSwitch({ currentPage, onPublicShellHome }: PublicPageS
       return <PublicToolkitPage><LicenseServices /></PublicToolkitPage>;
     case 'agrochemicals':
       return <PublicToolkitPage><AgrochemicalDatabase /></PublicToolkitPage>;
+    case 'agri-inputs':
+      return <PublicToolkitPage><AgriInputs /></PublicToolkitPage>;
     case 'farm-calculators':
       return <PublicToolkitPage><FarmCalculators /></PublicToolkitPage>;
     case 'acreage-calculator':

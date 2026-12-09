@@ -85,10 +85,10 @@ const MODULE_HIGHLIGHTS: ModuleHighlight[] = [
   },
   {
     icon: FlaskConical,
-    title: 'Agrochemicals',
-    titleTe: 'వ్యవసాయ రసాయనాల భాండాగారం',
-    desc: 'Exhaustive repository of fertilizers, insecticides, fungicides & herbicides with fertilizer standards, active formulations, and pre-harvest intervals.',
-    descTe: 'ఎరువులు, పురుగుమందులు, శిలీంద్రనాశినులు & కలుపు మందుల సాంకేతిక ప్రమాణాలు, క్రియాశీల రసాయనాలు మరియు మోతాదులు.',
+    title: 'CIBRC Recommendations',
+    titleTe: 'CIBRC సిఫార్సులు',
+    desc: 'Exhaustive repository of CIB&RC approved insecticides, fungicides & herbicides with registered crops, target pests, dosages, waiting periods & antidote info.',
+    descTe: 'CIB&RC ఆమోదించిన పురుగుమందులు, శిలీంద్రనాశినులు & కలుపు మందుల సాంకేతిక వివరాలు, మోతాదులు.',
     badge: 'Public Reference',
     badgeTe: 'ప్రజా సమాచారం',
     badgeColor: 'gold',
@@ -1295,7 +1295,7 @@ export function LandingPage() {
                 </li>
                 <li>
                   <button type="button" onClick={() => navigate(user ? '/officer-toolkit/agrochemicals' : '/login')} className="cursor-pointer font-semibold text-[#166534] hover:underline">
-                    {t('Agrochemicals', 'వ్యవసాయ రసాయనాలు')}
+                    {t('CIBRC Recommendations', 'CIBRC సిఫార్సులు')}
                   </button>
                 </li>
                 <li>

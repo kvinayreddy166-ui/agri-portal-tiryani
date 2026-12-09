@@ -4,7 +4,7 @@ import {
   FolderOpen, Database, BookOpen, CalendarDays,
   Phone, FileCheck, Files, Users,
   ClipboardCheck, FlaskConical, Calculator, Stethoscope, Scale,
-  Globe, Store, Building2, MessageSquarePlus, MessageSquareWarning, type LucideIcon,
+  Globe, Store, Building2, MessageSquarePlus, MessageSquareWarning, Package, type LucideIcon,
 } from 'lucide-react';
 import { normalizeOfficerDesignation } from '../../features/officers-toolkit/services/officerJurisdictionService';
 
@@ -36,7 +36,8 @@ export const MODULE_MENU_ITEMS: ModuleMenuItem[] = [
   { id: 'forms', label: 'Smart Sampling', icon: Files, desc: 'Sampling plans and smart sampling tools', descTe: 'సాంప్లింగ్ ప్లాన్‌లు & స్మార్ట్ సాంప్లింగ్ టూల్స్' },
 
   // Field Advisories
-  { id: 'agrochemicals', label: 'Agrochemicals', icon: FlaskConical, desc: 'Fertilizer, pesticide and seed chemistry data', descTe: 'ఎరువు, పురుగుమందు & విత్తన రసాయన డేటా' },
+  { id: 'agrochemicals', label: 'CIBRC Recommendations', icon: FlaskConical, desc: 'CIB&RC approved pesticides & seed recommendations', descTe: 'CIB&RC ఆమోదించిన పురుగుమందులు & విత్తన సిఫార్సులు' },
+  { id: 'agri-inputs', label: 'Agri Inputs', icon: Package, desc: 'Company-wise seeds, fertilizers & pesticides catalogue with MRP', descTe: 'కంపెనీల వారీగా విత్తనాలు, ఎరువులు & పురుగుమందుల జాబితా — MRP' },
   { id: 'crop-doctor', label: 'Crop Doctor', icon: Stethoscope, desc: 'Diagnose crop problems and get remedies', descTe: 'పంట సమస్యలను నిర్ధారించండి & మందులు పొందండి' },
   { id: 'farm-calculators', label: 'Farm Calculators', icon: Calculator, desc: 'Area, fertilizer, seed and profit calculators', descTe: 'ఎకరాల, ఎరువు, విత్తనం & లాభ కాలిక్యులేటర్లు' },
 
@@ -105,7 +106,7 @@ export function moduleSections(items: ModuleMenuItem[], t: (key: string, telugu:
     },
     {
       title: t('Field Advisories', 'ఫీల్డ్ సలహాలు'),
-      ids: ['agrochemicals', 'crop-doctor', 'farm-calculators'],
+      ids: ['agrochemicals', 'agri-inputs', 'crop-doctor', 'farm-calculators'],
     },
     {
       title: t('Field Operations', 'ఫీల్డ్ కార్యకలాపాలు'),
@@ -131,7 +132,8 @@ export function moduleSections(items: ModuleMenuItem[], t: (key: string, telugu:
     .map((section) => {
       const sectionItems = section.ids
         .map((id) => itemById.get(id))
-        .filter((item): item is ModuleMenuItem => Boolean(item));
+        .filter((item): item is ModuleMenuItem => Boolean(item))
+        .sort((a, b) => a.label.localeCompare(b.label));
       sectionItems.forEach((item) => used.add(item.id));
       return { title: section.title, items: sectionItems };
     })
@@ -180,7 +182,8 @@ export function translateMenu(label: string) {
     'Pesticide Calculator': 'పురుగుమందుల కాలిక్యులేటర్',
     'Area Calculator': 'ఎకరాల కాలిక్యులేటర్',
     'GOs & Circulars': 'జి.ఓ.లు & సర్క్యులర్లు',
-    Agrochemicals: 'వ్యవసాయ రసాయనాలు',
+    'CIBRC Recommendations': 'CIBRC సిఫార్సులు',
+    'Agri Inputs': 'వ్యవసాయ ఇన్పుట్‌లు',
     'Farm Mechanization': 'వ్యవసాయ యాంత్రీకరణ',
     'Office Records': 'కార్యాలయ రికార్డులు',
     'Document Repository': 'పత్రాల భాండాగారం',

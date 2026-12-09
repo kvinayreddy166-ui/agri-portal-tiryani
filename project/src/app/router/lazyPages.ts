@@ -27,6 +27,7 @@ export const GovernmentPortalsPage = lazy(() => import('../../features/officers-
 export const LicenseServices = lazy(() => import('../../features/sampling-hub/pages/LicenseServices').then((m) => ({ default: m.LicenseServices })));
 export const FarmCalculators = lazy(() => import('../../features/calculators/pages/FarmCalculators').then((m) => ({ default: m.FarmCalculators })));
 export const AgrochemicalDatabase = lazy(() => import('../../features/agrochemicals/pages/AgrochemicalDatabase').then((m) => ({ default: m.AgrochemicalDatabase })));
+export const AgriInputs = lazy(() => import('../../features/agri-inputs/pages/AgriInputs').then((m) => ({ default: m.AgriInputs })));
 export const CropDoctor = lazy(() => import('../../features/crop-doctor/pages/CropDoctor').then((m) => ({ default: m.CropProtectionTool })));
 export const PesticideCalculator = lazy(() => import('../../features/calculators/pages/PesticideCalculator').then((m) => ({ default: m.PesticideCalculator })));
 export const PlantPopulationCalculator = lazy(() => import('../../features/calculators/pages/PlantPopulationCalculator').then((m) => ({ default: m.PlantPopulationCalculator })));

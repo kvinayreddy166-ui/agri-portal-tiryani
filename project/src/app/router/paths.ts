@@ -39,6 +39,8 @@ export const PUBLIC_AUTH_ROUTES = new Set([
   '/officer-toolkit/insecticide-dealer-inspection',
   '/officer-toolkit/inspection-compliance',
   '/officer-toolkit/inspection-enforcement',
+  '/agri-inputs',
+  '/officer-toolkit/agri-inputs',
 ]);
 
 // Routes that must always render light — the internal dark theme never
@@ -60,7 +62,7 @@ export const ALWAYS_LIGHT_PATHS = new Set([
 // Public directory/info pages that stay light for signed-out visitors but may
 // use the internal theme once a user is authenticated (e.g. officer dealer
 // directory, agrochemical database).
-export const SIGNED_OUT_LIGHT_PATHS = new Set(['/dealers', '/agrochemicals']);
+export const SIGNED_OUT_LIGHT_PATHS = new Set(['/dealers', '/agrochemicals', '/agri-inputs']);
 
 // Page keys renderable without authentication (handled by PublicPageSwitch).
 export const PUBLIC_PAGES = new Set([
@@ -97,6 +99,7 @@ export const PUBLIC_PAGES = new Set([
   'fertilizer-dealer-inspection',
   'insecticide-dealer-inspection',
   'inspection-enforcement',
+  'agri-inputs',
 ]);
 
 export const PAGE_PATHS: Record<string, string> = {
@@ -128,6 +131,7 @@ export const PAGE_PATHS: Record<string, string> = {
   'farm-calculators': '/officer-toolkit/farm-calculators',
   agrochemicals: '/officer-toolkit/agrochemicals',
   'agrochemical-database': '/officer-toolkit/agrochemicals',
+  'agri-inputs': '/officer-toolkit/agri-inputs',
   'fertilizer-calculator': '/officer-toolkit/fertilizer-calculator',
   'crop-doctor': '/officer-toolkit/crop-doctor',
   'pesticide-calculator': '/officer-toolkit/pesticide-calculator',
@@ -243,7 +247,8 @@ export function getPageBackFallback(page: string, isDealerUser: boolean, isAuthe
     page === 'crop-doctor' ||
     page === 'acts-and-orders' ||
     page === 'inspection-enforcement' ||
-    page === 'officer-contacts'
+    page === 'officer-contacts' ||
+    page === 'agri-inputs'
   ) return 'dashboard';
   if (
     page === 'acreage-calculator' ||
@@ -324,6 +329,7 @@ export const VALID_PAGES = new Set([
   'insecticide-dealer-inspection',
   'inspection-enforcement',
   'enforcement-tracker',
+  'agri-inputs',
   'supervisor-dashboard',
   'analytics',
   'settings',
@@ -376,6 +382,7 @@ const OFFICER_TOOLKIT_SUBPAGES = new Set([
   'inspection-compliance',
   'inspection-enforcement',
   'enforcement-tracker',
+  'agri-inputs',
   'qc-dashboard',
   'supervisor-dashboard',
 ]);

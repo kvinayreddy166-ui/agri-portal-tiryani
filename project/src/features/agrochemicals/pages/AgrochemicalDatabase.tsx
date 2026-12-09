@@ -6,7 +6,6 @@ import {
   Leaf,
   RotateCcw,
   Search,
-  Sprout,
   X,
 } from 'lucide-react';
 import { ModulePageHeader } from '../../../shared/components/ui/ModulePageHeader';
@@ -31,11 +30,11 @@ const AgrochemicalDetailModal = lazy(() =>
 );
 
 const INITIAL_CATEGORY_COUNTS: Record<AgrochemicalCategory, number> = {
-  all: 520,
+  all: 514,
   insecticide: 504,
   fungicide: 5,
   weedicide: 5,
-  fertilizer: 6,
+  fertilizer: 0,
 };
 
 const INITIAL_AVAILABLE_LETTERS = [
@@ -85,7 +84,7 @@ export function AgrochemicalDatabase() {
     setLoadingAgrochemicals(true);
     loadAgrochemicalsData()
       .then((data) => {
-        if (active) setAgrochemicals(data);
+        if (active) setAgrochemicals(data.filter((item) => item.category !== 'fertilizer'));
       })
       .finally(() => {
         if (active) setLoadingAgrochemicals(false);
@@ -152,7 +151,7 @@ export function AgrochemicalDatabase() {
         {showCompactHeader ? (
           <ModulePageHeader
             className="mb-4"
-            title={t('Agrochemicals', 'వ్యవసాయ రసాయనాలు')}
+            title={t('CIBRC Recommendations', 'CIBRC సిఫార్సులు')}
             subtitle={t(
               'CIB&RC approved pesticides, insecticides, fungicides & herbicides with registered crops, target pests, dosages, waiting periods & antidote info.',
               'సిఐబి&ఆర్‌సి ఆమోదించిన పురుగుమందులు, తెగుళ్ల మందులు, కలుపు మందుల సమగ్ర సమాచారం.'
@@ -170,14 +169,14 @@ export function AgrochemicalDatabase() {
                 <div className="min-w-0 flex-1">
                   <div className="flex items-start gap-2.5 sm:gap-3">
                     <div className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-lg bg-white/15 text-white shadow-sm ring-1 ring-white/25 backdrop-blur-xs mt-0.5">
-                      <FlaskConical className="h-5 w-5 sm:h-[22px] sm:w-[22px] text-white" aria-label="Agrochemicals" />
+                      <FlaskConical className="h-5 w-5 sm:h-[22px] sm:w-[22px] text-white" aria-label="CIBRC Recommendations" />
                     </div>
                     <div className="min-w-0 flex-1">
                       <p className="text-[10px] sm:text-xs font-black uppercase tracking-wider text-teal-100 mb-0.5">
                         {t('Agriculture Portal', 'వ్యవసాయ పోర్టల్')}
                       </p>
                       <h1 className="text-base sm:text-lg md:text-xl font-black text-white leading-snug tracking-tight">
-                        {t('Agrochemicals', 'వ్యవసాయ రసాయనాలు')}
+                        {t('CIBRC Recommendations', 'CIBRC సిఫార్సులు')}
                       </h1>
                       <p className="mt-0.5 text-xs sm:text-sm font-medium text-white/90 leading-snug max-w-3xl">
                         {t(
@@ -209,8 +208,8 @@ export function AgrochemicalDatabase() {
                 name="agrochemical-search"
                 type="search"
                 aria-label={t(
-                  'Search agrochemicals by name, brand, pest, crop, or IRAC group',
-                  'రసాయనం పేరు, బ్రాండ్, పురుగు, పంట లేదా IRAC గ్రూప్ ద్వారా వెతకండి'
+                  'Search CIB&RC recommendations by name, brand, pest, crop, or IRAC group',
+                  'పురుగు, పంట లేదా IRAC గ్రూప్ ద్వారా CIB&RC సిఫార్సులను వెతకండి'
                 )}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
@@ -300,24 +299,6 @@ export function AgrochemicalDatabase() {
                 <span>{t('Weedicides', 'కలుపుమందులు')}</span>
                 <span className="rounded-full bg-white/20 px-1.5 py-0.5 text-[10px]">
                   {categoryCounts.weedicide}
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setSelectedCategory('fertilizer')}
-                onMouseEnter={prefetchAgrochemicalsData}
-                onFocus={prefetchAgrochemicalsData}
-                className={`flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
-                  selectedCategory === 'fertilizer'
-                    ? 'bg-emerald-600 text-white shadow-xs shadow-emerald-950/20'
-                    : 'bg-emerald-50 text-emerald-800 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300'
-                }`}
-              >
-                <Sprout className="h-3.5 w-3.5" />
-                <span>{t('Fertilizers (FCO)', 'ఎరువులు & పోషకాలు')}</span>
-                <span className="rounded-full bg-white/20 px-1.5 py-0.5 text-[10px]">
-                  {categoryCounts.fertilizer}
                 </span>
               </button>
 
@@ -413,7 +394,7 @@ export function AgrochemicalDatabase() {
             {/* Responsive Cards Grid */}
             {loadingAgrochemicals && agrochemicals === null ? (
               <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-xs font-semibold text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
-                {t('Loading agrochemical records...', 'వ్యవసాయ రసాయనాల వివరాలు లోడ్ అవుతున్నాయి...')}
+                {t('Loading CIB&RC recommendations...', 'CIBRC సిఫార్సులు లోడ్ అవుతున్నాయి...')}
               </div>
             ) : filteredChemicals.length > 0 ? (
               <>
@@ -447,7 +428,7 @@ export function AgrochemicalDatabase() {
                   <FlaskConical className="h-7 w-7" />
                 </div>
                 <h3 className="text-base font-black text-slate-900 dark:text-white">
-                  {t('No Agrochemicals Found', 'రసాయనాలు ఏవీ కనుగొనబడలేదు')}
+                  {t('No CIB&RC Recommendations Found', 'CIBRC సిఫార్సులు ఏవీ కనుగొనబడలేదు')}
                 </h3>
                 <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto">
                   {t(
