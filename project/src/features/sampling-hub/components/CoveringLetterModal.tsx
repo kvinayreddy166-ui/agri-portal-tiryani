@@ -513,7 +513,7 @@ export function CoveringLetterModal({ isOpen, onClose, officerDetails, coveringL
                     value={metadata.letterNumber}
                     onChange={(e) => setMetadata({ ...metadata, letterNumber: e.target.value })}
                     placeholder={`e.g. 01/MAO/TRN/FRT/${metadata.year || '2026-27'}`}
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 placeholder:text-[11px] placeholder:font-medium dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 placeholder:text-[13px] placeholder:font-medium dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                   />
                   {letterType === 'safe-custody' && metadata.letterNumber && (
                     <p className="mt-1 text-[10px] text-emerald-600 font-medium">
@@ -546,7 +546,7 @@ export function CoveringLetterModal({ isOpen, onClose, officerDetails, coveringL
                     value={metadata.daoMemoNumber}
                     onChange={(e) => setMetadata({ ...metadata, daoMemoNumber: e.target.value })}
                     placeholder={`e.g. C1/FERT/21/${metadata.year || '2026-27'}`}
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 placeholder:text-[11px] placeholder:font-medium dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 placeholder:text-[13px] placeholder:font-medium dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                   />
                 </div>
                 <div>

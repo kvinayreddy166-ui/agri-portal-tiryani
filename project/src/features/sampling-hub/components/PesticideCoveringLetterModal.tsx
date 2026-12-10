@@ -509,7 +509,7 @@ export function PesticideCoveringLetterModal({ isOpen, onClose, officerDetails, 
                     value={metadata.letterNumber}
                     onChange={(e) => setMetadata({ ...metadata, letterNumber: e.target.value })}
                     placeholder={`e.g. 01/MAO/TRN/PEST/${metadata.year || '2026-27'}`}
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 placeholder:text-[11px] placeholder:font-medium dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 placeholder:text-[13px] placeholder:font-medium dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                   />
                 </div>
                 <div>
@@ -537,7 +537,7 @@ export function PesticideCoveringLetterModal({ isOpen, onClose, officerDetails, 
                     value={metadata.daoMemoNumber}
                     onChange={(e) => setMetadata({ ...metadata, daoMemoNumber: e.target.value })}
                     placeholder={`e.g. C4/28/PP/${metadata.year || '2026-27'}`}
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 placeholder:text-[11px] placeholder:font-medium dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 placeholder:text-[13px] placeholder:font-medium dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                   />
                 </div>
                 <div>
