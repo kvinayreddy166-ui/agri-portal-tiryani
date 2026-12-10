@@ -24,7 +24,7 @@ import { useAuth } from '../../../shared/context/AuthContext';
 import { patchEmptyOfficerFields, useOfficerJurisdictionAutofill } from '../../officers-toolkit/hooks/useOfficerJurisdictionAutofill';
 import { OfficerDocumentArchiveService } from '../../officers-toolkit/services/officerDocumentArchiveService';
 import { getDefaultCoveringLetterFinancialYear } from '../hooks/useCoveringLetterMetadata';
-import { upsertCoveringLetterSample } from '../services/coveringLetterQueue';
+import { findQueuedSampleCodeMatches, normalizeDealerKey, upsertCoveringLetterSample } from '../services/coveringLetterQueue';
 import { validateAllModuleFields } from '../lib/statutoryRequiredFields';
 import { useDealers, dealerAddressLine } from '../../../shared/hooks/useDealers';
 import { DealerPartySelect } from '../../../shared/components/DealerPartySelect';
@@ -571,43 +571,69 @@ export function SeedForms({
 
     setShowDownloadAllDialog(false);
 
-    if (addToCoveringLetterChecked) {
-      try {
-        const sampleCode = form.codeNo.trim();
-        if (sampleCode) {
-          const quantityValue = cropQuantityMapping[form.crop] || form.quantityDrawn || '';
-          const numericQuantity = quantityValue.match(/^\d+/)?.[0] || quantityValue;
-          const result = upsertCoveringLetterSample('seed', {
-            sampleCode,
-            seedName: form.crop || '',
-            variety: form.variety || '',
-            quantity: numericQuantity,
-            dateOfSampling: (form.date || form.collectionDate || '').trim(),
-            isCotton: (form.crop || '').toLowerCase().includes('cotton'),
-            batchNo: (form.lotNo || '').trim() || undefined,
-            mandal: (isAssistantDirectorOfAgriculture(form.designation)
-              ? effectiveLocationValue(form.placeOfCollectionMandal, form.manualPlaceOfCollection)
-              : effectiveLocationValue(form.mandal, form.manualMandal)) || undefined,
-            district: effectiveLocationValue(form.district, form.manualDistrict) || undefined,
-            firmName: (form.dealerName || form.vendorName || form.firmName || '').trim() || undefined,
-            firmAddress: (form.dealerAddress || '').trim() || undefined,
-            sourceOfSupply: (form.sourceOfSupply || '').trim() || undefined,
-            packingDate: (form.packingDate || '').trim() || undefined,
-          });
-          if (result === 'added') {
-            showQueue('Sample added to Covering Letter', `Sample ${sampleCode} added to Sample Queue`, 4000);
-          } else if (result === 'updated') {
-            showQueue('Sample updated in Covering Letter', `Sample ${sampleCode} updated in Sample Queue`, 4000);
-          } else {
-            showQueue('Sample already in Covering Letter', `Sample ${sampleCode} already in Sample Queue`, 4000);
+    const finishDownloadAll = async (skipQueueUpsert = false) => {
+      if (addToCoveringLetterChecked && !skipQueueUpsert) {
+        try {
+          const sampleCode = form.codeNo.trim();
+          if (sampleCode) {
+            const quantityValue = cropQuantityMapping[form.crop] || form.quantityDrawn || '';
+            const numericQuantity = quantityValue.match(/^\d+/)?.[0] || quantityValue;
+            const result = upsertCoveringLetterSample('seed', {
+              sampleCode,
+              seedName: form.crop || '',
+              variety: form.variety || '',
+              quantity: numericQuantity,
+              dateOfSampling: (form.date || form.collectionDate || '').trim(),
+              isCotton: (form.crop || '').toLowerCase().includes('cotton'),
+              batchNo: (form.lotNo || '').trim() || undefined,
+              mandal: (isAssistantDirectorOfAgriculture(form.designation)
+                ? effectiveLocationValue(form.placeOfCollectionMandal, form.manualPlaceOfCollection)
+                : effectiveLocationValue(form.mandal, form.manualMandal)) || undefined,
+              district: effectiveLocationValue(form.district, form.manualDistrict) || undefined,
+              firmName: (form.dealerName || form.vendorName || form.firmName || '').trim() || undefined,
+              firmAddress: (form.dealerAddress || '').trim() || undefined,
+              sourceOfSupply: (form.sourceOfSupply || '').trim() || undefined,
+              packingDate: (form.packingDate || '').trim() || undefined,
+            });
+            if (result === 'added') {
+              showQueue('Sample added to Covering Letter', `Sample ${sampleCode} added to Sample Queue`, 4000);
+            } else if (result === 'updated') {
+              showQueue('Sample updated in Covering Letter', `Sample ${sampleCode} updated in Sample Queue`, 4000);
+            } else {
+              showQueue('Sample already in Covering Letter', `Sample ${sampleCode} already in Sample Queue`, 4000);
+            }
           }
+        } catch (error) {
+          console.error('Error adding to covering letter queue:', error);
         }
-      } catch (error) {
-        console.error('Error adding to covering letter queue:', error);
+      }
+
+      await completeGenerate('ALL');
+    };
+
+    // Warn when the same sample code is already queued for a different dealer —
+    // continuing would overwrite that dealer's sample record.
+    if (addToCoveringLetterChecked) {
+      const sampleCode = form.codeNo.trim();
+      if (sampleCode) {
+        const dealerKey = normalizeDealerKey(form.dealerName || form.vendorName || form.firmName);
+        const conflict = findQueuedSampleCodeMatches('seed', sampleCode)
+          .find((match) => normalizeDealerKey(match.firmName) !== dealerKey);
+        if (conflict) {
+          setConfirmAction({
+            title: 'Duplicate sample code?',
+            message: `Code "${conflict.sampleCode}" already used for ${conflict.firmName || 'another dealer'}${conflict.dateOfSampling ? ` (${conflict.dateOfSampling})` : ''}. Forms will download without updating that sample.`,
+            action: () => {
+              showQueue('Sample queue unchanged', `Code ${conflict.sampleCode} already queued for ${conflict.firmName || 'another dealer'} — forms downloaded without updating the queue`, 5000);
+              void finishDownloadAll(true);
+            },
+          });
+          return;
+        }
       }
     }
-    
-    await completeGenerate('ALL');
+
+    await finishDownloadAll();
   };
 
   const completePreview = async (kind: any) => {

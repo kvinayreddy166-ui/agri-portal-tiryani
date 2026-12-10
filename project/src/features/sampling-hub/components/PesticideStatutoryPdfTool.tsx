@@ -36,7 +36,7 @@ import { DivisionPicker } from '../../../shared/components/ui/DivisionPicker';
 import { safeStorage } from '../../../shared/lib/safeStorage';
 import { useAuth } from '../../../shared/context/AuthContext';
 import { OfficerDocumentArchiveService } from '../../officers-toolkit/services/officerDocumentArchiveService';
-import { upsertCoveringLetterSample } from '../services/coveringLetterQueue';
+import { findQueuedSampleCodeMatches, normalizeDealerKey, upsertCoveringLetterSample } from '../services/coveringLetterQueue';
 import { getDefaultCoveringLetterFinancialYear } from '../hooks/useCoveringLetterMetadata';
 import { validateAllModuleFields } from '../lib/statutoryRequiredFields';
 import { useDealers, dealerAddressLine } from '../../../shared/hooks/useDealers';
@@ -940,42 +940,68 @@ export function PesticideStatutoryPdfTool({ onClose }: { onClose: () => void }) 
 
     setShowDownloadAllDialog(false);
 
-    if (addToCoveringLetterChecked) {
-      try {
-        const sampleCode = values.cdaCode.trim();
-        if (sampleCode) {
-          const result = upsertCoveringLetterSample('pesticide', {
-            sampleCode,
-            tradeName: values.tradeName || '',
-            technicalName: values.technicalName || '',
-            activeIngredient: values.activeIngredient || '',
-            formulationType: values.formulationType === 'Others' ? values.manualFormulationType : values.formulationType || '',
-            dateOfSampling: values.sampleDrawnDate.trim(),
-            batchNo: (values.batchNumber || '').trim() || undefined,
-            mandal: (isAssistantDirectorOfAgriculture(values.designation)
-              ? effectiveLocationValue(values.sampleDrawingMandal, values.manualPlaceOfCollection)
-              : effectiveLocationValue(values.mandal, values.manualMandal)) || undefined,
-            district: effectiveLocationValue(values.district, values.manualDistrict) || undefined,
-            firmName: (values.dealerName || '').trim() || undefined,
-            firmAddress: (values.dealerAddress || values.place || '').trim() || undefined,
-            manufacturedBy: (values.manufacturedBy || '').trim() || undefined,
-            manufactureDate: (values.manufactureDate || '').trim() || undefined,
-            expiryDate: (values.expiryDate || '').trim() || undefined,
-          });
-          if (result === 'added') {
-            showQueue('Sample added to Covering Letter', `Sample ${sampleCode} added to Sample Queue`, 4000);
-          } else if (result === 'updated') {
-            showQueue('Sample updated in Covering Letter', `Sample ${sampleCode} updated in Sample Queue`, 4000);
-          } else {
-            showQueue('Sample already in Covering Letter', `Sample ${sampleCode} already in Sample Queue`, 4000);
+    const finishDownloadAll = async (skipQueueUpsert = false) => {
+      if (addToCoveringLetterChecked && !skipQueueUpsert) {
+        try {
+          const sampleCode = values.cdaCode.trim();
+          if (sampleCode) {
+            const result = upsertCoveringLetterSample('pesticide', {
+              sampleCode,
+              tradeName: values.tradeName || '',
+              technicalName: values.technicalName || '',
+              activeIngredient: values.activeIngredient || '',
+              formulationType: values.formulationType === 'Others' ? values.manualFormulationType : values.formulationType || '',
+              dateOfSampling: values.sampleDrawnDate.trim(),
+              batchNo: (values.batchNumber || '').trim() || undefined,
+              mandal: (isAssistantDirectorOfAgriculture(values.designation)
+                ? effectiveLocationValue(values.sampleDrawingMandal, values.manualPlaceOfCollection)
+                : effectiveLocationValue(values.mandal, values.manualMandal)) || undefined,
+              district: effectiveLocationValue(values.district, values.manualDistrict) || undefined,
+              firmName: (values.dealerName || '').trim() || undefined,
+              firmAddress: (values.dealerAddress || values.place || '').trim() || undefined,
+              manufacturedBy: (values.manufacturedBy || '').trim() || undefined,
+              manufactureDate: (values.manufactureDate || '').trim() || undefined,
+              expiryDate: (values.expiryDate || '').trim() || undefined,
+            });
+            if (result === 'added') {
+              showQueue('Sample added to Covering Letter', `Sample ${sampleCode} added to Sample Queue`, 4000);
+            } else if (result === 'updated') {
+              showQueue('Sample updated in Covering Letter', `Sample ${sampleCode} updated in Sample Queue`, 4000);
+            } else {
+              showQueue('Sample already in Covering Letter', `Sample ${sampleCode} already in Sample Queue`, 4000);
+            }
           }
+        } catch (error) {
+          console.error('Error adding to covering letter queue:', error);
         }
-      } catch (error) {
-        console.error('Error adding to covering letter queue:', error);
+      }
+
+      await completeDownloadAll();
+    };
+
+    // Warn when the same sample code is already queued for a different dealer —
+    // continuing would overwrite that dealer's sample record.
+    if (addToCoveringLetterChecked) {
+      const sampleCode = values.cdaCode.trim();
+      if (sampleCode) {
+        const dealerKey = normalizeDealerKey(values.dealerName);
+        const conflict = findQueuedSampleCodeMatches('pesticide', sampleCode)
+          .find((match) => normalizeDealerKey(match.firmName) !== dealerKey);
+        if (conflict) {
+          setConfirmAction({
+            title: 'Duplicate sample code?',
+            message: `Code "${conflict.sampleCode}" already used for ${conflict.firmName || 'another dealer'}${conflict.dateOfSampling ? ` (${conflict.dateOfSampling})` : ''}. Forms will download without updating that sample.`,
+            action: () => {
+              showQueue('Sample queue unchanged', `Code ${conflict.sampleCode} already queued for ${conflict.firmName || 'another dealer'} — forms downloaded without updating the queue`, 5000);
+              void finishDownloadAll(true);
+            },
+          });
+          return;
+        }
       }
     }
-    
-    await completeDownloadAll();
+
+    await finishDownloadAll();
   };
 
 

@@ -103,6 +103,37 @@ export function removeCoveringLetterSample(commodity: StatutoryCommodity, sample
   return true;
 }
 
+const normalizeSampleCodeKey = (value: unknown) =>
+  String(value ?? '').trim().toUpperCase().replace(/\s+/g, '');
+
+/** Dealer/firm name key for duplicate-code comparisons (case/space-insensitive). */
+export const normalizeDealerKey = (value: unknown) =>
+  String(value ?? '').trim().toLowerCase().replace(/\s+/g, ' ');
+
+export interface QueuedSampleCodeMatch {
+  sampleCode: string;
+  firmName?: string;
+  dateOfSampling?: string;
+  productLabel?: string;
+}
+
+/** Queue entries (this device's covering-letter queue) whose code matches, ignoring case/spacing. */
+export function findQueuedSampleCodeMatches(
+  commodity: StatutoryCommodity,
+  sampleCode: string
+): QueuedSampleCodeMatch[] {
+  const target = normalizeSampleCodeKey(sampleCode);
+  if (!target) return [];
+  return readCoveringLetterQueue(commodity)
+    .filter((entry) => normalizeSampleCodeKey(entry.sampleCode) === target)
+    .map((entry) => ({
+      sampleCode: String(entry.sampleCode || ''),
+      firmName: entry.firmName ? String(entry.firmName) : undefined,
+      dateOfSampling: entry.dateOfSampling ? String(entry.dateOfSampling) : undefined,
+      productLabel: describeSampleProduct(commodity, entry),
+    }));
+}
+
 export interface SampleProductBadge {
   sampleCode: string;
   label: string;
