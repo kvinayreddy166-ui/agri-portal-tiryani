@@ -1599,14 +1599,14 @@ input[type="date"][value=""]::-webkit-datetime-edit {
   body.printing-record-summary .record-print-area p,
   body.printing-record-summary .record-print-area td,
   body.printing-record-summary .record-print-area th {
-    font-size: 9.5px !important;
-    line-height: 1.25 !important;
+    font-size: 10.5px !important;
+    line-height: 1.3 !important;
   }
 
   body.printing-record-summary .record-print-area .text-\[11px\],
   body.printing-record-summary .record-print-area .text-slate-400 {
-    font-size: 8px !important;
-    line-height: 1.15 !important;
+    font-size: 9px !important;
+    line-height: 1.2 !important;
   }
 
   body.printing-record-summary .record-print-area th,

@@ -294,7 +294,8 @@ export function OfficerRecordDetailModal({ record, onClose }: OfficerRecordDetai
               'sampleProducts', 'covering_letter_json', 'payload_json',
               '__canonical_sha256', 'canonical_sha256', 'canonicalSha256',
               'issuedPdfSha256', 'issued_pdf_sha256', 'pdfHash', 'pdf_hash',
-              'productName', 'product_name', 'recordType', 'record_type', 'commodity', 'place'
+              'productName', 'product_name', 'recordType', 'record_type', 'commodity', 'place',
+              'ptlNameMode'
             ]);
             const flattenKeys = new Set(['form', 'data', 'payload']);
 
@@ -351,8 +352,8 @@ export function OfficerRecordDetailModal({ record, onClose }: OfficerRecordDetai
               if (/manually_?edited$/i.test(key)) return;
               if (isSampleRecord && /^(memo_?number|memo_?no|memo_?date|dao_?memo_?number|dao_?memo_?date|letter_?number|letter_?no|letter_?date|authority_?type|financial_?year)$/i.test(key)) return;
               if (isPesticideRecord && /^(cda_?code|sample_?code)$/i.test(key)) return;
-              if (isSeedRecord && (/^(seed_?name|batch_?no|batch_?number|sample_?code|place|place_?of_?collection|collection_?place)$/i.test(key) || /quantity/i.test(key))) return;
-              if (isFertilizerRecord && /^(batch_?no|batch_?number|batch_?details|sample_?code|name_?grade|inspector_?name_?address|forward_?report_?address)$/i.test(key)) return;
+              if (isSeedRecord && (/^(seed_?name|batch_?no|batch_?number|sample_?code|place|place_?of_?collection|collection_?place|collection_?date)$/i.test(key) || (/quantity/i.test(key) && !/^(quantity_?drawn|quantity_?in_?lot)$/i.test(key)))) return;
+              if (isFertilizerRecord && /^(batch_?details|sample_?code|name_?grade|fertilizer_?type_?grade|inspector_?name_?address|forward_?report_?address)$/i.test(key)) return;
               if (isFertilizerRecord && COMP_FLAG_RE.test(key)) return;
               if (isFertilizerRecord && (key === 'composition' || COMP_VALUE_RE.test(key))) {
                 const strVal = String(val).trim();
@@ -417,7 +418,7 @@ export function OfficerRecordDetailModal({ record, onClose }: OfficerRecordDetai
             const STOP_DAYS_KEY_RE = /stop.*days?|stoppage.*days?|detention.*days?/i;
             let stopDaysEntry: [string, unknown] | null = null;
             const QUALIFICATION_KEY_RE = /^(?:officer_?|inspector_?|manual_?)?qualification$/i;
-            const PESTICIDE_DRAWN_DATE_KEY_RE = /^sample_?drawn_?(?:date|day|year)$/i;
+            const PESTICIDE_DRAWN_DATE_KEY_RE = /^sample_?drawn_?(?:date|day|month|year)$/i;
             let flatEntries = flatEntriesAll.filter(
               ([key]) =>
                 !RECORD_ADDRESS_KEY_RE.test(key) &&
@@ -434,29 +435,42 @@ export function OfficerRecordDetailModal({ record, onClose }: OfficerRecordDetai
               }
               flatEntries = flatEntries.filter(([key]) => !ORDER_DATE_KEY_RE.test(key));
             }
+            const INVOICE_NO_KEY_RE = /^invoice_?(?:no|number)$/i;
+            const INVOICE_DATE_KEY_RE = /^invoice_?(?:date|dt)$/i;
+            const invNoIdx = flatEntries.findIndex(([key]) => INVOICE_NO_KEY_RE.test(key));
+            const invDateIdx = flatEntries.findIndex(([key]) => INVOICE_DATE_KEY_RE.test(key));
+            if (invNoIdx !== -1 && invDateIdx !== -1) {
+              const noEntry = flatEntries[invNoIdx];
+              const dateEntry = flatEntries[invDateIdx];
+              flatEntries = flatEntries.filter((_, i) => i !== invNoIdx && i !== invDateIdx);
+              flatEntries.splice(Math.min(invNoIdx, invDateIdx), 0, noEntry, dateEntry);
+            }
             if (flatEntries.length === 0 && !stopDaysEntry) return null;
 
             const labOrEnforcementGroup = getLabOrEnforcementGroupTitle(record);
+            const isInspectionRecord = record.category === 'inspection';
             const GROUP_DEFS: { title: string; te: string; pattern: RegExp }[] = [
               ...(isOrderRecord
                 ? []
                 : [{
                     title: 'Sample / Product Details',
                     te: 'నమూనా / ఉత్పత్తి వివరాలు',
-                    pattern: /^(?:no|.*(?:sample|sampling|batch|lot|code|product|fertiliz|pesticide|insecticide|seed|crop|variety|trade|technical|activeingredient|formulation|composition|micronutrient|watersoluble|physical.*condition|physicalcondition|quantity|grade|stock|commodity|schedule|specification|invoice|memo|order|notice|seizure|stop|mrp|price|bag|packet|expiry|manufactur|regist|drawn|collection|source|supply|pack)).*$/i,
+                    pattern: /^(?:no|.*(?:sample|sampling|batch|lot|code|serial|product|fertiliz|pesticide|insecticide|seed|crop|variety|trade|technical|activeingredient|formulation|composition|micronutrient|watersoluble|physical.*condition|physicalcondition|quantity|grade|stock|commodity|schedule|specification|invoice|memo|order|notice|seizure|stop|mrp|price|bag|packet|expiry|manufactur|regist|drawn|collection|source|supply|pack)).*$/i,
                   }]),
-              {
-                title: labOrEnforcementGroup.title,
-                te: labOrEnforcementGroup.te,
-                pattern: /inspection|visit|sign|status|observ|finding|result|test|lab|report|dispatch|receiv|issue|deadline|enclosure|violation|clause|section|act/i,
-              },
-              ...(isPesticideRecord || isSeedRecord || isFertilizerRecord
+              ...(isInspectionRecord
                 ? []
                 : [{
+                    title: labOrEnforcementGroup.title,
+                    te: labOrEnforcementGroup.te,
+                    pattern: /inspection|visit|sign|status|observ|finding|result|test|lab|report|dispatch|receiv|issue|deadline|enclosure|violation|clause|section|act/i,
+                  }]),
+              ...(!(isPesticideRecord || isSeedRecord || isFertilizerRecord) || isInspectionRecord
+                ? [{
                     title: 'Other Details',
                     te: 'ఇతర వివరాలు',
                     pattern: /.*/,
-                  }]),
+                  }]
+                : []),
               {
                 title: 'Officer Details',
                 te: 'అధికారి వివరాలు',
@@ -478,8 +492,9 @@ export function OfficerRecordDetailModal({ record, onClose }: OfficerRecordDetai
             }
 
             const ENTRY_PRIORITY: RegExp[] = [
+              /serial/i,
               /^no$/i,
-              /sample.*serial|serial.*number/i,
+              /fertiliz.*categor|fertiliser.*categor/i,
               /^crop$|seed.*name|crop.*name|product.*name|fertiliz.*name|fertiliser.*name|trade.*name|insecticide.*name|pesticide.*name|name.*(seed|crop|product)/i,
               /variety/i,
               /technical.*name|technicalname/i,
@@ -487,12 +502,14 @@ export function OfficerRecordDetailModal({ record, onClose }: OfficerRecordDetai
               /formulation/i,
               /composition|micronutrient.*checkbox|watersoluble.*checkbox/i,
               /batch|lot/i,
+              /packing.*date|date.*packing/i,
               /quantity/i,
               /code/i,
               /manufacture.*date|manufacturedate|date.*manufacture/i,
               /expir/i,
               /sampling.*date|date.*sampling/i,
               /manufactured.*by|manufacturedby|manufacture.*by/i,
+              /manufactur.*licen/i,
             ];
             const OFFICER_PRIORITY: RegExp[] = [
               /officer.*name|inspector.*name/i,
@@ -527,7 +544,12 @@ export function OfficerRecordDetailModal({ record, onClose }: OfficerRecordDetai
               }
             }
 
+            const LABEL_OVERRIDES: Record<string, string> = {
+              manufacturingLicenseNumber: 'Mfg License No',
+              manufacturing_license_number: 'Mfg License No',
+            };
             const humanize = (key: string) =>
+              LABEL_OVERRIDES[key] ??
               key
                 .replace(/([A-Z])/g, ' $1')
                 .replace(/_/g, ' ')
