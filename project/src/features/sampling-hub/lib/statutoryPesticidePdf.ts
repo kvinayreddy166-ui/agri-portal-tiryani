@@ -912,7 +912,7 @@ export const calculateStockAfterSampling = (stockPosition: string, sampleQuantit
 
   // Parse stock position format
   const parseStockPosition = (input: string): {
-    type: 'count_pack' | 'simple' | 'count' | 'unknown';
+    type: 'count_pack' | 'pack_count' | 'simple' | 'count' | 'unknown';
     count?: number;
     packSize?: ParsedQuantity;
     totalQuantity?: ParsedQuantity;
@@ -939,6 +939,26 @@ export const calculateStockAfterSampling = (stockPosition: string, sampleQuantit
       };
     }
     
+    // Pattern 1b: Pack Size × Count, reversed order (e.g., "250 ml * 19", "250ml × 19",
+    // "120 gms x 50") — quantity+unit first, then the number of packs
+    const packCountMatch = trimmed.match(/^(\d+(?:\.\d+)?(?:\s*\/\s*\d+(?:\.\d+)?)?)\s*([a-zA-Z]+)\s*(?:[×x*@]|\bof\b)\s*(\d+(?:\.\d+)?)\s*$/i);
+    if (packCountMatch) {
+      const packValue = parseNumericValue(packCountMatch[1]);
+      const packUnit = packCountMatch[2] || '';
+      const count = parseNumericValue(packCountMatch[3]);
+      const { normalized, type } = normalizeUnit(packUnit);
+
+      // Only treat weight/volume units as pack sizes; count units stay ambiguous
+      if (type === 'weight' || type === 'volume') {
+        return {
+          type: 'pack_count',
+          count,
+          packSize: { value: packValue, unit: packUnit, normalizedUnit: normalized, unitType: type, originalUnit: packUnit },
+          originalString: trimmed
+        };
+      }
+    }
+
     // Pattern 2: Count with unit (e.g., "50 bottles", "100 packets", "50 containers", "2 dozen")
     const countMatch = trimmed.match(/^(\d+(?:\.\d+)?(?:\s*\/\s*\d+(?:\.\d+)?)?)\s*([a-zA-Z]+)$/);
     if (countMatch) {
@@ -1058,6 +1078,13 @@ export const calculateStockAfterSampling = (stockPosition: string, sampleQuantit
     return `${newCount} × ${packSizeDisplay}`;
   }
 
+  if (stockParsed.type === 'pack_count' && stockParsed.count !== undefined && stockParsed.packSize) {
+    // Pack Size × Count (reversed order): deduct 3 packs, keep original order
+    const newCount = Math.max(0, stockParsed.count - 3);
+    const packSizeDisplay = `${stockParsed.packSize.value} ${stockParsed.packSize.unit}`.trim();
+    return `${packSizeDisplay} × ${newCount}`;
+  }
+
   if (stockParsed.type === 'count' && stockParsed.count !== undefined && stockParsed.countUnit) {
     // Count with unit (bottles, packets, etc.): deduct 3 units
     // Check if sample quantity matches the count unit
@@ -1144,6 +1171,18 @@ const getBalanceStockEquivalent = (balance: string): string | undefined => {
     const count = parseFloat(countPackMatch[1]);
     const packValue = parseFloat(countPackMatch[2]);
     const packUnit = countPackMatch[3];
+    const parsed = toBase(packValue, packUnit);
+    if (!parsed) return undefined;
+    const totalBase = count * parsed.base;
+    return parsed.type === 'weight' ? `${fmt(totalBase / 1000)} kg` : `${fmt(totalBase / 1000)} litres`;
+  }
+
+  // Reversed count × pack size result, e.g. "250 ml × 16" -> total 4000 ml -> "4 litres"
+  const packCountMatch = balance.match(/^(\d+(?:\.\d+)?)\s*([a-zA-Z]+)\s*×\s*(\d+(?:\.\d+)?)$/);
+  if (packCountMatch) {
+    const packValue = parseFloat(packCountMatch[1]);
+    const packUnit = packCountMatch[2];
+    const count = parseFloat(packCountMatch[3]);
     const parsed = toBase(packValue, packUnit);
     if (!parsed) return undefined;
     const totalBase = count * parsed.base;

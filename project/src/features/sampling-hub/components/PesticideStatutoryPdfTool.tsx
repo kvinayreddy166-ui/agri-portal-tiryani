@@ -182,7 +182,7 @@ const fieldSections: { title: string; fields: FieldConfig[] }[] = [
       { key: 'invoiceDate', label: 'INVOICE DATE', type: 'date' },
       { key: 'stockReceiptDate', label: 'STOCK RECEIPT DATE', type: 'date' },
       { key: 'stockPosition', label: 'STOCK POSITION OF BATCH', type: 'textarea', placeholder: 'Eg: 50 x (120 GMS) / 50 x (120 Ml)' },
-      { key: 'stockAfterSampling', label: 'STOCK AFTER SAMPLING', placeholder: 'Auto-calculated from stock position and sample quantity. Edit if needed.' },
+      { key: 'stockAfterSampling', label: 'STOCK AFTER SAMPLING', placeholder: 'Auto-calculated. Edit if needed.' },
       { key: 'otherInformation', label: 'ANY OTHER RELEVANT INFORMATION', type: 'textarea' },
       { key: 'dispatchDate', label: 'DATE OF DISPATCH', type: 'date' },
       { key: 'ptlNameMode', label: 'NAME OF THE P.T.L.', type: 'select', options: [{ label: 'DEFAULT', value: 'default' }, { label: 'EMPTY', value: 'empty' }] },

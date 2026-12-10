@@ -81,6 +81,20 @@ describe('Point 12 stock calculation', () => {
   it('25/ (250ml) -> 22 × 250 ml', () => {
     expect(calculateStockAfterSampling('25/ (250ml)', '250 ml')).toBe('22 × 250 ml');
   });
+  it('250 ml * 19 stock, 250 ml * 3 sample -> 250 ml × 16', () => {
+    expect(calculateStockAfterSampling('250 ml * 19', '250 ml * 3')).toBe('250 ml × 16');
+  });
+  it('250ml * 19 stock, 250ml sample -> 250ml × 16', () => {
+    expect(calculateStockAfterSampling('250ml * 19', '250ml')).toBe('250 ml × 16');
+  });
+  it('120 gms x 50 stock -> 120 gms × 47', () => {
+    expect(calculateStockAfterSampling('120 gms x 50', '120 gms')).toBe('120 gms × 47');
+  });
+  it('breakdown shows litres equivalent for reversed pack-count balance', () => {
+    const b = getStockCalculationBreakdown('250 ml * 19', '250 ml * 3');
+    expect(b.balanceStock).toBe('250 ml × 16');
+    expect(b.balanceStockInfo).toBe('4 litres');
+  });
   it('1/2 kg still parses as fraction', () => {
     expect(calculateStockAfterSampling('1/2 kg', '100 gms')).toBe('200 gms');
   });
