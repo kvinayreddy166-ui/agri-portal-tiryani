@@ -520,7 +520,7 @@ function getPageMeta(page: string, t: (key: string, telugu: string) => string): 
     forms: { title: t('Smart Sampling', 'స్మార్ట్ సాంప్లింగ్'), breadcrumbs: [dashboard] },
     'forms-library': { title: t('Forms & Library', 'ఫారాలు & లైబ్రరీ'), breadcrumbs: [dashboard] },
     'acreage-calculator': { title: t('Area Calculator', 'ఎకరాల కాలిక్యులేటర్'), breadcrumbs: [dashboard, farmCalculators] },
-    agrochemicals: { title: t('CIBRC Recommendations', 'CIBRC సిఫార్సులు'), breadcrumbs: [dashboard] },
+    agrochemicals: { title: t('CIBRC Database', 'CIBRC డేటాబేస్'), breadcrumbs: [dashboard] },
     'agri-inputs': { title: t('Agri Inputs', 'వ్యవసాయ ఇన్పుట్‌లు'), breadcrumbs: [dashboard] },
     'farm-calculators': { title: t('Farm Calculators', 'వ్యవసాయ కాలిక్యులేటర్లు'), breadcrumbs: [dashboard] },
     'crop-doctor': { title: t('Crop Doctor', 'పంట డాక్టర్'), breadcrumbs: [dashboard] },

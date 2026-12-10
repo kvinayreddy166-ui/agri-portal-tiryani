@@ -28,6 +28,7 @@ import {
 } from '../lib/farmerImport';
 import { ToastContainer, useToast } from '../../../shared/components/ui/Toast';
 import { useConfirmDialog } from '../../../shared/components/ui/useConfirmDialog';
+import { SearchClearButton } from '../../../shared/components/ui/SearchClearButton';
 
 type FarmerRow = Partial<FarmerImportRow> & {
   id?: string;
@@ -630,9 +631,15 @@ export function FarmerDatabase() {
             <input
               value={searchInput}
               onChange={(event) => setSearchInput(event.target.value)}
-              className="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 py-2.5 pl-9 pr-3 text-sm font-bold outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100"
+              className="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 py-2.5 pl-9 pr-8 text-sm font-bold outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100"
               placeholder={uiLabel('Search name, phone, survey no...', showTelugu)}
             />
+            {searchInput && (
+              <SearchClearButton
+                onClick={() => setSearchInput('')}
+                label={uiLabel('Clear search', showTelugu)}
+              />
+            )}
           </div>
           <MultiSelectFilter
             allLabel={uiLabel('All villages', showTelugu)}

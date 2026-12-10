@@ -85,7 +85,7 @@ const MODULE_HIGHLIGHTS: ModuleHighlight[] = [
   },
   {
     icon: FlaskConical,
-    title: 'CIBRC Recommendations',
+    title: 'CIBRC Database',
     titleTe: 'CIBRC సిఫార్సులు',
     desc: 'Exhaustive repository of CIB&RC approved insecticides, fungicides & herbicides with registered crops, target pests, dosages, waiting periods & antidote info.',
     descTe: 'CIB&RC ఆమోదించిన పురుగుమందులు, శిలీంద్రనాశినులు & కలుపు మందుల సాంకేతిక వివరాలు, మోతాదులు.',
@@ -1295,7 +1295,7 @@ export function LandingPage() {
                 </li>
                 <li>
                   <button type="button" onClick={() => navigate(user ? '/officer-toolkit/agrochemicals' : '/login')} className="cursor-pointer font-semibold text-[#166534] hover:underline">
-                    {t('CIBRC Recommendations', 'CIBRC సిఫార్సులు')}
+                    {t('CIBRC Database', 'CIBRC డేటాబేస్')}
                   </button>
                 </li>
                 <li>

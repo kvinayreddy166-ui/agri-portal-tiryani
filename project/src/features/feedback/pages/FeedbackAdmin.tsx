@@ -31,6 +31,7 @@ import { PageHeader } from '../../../shared/components/ui/PageHeader';
 import { Spinner } from '../../../shared/components/ui/Spinner';
 import { ToastContainer, useToast } from '../../../shared/components/ui/Toast';
 import { useConfirmDialog } from '../../../shared/components/ui/useConfirmDialog';
+import { SearchClearButton } from '../../../shared/components/ui/SearchClearButton';
 import { useAuth } from '../../../shared/context/AuthContext';
 import { useLanguage } from '../../../shared/context/LanguageContext';
 import { useBackButtonOverlay } from '../../../shared/hooks/useBackButtonOverlay';
@@ -368,9 +369,15 @@ export function FeedbackAdmin() {
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className={`${inputCls} pl-10`}
+            className={`${inputCls} pl-10 pr-8`}
             placeholder={t('Search ticket ID, subject or officer…', 'టికెట్ ఐడీ, విషయం లేదా అధికారి పేరు వెతకండి…')}
           />
+          {search && (
+            <SearchClearButton
+              onClick={() => setSearch('')}
+              label={t('Clear search', 'శోధనను క్లియర్ చేయండి')}
+            />
+          )}
         </div>
         <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className={inputCls}>
           <option value="all">{t('All statuses', 'అన్ని స్థితులు')}</option>

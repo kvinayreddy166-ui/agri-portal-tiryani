@@ -22,6 +22,7 @@ import { GosCircular } from '../../../shared/types/database';
 import { FileActionButtons } from '../../../shared/components/ui/FileActionButtons';
 import { ConfirmDialog } from '../../../shared/components/ui/ConfirmDialog';
 import { ModulePageHeader } from '../../../shared/components/ui/ModulePageHeader';
+import { SearchClearButton } from '../../../shared/components/ui/SearchClearButton';
 import { resolveFileIdentity, validateUploadFile } from '../../../shared/lib/fileTypes';
 import { PageSkeleton } from '../../../shared/components/ui/PageSkeleton';
 import { ToastContainer, useToast } from '../../../shared/components/ui/Toast';
@@ -315,12 +316,18 @@ export function GosCirculars() {
         <div className="relative flex-1">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
           <input
-            type="search"
+            type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={t('Search title or file name…', 'శీర్షిక లేదా ఫైల్ పేరు వెతకండి…')}
-            className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-9 pr-3 text-sm font-semibold text-slate-800 shadow-xs outline-none transition placeholder:font-medium placeholder:text-slate-400 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-emerald-500 dark:focus:ring-emerald-900/30"
+            className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-9 pr-8 text-sm font-semibold text-slate-800 shadow-xs outline-none transition placeholder:font-medium placeholder:text-slate-400 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-emerald-500 dark:focus:ring-emerald-900/30"
           />
+          {search && (
+            <SearchClearButton
+              onClick={() => setSearch('')}
+              label={t('Clear search', 'శోధనను క్లియర్ చేయండి')}
+            />
+          )}
         </div>
         <div className="flex items-center gap-1.5">
           {([

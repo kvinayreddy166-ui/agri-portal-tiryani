@@ -10,6 +10,7 @@ import { label } from '../services/translationService';
 import { ProtectionItemCard } from './ProtectionItemCard';
 import { BackButton } from '../../../shared/components/ui/BackButton';
 import { LanguageToggle } from '../../../shared/components/ui/LanguageToggle';
+import { SearchClearButton } from '../../../shared/components/ui/SearchClearButton';
 
 const CropProtectionAdmin = lazy(() =>
   import('./CropProtectionAdmin').then((m) => ({ default: m.CropProtectionAdmin }))
@@ -163,8 +164,14 @@ export function CropProtectionDashboard({
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             placeholder={label('Search crop, pest or disease', language)}
-            className="h-10 w-full rounded-xl border border-slate-200 bg-white py-2 pl-10 pr-3 text-sm font-bold text-slate-900 shadow-sm outline-none focus:border-emerald-400 focus:ring-4 focus:ring-emerald-100 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+            className="h-10 w-full rounded-xl border border-slate-200 bg-white py-2 pl-10 pr-8 text-sm font-bold text-slate-900 shadow-sm outline-none focus:border-emerald-400 focus:ring-4 focus:ring-emerald-100 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
           />
+          {search && (
+            <SearchClearButton
+              onClick={() => setSearch('')}
+              label={label('Clear search', language)}
+            />
+          )}
         </div>
       </div>
       <section className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-3 shadow-sm">

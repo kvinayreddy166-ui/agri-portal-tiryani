@@ -16,6 +16,7 @@ import { classifyPublicForm, comparePublicForms, PUBLIC_FORM_SUBGROUPS, type Pub
 
 import { safeStorage } from '../../../shared/lib/safeStorage';
 import { PageSkeleton } from '../../../shared/components/ui/PageSkeleton';
+import { SearchClearButton } from '../../../shared/components/ui/SearchClearButton';
 const folders = [
   { id: 'fertilizers', label: 'Fertilizer', telugu: 'ఎరువులు', icon: FlaskConical, tone: 'sky' },
   { id: 'seed', label: 'Seed', telugu: 'విత్తనాలు', icon: Sprout, tone: 'emerald' },
@@ -794,8 +795,14 @@ export function FormsLibrary() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={t('Search forms, acts or manuals...', 'ఫారాలు, చట్టాలు వెతకండి...')}
-            className="w-full rounded-xl border border-slate-200/90 bg-white dark:bg-slate-900 dark:border-slate-800 py-2.5 pl-10 pr-4 text-sm text-slate-950 dark:text-white outline-none transition placeholder:text-slate-400 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10"
+            className="w-full rounded-xl border border-slate-200/90 bg-white dark:bg-slate-900 dark:border-slate-800 py-2.5 pl-10 pr-9 text-sm text-slate-950 dark:text-white outline-none transition placeholder:text-slate-400 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10"
           />
+          {searchQuery && (
+            <SearchClearButton
+              onClick={() => setSearchQuery('')}
+              label={t('Clear search', 'శోధనను క్లియర్ చేయండి')}
+            />
+          )}
         </div>
 
         {/* Sub-group filter tabs */}

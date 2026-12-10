@@ -85,7 +85,7 @@ const toolkitItems: ToolkitItem[] = [
     bgGradient: 'from-emerald-50 to-green-50 dark:from-emerald-950/30 dark:to-green-950/30',
   },
   {
-    title: 'CIBRC Recommendations',
+    title: 'CIBRC Database',
     description: 'CIB&RC approved crop protection chemicals — insecticides, fungicides & weedicides with IRAC/FRAC/HRAC MoA.',
     path: '/officer-toolkit/agrochemicals',
     icon: FlaskConical,

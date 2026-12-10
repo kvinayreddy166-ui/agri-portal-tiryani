@@ -10,6 +10,7 @@ import { cachedSupabaseRows } from '../../../shared/lib/offlineCache';
 import { fetchAllRows } from '../../../shared/lib/pagedFetch';
 import { ToastContainer, useToast } from '../../../shared/components/ui/Toast';
 import { useConfirmDialog } from '../../../shared/components/ui/useConfirmDialog';
+import { SearchClearButton } from '../../../shared/components/ui/SearchClearButton';
 import { PageHeader } from '../../../shared/components/ui/PageHeader';
 import { createOpenDownloadAction, downloadBlobFile } from '../../documents/lib/documentActions';
 import {
@@ -904,8 +905,14 @@ export function DealerManagement({ scopeToCreator = false }: { scopeToCreator?: 
             placeholder={t('Search dealers...', 'డీలర్లు వెతకండి...')}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full rounded-xl border border-slate-200 bg-white py-2 pl-9 pr-3 text-sm text-slate-900 shadow-sm transition placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-100 dark:border-slate-600 dark:bg-slate-800 dark:text-white dark:focus:ring-emerald-900/40"
+            className="w-full rounded-xl border border-slate-200 bg-white py-2 pl-9 pr-8 text-sm text-slate-900 shadow-sm transition placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-100 dark:border-slate-600 dark:bg-slate-800 dark:text-white dark:focus:ring-emerald-900/40"
           />
+          {searchTerm && (
+            <SearchClearButton
+              onClick={() => setSearchTerm('')}
+              label={t('Clear search', 'శోధనను క్లియర్ చేయండి')}
+            />
+          )}
         </div>
         <select
           value={licenseFilter}

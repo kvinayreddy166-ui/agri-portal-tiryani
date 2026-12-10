@@ -77,18 +77,17 @@ export function MobileBottomNav({ currentPage, onNavigate, isAdminUser = false }
 
   return (
     <nav
-      className="fixed inset-x-0 bottom-0 z-40"
+      className="pointer-events-none fixed inset-x-0 bottom-0 z-40 px-3 pb-[calc(0.5rem+env(safe-area-inset-bottom))]"
       aria-label={t('Primary navigation', 'ప్రాథమిక నావిగేషన్')}
       style={{ WebkitTapHighlightColor: 'transparent' }}
     >
-      {/* Gold accent hairline — mirrors the header's bottom gold line */}
-      <div className="pointer-events-none absolute inset-x-0 -top-px h-[2px] bg-gradient-to-r from-transparent via-gold-400/70 to-transparent" aria-hidden />
-      <div className="border-t border-emerald-900/10 bg-white/90 pb-[env(safe-area-inset-bottom)] shadow-[0_-10px_32px_rgba(6,60,45,0.12)] backdrop-blur-xl dark:border-slate-800 dark:bg-slate-950/90">
-        <div className="mx-auto flex h-[62px] max-w-lg items-stretch justify-around px-2">
+      <div className="pointer-events-auto mx-auto max-w-md rounded-[22px] border border-amber-400/35 bg-gradient-to-r from-emerald-950/95 via-green-900/95 to-emerald-950/95 px-1.5 shadow-[0_12px_36px_rgba(6,78,59,0.38)] ring-1 ring-amber-300/15 backdrop-blur-2xl dark:border-amber-400/30 dark:from-emerald-950/95 dark:via-green-950/95 dark:to-emerald-950/95">
+        <div className="flex h-[58px] items-center justify-around gap-0.5">
           {tabs.map((tab) => {
             const isActive = active === tab.id;
             const Icon = tab.icon;
             const isEnforcement = tab.id === 'enforcement';
+            const highlighted = isActive || (isEnforcement && enforcementOpen);
             return (
               <div key={tab.id} className="relative flex min-w-0 flex-1">
               <button
@@ -104,46 +103,41 @@ export function MobileBottomNav({ currentPage, onNavigate, isAdminUser = false }
                 aria-current={isActive ? 'page' : undefined}
                 aria-haspopup={isEnforcement ? 'menu' : undefined}
                 aria-expanded={isEnforcement ? enforcementOpen : undefined}
-                className="group relative flex min-w-0 flex-1 select-none flex-col items-center justify-center gap-1 rounded-2xl transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-emerald-500 active:scale-[0.96]"
+                className="group relative flex min-w-0 flex-1 select-none flex-col items-center justify-center gap-1 rounded-2xl py-1 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-amber-300 active:scale-[0.95]"
               >
                 <span
-                  className={`flex h-8 w-16 items-center justify-center rounded-full transition-all duration-300 ease-out ${
-                    isActive || (isEnforcement && enforcementOpen)
-                      ? 'bg-emerald-700 text-white shadow-md shadow-emerald-900/30 ring-2 ring-emerald-700/15 dark:bg-emerald-500 dark:shadow-emerald-950/50'
-                      : 'text-slate-400 group-hover:bg-emerald-50 group-hover:text-emerald-600 dark:text-slate-500 dark:group-hover:bg-slate-800/70 dark:group-hover:text-emerald-400'
+                  className={`flex h-7 w-11 items-center justify-center rounded-xl transition-all duration-200 ease-out ${
+                    highlighted
+                      ? 'bg-gradient-to-br from-amber-400 via-yellow-300 to-amber-300 text-emerald-950 shadow-sm shadow-amber-500/30'
+                      : 'text-emerald-100/75 group-hover:bg-white/10 group-hover:text-amber-100'
                   }`}
                 >
                   <Icon
-                    className={`h-[18px] w-[18px] transition-transform duration-300 ease-out ${isActive || (isEnforcement && enforcementOpen) ? 'scale-110' : 'group-hover:-translate-y-px'}`}
-                    strokeWidth={isActive ? 2.4 : 2}
+                    className={`h-[17px] w-[17px] transition-transform duration-200 ease-out ${highlighted ? 'scale-105' : 'group-hover:-translate-y-px'}`}
+                    strokeWidth={highlighted ? 2.4 : 1.9}
                   />
                 </span>
                 <span
-                  className={`max-w-full truncate text-[10px] font-bold leading-none tracking-wide transition-colors duration-200 ${
-                    isActive || (isEnforcement && enforcementOpen) ? 'text-emerald-800 dark:text-emerald-300' : 'text-slate-500 dark:text-slate-400'
+                  className={`max-w-full truncate text-[10px] leading-none tracking-tight transition-colors duration-200 ${
+                    highlighted
+                      ? 'font-extrabold text-amber-200'
+                      : 'font-semibold text-emerald-100/75 group-hover:text-amber-100'
                   }`}
                 >
                   {t(tab.label, tab.labelTe)}
                 </span>
-                {/* Active gold tick — echoes the header accent */}
-                <span
-                  className={`absolute -bottom-0.5 h-1 w-6 rounded-full bg-gradient-to-r from-gold-400 to-gold-500 transition-all duration-300 ${
-                    isActive ? 'opacity-100 scale-100' : 'opacity-0 scale-50'
-                  }`}
-                  aria-hidden
-                />
               </button>
               {isEnforcement && enforcementOpen && (
                 <>
                   <div
-                    className="animate-overlay-in fixed inset-0 z-40 bg-slate-950/20 dark:bg-slate-950/45"
+                    className="animate-overlay-in fixed inset-0 z-40 bg-slate-950/25 backdrop-blur-[1px] dark:bg-slate-950/50"
                     onClick={() => setEnforcementOpen(false)}
                     aria-hidden
                   />
                   <div
                     role="menu"
                     aria-label={t('Enforcement views', 'అమలు వీక్షణలు')}
-                    className="animate-pop-in absolute bottom-[calc(100%+12px)] right-0 z-50 w-56 origin-bottom-right overflow-hidden rounded-2xl border border-slate-200 bg-white/95 shadow-2xl shadow-emerald-950/20 backdrop-blur-xl dark:border-slate-700 dark:bg-slate-900/95"
+                    className="animate-pop-in absolute bottom-[calc(100%+14px)] right-0 z-50 w-56 origin-bottom-right overflow-hidden rounded-2xl border border-slate-200/80 bg-white/95 shadow-2xl shadow-slate-950/20 backdrop-blur-2xl dark:border-slate-700/80 dark:bg-slate-900/95"
                     onPointerMove={resetEnforcementIdle}
                     onPointerDown={resetEnforcementIdle}
                   >

@@ -19,6 +19,7 @@ import {
 import { useLanguage } from '../../../shared/context/LanguageContext';
 import { useCropData } from '../hooks/useCropData';
 import { PageSkeleton } from '../../../shared/components/ui/PageSkeleton';
+import { SearchClearButton } from '../../../shared/components/ui/SearchClearButton';
 
 const SECTION_TEXT: Record<string, [string, string]> = {
   overview: ['Crop Overview', 'పంట అవలోకనం'],
@@ -288,8 +289,14 @@ export function CropIntelligencePage({ cropSlug = 'paddy' }) {
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder={t('Search crop knowledge...', 'పంట సమాచారం శోధించండి...')}
-              className="w-full rounded-lg border border-slate-200 bg-white py-2 pl-9 pr-3 text-sm font-semibold outline-none focus:border-emerald-500 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+              className="w-full rounded-lg border border-slate-200 bg-white py-2 pl-9 pr-8 text-sm font-semibold outline-none focus:border-emerald-500 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
             />
+            {query && (
+              <SearchClearButton
+                onClick={() => setQuery('')}
+                label={t('Clear search', 'శోధనను క్లియర్ చేయండి')}
+              />
+            )}
           </div>
           <button type="button" onClick={runSearch} className="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-black text-white">
             {t('Search', 'శోధించండి')}

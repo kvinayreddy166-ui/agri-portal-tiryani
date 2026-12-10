@@ -151,7 +151,7 @@ export function AgrochemicalDatabase() {
         {showCompactHeader ? (
           <ModulePageHeader
             className="mb-4"
-            title={t('CIBRC Recommendations', 'CIBRC సిఫార్సులు')}
+            title={t('CIBRC Database', 'CIBRC డేటాబేస్')}
             subtitle={t(
               'CIB&RC approved pesticides, insecticides, fungicides & herbicides with registered crops, target pests, dosages, waiting periods & antidote info.',
               'సిఐబి&ఆర్‌సి ఆమోదించిన పురుగుమందులు, తెగుళ్ల మందులు, కలుపు మందుల సమగ్ర సమాచారం.'
@@ -169,14 +169,14 @@ export function AgrochemicalDatabase() {
                 <div className="min-w-0 flex-1">
                   <div className="flex items-start gap-2.5 sm:gap-3">
                     <div className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-lg bg-white/15 text-white shadow-sm ring-1 ring-white/25 backdrop-blur-xs mt-0.5">
-                      <FlaskConical className="h-5 w-5 sm:h-[22px] sm:w-[22px] text-white" aria-label="CIBRC Recommendations" />
+                      <FlaskConical className="h-5 w-5 sm:h-[22px] sm:w-[22px] text-white" aria-label="CIBRC Database" />
                     </div>
                     <div className="min-w-0 flex-1">
                       <p className="text-[10px] sm:text-xs font-black uppercase tracking-wider text-teal-100 mb-0.5">
                         {t('Agriculture Portal', 'వ్యవసాయ పోర్టల్')}
                       </p>
                       <h1 className="text-base sm:text-lg md:text-xl font-black text-white leading-snug tracking-tight">
-                        {t('CIBRC Recommendations', 'CIBRC సిఫార్సులు')}
+                        {t('CIBRC Database', 'CIBRC డేటాబేస్')}
                       </h1>
                       <p className="mt-0.5 text-xs sm:text-sm font-medium text-white/90 leading-snug max-w-3xl">
                         {t(

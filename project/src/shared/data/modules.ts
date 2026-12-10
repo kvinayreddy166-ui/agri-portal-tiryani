@@ -36,7 +36,7 @@ export const MODULE_MENU_ITEMS: ModuleMenuItem[] = [
   { id: 'forms', label: 'Smart Sampling', icon: Files, desc: 'Sampling plans and smart sampling tools', descTe: 'సాంప్లింగ్ ప్లాన్‌లు & స్మార్ట్ సాంప్లింగ్ టూల్స్' },
 
   // Field Advisories
-  { id: 'agrochemicals', label: 'CIBRC Recommendations', icon: FlaskConical, desc: 'CIB&RC approved pesticides & seed recommendations', descTe: 'CIB&RC ఆమోదించిన పురుగుమందులు & విత్తన సిఫార్సులు' },
+  { id: 'agrochemicals', label: 'CIBRC Database', icon: FlaskConical, desc: 'CIB&RC approved pesticides & seed recommendations', descTe: 'CIB&RC ఆమోదించిన పురుగుమందులు & విత్తన సిఫార్సులు' },
   { id: 'agri-inputs', label: 'Agri Inputs', icon: Package, desc: 'Company-wise seeds, fertilizers & pesticides catalogue with MRP', descTe: 'కంపెనీల వారీగా విత్తనాలు, ఎరువులు & పురుగుమందుల జాబితా — MRP' },
   { id: 'crop-doctor', label: 'Crop Doctor', icon: Stethoscope, desc: 'Diagnose crop problems and get remedies', descTe: 'పంట సమస్యలను నిర్ధారించండి & మందులు పొందండి' },
   { id: 'farm-calculators', label: 'Farm Calculators', icon: Calculator, desc: 'Area, fertilizer, seed and profit calculators', descTe: 'ఎకరాల, ఎరువు, విత్తనం & లాభ కాలిక్యులేటర్లు' },
@@ -182,7 +182,7 @@ export function translateMenu(label: string) {
     'Pesticide Calculator': 'పురుగుమందుల కాలిక్యులేటర్',
     'Area Calculator': 'ఎకరాల కాలిక్యులేటర్',
     'GOs & Circulars': 'జి.ఓ.లు & సర్క్యులర్లు',
-    'CIBRC Recommendations': 'CIBRC సిఫార్సులు',
+    'CIBRC Database': 'CIBRC డేటాబేస్',
     'Agri Inputs': 'వ్యవసాయ ఇన్పుట్‌లు',
     'Farm Mechanization': 'వ్యవసాయ యాంత్రీకరణ',
     'Office Records': 'కార్యాలయ రికార్డులు',

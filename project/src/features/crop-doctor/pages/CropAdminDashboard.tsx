@@ -15,6 +15,7 @@ import { validateImageUploadFile } from '../../../shared/lib/fileTypes';
 import { IconButton } from '../../../shared/components/ui/DesignSystem';
 import { useConfirmDialog } from '../../../shared/components/ui/useConfirmDialog';
 import { useLanguage } from '../../../shared/context/LanguageContext';
+import { SearchClearButton } from '../../../shared/components/ui/SearchClearButton';
 
 const NORMALIZED_TABLES = [
   ['crop_varieties', 'Varieties'],
@@ -368,7 +369,13 @@ export function CropAdminDashboard() {
           <div className="flex flex-col gap-2 rounded-lg border border-slate-200 bg-white p-3 shadow-sm dark:border-slate-700 dark:bg-slate-900 sm:flex-row">
             <div className="relative flex-1">
               <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
-              <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder={t('Search and filter records', 'రికార్డులను వెతకండి మరియు ఫిల్టర్ చేయండి')} className="w-full rounded-lg border border-slate-200 py-2 pl-9 pr-3 text-sm font-semibold dark:border-slate-700 dark:bg-slate-950 dark:text-white" />
+              <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder={t('Search and filter records', 'రికార్డులను వెతకండి మరియు ఫిల్టర్ చేయండి')} className="w-full rounded-lg border border-slate-200 py-2 pl-9 pr-8 text-sm font-semibold dark:border-slate-700 dark:bg-slate-950 dark:text-white" />
+              {search && (
+                <SearchClearButton
+                  onClick={() => setSearch('')}
+                  label={t('Clear search', 'శోధనను క్లియర్ చేయండి')}
+                />
+              )}
             </div>
             <button onClick={startAdd} disabled={!canEditSelectedCrop || (!crop && selectedCrop !== 'other')} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-emerald-700 px-3 py-2 text-sm font-black text-white disabled:opacity-50">
               <Plus className="h-4 w-4" />
