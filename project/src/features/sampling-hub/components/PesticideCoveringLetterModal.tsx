@@ -228,10 +228,14 @@ export function PesticideCoveringLetterModal({ isOpen, onClose, officerDetails, 
 
   const getTechnicalNameDisplay = (item: PesticideCoveringLetterQueueItem): string => {
     if (isCombinationProduct(item.technicalName)) {
-      // For combination products: display "Active Ingredient + Formulation Type"
+      // For combination products: display "Active Ingredient + Formulation Type" with deduplication
       const parts = item.activeIngredient.split('+').map(p => p.trim()).filter(Boolean);
       const activeIngredientDisplay = parts.join(' + ');
-      return `${activeIngredientDisplay}${item.formulationType ? ` ${item.formulationType}` : ''}`;
+      const combined = `${activeIngredientDisplay}${item.formulationType ? ` ${item.formulationType}` : ''}`;
+
+      // Use intelligent deduplication to avoid duplicates like "EC EC"
+      const deduplicated = buildPesticideProductDescription('', activeIngredientDisplay, item.formulationType || '');
+      return deduplicated || combined;
     }
     if (isCombinationProductFromActiveIngredient(item.activeIngredient)) {
       return item.technicalName;

@@ -1947,7 +1947,10 @@ export function pesticideNameWithoutTrade(values: Pick<PesticidePdfValues, 'acti
     const combinationDisplay = parts.join(' + ');
     const formulationDisplay = formulationType ? ` ${formulationType}` : '';
 
-    return `${combinationDisplay}${formulationDisplay}`.trim();
+    // Use intelligent deduplication to avoid duplicates like "EC EC"
+    const combined = `${combinationDisplay}${formulationDisplay}`.trim();
+    const deduplicated = buildPesticideProductDescription(combinationDisplay, '', formulationType || '');
+    return deduplicated || combined;
   }
 
   // For single ingredient products, use the original behavior but ensure % is present
