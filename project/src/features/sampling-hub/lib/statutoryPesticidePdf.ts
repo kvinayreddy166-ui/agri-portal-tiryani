@@ -316,6 +316,9 @@ export function sanitizeTechnicalName(technicalName: string): string {
   // This removes patterns like "40.1%" or "40.1" that might be embedded
   let sanitized = technicalName.replace(/\s+\d+(\.\d+)?%?/g, '').trim();
 
+  // Remove concentration units that might be embedded (w/v, w/w, v/v, s/p, g/g, e/c)
+  sanitized = sanitized.replace(/\s+(w\/w|w\/v|v\/v|s\/p|g\/g|e\/c)/gi, '').trim();
+
   // Remove lone % signs that might remain (e.g., "Pretichlor %" -> "Pretichlor")
   sanitized = sanitized.replace(/\s+%/g, '').trim();
   sanitized = sanitized.replace(/%\s*$/g, '').trim();
@@ -457,6 +460,14 @@ export function formatActiveIngredientsForDisplay(activeIngredients: ActiveIngre
           }
         }
 
+        // Ensure unit appears after % if present
+        // Match pattern like "18 w/v" or "18% w/v" and normalize to "18% w/v"
+        const unitMatch = cleanedConc.match(/^(\d+(?:\.\d+)?)\s*(%?)\s*(w\/w|w\/v|v\/v|s\/p|g\/g|e\/c)$/i);
+        if (unitMatch) {
+          const [, numeric, , unit] = unitMatch;
+          cleanedConc = `${numeric}% ${unit}`;
+        }
+
         // Only include name if it's not empty
         return ai.name && ai.name.trim()
           ? `${ai.name.trim()} ${cleanedConc}`
@@ -487,6 +498,14 @@ export function formatActiveIngredientsForDisplay(activeIngredients: ActiveIngre
       if (!cleanedConc.match(new RegExp(`^${numeric}%`))) {
         cleanedConc = `${numeric}%${rest}`;
       }
+    }
+
+    // Ensure unit appears after % if present
+    // Match pattern like "18 w/v" or "18% w/v" and normalize to "18% w/v"
+    const unitMatch = cleanedConc.match(/^(\d+(?:\.\d+)?)\s*(%?)\s*(w\/w|w\/v|v\/v|s\/p|g\/g|e\/c)$/i);
+    if (unitMatch) {
+      const [, numeric, , unit] = unitMatch;
+      cleanedConc = `${numeric}% ${unit}`;
     }
 
     return cleanedConc;
@@ -1939,6 +1958,14 @@ export function pesticideNameWithoutTrade(values: Pick<PesticidePdfValues, 'acti
         if (!finalConc.match(new RegExp(`^${numeric}%`))) {
           finalConc = `${numeric}%${rest}`;
         }
+      }
+
+      // Ensure unit appears after % if present
+      // Match pattern like "18 w/v" or "18% w/v" and normalize to "18% w/v"
+      const unitMatch = finalConc.match(/^(\d+(?:\.\d+)?)\s*(%?)\s*(w\/w|w\/v|v\/v|s\/p|g\/g|e\/c)$/i);
+      if (unitMatch) {
+        const [, numeric, , unit] = unitMatch;
+        finalConc = `${numeric}% ${unit}`;
       }
 
       const part = name && finalConc ? `${name} ${finalConc}` : (name || finalConc);
