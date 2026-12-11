@@ -440,14 +440,14 @@ export function formatActiveIngredientsForDisplay(activeIngredients: ActiveIngre
         // Fix single active ingredient formatting
         // Ensure % appears immediately after numeric value, before w/w
         let cleanedConc = concentration;
-        
+
         // Remove % that appears after w/w or at the end incorrectly
         cleanedConc = cleanedConc.replace(/(w\/w|w\/v|s\/p|g\/g|e\/c)%/gi, '$1');
         cleanedConc = cleanedConc.replace(/%$/g, '');
-        
+
         // Add % after numeric value if not present
-        // Match pattern: number followed by optional space and w/w
-        const match = cleanedConc.match(/^(\d+(?:\.\d+)?)(\s*(?:w\/w|w\/v|s\/p|g\/g|e\/c)?)?$/i);
+        // Match pattern: number followed by optional % and optional unit
+        const match = cleanedConc.match(/^(\d+(?:\.\d+)?)(%?\s*(?:w\/w|w\/v|s\/p|g\/g|e\/c)?)?$/i);
         if (match) {
           const numeric = match[1];
           const rest = match[2] || '';
@@ -456,30 +456,30 @@ export function formatActiveIngredientsForDisplay(activeIngredients: ActiveIngre
             cleanedConc = `${numeric}%${rest}`;
           }
         }
-        
+
         // Only include name if it's not empty
-        return ai.name && ai.name.trim() 
+        return ai.name && ai.name.trim()
           ? `${ai.name.trim()} ${cleanedConc}`
           : cleanedConc;
       })
       .filter(part => part && part.trim() !== '')
       .join(' + ');
   }
-  
+
   // Fallback to legacy field
   if (legacyActiveIngredient) {
     const cleaned = legacyActiveIngredient.trim();
     // Fix single active ingredient formatting
     // Ensure % appears immediately after numeric value, before w/w
     let cleanedConc = cleaned;
-    
+
     // Remove % that appears after w/w or at the end incorrectly
     cleanedConc = cleanedConc.replace(/(w\/w|w\/v|s\/p|g\/g|e\/c)%/gi, '$1');
     cleanedConc = cleanedConc.replace(/%$/g, '');
-    
+
     // Add % after numeric value if not present
-    // Match pattern: number followed by optional space and w/w
-    const match = cleanedConc.match(/^(\d+(?:\.\d+)?)(\s*(?:w\/w|w\/v|s\/p|g\/g|e\/c)?)?$/i);
+    // Match pattern: number followed by optional % and optional unit
+    const match = cleanedConc.match(/^(\d+(?:\.\d+)?)(%?\s*(?:w\/w|w\/v|s\/p|g\/g|e\/c)?)?$/i);
     if (match) {
       const numeric = match[1];
       const rest = match[2] || '';
@@ -488,7 +488,7 @@ export function formatActiveIngredientsForDisplay(activeIngredients: ActiveIngre
         cleanedConc = `${numeric}%${rest}`;
       }
     }
-    
+
     return cleanedConc;
   }
   
@@ -1931,7 +1931,7 @@ export function pesticideNameWithoutTrade(values: Pick<PesticidePdfValues, 'acti
       finalConc = finalConc.replace(/%$/g, '');
 
       // Add % after numeric value if not present
-      const match = finalConc.match(/^(\d+(?:\.\d+)?)(\s*(?:w\/w|w\/v|s\/p|g\/g|e\/c)?)?$/i);
+      const match = finalConc.match(/^(\d+(?:\.\d+)?)(%?\s*(?:w\/w|w\/v|s\/p|g\/g|e\/c)?)?$/i);
       if (match) {
         const numeric = match[1];
         const rest = match[2] || '';
@@ -1968,7 +1968,7 @@ export function pesticideNameWithoutTrade(values: Pick<PesticidePdfValues, 'acti
     active = active.replace(/%$/g, '');
 
     // Add % after numeric value if not present
-    const match = active.match(/^(\d+(?:\.\d+)?)(\s*(?:w\/w|w\/v|s\/p|g\/g|e\/c)?)?$/i);
+    const match = active.match(/^(\d+(?:\.\d+)?)(%?\s*(?:w\/w|w\/v|s\/p|g\/g|e\/c)?)?$/i);
     if (match) {
       const numeric = match[1];
       const rest = match[2] || '';
