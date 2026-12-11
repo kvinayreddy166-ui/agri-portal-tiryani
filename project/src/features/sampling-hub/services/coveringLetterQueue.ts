@@ -1,6 +1,7 @@
 import { safeStorage } from '../../../shared/lib/safeStorage';
 import { OfficerCloudSyncService } from '../../officers-toolkit/services/officerCloudSyncService';
 import type { StatutoryCommodity } from '../../auth/types/officerAuth';
+import { buildPesticideProductDescription } from '../lib/pesticideProductDescription';
 
 // Single source of truth for the covering-letter sample queues.
 // NOTE: keep keys in sync with OFFICER_LOCAL_STORAGE_KEYS.SAMPLES in
@@ -143,7 +144,7 @@ export interface SampleProductBadge {
  * Human-readable product label for a queued sample, used for badges on
  * archived sample documents in the Records Hub:
  * - fertilizer → fertilizer name
- * - pesticide  → technical name (fallback: trade name)
+ * - pesticide  → trade name + active ingredient + formulation (with intelligent deduplication)
  * - seed       → crop - variety
  */
 export function describeSampleProduct(commodity: StatutoryCommodity, item: CoveringLetterQueueItem): string {
@@ -152,6 +153,18 @@ export function describeSampleProduct(commodity: StatutoryCommodity, item: Cover
     return text(item.fertilizerName) || text(item.productName) || 'Sample';
   }
   if (commodity === 'pesticide') {
+    // Use intelligent deduplication for pesticide product descriptions
+    const tradeName = text(item.tradeName) || '';
+    const activeIngredient = text(item.activeIngredient) || '';
+    const formulationType = text(item.formulationType) || '';
+
+    // If we have trade name, active ingredient, or formulation, use deduplication
+    if (tradeName || activeIngredient || formulationType) {
+      const deduplicated = buildPesticideProductDescription(tradeName, activeIngredient, formulationType);
+      if (deduplicated) return deduplicated;
+    }
+
+    // Fallback to existing behavior
     return text(item.technicalName) || text(item.tradeName) || text(item.productName) || 'Sample';
   }
   const crop = text(item.seedName) || text(item.crop);

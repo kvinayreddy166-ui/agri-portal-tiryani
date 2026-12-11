@@ -3,6 +3,7 @@ import type { jsPDF as JsPdfInstance } from 'jspdf';
 import { setupPdfUnicodeFonts } from '../../../shared/lib/pdfUnicodeFonts';
 import { applyDeterministicPdfMetadata } from '../../../shared/lib/pdfDeterministic';
 import { statutoryDesignationDisplay } from '../../../shared/data/assistantDirectorLocation';
+import { buildPesticideProductDescription } from './pesticideProductDescription';
 
 export type PesticideStatutoryFormType = 'VC' | 'VD' | 'VE' | 'DOCKET';
 
@@ -1970,6 +1971,28 @@ export function pesticideNameWithoutTrade(values: Pick<PesticidePdfValues, 'acti
   
   const activeDisplay = active ? ` ${active}` : '';
   return `${technical}${activeDisplay}${formulationDisplay}`.trim();
+}
+
+/**
+ * Builds a pesticide product description including trade name with intelligent duplicate removal.
+ * Combines trade name, active ingredient, and formulation type while removing duplicates.
+ *
+ * @param values - Pesticide form values including tradeName, activeIngredient, and formulationType
+ * @returns A clean, deduplicated product description
+ */
+export function pesticideNameWithTrade(values: Pick<PesticidePdfValues, 'tradeName' | 'activeIngredient' | 'formulationType' | 'manualFormulationType'> & Partial<PesticidePdfValues>) {
+  const tradeName = values.tradeName?.trim() || '';
+  const activeIngredient = values.activeIngredient?.trim() || '';
+  const formulationType = values.formulationType === 'Others'
+    ? values.manualFormulationType?.trim() || ''
+    : values.formulationType?.trim() || '';
+
+  // Use intelligent deduplication
+  const deduplicated = buildPesticideProductDescription(tradeName, activeIngredient, formulationType);
+  if (deduplicated) return deduplicated;
+
+  // Fallback: concatenate without deduplication
+  return [tradeName, activeIngredient, formulationType].filter(Boolean).join(' ').trim();
 }
 
 function isAssistantDirectorOfAgricultureDesignation(values: PesticidePdfValues): boolean {

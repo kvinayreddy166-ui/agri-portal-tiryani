@@ -2,6 +2,7 @@ import { localTodayDate } from '../../../shared/utils/dateUtils';
 import React, { useEffect, useState, useRef } from 'react';
 import { Eye, FileText, Loader2, RotateCcw, Trash2, X } from 'lucide-react';
 import { isCombinationProductFromActiveIngredient } from '../lib/statutoryPesticidePdf';
+import { buildPesticideProductDescription } from '../lib/pesticideProductDescription';
 import { CoveringLetterExportButton, type CoveringLetterExportFormat } from './CoveringLetterExportButton';
 import { ConfirmDialog } from '../../../shared/components/ui/ConfirmDialog';
 import { DateClearButton } from '../../../shared/components/ui/DateInput';
@@ -235,7 +236,15 @@ export function PesticideCoveringLetterModal({ isOpen, onClose, officerDetails, 
     if (isCombinationProductFromActiveIngredient(item.activeIngredient)) {
       return item.technicalName;
     }
-    // For single products: display existing combined format
+    // For single products: use intelligent deduplication
+    const deduplicated = buildPesticideProductDescription(
+      item.tradeName || '',
+      item.activeIngredient || '',
+      item.formulationType || ''
+    );
+    if (deduplicated) return deduplicated;
+
+    // Fallback to existing combined format
     return `${item.technicalName}${item.activeIngredient ? ` ${item.activeIngredient}` : ''}${item.formulationType ? ` ${item.formulationType}` : ''}`;
   };
 
