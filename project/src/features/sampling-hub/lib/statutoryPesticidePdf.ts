@@ -206,7 +206,7 @@ export function isCombinationProductFromActiveIngredient(activeIngredient: strin
 
 export function normalizeConcentration(concentration: string): string {
   if (!concentration) return '';
-  
+
   // Normalize concentration by removing spaces around % and between % and units
   // Examples:
   // "20 % w/w" → "20% w/w"
@@ -216,39 +216,40 @@ export function normalizeConcentration(concentration: string): string {
   // "20 % W/W" → "20% W/W"
   // "20% W/W" → "20% W/W"
   // "20 w/w" → "20% w/w" (add missing %)
-  
+  // "20 % s/p" → "20% s/p" (support s/p, g/g, e/c units)
+
   let normalized = concentration.trim();
-  
+
   // Step 1: Remove spaces around %: "20 %" → "20%", "% w/w" → "%w/w"
   normalized = normalized.replace(/\s*%\s*/g, '%');
-  
+
   // Step 2: Add space between % and units if missing: "20%w/w" → "20% w/w"
-  normalized = normalized.replace(/%(w\/w|w\/v|v\/v)/gi, '% $1');
-  
+  normalized = normalized.replace(/%(w\/w|w\/v|v\/v|s\/p|g\/g|e\/c)/gi, '% $1');
+
   // Step 3: Add % before units if it's missing (e.g., "20 w/w" → "20% w/w")
   // This must come after step 2 to avoid double-adding %
-  normalized = normalized.replace(/(\d+(?:\.\d+)?)\s+(w\/w|w\/v|v\/v)/gi, '$1% $2');
-  
+  normalized = normalized.replace(/(\d+(?:\.\d+)?)\s+(w\/w|w\/v|v\/v|s\/p|g\/g|e\/c)/gi, '$1% $2');
+
   return normalized;
 }
 
 export function normalizeActiveIngredientString(activeIngredient: string): string {
   if (!activeIngredient) return '';
-  
+
   // Normalize the entire active ingredient string to handle spaces around % and units
   // This ensures that "Acephate 18 % w/w Imidacloprid 20 % w/v" becomes "Acephate 18% w/w Imidacloprid 20% w/v"
   let normalized = activeIngredient.trim();
-  
+
   // Step 1: Remove spaces around %: "20 %" → "20%", "% w/w" → "%w/w"
   normalized = normalized.replace(/\s*%\s*/g, '%');
-  
+
   // Step 2: Add space between % and units if missing: "20%w/w" → "20% w/w"
-  normalized = normalized.replace(/%(w\/w|w\/v|v\/v)/gi, '% $1');
-  
+  normalized = normalized.replace(/%(w\/w|w\/v|v\/v|s\/p|g\/g|e\/c)/gi, '% $1');
+
   // Step 3: Add % before units if it's missing (e.g., "20 w/w" → "20% w/w")
   // This must come after step 2 to avoid double-adding %
-  normalized = normalized.replace(/(\d+(?:\.\d+)?)\s+(w\/w|w\/v|v\/v)/gi, '$1% $2');
-  
+  normalized = normalized.replace(/(\d+(?:\.\d+)?)\s+(w\/w|w\/v|v\/v|s\/p|g\/g|e\/c)/gi, '$1% $2');
+
   return normalized;
 }
 
@@ -259,9 +260,9 @@ export function parseCombinationActiveIngredient(activeIngredient: string): Arra
   
   // Pattern to match: "Name concentration" where concentration can be "18%", "18% w/w", "18% w/v", "18% v/v", "18 w/w", "18", etc.
   // Split by looking for name followed by concentration pattern
-  // Concentration pattern: number (with optional decimal) + optional % + optional space + optional unit (w/w, w/v, v/v, etc.)
+  // Concentration pattern: number (with optional decimal) + optional % + optional space + optional unit (w/w, w/v, v/v, s/p, g/g, e/c, etc.)
   // This preserves the order as entered: % before units if entered that way
-  const concentrationPattern = /(\d+(?:\.\d+)?(?:%?\s*(?:w\/w|w\/v|v\/v)?))/gi;
+  const concentrationPattern = /(\d+(?:\.\d+)?(?:%?\s*(?:w\/w|w\/v|v\/v|s\/p|g\/g|e\/c)?))/gi;
   
   let lastIndex = 0;
   let match;
