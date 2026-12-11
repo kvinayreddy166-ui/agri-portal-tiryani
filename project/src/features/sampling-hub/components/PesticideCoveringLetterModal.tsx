@@ -333,19 +333,15 @@ export function PesticideCoveringLetterModal({ isOpen, onClose, officerDetails, 
     // Use intelligent deduplication
     // Ensure active ingredient is properly formatted before passing to deduplication
     const formattedActive = active.replace(/%\s*%/g, '%').trim();
-    // For single products, use technicalName as tradeName if tradeName is empty
-    const tradeNameForDisplay = item.tradeName || item.technicalName || '';
     const deduplicated = buildPesticideProductDescription(
-      tradeNameForDisplay,
+      item.technicalName || '',
       formattedActive,
       formulation
     );
     if (deduplicated) return deduplicated;
 
     // Fallback to existing combined format
-    // Use technicalName as tradeName if tradeName is empty
-    const tradeNameForFallback = item.tradeName || item.technicalName || '';
-    return `${tradeNameForFallback}${active ? ` ${active}` : ''}${formulation ? ` ${formulation}` : ''}`;
+    return `${item.technicalName || ''}${active ? ` ${active}` : ''}${formulation ? ` ${formulation}` : ''}`;
   };
 
   const parseTechnicalNameInput = (value: string, currentItem: PesticideCoveringLetterQueueItem): PesticideCoveringLetterQueueItem => {
@@ -367,11 +363,9 @@ export function PesticideCoveringLetterModal({ isOpen, onClose, officerDetails, 
       };
     }
     // For single products, keep existing behavior - update technicalName field
-    // Also update tradeName if it's empty to match technicalName
     return {
       ...currentItem,
-      technicalName: value,
-      tradeName: currentItem.tradeName || value
+      technicalName: value
     };
   };
 
