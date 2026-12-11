@@ -310,17 +310,21 @@ export function extractIngredientNames(technicalName: string): string[] {
 
 export function sanitizeTechnicalName(technicalName: string): string {
   if (!technicalName) return '';
-  
+
   // Remove concentration patterns from technical name
   // This removes patterns like "40.1%" or "40.1" that might be embedded
-  const sanitized = technicalName.replace(/\s+\d+(\.\d+)?%?/g, '').trim();
-  
+  let sanitized = technicalName.replace(/\s+\d+(\.\d+)?%?/g, '').trim();
+
+  // Remove lone % signs that might remain (e.g., "Pretichlor %" -> "Pretichlor")
+  sanitized = sanitized.replace(/\s+%/g, '').trim();
+  sanitized = sanitized.replace(/%\s*$/g, '').trim();
+
   // Remove formulation types if present
   const withoutFormulation = sanitized.replace(/\s+(MTF|PGP|PGR|RTU|ULV|WDG|WSC|WSG|WSL|WSP|AE|AF|AI|AS|BB|BR|CG|CM|CS|DC|DF|DP|DS|EC|ES|EW|FL|FS|FU|GL|GR|LC|LS|LV|ME|OD|PA|PS|RB|SC|SD|SE|SG|SL|SP|TB|TC|TK|VP|WG|WP|WS|ZC|A|B|C|D|E|F|G|L|M|P|S|W)$/i, '').trim();
-  
+
   // Normalize & to +
   const normalized = withoutFormulation.replace(/&/g, '+');
-  
+
   // Clean up spacing around +
   return normalized.replace(/\s*\+\s*/g, ' + ');
 }
@@ -1374,14 +1378,16 @@ function drawDocket(cursor: PdfCursor, values: PesticidePdfValues) {
     normalizedValues.activeIngredient
   );
   
-  // Add formulation type to Guaranteed of % ai
-  const formulationType = values.formulationType === 'Others' 
+  // Add formulation type to Guaranteed of % ai with intelligent deduplication
+  const formulationType = values.formulationType === 'Others'
     ? values.manualFormulationType?.trim() || ''
     : values.formulationType?.trim() || '';
   // Remove trailing % from formulation type to avoid duplicate (e.g., w/w% -> w/w)
   const formulationTypeCleaned = formulationType?.replace(/%$/, '') || '';
-  const guaranteedWithFormulation = formulationTypeCleaned 
-    ? `${formattedActiveIngredient} ${formulationTypeCleaned}` 
+
+  // Use intelligent deduplication to avoid duplicates like "50% EC EC"
+  const guaranteedWithFormulation = formulationTypeCleaned
+    ? buildPesticideProductDescription(formattedActiveIngredient, '', formulationTypeCleaned)
     : formattedActiveIngredient;
   
   // Build the field list for items 4-20
@@ -1900,17 +1906,17 @@ export function pesticideNameWithoutTrade(values: Pick<PesticidePdfValues, 'acti
   const technicalNameIsCombo = isCombinationProduct(values.technicalName);
   const staleCombinationIngredient = activeIngredientIsCombo && !technicalNameIsCombo;
   const isCombo = activeIngredientIsCombo && technicalNameIsCombo;
-  
+
   if (isCombo) {
     // For combination products, build the display from the active ingredient field
     // which contains the name+concentration pairs (e.g., "Fipronil 18.5% Acephate 22%")
     // Normalize the entire active ingredient string before parsing to handle spaces around % and units
     const normalizedActiveIngredient = normalizeActiveIngredientString(values.activeIngredient);
     const parsed = parseCombinationActiveIngredient(normalizedActiveIngredient);
-    const formulationType = values.formulationType === 'Others' 
+    const formulationType = values.formulationType === 'Others'
       ? values.manualFormulationType?.trim() || ''
       : values.formulationType?.trim() || '';
-    
+
     // Build the combination display: "Fipronil 18.5% + Acephate 22% GR"
     const parts = parsed.map(item => {
       const name = item.name?.trim() || '';
@@ -1918,11 +1924,11 @@ export function pesticideNameWithoutTrade(values: Pick<PesticidePdfValues, 'acti
       // Fix single active ingredient formatting
       // Ensure % appears immediately after numeric value, before w/w
       let finalConc = conc;
-      
+
       // Remove % that appears after w/w or at the end incorrectly
       finalConc = finalConc.replace(/(w\/w|w\/v|s\/p|g\/g|e\/c)%/gi, '$1');
       finalConc = finalConc.replace(/%$/g, '');
-      
+
       // Add % after numeric value if not present
       const match = finalConc.match(/^(\d+(?:\.\d+)?)(\s*(?:w\/w|w\/v|s\/p|g\/g|e\/c)?)?$/i);
       if (match) {
@@ -1933,30 +1939,30 @@ export function pesticideNameWithoutTrade(values: Pick<PesticidePdfValues, 'acti
           finalConc = `${numeric}%${rest}`;
         }
       }
-      
+
       const part = name && finalConc ? `${name} ${finalConc}` : (name || finalConc);
       return part;
     }).filter(part => part && part.trim() !== '');
-    
+
     const combinationDisplay = parts.join(' + ');
     const formulationDisplay = formulationType ? ` ${formulationType}` : '';
-    
+
     return `${combinationDisplay}${formulationDisplay}`.trim();
   }
-  
+
   // For single ingredient products, use the original behavior but ensure % is present
-  const technical = values.technicalName || values.insecticideCommonName;
+  const technical = sanitizeTechnicalName(values.technicalName) || values.insecticideCommonName;
   let active = staleCombinationIngredient ? '' : values.activeIngredient || '';
   const formulation = staleCombinationIngredient ? '' : values.formulationType === 'Others' ? values.manualFormulationType : values.formulationType;
   const formulationDisplay = formulation ? ` ${formulation}` : '';
-  
+
   // Fix single active ingredient formatting
   // Ensure % appears immediately after numeric value, before w/w
   if (active) {
     // Remove % that appears after w/w or at the end incorrectly
     active = active.replace(/(w\/w|w\/v|s\/p|g\/g|e\/c)%/gi, '$1');
     active = active.replace(/%$/g, '');
-    
+
     // Add % after numeric value if not present
     const match = active.match(/^(\d+(?:\.\d+)?)(\s*(?:w\/w|w\/v|s\/p|g\/g|e\/c)?)?$/i);
     if (match) {
@@ -1968,8 +1974,13 @@ export function pesticideNameWithoutTrade(values: Pick<PesticidePdfValues, 'acti
       }
     }
   }
-  
+
   const activeDisplay = active ? ` ${active}` : '';
+
+  // Use intelligent deduplication for single products
+  const deduplicated = buildPesticideProductDescription(technical, active, formulation || '');
+  if (deduplicated) return deduplicated;
+
   return `${technical}${activeDisplay}${formulationDisplay}`.trim();
 }
 
@@ -1989,10 +2000,7 @@ export function pesticideNameWithTrade(values: Pick<PesticidePdfValues, 'tradeNa
 
   // Use intelligent deduplication
   const deduplicated = buildPesticideProductDescription(tradeName, activeIngredient, formulationType);
-  if (deduplicated) return deduplicated;
-
-  // Fallback: concatenate without deduplication
-  return [tradeName, activeIngredient, formulationType].filter(Boolean).join(' ').trim();
+  return deduplicated || [tradeName, activeIngredient, formulationType].filter(Boolean).join(' ').trim();
 }
 
 function isAssistantDirectorOfAgricultureDesignation(values: PesticidePdfValues): boolean {
