@@ -569,8 +569,15 @@ export function PesticideStatutoryPdfTool({ onClose }: { onClose: () => void }) 
         // Auto-detect combination and update activeIngredients array
         const isCombo = isCombinationProduct(value);
         const ingredientNames = extractIngredientNames(value);
-        
-        if (isCombo && ingredientNames.length > 0) {
+
+        if (!value.trim()) {
+          // Clear technical name - also clear active ingredient concentrations and legacy field
+          next.activeIngredients = [{
+            name: '',
+            concentration: ''
+          }];
+          next.activeIngredient = '';
+        } else if (isCombo && ingredientNames.length > 0) {
           // Create active ingredient entries for each detected ingredient
           // Preserve existing concentrations if the number of ingredients matches
           const existingConcentrations = current.activeIngredients || [];
@@ -1657,6 +1664,11 @@ function PdfInput({ field, value, onChange, options, values }: { field: FieldCon
         </span>
       )}
             {inputElement}
+      {field.key === 'technicalName' && (
+        <span className="mt-1 block text-[10px] font-bold leading-tight text-red-600 dark:text-red-400">
+          [Enter only technical name. Do not enter formulation / active ingredient % in this field.]
+        </span>
+      )}
     </div>
   );
 }

@@ -82,4 +82,36 @@ describe('buildPesticideProductDescription', () => {
     const result = buildPesticideProductDescription('Fipronil 18.5% + Acephate 22%', 'Fipronil 18.5% + Acephate 22%', 'GR');
     expect(result).toBe('Fipronil 18.5% + Acephate 22% GR');
   });
+
+  // Test cases for deduplication only (not % formatting - that's done in statutoryPesticidePdf.ts)
+  it('handles deduplication with % signs', () => {
+    expect(buildPesticideProductDescription('', '50% W/V', 'EC')).toBe('50% W/V EC');
+    expect(buildPesticideProductDescription('', '50% % W/V', 'EC')).toBe('50% % W/V EC'); // Deduplication doesn't fix % formatting
+  });
+
+  it('handles deduplication with units', () => {
+    expect(buildPesticideProductDescription('', '12% W/V', 'EC')).toBe('12% W/V EC');
+    expect(buildPesticideProductDescription('', 'W/V 12%', 'EC')).toBe('W/V 12% EC'); // Deduplication doesn't reorder
+  });
+
+  it('handles PPM and PPB units', () => {
+    expect(buildPesticideProductDescription('', '12% PPM', 'EC')).toBe('12% PPM EC');
+    expect(buildPesticideProductDescription('', '5% PPB', 'EC')).toBe('5% PPB EC');
+  });
+
+  it('handles v/m and v/w units', () => {
+    expect(buildPesticideProductDescription('', '12% v/m', 'EC')).toBe('12% v/m EC');
+    expect(buildPesticideProductDescription('', '12% v/w', 'EC')).toBe('12% v/w EC');
+  });
+
+  it('handles SG formulation in active ingredient', () => {
+    expect(buildPesticideProductDescription('', '12% SG', 'SG')).toBe('12% SG');
+    expect(buildPesticideProductDescription('', '63% SG', 'SG')).toBe('63% SG');
+  });
+
+  it('handles combination products with + separator (deduplication only)', () => {
+    // Note: buildPesticideProductDescription is only for single products
+    // Combination products are handled separately in statutoryPesticidePdf.ts
+    expect(buildPesticideProductDescription('', 'Carbendazim 12% + Mancozeb 63%', 'EC')).toBe('Carbendazim 12% + Mancozeb 63% EC');
+  });
 });

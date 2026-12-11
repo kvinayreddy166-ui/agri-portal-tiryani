@@ -224,11 +224,11 @@ export function normalizeConcentration(concentration: string): string {
   normalized = normalized.replace(/\s*%\s*/g, '%');
 
   // Step 2: Add space between % and units if missing: "20%w/w" → "20% w/w"
-  normalized = normalized.replace(/%(w\/w|w\/v|v\/v|s\/p|g\/g|e\/c)/gi, '% $1');
+  normalized = normalized.replace(/%(w\/w|w\/v|v\/v|v\/m|v\/w|s\/p|g\/g|e\/c|PPM|PPB)/gi, '% $1');
 
   // Step 3: Add % before units if it's missing (e.g., "20 w/w" → "20% w/w")
   // This must come after step 2 to avoid double-adding %
-  normalized = normalized.replace(/(\d+(?:\.\d+)?)\s+(w\/w|w\/v|v\/v|s\/p|g\/g|e\/c)/gi, '$1% $2');
+  normalized = normalized.replace(/(\d+(?:\.\d+)?)\s+(w\/w|w\/v|v\/v|v\/m|v\/w|s\/p|g\/g|e\/c|PPM|PPB)/gi, '$1% $2');
 
   return normalized;
 }
@@ -240,47 +240,66 @@ export function normalizeActiveIngredientString(activeIngredient: string): strin
   // This ensures that "Acephate 18 % w/w Imidacloprid 20 % w/v" becomes "Acephate 18% w/w Imidacloprid 20% w/v"
   let normalized = activeIngredient.trim();
 
+  // Step 0: Handle units before % (e.g., "V/W 12%" → "12% V/W")
+  // Move units that appear before the number to after the %
+  normalized = normalized.replace(/(w\/w|w\/v|v\/v|v\/m|v\/w|s\/p|g\/g|e\/c|PPM|PPB)\s+(\d+(?:\.\d+)?)%/gi, '$2% $1');
+
   // Step 1: Remove spaces around %: "20 %" → "20%", "% w/w" → "%w/w"
   normalized = normalized.replace(/\s*%\s*/g, '%');
 
+  // Step 1.5: Remove duplicate % signs that might appear (e.g., "50% %" → "50%")
+  normalized = normalized.replace(/%\s*%/g, '%');
+
   // Step 2: Add space between % and units if missing: "20%w/w" → "20% w/w"
-  normalized = normalized.replace(/%(w\/w|w\/v|v\/v|s\/p|g\/g|e\/c)/gi, '% $1');
+  normalized = normalized.replace(/%(w\/w|w\/v|v\/v|v\/m|v\/w|s\/p|g\/g|e\/c|PPM|PPB)/gi, '% $1');
 
   // Step 3: Add % before units if it's missing (e.g., "20 w/w" → "20% w/w")
   // This must come after step 2 to avoid double-adding %
-  normalized = normalized.replace(/(\d+(?:\.\d+)?)\s+(w\/w|w\/v|v\/v|s\/p|g\/g|e\/c)/gi, '$1% $2');
+  normalized = normalized.replace(/(\d+(?:\.\d+)?)\s+(w\/w|w\/v|v\/v|v\/m|v\/w|s\/p|g\/g|e\/c|PPM|PPB)/gi, '$1% $2');
 
   return normalized;
 }
 
 export function parseCombinationActiveIngredient(activeIngredient: string): Array<{name: string, concentration: string}> {
   if (!activeIngredient) return [];
-  
+
   const result: Array<{name: string, concentration: string}> = [];
-  
-  // Pattern to match: "Name concentration" where concentration can be "18%", "18% w/w", "18% w/v", "18% v/v", "18 w/w", "18", etc.
-  // Split by looking for name followed by concentration pattern
-  // Concentration pattern: number (with optional decimal) + optional % + optional space + optional unit (w/w, w/v, v/v, s/p, g/g, e/c, etc.)
+
+  // Pattern to match: "Name concentration" where concentration can be "18%", "18% w/w", "18% w/v", "18% v/v", "18% v/m", "18% SG", "18 w/w", "18", etc.
+  // Concentration pattern: number (with optional decimal) + optional % + optional space + optional unit (w/w, w/v, v/v, v/m, v/w, s/p, g/g, e/c, PPM, PPB, formulation codes like SG, WP, EC, etc.)
   // This preserves the order as entered: % before units if entered that way
-  const concentrationPattern = /(\d+(?:\.\d+)?(?:%?\s*(?:w\/w|w\/v|v\/v|s\/p|g\/g|e\/c)?))/gi;
+  const concentrationPattern = /(\d+(?:\.\d+)?(?:%?\s*(?:w\/w|w\/v|v\/v|v\/m|v\/w|s\/p|g\/g|e\/c|PPM|PPB|EC|SC|SL|WG|WP|WDG|GR|CS|OD|DS|EW|ME|EO|DP|GP|RB|TP|WS|SP|FS|KC|DF|FT|MC|ZC|AS|AE|ES|SS|LS|SG)?))/gi;
   
   let lastIndex = 0;
   let match;
-  
+
   while ((match = concentrationPattern.exec(activeIngredient)) !== null) {
-    const concentration = match[1];
-    const name = activeIngredient.substring(lastIndex, match.index).trim();
-    
+    let concentration = match[1];
+    let name = activeIngredient.substring(lastIndex, match.index).trim();
+
+    // Remove any % signs from the name (should not be there)
+    name = name.replace(/%/g, '').trim();
+
+    // Handle case where formulation code appears before concentration (e.g., "MANCOZEB EC 63%")
+    // Move formulation code to end of concentration
+    const formulationBeforeConc = name.match(/\s+(EC|SC|SL|WG|WP|WDG|GR|CS|OD|DS|EW|ME|EO|DP|GP|RB|TP|WS|SP|FS|KC|DF|FT|MC|ZC|AS|AE|ES|SS|LS|SG)\s*$/i);
+    if (formulationBeforeConc) {
+      const formulationCode = formulationBeforeConc[1];
+      name = name.replace(/\s+(EC|SC|SL|WG|WP|WDG|GR|CS|OD|DS|EW|ME|EO|DP|GP|RB|TP|WS|SP|FS|KC|DF|FT|MC|ZC|AS|AE|ES|SS|LS|SG)\s*$/i, '').trim();
+      // Add formulation code to end of concentration
+      concentration = `${concentration} ${formulationCode}`;
+    }
+
     if (name || concentration) {
       result.push({
         name: name,
         concentration: concentration.trim()
       });
     }
-    
+
     lastIndex = concentrationPattern.lastIndex;
   }
-  
+
   // Handle any remaining text after the last concentration
   if (lastIndex < activeIngredient.length) {
     const remaining = activeIngredient.substring(lastIndex).trim();
@@ -291,7 +310,7 @@ export function parseCombinationActiveIngredient(activeIngredient: string): Arra
       });
     }
   }
-  
+
   return result;
 }
 
@@ -312,22 +331,25 @@ export function extractIngredientNames(technicalName: string): string[] {
 export function sanitizeTechnicalName(technicalName: string): string {
   if (!technicalName) return '';
 
+  // Remove % signs from technical name (should not be there)
+  let sanitized = technicalName.replace(/%/g, '').trim();
+
+  // Remove formulation codes first
+  sanitized = sanitized.replace(/\s+(EC|SC|SL|WG|WP|WDG|GR|CS|OD|DS|EW|ME|EO|DP|GP|RB|TP|WS|SP|FS|KC|DF|FT|MC|ZC|AS|AE|ES|SS|LS|SG|WG|WP)\b/gi, '').trim();
+
   // Remove concentration patterns from technical name
   // This removes patterns like "40.1%" or "40.1" that might be embedded
-  let sanitized = technicalName.replace(/\s+\d+(\.\d+)?%?/g, '').trim();
+  sanitized = sanitized.replace(/\s+\d+(\.\d+)?%?/g, '').trim();
 
-  // Remove concentration units that might be embedded (w/v, w/w, v/v, s/p, g/g, e/c)
-  sanitized = sanitized.replace(/\s+(w\/w|w\/v|v\/v|s\/p|g\/g|e\/c)/gi, '').trim();
+  // Remove concentration units that might be embedded (w/v, w/w, v/v, v/m, v/w, s/p, g/g, e/c, PPM, PPB)
+  sanitized = sanitized.replace(/\s+(w\/w|w\/v|v\/v|v\/m|v\/w|s\/p|g\/g|e\/c|PPM|PPB)/gi, '').trim();
 
-  // Remove lone % signs that might remain (e.g., "Pretichlor %" -> "Pretichlor")
+  // Remove lone % signs that might remain (should not be there after initial removal)
   sanitized = sanitized.replace(/\s+%/g, '').trim();
   sanitized = sanitized.replace(/%\s*$/g, '').trim();
 
-  // Remove formulation types if present
-  const withoutFormulation = sanitized.replace(/\s+(MTF|PGP|PGR|RTU|ULV|WDG|WSC|WSG|WSL|WSP|AE|AF|AI|AS|BB|BR|CG|CM|CS|DC|DF|DP|DS|EC|ES|EW|FL|FS|FU|GL|GR|LC|LS|LV|ME|OD|PA|PS|RB|SC|SD|SE|SG|SL|SP|TB|TC|TK|VP|WG|WP|WS|ZC|A|B|C|D|E|F|G|L|M|P|S|W)$/i, '').trim();
-
   // Normalize & to +
-  const normalized = withoutFormulation.replace(/&/g, '+');
+  const normalized = sanitized.replace(/&/g, '+');
 
   // Clean up spacing around +
   return normalized.replace(/\s*\+\s*/g, ' + ');
@@ -439,39 +461,44 @@ export function formatActiveIngredientsForDisplay(activeIngredients: ActiveIngre
   if (activeIngredients && activeIngredients.length > 0) {
     return activeIngredients
       .map(ai => {
-        const concentration = ai.concentration?.trim() || '';
-        // Fix single active ingredient formatting
-        // Ensure % appears immediately after numeric value, before w/w
+        // Remove any % signs from the name (should not be there)
+        const name = ai.name?.replace(/%/g, '').trim() || '';
+        let concentration = ai.concentration?.trim() || '';
+        // Normalize concentration to handle units before %
+        // Move units that appear before the number to after the %
+        concentration = concentration.replace(/(w\/w|w\/v|v\/v|v\/m|v\/w|s\/p|g\/g|e\/c|PPM|PPB)\s+(\d+(?:\.\d+)?)%/gi, '$2% $1');
+        // Don't remove formulation codes from concentration - keep them as part of the concentration
+        // Only fix % formatting
         let cleanedConc = concentration;
 
         // Remove % that appears after w/w or at the end incorrectly
-        cleanedConc = cleanedConc.replace(/(w\/w|w\/v|s\/p|g\/g|e\/c)%/gi, '$1');
+        cleanedConc = cleanedConc.replace(/(w\/w|w\/v|v\/v|v\/m|v\/w|s\/p|g\/g|e\/c|PPM|PPB)%/gi, '$1');
         cleanedConc = cleanedConc.replace(/%$/g, '');
 
-        // Add % after numeric value if not present
-        // Match pattern: number followed by optional % and optional unit
-        const match = cleanedConc.match(/^(\d+(?:\.\d+)?)(%?\s*(?:w\/w|w\/v|s\/p|g\/g|e\/c)?)?$/i);
-        if (match) {
-          const numeric = match[1];
-          const rest = match[2] || '';
-          // Check if numeric already has % after it
+        // Remove duplicate % signs that might appear (e.g., "50% %" → "50%")
+        cleanedConc = cleanedConc.replace(/%\s*%/g, '%');
+
+        // Add % after numeric value if not present (no space between number and %)
+        const numericMatch = cleanedConc.match(/^(\d+(?:\.\d+)?)/);
+        if (numericMatch) {
+          const numeric = numericMatch[1];
+          // Check if % is already present after the number
           if (!cleanedConc.match(new RegExp(`^${numeric}%`))) {
-            cleanedConc = `${numeric}%${rest}`;
+            // Insert % right after the number without space
+            cleanedConc = cleanedConc.replace(new RegExp(`^${numeric}\s*`), `${numeric}%`);
           }
         }
 
         // Ensure unit appears after % if present
-        // Match pattern like "18 w/v" or "18% w/v" and normalize to "18% w/v"
-        const unitMatch = cleanedConc.match(/^(\d+(?:\.\d+)?)\s*(%?)\s*(w\/w|w\/v|v\/v|s\/p|g\/g|e\/c)$/i);
+        // Match pattern like "18 w/v" or "18% w/v" or "18% SG" and normalize to "18% w/v" or "18% SG"
+        const unitMatch = cleanedConc.match(/^(\d+(?:\.\d+)?)\s*(%?)\s*(w\/w|w\/v|v\/v|v\/m|v\/w|s\/p|g\/g|e\/c|PPM|PPB|EC|SC|SL|WG|WP|WDG|GR|CS|OD|DS|EW|ME|EO|DP|GP|RB|TP|WS|SP|FS|KC|DF|FT|MC|ZC|AS|AE|ES|SS|LS|SG)$/i);
         if (unitMatch) {
           const [, numeric, , unit] = unitMatch;
           cleanedConc = `${numeric}% ${unit}`;
         }
 
         // Only include name if it's not empty
-        return ai.name && ai.name.trim()
-          ? `${ai.name.trim()} ${cleanedConc}`
-          : cleanedConc;
+        return name && cleanedConc ? `${name} ${cleanedConc}` : (name || cleanedConc);
       })
       .filter(part => part && part.trim() !== '')
       .join(' + ');
@@ -479,30 +506,35 @@ export function formatActiveIngredientsForDisplay(activeIngredients: ActiveIngre
 
   // Fallback to legacy field
   if (legacyActiveIngredient) {
-    const cleaned = legacyActiveIngredient.trim();
-    // Fix single active ingredient formatting
-    // Ensure % appears immediately after numeric value, before w/w
+    let cleaned = legacyActiveIngredient.trim();
+    // Normalize concentration to handle units before %
+    // Move units that appear before the number to after the %
+    cleaned = cleaned.replace(/(w\/w|w\/v|v\/v|v\/m|v\/w|s\/p|g\/g|e\/c|PPM|PPB)\s+(\d+(?:\.\d+)?)%/gi, '$2% $1');
+    // Don't remove formulation codes from concentration - keep them as part of the concentration
+    // Only fix % formatting
     let cleanedConc = cleaned;
 
     // Remove % that appears after w/w or at the end incorrectly
-    cleanedConc = cleanedConc.replace(/(w\/w|w\/v|s\/p|g\/g|e\/c)%/gi, '$1');
+    cleanedConc = cleanedConc.replace(/(w\/w|w\/v|v\/v|v\/m|v\/w|s\/p|g\/g|e\/c|PPM|PPB)%/gi, '$1');
     cleanedConc = cleanedConc.replace(/%$/g, '');
 
-    // Add % after numeric value if not present
-    // Match pattern: number followed by optional % and optional unit
-    const match = cleanedConc.match(/^(\d+(?:\.\d+)?)(%?\s*(?:w\/w|w\/v|s\/p|g\/g|e\/c)?)?$/i);
-    if (match) {
-      const numeric = match[1];
-      const rest = match[2] || '';
-      // Check if numeric already has % after it
+    // Remove duplicate % signs that might appear (e.g., "50% %" → "50%")
+    cleanedConc = cleanedConc.replace(/%\s*%/g, '%');
+
+    // Add % after numeric value if not present (no space between number and %)
+    const numericMatch = cleanedConc.match(/^(\d+(?:\.\d+)?)/);
+    if (numericMatch) {
+      const numeric = numericMatch[1];
+      // Check if % is already present after the number
       if (!cleanedConc.match(new RegExp(`^${numeric}%`))) {
-        cleanedConc = `${numeric}%${rest}`;
+        // Insert % right after the number without space
+        cleanedConc = cleanedConc.replace(new RegExp(`^${numeric}\s*`), `${numeric}%`);
       }
     }
 
     // Ensure unit appears after % if present
-    // Match pattern like "18 w/v" or "18% w/v" and normalize to "18% w/v"
-    const unitMatch = cleanedConc.match(/^(\d+(?:\.\d+)?)\s*(%?)\s*(w\/w|w\/v|v\/v|s\/p|g\/g|e\/c)$/i);
+    // Match pattern like "18 w/v" or "18% w/v" or "18% SG" and normalize to "18% w/v" or "18% SG"
+    const unitMatch = cleanedConc.match(/^(\d+(?:\.\d+)?)\s*(%?)\s*(w\/w|w\/v|v\/v|v\/m|v\/w|s\/p|g\/g|e\/c|PPM|PPB|EC|SC|SL|WG|WP|WDG|GR|CS|OD|DS|EW|ME|EO|DP|GP|RB|TP|WS|SP|FS|KC|DF|FT|MC|ZC|AS|AE|ES|SS|LS|SG)$/i);
     if (unitMatch) {
       const [, numeric, , unit] = unitMatch;
       cleanedConc = `${numeric}% ${unit}`;
@@ -1393,22 +1425,44 @@ function drawDocket(cursor: PdfCursor, values: PesticidePdfValues) {
   ], 82);
   
   const normalizedValues = normalizeActiveIngredients(values);
-  const formattedActiveIngredient = formatActiveIngredientsForDisplay(
+  let formattedActiveIngredient = formatActiveIngredientsForDisplay(
     normalizedValues.activeIngredients,
     normalizedValues.activeIngredient
   );
-  
-  // Add formulation type to Guaranteed of % ai with intelligent deduplication
+
+  // Normalize units before % to after % for the docket sheet display
+  formattedActiveIngredient = formattedActiveIngredient.replace(/(w\/w|w\/v|v\/v|v\/m|v\/w|s\/p|g\/g|e\/c|PPM|PPB)\s+(\d+(?:\.\d+)?)%/gi, '$2% $1');
+
+  // Remove duplicate % signs (e.g., "50% %" → "50%")
+  formattedActiveIngredient = formattedActiveIngredient.replace(/%\s*%/g, '%');
+
+  // Add formulation type to Guaranteed of % ai
   const formulationType = values.formulationType === 'Others'
     ? values.manualFormulationType?.trim() || ''
     : values.formulationType?.trim() || '';
   // Remove trailing % from formulation type to avoid duplicate (e.g., w/w% -> w/w)
   const formulationTypeCleaned = formulationType?.replace(/%$/, '') || '';
 
-  // Use intelligent deduplication to avoid duplicates like "50% EC EC"
-  const guaranteedWithFormulation = formulationTypeCleaned
-    ? buildPesticideProductDescription(formattedActiveIngredient, '', formulationTypeCleaned)
-    : formattedActiveIngredient;
+  // For combination products, check if formulation type is already present in the display
+  // to avoid duplicates like "WP WP"
+  // For single products, use intelligent deduplication to avoid duplicates like "50% EC EC"
+  const isComboForGuaranteed = isCombinationProductFromActiveIngredient(values.activeIngredient) && isCombinationProduct(values.technicalName);
+  let guaranteedWithFormulation: string;
+  if (isComboForGuaranteed) {
+    if (formulationTypeCleaned) {
+      const formulationUpper = formulationTypeCleaned.toUpperCase();
+      const hasFormulation = formattedActiveIngredient.toUpperCase().includes(formulationUpper);
+      guaranteedWithFormulation = hasFormulation ? formattedActiveIngredient : `${formattedActiveIngredient} ${formulationTypeCleaned}`.trim();
+    } else {
+      guaranteedWithFormulation = formattedActiveIngredient;
+    }
+  } else {
+    // Use intelligent deduplication for single products
+    // Pass formattedActiveIngredient as activeIngredient, not tradeName
+    guaranteedWithFormulation = formulationTypeCleaned
+      ? buildPesticideProductDescription('', formattedActiveIngredient, formulationTypeCleaned)
+      : formattedActiveIngredient;
+  }
   
   // Build the field list for items 4-20
   const mainFields: Array<[string, string, string?]> = [
@@ -1939,30 +1993,35 @@ export function pesticideNameWithoutTrade(values: Pick<PesticidePdfValues, 'acti
 
     // Build the combination display: "Fipronil 18.5% + Acephate 22% GR"
     const parts = parsed.map(item => {
-      const name = item.name?.trim() || '';
-      const conc = item.concentration?.trim() || '';
-      // Fix single active ingredient formatting
-      // Ensure % appears immediately after numeric value, before w/w
+      // Remove any % signs from the name (should not be there)
+      const name = item.name?.replace(/%/g, '').trim() || '';
+      let conc = item.concentration?.trim() || '';
+      // Don't remove formulation codes from concentration - keep them as part of the concentration
+      // Only fix % formatting
       let finalConc = conc;
 
       // Remove % that appears after w/w or at the end incorrectly
-      finalConc = finalConc.replace(/(w\/w|w\/v|s\/p|g\/g|e\/c)%/gi, '$1');
+      finalConc = finalConc.replace(/(w\/w|w\/v|v\/v|v\/m|v\/w|s\/p|g\/g|e\/c|PPM|PPB)%/gi, '$1');
       finalConc = finalConc.replace(/%$/g, '');
 
-      // Add % after numeric value if not present
-      const match = finalConc.match(/^(\d+(?:\.\d+)?)(%?\s*(?:w\/w|w\/v|s\/p|g\/g|e\/c)?)?$/i);
-      if (match) {
-        const numeric = match[1];
-        const rest = match[2] || '';
-        // Check if numeric already has % after it
+      // Remove duplicate % signs that might appear (e.g., "50% %" → "50%")
+      finalConc = finalConc.replace(/%\s*%/g, '%');
+      finalConc = finalConc.trim();
+
+      // Add % after numeric value if not present (no space between number and %)
+      const numericMatch = finalConc.match(/^(\d+(?:\.\d+)?)/);
+      if (numericMatch) {
+        const numeric = numericMatch[1];
+        // Check if % is already present after the number
         if (!finalConc.match(new RegExp(`^${numeric}%`))) {
-          finalConc = `${numeric}%${rest}`;
+          // Insert % right after the number without space
+          finalConc = finalConc.replace(new RegExp(`^${numeric}\s*`), `${numeric}%`);
         }
       }
 
       // Ensure unit appears after % if present
-      // Match pattern like "18 w/v" or "18% w/v" and normalize to "18% w/v"
-      const unitMatch = finalConc.match(/^(\d+(?:\.\d+)?)\s*(%?)\s*(w\/w|w\/v|v\/v|s\/p|g\/g|e\/c)$/i);
+      // Match pattern like "18 w/v" or "18% w/v" or "18% SG" and normalize to "18% w/v" or "18% SG"
+      const unitMatch = finalConc.match(/^(\d+(?:\.\d+)?)\s*(%?)\s*(w\/w|w\/v|v\/v|v\/m|v\/w|s\/p|g\/g|e\/c|PPM|PPB|EC|SC|SL|WG|WP|WDG|GR|CS|OD|DS|EW|ME|EO|DP|GP|RB|TP|WS|SP|FS|KC|DF|FT|MC|ZC|AS|AE|ES|SS|LS|SG)$/i);
       if (unitMatch) {
         const [, numeric, , unit] = unitMatch;
         finalConc = `${numeric}% ${unit}`;
@@ -1975,10 +2034,16 @@ export function pesticideNameWithoutTrade(values: Pick<PesticidePdfValues, 'acti
     const combinationDisplay = parts.join(' + ');
     const formulationDisplay = formulationType ? ` ${formulationType}` : '';
 
-    // Use intelligent deduplication to avoid duplicates like "EC EC"
-    const combined = `${combinationDisplay}${formulationDisplay}`.trim();
-    const deduplicated = buildPesticideProductDescription(combinationDisplay, '', formulationType || '');
-    return deduplicated || combined;
+    // For combination products, check if formulation type is already present in the display
+    // to avoid duplicates like "WP WP"
+    if (formulationType) {
+      const formulationUpper = formulationType.toUpperCase();
+      const hasFormulation = combinationDisplay.toUpperCase().includes(formulationUpper);
+      if (hasFormulation) {
+        return combinationDisplay;
+      }
+    }
+    return `${combinationDisplay}${formulationDisplay}`.trim();
   }
 
   // For single ingredient products, use the original behavior but ensure % is present
@@ -1987,29 +2052,44 @@ export function pesticideNameWithoutTrade(values: Pick<PesticidePdfValues, 'acti
   const formulation = staleCombinationIngredient ? '' : values.formulationType === 'Others' ? values.manualFormulationType : values.formulationType;
   const formulationDisplay = formulation ? ` ${formulation}` : '';
 
+  // Don't remove formulation codes from active ingredient - keep them as part of the concentration
+
   // Fix single active ingredient formatting
   // Ensure % appears immediately after numeric value, before w/w
   if (active) {
     // Remove % that appears after w/w or at the end incorrectly
-    active = active.replace(/(w\/w|w\/v|s\/p|g\/g|e\/c)%/gi, '$1');
+    active = active.replace(/(w\/w|w\/v|v\/v|v\/m|v\/w|s\/p|g\/g|e\/c|PPM|PPB)%/gi, '$1');
     active = active.replace(/%$/g, '');
 
-    // Add % after numeric value if not present
-    const match = active.match(/^(\d+(?:\.\d+)?)(%?\s*(?:w\/w|w\/v|s\/p|g\/g|e\/c)?)?$/i);
-    if (match) {
-      const numeric = match[1];
-      const rest = match[2] || '';
-      // Check if numeric already has % after it
+    // Remove duplicate % signs that might appear (e.g., "50% %" → "50%")
+    active = active.replace(/%\s*%/g, '%');
+
+    // Add % after numeric value if not present (no space between number and %)
+    const numericMatch = active.match(/^(\d+(?:\.\d+)?)/);
+    if (numericMatch) {
+      const numeric = numericMatch[1];
+      // Check if % is already present after the number
       if (!active.match(new RegExp(`^${numeric}%`))) {
-        active = `${numeric}%${rest}`;
+        // Insert % right after the number without space
+        active = active.replace(new RegExp(`^${numeric}\s*`), `${numeric}%`);
       }
+    }
+
+    // Ensure unit appears after % if present
+    // Match pattern like "18 w/v" or "18% w/v" or "18% SG" and normalize to "18% w/v" or "18% SG"
+    const unitMatch = active.match(/^(\d+(?:\.\d+)?)\s*(%?)\s*(w\/w|w\/v|v\/v|v\/m|v\/w|s\/p|g\/g|e\/c|PPM|PPB|EC|SC|SL|WG|WP|WDG|GR|CS|OD|DS|EW|ME|EO|DP|GP|RB|TP|WS|SP|FS|KC|DF|FT|MC|ZC|AS|AE|ES|SS|LS|SG)$/i);
+    if (unitMatch) {
+      const [, numeric, , unit] = unitMatch;
+      active = `${numeric}% ${unit}`;
     }
   }
 
   const activeDisplay = active ? ` ${active}` : '';
 
   // Use intelligent deduplication for single products
-  const deduplicated = buildPesticideProductDescription(technical, active, formulation || '');
+  // Ensure active ingredient is properly formatted before passing to deduplication
+  const formattedActive = active.replace(/%\s*%/g, '%').trim();
+  const deduplicated = buildPesticideProductDescription(technical, formattedActive, formulation || '');
   if (deduplicated) return deduplicated;
 
   return `${technical}${activeDisplay}${formulationDisplay}`.trim();
@@ -2024,14 +2104,47 @@ export function pesticideNameWithoutTrade(values: Pick<PesticidePdfValues, 'acti
  */
 export function pesticideNameWithTrade(values: Pick<PesticidePdfValues, 'tradeName' | 'activeIngredient' | 'formulationType' | 'manualFormulationType'> & Partial<PesticidePdfValues>) {
   const tradeName = values.tradeName?.trim() || '';
-  const activeIngredient = values.activeIngredient?.trim() || '';
+  let activeIngredient = values.activeIngredient?.trim() || '';
   const formulationType = values.formulationType === 'Others'
     ? values.manualFormulationType?.trim() || ''
     : values.formulationType?.trim() || '';
 
+  // Don't remove formulation codes from active ingredient - keep them as part of the concentration
+
+  // Apply % and unit formatting to active ingredient
+  if (activeIngredient) {
+    // Remove % that appears after w/w or at the end incorrectly
+    activeIngredient = activeIngredient.replace(/(w\/w|w\/v|v\/v|v\/m|v\/w|s\/p|g\/g|e\/c|PPM|PPB)%/gi, '$1');
+    activeIngredient = activeIngredient.replace(/%$/g, '');
+
+    // Remove duplicate % signs that might appear (e.g., "50% %" → "50%")
+    activeIngredient = activeIngredient.replace(/%\s*%/g, '%');
+
+    // Add % after numeric value if not present (no space between number and %)
+    const numericMatch = activeIngredient.match(/^(\d+(?:\.\d+)?)/);
+    if (numericMatch) {
+      const numeric = numericMatch[1];
+      // Check if % is already present after the number
+      if (!activeIngredient.match(new RegExp(`^${numeric}%`))) {
+        // Insert % right after the number without space
+        activeIngredient = activeIngredient.replace(new RegExp(`^${numeric}\s*`), `${numeric}%`);
+      }
+    }
+
+    // Ensure unit appears after % if present
+    // Match pattern like "18 w/v" or "18% w/v" or "18% SG" and normalize to "18% w/v" or "18% SG"
+    const unitMatch = activeIngredient.match(/^(\d+(?:\.\d+)?)\s*(%?)\s*(w\/w|w\/v|v\/v|v\/m|v\/w|s\/p|g\/g|e\/c|PPM|PPB|EC|SC|SL|WG|WP|WDG|GR|CS|OD|DS|EW|ME|EO|DP|GP|RB|TP|WS|SP|FS|KC|DF|FT|MC|ZC|AS|AE|ES|SS|LS|SG)$/i);
+    if (unitMatch) {
+      const [, numeric, , unit] = unitMatch;
+      activeIngredient = `${numeric}% ${unit}`;
+    }
+  }
+
   // Use intelligent deduplication
-  const deduplicated = buildPesticideProductDescription(tradeName, activeIngredient, formulationType);
-  return deduplicated || [tradeName, activeIngredient, formulationType].filter(Boolean).join(' ').trim();
+  // Ensure active ingredient is properly formatted before passing to deduplication
+  const formattedActiveIngredient = activeIngredient.replace(/%\s*%/g, '%').trim();
+  const deduplicated = buildPesticideProductDescription(tradeName, formattedActiveIngredient, formulationType);
+  return deduplicated || [tradeName, formattedActiveIngredient, formulationType].filter(Boolean).join(' ').trim();
 }
 
 function isAssistantDirectorOfAgricultureDesignation(values: PesticidePdfValues): boolean {

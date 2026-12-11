@@ -338,15 +338,6 @@ export function Settings() {
                   </select>
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-bold text-gray-700 dark:text-slate-300">{t('HRMS ID', 'HRMS ఐడీ')}</label>
-                  <input
-                    type="text"
-                    value={profileForm.hrmsId}
-                    onChange={(e) => setProfileForm({ ...profileForm, hrmsId: e.target.value })}
-                    className="w-full rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2.5 text-sm text-gray-900 dark:text-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none"
-                  />
-                </div>
-                <div>
                   <label className="mb-1 block text-xs font-bold text-gray-700 dark:text-slate-300">{t('District', 'జిల్లా')}</label>
                   <input
                     type="text"
@@ -443,15 +434,6 @@ export function Settings() {
                 <div>
                   <p className="text-xs text-gray-500 dark:text-slate-400">{t('Qualification', 'అర్హత')}</p>
                   <p className="font-medium text-gray-900 dark:text-white">{officerProfile.qualification}</p>
-                </div>
-              </div>
-            )}
-            {officerProfile.hrms_id && (
-              <div className="flex items-start gap-3">
-                <Database className="w-5 h-5 text-slate-400 mt-0.5 shrink-0" />
-                <div>
-                  <p className="text-xs text-gray-500 dark:text-slate-400">{t('HRMS ID', 'HRMS ఐడీ')}</p>
-                  <p className="font-medium text-gray-900 dark:text-white">{officerProfile.hrms_id}</p>
                 </div>
               </div>
             )}

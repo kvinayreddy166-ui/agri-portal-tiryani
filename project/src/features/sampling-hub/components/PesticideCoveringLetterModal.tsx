@@ -1,7 +1,7 @@
 import { localTodayDate } from '../../../shared/utils/dateUtils';
 import React, { useEffect, useState, useRef } from 'react';
 import { Eye, FileText, Loader2, RotateCcw, Trash2, X } from 'lucide-react';
-import { isCombinationProductFromActiveIngredient } from '../lib/statutoryPesticidePdf';
+import { isCombinationProductFromActiveIngredient, parseCombinationActiveIngredient, normalizeActiveIngredientString } from '../lib/statutoryPesticidePdf';
 import { buildPesticideProductDescription } from '../lib/pesticideProductDescription';
 import { CoveringLetterExportButton, type CoveringLetterExportFormat } from './CoveringLetterExportButton';
 import { ConfirmDialog } from '../../../shared/components/ui/ConfirmDialog';
@@ -228,28 +228,120 @@ export function PesticideCoveringLetterModal({ isOpen, onClose, officerDetails, 
 
   const getTechnicalNameDisplay = (item: PesticideCoveringLetterQueueItem): string => {
     if (isCombinationProduct(item.technicalName)) {
-      // For combination products: display "Active Ingredient + Formulation Type" with deduplication
-      const parts = item.activeIngredient.split('+').map(p => p.trim()).filter(Boolean);
-      const activeIngredientDisplay = parts.join(' + ');
-      const combined = `${activeIngredientDisplay}${item.formulationType ? ` ${item.formulationType}` : ''}`;
+      // For combination products: parse active ingredient and format with % and units
+      const normalizedActiveIngredient = normalizeActiveIngredientString(item.activeIngredient);
 
-      // Use intelligent deduplication to avoid duplicates like "EC EC"
-      const deduplicated = buildPesticideProductDescription('', activeIngredientDisplay, item.formulationType || '');
-      return deduplicated || combined;
+      // Don't remove formulation codes from combination products - they might be part of the concentration
+      // For example, "MANCOZEB 63% EC" should keep EC as part of the concentration
+      const parsed = parseCombinationActiveIngredient(normalizedActiveIngredient);
+
+      const parts = parsed.map(parsedItem => {
+        // Remove any % signs from the name (should not be there)
+        const name = parsedItem.name?.replace(/%/g, '').trim() || '';
+        let conc = parsedItem.concentration?.trim() || '';
+
+        // Normalize concentration to handle units before %
+        // Move units that appear before the number to after the %
+        conc = conc.replace(/(w\/w|w\/v|v\/v|v\/m|v\/w|s\/p|g\/g|e\/c|PPM|PPB)\s+(\d+(?:\.\d+)?)%/gi, '$2% $1');
+
+        // Don't remove formulation codes from concentration - keep them as part of the concentration
+        // Only fix % formatting
+        let finalConc = conc;
+        finalConc = finalConc.replace(/(w\/w|w\/v|v\/v|v\/m|v\/w|s\/p|g\/g|e\/c|PPM|PPB)%/gi, '$1');
+        finalConc = finalConc.replace(/%$/g, '');
+
+        // Remove duplicate % signs that might appear (e.g., "50% %" → "50%")
+        finalConc = finalConc.replace(/%\s*%/g, '%');
+        finalConc = finalConc.trim();
+
+        // Add % after numeric value if not present (no space between number and %)
+        const numericMatch = finalConc.match(/^(\d+(?:\.\d+)?)/);
+        if (numericMatch) {
+          const numeric = numericMatch[1];
+          // Check if % is already present after the number
+          if (!finalConc.match(new RegExp(`^${numeric}%`))) {
+            // Insert % right after the number without space
+            finalConc = finalConc.replace(new RegExp(`^${numeric}\s*`), `${numeric}%`);
+          }
+        }
+
+        // Ensure unit appears after % if present
+        const unitMatch = finalConc.match(/^(\d+(?:\.\d+)?)\s*(%?)\s*(w\/w|w\/v|v\/v|v\/m|v\/w|s\/p|g\/g|e\/c|PPM|PPB|EC|SC|SL|WG|WP|WDG|GR|CS|OD|DS|EW|ME|EO|DP|GP|RB|TP|WS|SP|FS|KC|DF|FT|MC|ZC|AS|AE|ES|SS|LS|SG)$/i);
+        if (unitMatch) {
+          const [, numeric, , unit] = unitMatch;
+          finalConc = `${numeric}% ${unit}`;
+        }
+
+        const part = name && finalConc ? `${name} ${finalConc}` : (name || finalConc);
+        return part;
+      }).filter(part => part && part.trim() !== '');
+
+      const activeIngredientDisplay = parts.join(' + ');
+
+      // Check if formulation type is already present to avoid duplicates
+      if (item.formulationType) {
+        const formulationUpper = item.formulationType.toUpperCase();
+        const hasFormulation = activeIngredientDisplay.toUpperCase().includes(formulationUpper);
+        if (hasFormulation) {
+          return activeIngredientDisplay;
+        }
+      }
+
+      return `${activeIngredientDisplay}${item.formulationType ? ` ${item.formulationType}` : ''}`;
     }
     if (isCombinationProductFromActiveIngredient(item.activeIngredient)) {
       return item.technicalName;
     }
-    // For single products: use intelligent deduplication
+    // For single products: apply same % and unit formatting logic
+    let active = item.activeIngredient || '';
+    const formulation = item.formulationType || '';
+
+    // Normalize concentration to handle units before %
+    // Move units that appear before the number to after the %
+    if (active) {
+      active = active.replace(/(w\/w|w\/v|v\/v|v\/m|v\/w|s\/p|g\/g|e\/c|PPM|PPB)\s+(\d+(?:\.\d+)?)%/gi, '$2% $1');
+    }
+
+    // Don't remove formulation codes from active ingredient - keep them as part of the concentration
+
+    // Fix single active ingredient formatting
+    if (active) {
+      active = active.replace(/(w\/w|w\/v|v\/v|v\/m|v\/w|s\/p|g\/g|e\/c|PPM|PPB)%/gi, '$1');
+      active = active.replace(/%$/g, '');
+
+      // Remove duplicate % signs that might appear (e.g., "50% %" → "50%")
+      active = active.replace(/%\s*%/g, '%');
+
+      // Add % after numeric value if not present (no space between number and %)
+      const numericMatch = active.match(/^(\d+(?:\.\d+)?)/);
+      if (numericMatch) {
+        const numeric = numericMatch[1];
+        // Check if % is already present after the number
+        if (!active.match(new RegExp(`^${numeric}%`))) {
+          // Insert % right after the number without space
+          active = active.replace(new RegExp(`^${numeric}\s*`), `${numeric}%`);
+        }
+      }
+
+      const unitMatch = active.match(/^(\d+(?:\.\d+)?)\s*(%?)\s*(w\/w|w\/v|v\/v|v\/m|v\/w|s\/p|g\/g|e\/c|PPM|PPB|EC|SC|SL|WG|WP|WDG|GR|CS|OD|DS|EW|ME|EO|DP|GP|RB|TP|WS|SP|FS|KC|DF|FT|MC|ZC|AS|AE|ES|SS|LS|SG)$/i);
+      if (unitMatch) {
+        const [, numeric, , unit] = unitMatch;
+        active = `${numeric}% ${unit}`;
+      }
+    }
+
+    // Use intelligent deduplication
+    // Ensure active ingredient is properly formatted before passing to deduplication
+    const formattedActive = active.replace(/%\s*%/g, '%').trim();
     const deduplicated = buildPesticideProductDescription(
-      item.tradeName || '',
-      item.activeIngredient || '',
-      item.formulationType || ''
+      item.tradeName || item.technicalName || '',
+      formattedActive,
+      formulation
     );
     if (deduplicated) return deduplicated;
 
     // Fallback to existing combined format
-    return `${item.technicalName}${item.activeIngredient ? ` ${item.activeIngredient}` : ''}${item.formulationType ? ` ${item.formulationType}` : ''}`;
+    return `${item.technicalName}${active ? ` ${active}` : ''}${formulation ? ` ${formulation}` : ''}`;
   };
 
   const parseTechnicalNameInput = (value: string, currentItem: PesticideCoveringLetterQueueItem): PesticideCoveringLetterQueueItem => {
