@@ -350,9 +350,8 @@ function drawReference(cursor: PdfCursor, metadata: SeedCoveringLetterMetadata, 
   const ref1 = cdaMemoNumber || cdaMemoDate
     ? `1) C&DA, TS, Hyd Memo No. ${displayValue(cdaMemoNumber)}, Dt. ${displayValue(formatDate(cdaMemoDate || ''))}.`
     : '1) C&DA, TS, Hyd Memo No. COMAG-SRC/SAMP/1/2026-SRC, Dt: 22.04.2026.';
-  const ref1Lines = doc.splitTextToSize(ref1, availableWidth);
-  doc.text(ref1Lines, refIndent, cursor.y);
-  cursor.y += ref1Lines.length * LINE_HEIGHT;
+  doc.text(ref1, refIndent, cursor.y);
+  cursor.y += LINE_HEIGHT;
 
   const district = officerDetails?.district === 'Others' ? officerDetails?.manualDistrict : officerDetails?.district || officerDetails?.manualDistrict;
   const ref2Text = `2) DAO ${displayValue(district)} Memo No. ${displayValue(metadata.daoMemoNumber)}, Dt. ${displayValue(formatDate(metadata.daoMemoDate))}.`;
