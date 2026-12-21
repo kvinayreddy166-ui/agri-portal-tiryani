@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
-import { Users, RefreshCw, Trash2, ShieldAlert, CheckCircle2, PauseCircle, PlayCircle, Download, Search, Bell, Send, X, ArrowRightLeft, History, XCircle, MoreVertical } from 'lucide-react';
+import { Users, RefreshCw, Trash2, ShieldAlert, CheckCircle2, PauseCircle, PlayCircle, Download, Search, Bell, Send, X, ArrowRightLeft, History, XCircle, MoreVertical, EyeOff } from 'lucide-react';
 import { supabase } from '../../../shared/lib/supabase';
 import { fetchAllRows } from '../../../shared/lib/pagedFetch';
 import { useAuth } from '../../../shared/context/AuthContext';
@@ -23,6 +23,7 @@ import {
   type OfficerAdminRow,
   type PostAssignmentRow,
 } from '../components/OfficerJurisdictionAdminPanels';
+import { RoleModuleVisibilityPanel } from '../components/RoleModuleVisibilityPanel';
 
 type OfficerRow = OfficerAdminRow;
 
@@ -42,6 +43,7 @@ export function UserManagement() {
   const [historyOfficer, setHistoryOfficer] = useState<OfficerRow | null>(null);
   const [postAssignments, setPostAssignments] = useState<PostAssignmentRow[]>([]);
   const [openActionMenuId, setOpenActionMenuId] = useState<string | null>(null);
+  const [activeTab, setActiveTab] = useState<'accounts' | 'visibility'>('accounts');
 
   useEffect(() => {
     if (!openActionMenuId) return;
@@ -542,6 +544,33 @@ export function UserManagement() {
     <div className="space-y-6">
       <PageHeader title={t('User Management', 'వినియోగదారు నిర్వహణ')} description={t('Manage registered officer accounts', 'నమోదిత అధికారి ఖాతాలను నిర్వహించండి')} />
 
+      <div className="inline-flex w-full sm:w-auto gap-1 rounded-xl border border-slate-200 bg-white p-1 shadow-sm dark:border-slate-700 dark:bg-slate-900">
+        <button
+          type="button"
+          onClick={() => setActiveTab('accounts')}
+          className={`flex flex-1 sm:flex-initial items-center justify-center gap-2 rounded-lg px-4 py-2 text-xs font-bold transition ${
+            activeTab === 'accounts'
+              ? 'bg-emerald-600 text-white shadow-sm'
+              : 'text-slate-600 hover:bg-slate-100 hover:text-emerald-800 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-emerald-300'
+          }`}
+        >
+          <Users className="h-3.5 w-3.5" />
+          <span>{t('Officer Accounts', 'అధికారుల ఖాతాలు')}</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab('visibility')}
+          className={`flex flex-1 sm:flex-initial items-center justify-center gap-2 rounded-lg px-4 py-2 text-xs font-bold transition ${
+            activeTab === 'visibility'
+              ? 'bg-emerald-600 text-white shadow-sm'
+              : 'text-slate-600 hover:bg-slate-100 hover:text-emerald-800 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-emerald-300'
+          }`}
+        >
+          <EyeOff className="h-3.5 w-3.5" />
+          <span>{t('Access Control', 'యాక్సెస్ కంట్రోల్')}</span>
+        </button>
+      </div>
+
       {actionSuccessMessage && (
         <div className="flex items-center gap-2 p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200 text-sm">
           <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
@@ -549,6 +578,7 @@ export function UserManagement() {
         </div>
       )}
 
+      {activeTab === 'accounts' && (
       <div className="portal-card p-6">
         <div className="flex items-center gap-2 mb-4">
           <Users className="w-5 h-5 text-emerald-600 dark:text-emerald-300" />
@@ -946,6 +976,17 @@ export function UserManagement() {
           />
         )}
       </div>
+      )}
+
+      {activeTab === 'visibility' && (
+      <RoleModuleVisibilityPanel
+        onToast={(type, title, message) => {
+          if (type === 'success') toast.showSuccess(title, message);
+          else if (type === 'error') toast.showError(title, message);
+          else toast.showInfo(title, message);
+        }}
+      />
+      )}
 
       {transferOfficer && (
         <OfficerTransferModal

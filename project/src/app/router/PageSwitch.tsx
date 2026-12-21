@@ -1,5 +1,6 @@
 import React from 'react';
 import { Navigate } from 'react-router-dom';
+import { isModuleHiddenForRole, useRoleModuleVisibility } from '../../shared/lib/roleModuleVisibility';
 import { PageLoader, PublicReadOnlyShell, SafeSuspense } from './loading';
 import {
   AgrochemicalDatabase,
@@ -70,7 +71,6 @@ import {
   UserManagement,
 } from './lazyPages';
 
-import { normalizeOfficerDesignation } from '../../features/officers-toolkit/services/officerJurisdictionService';
 
 interface PageSwitchProps {
   currentPage: string;
@@ -86,8 +86,30 @@ export function PageSwitch({ currentPage, isAdminUser, isTestUser, isOfficerUser
   // Full-access officer can VIEW admin modules read-only; write/upload actions
   // stay gated by isAdminUser inside each page. Dealer/user management stay admin-only.
   const canViewAdminModules = isAdminUser || isElevatedOfficerUser;
-  const isAeoOfficer = !isAdminUser && !isElevatedOfficerUser && normalizeOfficerDesignation(officerDesignation) === 'AEO';
-  if (currentPage.startsWith('knowledge') && !isAdminUser) return <Dashboard />;
+  const hiddenModulesByRole = useRoleModuleVisibility();
+  const isSupervisorHiddenForOfficer = isModuleHiddenForRole(
+    hiddenModulesByRole,
+    'supervisor-dashboard',
+    officerDesignation,
+    isAdminUser,
+    isElevatedOfficerUser
+  );
+  if (
+    !isAdminUser &&
+    !isElevatedOfficerUser &&
+    !['dashboard', 'settings', 'all-modules', 'landing', 'home'].includes(currentPage) &&
+    isModuleHiddenForRole(hiddenModulesByRole, currentPage, officerDesignation, isAdminUser, isElevatedOfficerUser)
+  ) {
+    return <Dashboard />;
+  }
+  if (
+    currentPage.startsWith('knowledge') &&
+    !isAdminUser &&
+    (isModuleHiddenForRole(hiddenModulesByRole, 'knowledge', officerDesignation, isAdminUser, isElevatedOfficerUser) ||
+      ['knowledge-upload', 'knowledge-categories', 'knowledge-queue', 'knowledge-analytics', 'knowledge-settings'].includes(currentPage))
+  ) {
+    return <Dashboard />;
+  }
   switch (currentPage) {
     case 'landing':
     case 'home':
@@ -232,7 +254,7 @@ export function PageSwitch({ currentPage, isAdminUser, isTestUser, isOfficerUser
         </SafeSuspense>
       );
     case 'supervisor-dashboard':
-      return (isAdminUser || isElevatedOfficerUser || (isOfficerUser && !isAeoOfficer)) ? (
+      return (isAdminUser || isElevatedOfficerUser || (isOfficerUser && !isSupervisorHiddenForOfficer)) ? (
         <SafeSuspense fallback={<PageLoader />}>
           <QCDashboard />
         </SafeSuspense>

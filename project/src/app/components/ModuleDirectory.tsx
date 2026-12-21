@@ -3,6 +3,7 @@ import { Search, Pin, Clock, X, ChevronRight, LayoutGrid } from 'lucide-react';
 import { useLanguage } from '../../shared/context/LanguageContext';
 import { getVisibleModuleItems, moduleSections, translateMenu, type ModuleMenuItem } from '../../shared/data/modules';
 import { getPinnedModules, getRecentModules, isModulePinLocked, togglePinnedModule } from '../../shared/lib/modulePrefs';
+import { useRoleModuleVisibility } from '../../shared/lib/roleModuleVisibility';
 
 interface ModuleDirectoryProps {
   currentPage: string;
@@ -17,10 +18,11 @@ export function ModuleDirectory({ currentPage, isAdminUser, isOfficerUser = fals
   const { t } = useLanguage();
   const [query, setQuery] = useState('');
   const [pinned, setPinned] = useState<string[]>(() => getPinnedModules());
+  const hiddenModulesByRole = useRoleModuleVisibility();
 
   const items = useMemo(
-    () => getVisibleModuleItems(isAdminUser, isOfficerUser, isElevatedOfficerUser, officerDesignation),
-    [isAdminUser, isOfficerUser, isElevatedOfficerUser, officerDesignation]
+    () => getVisibleModuleItems(isAdminUser, isOfficerUser, isElevatedOfficerUser, officerDesignation, hiddenModulesByRole),
+    [isAdminUser, isOfficerUser, isElevatedOfficerUser, officerDesignation, hiddenModulesByRole]
   );
   const itemById = useMemo(() => new Map(items.map((item) => [item.id, item])), [items]);
 

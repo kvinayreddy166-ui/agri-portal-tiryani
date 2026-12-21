@@ -14,6 +14,7 @@ import {
   PesticideStatutoryFormType,
   isCombinationProduct,
   extractIngredientNames,
+  buildActiveIngredientString,
   ActiveIngredient,
   calculateStockAfterSampling,
   getStockCalculationBreakdown,
@@ -586,6 +587,7 @@ export function PesticideStatutoryPdfTool({ onClose }: { onClose: () => void }) 
             concentration: existingConcentrations[index]?.concentration || ''
           }));
           next.activeIngredients = newActiveIngredients;
+          next.activeIngredient = buildActiveIngredientString(newActiveIngredients);
         } else {
           // Single ingredient - reset to single entry
           const existingConcentration = current.activeIngredients?.[0]?.concentration || '';
@@ -593,6 +595,7 @@ export function PesticideStatutoryPdfTool({ onClose }: { onClose: () => void }) 
             name: '',
             concentration: existingConcentration
           }];
+          next.activeIngredient = existingConcentration;
         }
       }
       if (key === 'activeIngredient') {
@@ -693,6 +696,7 @@ export function PesticideStatutoryPdfTool({ onClose }: { onClose: () => void }) 
           name: name.trim(),
           concentration: existingConcentrations[index]?.concentration || ''
         }));
+        loadedValues.activeIngredient = buildActiveIngredientString(loadedValues.activeIngredients);
       }
     } else if (!loadedValues.activeIngredients || loadedValues.activeIngredients.length === 0) {
       // Ensure single ingredient has at least one entry
@@ -1264,14 +1268,7 @@ export function PesticideStatutoryPdfTool({ onClose }: { onClose: () => void }) 
                                         const newActiveIngredients = [...(values.activeIngredients || [])];
                                         newActiveIngredients[index] = { ...newActiveIngredients[index], concentration: e.target.value };
                                         // Also update the legacy activeIngredient field with the full combination string
-                                        const combinationString = newActiveIngredients
-                                          .map(item => {
-                                            const name = item.name?.trim() || '';
-                                            const conc = item.concentration?.trim() || '';
-                                            return name && conc ? `${name} ${conc}` : (name || conc);
-                                          })
-                                          .filter(part => part && part.trim() !== '')
-                                          .join(' ');
+                                        const combinationString = buildActiveIngredientString(newActiveIngredients);
                                         setValues(prev => ({ 
                                           ...prev, 
                                           activeIngredients: newActiveIngredients,

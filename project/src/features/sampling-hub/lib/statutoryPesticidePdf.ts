@@ -355,6 +355,17 @@ export function sanitizeTechnicalName(technicalName: string): string {
   return normalized.replace(/\s*\+\s*/g, ' + ');
 }
 
+export function buildActiveIngredientString(activeIngredients: ActiveIngredient[] = []): string {
+  return activeIngredients
+    .map((item) => {
+      const name = item.name?.trim() || '';
+      const conc = item.concentration?.trim() || '';
+      return name && conc ? `${name} ${conc}` : (name || conc);
+    })
+    .filter((part) => part !== '')
+    .join(' ');
+}
+
 export function normalizeActiveIngredients(values: PesticidePdfValues): PesticidePdfValues {
   const normalized = { ...values };
   
@@ -370,15 +381,23 @@ export function normalizeActiveIngredients(values: PesticidePdfValues): Pesticid
       name: '',
       concentration: existingConcentration
     }];
+    normalized.activeIngredient = existingConcentration;
   }
   
-  // If technicalName changed from single to combination, update activeIngredients
+  // If technicalName changed or is a combination, sync activeIngredients names and legacy activeIngredient string
   if (isCombo && ingredientNames.length > 0) {
     const existingConcentrations = normalized.activeIngredients || [];
-    normalized.activeIngredients = ingredientNames.map((name, index) => ({
-      name: name.trim(),
-      concentration: existingConcentrations[index]?.concentration || ''
-    }));
+    const hasExistingEntries = existingConcentrations.length > 0;
+    const hasAnyConc = existingConcentrations.some((item) => Boolean(item.concentration?.trim()));
+    if (hasExistingEntries || !normalized.activeIngredient?.trim()) {
+      normalized.activeIngredients = ingredientNames.map((name, index) => ({
+        name: name.trim(),
+        concentration: existingConcentrations[index]?.concentration || ''
+      }));
+      if (hasExistingEntries && (hasAnyConc || normalized.activeIngredient?.trim())) {
+        normalized.activeIngredient = buildActiveIngredientString(normalized.activeIngredients);
+      }
+    }
   }
   
   // Normalize concentration values in activeIngredients array to handle spaces around % and units
@@ -1975,9 +1994,12 @@ function normalizePesticideValues(values: PesticidePdfValues): PesticidePdfValue
 }
 
 export function pesticideNameWithoutTrade(values: Pick<PesticidePdfValues, 'activeIngredient' | 'formulationType' | 'insecticideCommonName' | 'technicalName'> & Partial<PesticidePdfValues>) {
+  const effectiveValues = values.activeIngredients && values.activeIngredients.length > 0
+    ? normalizeActiveIngredients(values as PesticidePdfValues)
+    : values;
   // Check if this is a combination product based on active ingredient field
-  const activeIngredientIsCombo = isCombinationProductFromActiveIngredient(values.activeIngredient);
-  const technicalNameIsCombo = isCombinationProduct(values.technicalName);
+  const activeIngredientIsCombo = isCombinationProductFromActiveIngredient(effectiveValues.activeIngredient);
+  const technicalNameIsCombo = isCombinationProduct(effectiveValues.technicalName);
   const staleCombinationIngredient = activeIngredientIsCombo && !technicalNameIsCombo;
   const isCombo = activeIngredientIsCombo && technicalNameIsCombo;
 
@@ -1985,7 +2007,7 @@ export function pesticideNameWithoutTrade(values: Pick<PesticidePdfValues, 'acti
     // For combination products, build the display from the active ingredient field
     // which contains the name+concentration pairs (e.g., "Fipronil 18.5% Acephate 22%")
     // Normalize the entire active ingredient string before parsing to handle spaces around % and units
-    const normalizedActiveIngredient = normalizeActiveIngredientString(values.activeIngredient);
+    const normalizedActiveIngredient = normalizeActiveIngredientString(effectiveValues.activeIngredient);
     const parsed = parseCombinationActiveIngredient(normalizedActiveIngredient);
     const formulationType = values.formulationType === 'Others'
       ? values.manualFormulationType?.trim() || ''
@@ -2047,9 +2069,9 @@ export function pesticideNameWithoutTrade(values: Pick<PesticidePdfValues, 'acti
   }
 
   // For single ingredient products, use the original behavior but ensure % is present
-  const technical = sanitizeTechnicalName(values.technicalName) || values.insecticideCommonName;
-  let active = staleCombinationIngredient ? '' : values.activeIngredient || '';
-  const formulation = staleCombinationIngredient ? '' : values.formulationType === 'Others' ? values.manualFormulationType : values.formulationType;
+  const technical = sanitizeTechnicalName(effectiveValues.technicalName) || effectiveValues.insecticideCommonName;
+  let active = staleCombinationIngredient ? '' : effectiveValues.activeIngredient || '';
+  const formulation = staleCombinationIngredient ? '' : effectiveValues.formulationType === 'Others' ? effectiveValues.manualFormulationType : effectiveValues.formulationType;
   const formulationDisplay = formulation ? ` ${formulation}` : '';
 
   // Don't remove formulation codes from active ingredient - keep them as part of the concentration

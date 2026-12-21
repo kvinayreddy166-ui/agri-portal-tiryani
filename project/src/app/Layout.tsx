@@ -14,6 +14,7 @@ import { MODULE_MENU_ITEMS, getVisibleModuleItems, moduleSections, translateMenu
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { NotificationBell } from './components/NotificationBell';
 import { recordRecentModule } from '../shared/lib/modulePrefs';
+import { useRoleModuleVisibility } from '../shared/lib/roleModuleVisibility';
 import { BREADCRUMB_TRAIL_EVENT, TOUR_DIARY_BACK_EVENT, type BreadcrumbTrailCrumb } from '../shared/lib/breadcrumbTrail';
 
 interface LayoutProps {
@@ -55,6 +56,7 @@ export function Layout({ children, currentPage, onNavigate, onBack }: LayoutProp
     void signOut();
   };
   const { user, isAdminUser, isElevatedOfficerUser, isDealerUser, isOfficerUser, officerProfile, dealerName, signOut } = useAuth();
+  const hiddenModulesByRole = useRoleModuleVisibility();
   const { language, toggleLanguage, t } = useLanguage();
   const { isDark, toggleTheme } = useTheme();
   const pageMeta = useMemo(() => getPageMeta(currentPage, t), [currentPage, t]);
@@ -131,7 +133,7 @@ export function Layout({ children, currentPage, onNavigate, onBack }: LayoutProp
 
   const visibleMenuItems = isDealerUser
     ? []
-    : getVisibleModuleItems(isAdminUser, isOfficerUser, isElevatedOfficerUser, officerProfile?.designation);
+    : getVisibleModuleItems(isAdminUser, isOfficerUser, isElevatedOfficerUser, officerProfile?.designation, hiddenModulesByRole);
 
   return (
     <div className="min-h-screen bg-[#f2f7f3] dark:bg-slate-950">

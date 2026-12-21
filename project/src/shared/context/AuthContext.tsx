@@ -103,7 +103,9 @@ function getInitialCachedProfile(): OfficerProfile | null {
   try {
     const raw = safeStorage.getItem('tiryani_officer_profile');
     if (raw) {
-      return JSON.parse(raw) as OfficerProfile;
+      const parsed = JSON.parse(raw) as OfficerProfile;
+      if (parsed?.status && parsed.status !== 'active') return null;
+      return parsed;
     }
   } catch {
     // ignore
@@ -129,14 +131,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [dealerName, setDealerName] = useState<string | null>(() => (isDealerUser(initial.user) ? ((initial.user?.user_metadata?.dealer_name as string) || null) : null));
   const authCheckedRef = useRef(Boolean(initial.user));
   const explicitSignOutRef = useRef(false);
+  const pendingSignInCheckRef = useRef(false);
 
   const SUSPENDED_MESSAGE = 'Your account has been suspended. Please contact the Administrator.';
   const PENDING_MESSAGE = 'Your account is awaiting approval from the Administrator. You will be able to access AGRONIX once your registration is approved.';
   const REJECTED_MESSAGE = 'Your registration has been rejected. Please contact the Administrator for further information.';
   const INACTIVE_MESSAGE = 'Your officer posting is currently marked inactive. Please contact the Administrator.';
 
+  const getStatusMessage = useCallback((status: string) => (
+    status === 'pending'
+      ? PENDING_MESSAGE
+      : status === 'rejected'
+        ? REJECTED_MESSAGE
+        : status === 'inactive'
+          ? INACTIVE_MESSAGE
+          : SUSPENDED_MESSAGE
+  ), []);
+
   const getOfficerStatus = useCallback(async (targetUser: User | null): Promise<string | null> => {
-    if (!targetUser || isAdmin(targetUser.email)) return null;
+    if (!targetUser || isAdmin(targetUser.email) || isDealerUser(targetUser)) return null;
     try {
       const { data } = await supabase
         .from('officer_profiles')
@@ -251,17 +264,40 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     let completed = false;
     let startupTimer = 0;
 
-    const finishLoading = (sess: Session | null) => {
+    const acceptSessionIfActive = async (sess: Session) => {
+      const targetUser = sess.user;
+      if (isAdmin(targetUser?.email) || isDealerUser(targetUser)) {
+        if (!mounted) return;
+        applySession(sess, setSession, setUser, setIsAdminUser, setIsElevatedOfficerUserFlag, setIsTestUserFlag, setIsDealerUserFlag, setDealerId, setDealerName);
+        void fetchOfficerProfile(targetUser);
+        return;
+      }
+      const officerStatus = await getOfficerStatus(targetUser);
+      if (!mounted || explicitSignOutRef.current) return;
+      if (officerStatus && officerStatus !== 'active') {
+        safeStorage.setItem('agri_auth_notice', getStatusMessage(officerStatus));
+        safeStorage.removeItem('tiryani_officer_profile');
+        applySession(null, setSession, setUser, setIsAdminUser, setIsElevatedOfficerUserFlag, setIsTestUserFlag, setIsDealerUserFlag, setDealerId, setDealerName);
+        setOfficerProfile(null);
+        setIsOfficerUserFlag(false);
+        void supabase.auth.signOut();
+        return;
+      }
+      applySession(sess, setSession, setUser, setIsAdminUser, setIsElevatedOfficerUserFlag, setIsTestUserFlag, setIsDealerUserFlag, setDealerId, setDealerName);
+      void fetchOfficerProfile(targetUser);
+    };
+
+    const finishLoading = async (sess: Session | null) => {
       if (!mounted || completed) return;
       completed = true;
       window.clearTimeout(startupTimer);
       if (sess) {
-        applySession(sess, setSession, setUser, setIsAdminUser, setIsElevatedOfficerUserFlag, setIsTestUserFlag, setIsDealerUserFlag, setDealerId, setDealerName);
-        void fetchOfficerProfile(sess.user);
+        await acceptSessionIfActive(sess);
       } else if (!initialRef.current.session) {
         applySession(null, setSession, setUser, setIsAdminUser, setIsElevatedOfficerUserFlag, setIsTestUserFlag, setIsDealerUserFlag, setDealerId, setDealerName);
         void fetchOfficerProfile(null);
       }
+      if (!mounted) return;
       setLoading(false);
       setAuthChecked(true);
       authCheckedRef.current = true;
@@ -271,20 +307,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       startupTimer = window.setTimeout(() => {
         console.warn('Auth session check timed out. Continuing to app shell.');
-        finishLoading(null);
+        void finishLoading(null);
       }, AUTH_STARTUP_TIMEOUT_MS);
 
       supabase.auth
         .getSession()
         .then(({ data: { session: sess } }) => {
-          finishLoading(sess);
+          void finishLoading(sess);
         })
         .catch((err) => {
           console.error('Auth session error:', err);
           if (err?.message?.includes('fetch') || err?.message?.includes('network') || err?.message?.includes('Failed to fetch')) {
             console.warn('Network connectivity issue detected. App will continue in offline mode.');
           }
-          finishLoading(null);
+          void finishLoading(null);
         });
 
       const authState = supabase.auth.onAuthStateChange((event, sess) => {
@@ -297,15 +333,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             safeStorage.removeItem('agri_auth_notice');
           }
         } else if (sess) {
+          // Skip applying session while signIn / verifyOfficerOtp is verifying approval status.
+          if (pendingSignInCheckRef.current) {
+            return;
+          }
           if (event === 'SIGNED_IN') {
             explicitSignOutRef.current = false;
             safeStorage.removeItem('agri_auth_notice');
           }
-          applySession(sess, setSession, setUser, setIsAdminUser, setIsElevatedOfficerUserFlag, setIsTestUserFlag, setIsDealerUserFlag, setDealerId, setDealerName);
-          void fetchOfficerProfile(sess.user);
+          void acceptSessionIfActive(sess);
         }
         if (!authCheckedRef.current) {
-          finishLoading(sess);
+          void finishLoading(sess);
           return;
         }
         setLoading(false);
@@ -313,7 +352,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       subscription = authState.data.subscription;
     } catch (err) {
       console.error('Auth startup error:', err);
-      finishLoading(null);
+      void finishLoading(null);
     }
 
     return () => {
@@ -321,7 +360,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       window.clearTimeout(startupTimer);
       subscription?.unsubscribe();
     };
-  }, [fetchOfficerProfile]);
+  }, [fetchOfficerProfile, getOfficerStatus, getStatusMessage]);
 
   // Re-validate the officer profile when the user returns to the tab so a
   // mid-session suspension signs them out instead of waiting for next login.
@@ -352,6 +391,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
 
     explicitSignOutRef.current = false;
+    pendingSignInCheckRef.current = true;
     safeStorage.removeItem('agri_auth_notice');
 
     try {
@@ -376,15 +416,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
       const officerStatus = await getOfficerStatus(data.session?.user ?? null);
       if (officerStatus && officerStatus !== 'active') {
+        const statusMessage = getStatusMessage(officerStatus);
+        safeStorage.setItem('agri_auth_notice', statusMessage);
+        safeStorage.removeItem('tiryani_officer_profile');
         await supabase.auth.signOut();
-        const statusMessage =
-          officerStatus === 'pending'
-            ? PENDING_MESSAGE
-            : officerStatus === 'rejected'
-              ? REJECTED_MESSAGE
-              : officerStatus === 'inactive'
-                ? INACTIVE_MESSAGE
-                : SUSPENDED_MESSAGE;
         return { error: new Error(statusMessage) };
       }
 
@@ -409,8 +444,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } catch (error) {
       console.error('Auth signIn exception:', error);
       return { error: error as Error };
+    } finally {
+      pendingSignInCheckRef.current = false;
     }
-  }, [fetchOfficerProfile, getOfficerStatus]);
+  }, [fetchOfficerProfile, getOfficerStatus, getStatusMessage]);
 
   const signInOfficerOtp = useCallback(async (email: string, captchaToken?: string) => {
     const normalizedEmail = email.trim().toLowerCase();
@@ -422,8 +459,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const { error } = await supabase.auth.signInWithOtp({
         email: normalizedEmail,
         options: {
-          // Allow creating a new user if the email does not exist
-          shouldCreateUser: true,
+          // Do not allow creating unapproved accounts via OTP sign-in
+          shouldCreateUser: false,
           emailRedirectTo: `${window.location.origin}/login`,
           ...(captchaToken ? { captchaToken } : {}),
         },
@@ -449,6 +486,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
 
     explicitSignOutRef.current = false;
+    pendingSignInCheckRef.current = true;
     safeStorage.removeItem('agri_auth_notice');
 
     try {
@@ -465,16 +503,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (data.session) {
         const officerStatus = await getOfficerStatus(data.session.user);
         if (officerStatus && officerStatus !== 'active') {
-          await supabase.auth.signOut();
-          const statusMessage =
-            officerStatus === 'pending'
-              ? PENDING_MESSAGE
-              : officerStatus === 'rejected'
-                ? REJECTED_MESSAGE
-                : officerStatus === 'inactive'
-                  ? INACTIVE_MESSAGE
-                  : SUSPENDED_MESSAGE;
+          const statusMessage = getStatusMessage(officerStatus);
           safeStorage.setItem('agri_auth_notice', statusMessage);
+          safeStorage.removeItem('tiryani_officer_profile');
+          await supabase.auth.signOut();
           return { error: new Error(statusMessage) };
         }
         applySession(
@@ -497,8 +529,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return { error: null };
     } catch (err) {
       return { error: err as Error };
+    } finally {
+      pendingSignInCheckRef.current = false;
     }
-  }, [fetchOfficerProfile, getOfficerStatus]);
+  }, [fetchOfficerProfile, getOfficerStatus, getStatusMessage]);
 
   const registerOfficer = useCallback(async (data: OfficerRegistrationData, captchaToken?: string) => {
     const normalizedEmail = data.email.trim().toLowerCase();
