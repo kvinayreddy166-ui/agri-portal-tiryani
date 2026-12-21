@@ -203,7 +203,7 @@ function drawFromToSections(cursor: PdfCursor, officerDetails?: OfficerDetails, 
   const { doc } = cursor;
   
   const leftColumnX = PAGE.marginLeft;
-  const rightColumnX = PAGE.marginLeft + (PAGE.contentWidth * 0.52) + 13;
+  const rightColumnX = PAGE.marginLeft + (PAGE.contentWidth * 0.52) + 23;
   const startY = cursor.y;
   
   // From section - left column

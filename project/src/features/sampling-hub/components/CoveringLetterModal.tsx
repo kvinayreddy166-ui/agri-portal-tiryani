@@ -736,51 +736,27 @@ export function CoveringLetterModal({ isOpen, onClose, officerDetails, coveringL
       </div>
 
       {showPreviewDialog && previewPdfUrl && (
-        <div role="dialog" aria-modal="true" className="fixed inset-0 z-[110] flex flex-col bg-slate-950 h-screen w-screen">
-          <header className="flex shrink-0 items-center justify-between border-b border-gray-200 bg-white px-4 py-3 sm:px-6 sm:py-4 dark:border-slate-700 dark:bg-slate-900">
-            <div className="flex items-center gap-2 sm:gap-3">
-              <div className="flex h-8 w-8 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-red-500 to-red-600 text-white shadow-lg">
-                <FileText className="h-4 w-4 sm:h-5 sm:w-5" />
-              </div>
-              <div>
-                <h2 className="font-[var(--font-heading)] text-base sm:text-lg font-black tracking-tight text-gray-900 dark:text-white">Covering Letter Preview</h2>
-                <p className="text-xs sm:text-sm text-gray-600 dark:text-slate-300">Review the document before downloading</p>
-              </div>
+        <div className="fixed inset-0 z-[110] flex items-center justify-center bg-slate-950/70 p-2 backdrop-blur-sm sm:p-4">
+          <div role="dialog" aria-modal="true" className="flex h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl dark:bg-slate-900">
+            <header className="flex shrink-0 items-center justify-between border-b border-slate-200 px-4 py-3 dark:border-slate-700">
+              <h3 className="font-[var(--font-heading)] text-sm font-black tracking-tight text-slate-900 dark:text-white">Covering Letter Preview</h3>
+              <button
+                type="button"
+                onClick={closePreviewDialog}
+                aria-label="Close preview"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-400 hover:bg-slate-50 hover:text-slate-600 transition-colors dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-slate-200"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </header>
+            <div className="flex min-h-0 flex-1 overflow-hidden">
+              <iframe
+                src={previewPdfUrl}
+                className="h-full w-full"
+                title="PDF Preview"
+              />
             </div>
-            <button
-              type="button"
-              onClick={closePreviewDialog}
-              aria-label="Close preview"
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-gray-200 text-gray-400 hover:bg-gray-100 hover:text-gray-600 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200"
-            >
-              <X className="h-4 w-4" />
-            </button>
-          </header>
-
-          <div className="flex-1 overflow-hidden bg-gray-100 dark:bg-slate-950">
-            <iframe
-              src={previewPdfUrl}
-              className="w-full h-full"
-              title="Covering Letter Preview"
-              style={{ border: 'none' }}
-            />
           </div>
-
-          <footer className="flex shrink-0 flex-col sm:flex-row sm:items-center sm:justify-end gap-2 sm:gap-3 border-t border-gray-200 bg-white px-4 py-3 sm:px-6 sm:py-4 dark:border-slate-700 dark:bg-slate-900">
-            <button
-              type="button"
-              onClick={closePreviewDialog}
-              className="inline-flex items-center justify-center gap-2 border border-gray-200 bg-white px-3 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-bold text-gray-700 hover:bg-gray-50 rounded-lg w-full sm:w-auto min-w-0 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
-            >
-              Close
-            </button>
-            <CoveringLetterExportButton
-              onExport={handleDownload}
-              disabled={isGenerating}
-              isGenerating={isGenerating}
-              className="inline-flex items-center justify-center gap-2 bg-emerald-600 px-3 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-emerald-700 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed w-full sm:w-auto min-w-0"
-            />
-          </footer>
         </div>
       )}
       <ConfirmDialog
