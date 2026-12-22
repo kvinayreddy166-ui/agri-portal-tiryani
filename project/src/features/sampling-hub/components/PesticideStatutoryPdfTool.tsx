@@ -344,7 +344,7 @@ export function PesticideStatutoryPdfTool({ onClose }: { onClose: () => void }) 
   const [showDownloadAllDialog, setShowDownloadAllDialog] = useState(false);
   const [addToCoveringLetterChecked, setAddToCoveringLetterChecked] = useState(true);
   const [sampleDrawingMandals, setSampleDrawingMandals] = useState<string[]>([]);
-  const { toasts, removeToast, showSuccess, showInfo, showReset, showSaved, showDeleted, showLoaded, showQueue } = useToast();
+  const { toasts, removeToast, showSuccess, showInfo, showReset, showSaved, showDeleted, showLoaded } = useToast();
   const [confirmAction, setConfirmAction] = useState<{ title: string; message?: string; action: () => void } | null>(null);
   const sections = useMemo(() => fieldSections, []);
   const documentValues = useMemo(() => {
@@ -886,7 +886,7 @@ export function PesticideStatutoryPdfTool({ onClose }: { onClose: () => void }) 
     await completePreviewAll();
   };
 
-  const completeDownloadAll = async () => {
+  const completeDownloadAll = async (queueNote?: string) => {
     // Validation for Assistant Director of Agriculture custom location fields
     const locationError = getAssistantDirectorLocationError({
       designation: values.designation,
@@ -927,7 +927,7 @@ export function PesticideStatutoryPdfTool({ onClose }: { onClose: () => void }) 
       const pdfBlob = doc.output('blob');
       showSuccess(
         `All Forms PDF Downloaded Successfully${archiveStatusNote(archiveResult)}`,
-        fileName,
+        queueNote ? `${fileName} • ${queueNote}` : fileName,
         8000,
         createOpenDownloadAction({ blob: pdfBlob, filename: fileName, mimeType: 'application/pdf' })
       );
@@ -951,7 +951,8 @@ export function PesticideStatutoryPdfTool({ onClose }: { onClose: () => void }) 
 
     setShowDownloadAllDialog(false);
 
-    const finishDownloadAll = async (skipQueueUpsert = false) => {
+    const finishDownloadAll = async (skipQueueUpsert = false, conflictNote?: string) => {
+      let queueNote = conflictNote;
       if (addToCoveringLetterChecked && !skipQueueUpsert) {
         try {
           const sampleCode = values.cdaCode.trim();
@@ -974,20 +975,19 @@ export function PesticideStatutoryPdfTool({ onClose }: { onClose: () => void }) 
               manufactureDate: (values.manufactureDate || '').trim() || undefined,
               expiryDate: (values.expiryDate || '').trim() || undefined,
             });
-            if (result === 'added') {
-              showQueue('Sample added to Covering Letter', `Sample ${sampleCode} added to Sample Queue`, 4000);
-            } else if (result === 'updated') {
-              showQueue('Sample updated in Covering Letter', `Sample ${sampleCode} updated in Sample Queue`, 4000);
-            } else {
-              showQueue('Sample already in Covering Letter', `Sample ${sampleCode} already in Sample Queue`, 4000);
-            }
+            queueNote =
+              result === 'added'
+                ? 'Added to Covering Letter Queue'
+                : result === 'updated'
+                  ? 'Updated in Covering Letter Queue'
+                  : 'Already in Covering Letter Queue';
           }
         } catch (error) {
           console.error('Error adding to covering letter queue:', error);
         }
       }
 
-      await completeDownloadAll();
+      await completeDownloadAll(queueNote);
     };
 
     // Warn when the same sample code is already queued for a different dealer —
@@ -1003,8 +1003,7 @@ export function PesticideStatutoryPdfTool({ onClose }: { onClose: () => void }) 
             title: 'Duplicate sample code?',
             message: `Code "${conflict.sampleCode}" already used for ${conflict.firmName || 'another dealer'}${conflict.dateOfSampling ? ` (${conflict.dateOfSampling})` : ''}. Forms will download without updating that sample.`,
             action: () => {
-              showQueue('Sample queue unchanged', `Code ${conflict.sampleCode} already queued for ${conflict.firmName || 'another dealer'} — forms downloaded without updating the queue`, 5000);
-              void finishDownloadAll(true);
+              void finishDownloadAll(true, 'Covering Letter queue unchanged');
             },
           });
           return;
