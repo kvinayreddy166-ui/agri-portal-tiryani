@@ -155,7 +155,7 @@ export function resolveDistrictForMandal(mandal: string | null | undefined): str
 
 export const TELANGANA_DISTRICT_MANDAL_MAPPING: Record<string, string[]> = {
   'Adilabad': [
-    'Adilabad Rural', 'Adilabad Urban', 'Bazarhatnoor', 'Bela', 'Boath', 'Bheempur', 'Gudihatnoor', 'Ichoda', 'Jainath', 'Mavala', 'Neradigonda', 'Sirikonda', 'Talamadugu', 'Tamsi', 'Gadiguda', 'Inderavelly', 'Narnoor', 'Utnoor',
+    'Adilabad Rural', 'Adilabad Urban', 'Bazarhatnoor', 'Bela', 'Boath', 'Bheempur', 'Bhoraj', 'Gudihatnoor', 'Ichoda', 'Jainath', 'Mavala', 'Neradigonda', 'Sathnala', 'Sirikonda', 'Sonala', 'Talamadugu', 'Tamsi', 'Gadiguda', 'Inderavelly', 'Narnoor', 'Utnoor',
   ],
   'Bhadradri Kothagudem': [
     'Allapalli', 'Annapureddypalli', 'Aswaraopeta', 'Chandrugonda', 'Chunchupalli', 'Dammapeta', 'Gundala', 'Julurpadu', 'Kothagudem', 'Laxmidevipalli', 'Mulkalapally', 'Palvoncha', 'Sujathanagar', 'Tekulapalli', 'Yellandu', 'Aswapuram', 'Bhadrachalam', 'Cherla', 'Burgampahad', 'Dummugudem', 'Karakagudem', 'Manuguru', 'Pinapaka',
@@ -173,13 +173,13 @@ export const TELANGANA_DISTRICT_MANDAL_MAPPING: Record<string, string[]> = {
     'Bachannapet', 'Devaruppula', 'Jangoan', 'Lingalaghanpur', 'Narmetta', 'Ragunathpally', 'Tharigoppula', 'Chilpur', 'Kodakandla', 'Palakurthy', 'Ghanpur (Station)', 'Zaffergadh',
   ],
   'Jayashankar Bhupalpally': [
-    'Bhupalpally', 'Chityal', 'Ghanpur (Mulug)', 'Kataram', 'Mahadevpur', 'Mutharam Mahadevpur', 'Malharrao', 'Mogullapally', 'Palimela', 'Regonda', 'Tekumatla',
+    'Bhupalpally', 'Chityal', 'Ghanpur (Mulug)', 'Kataram', 'Kothapallygori', 'Mahadevpur', 'Mutharam Mahadevpur', 'Malharrao', 'Mogullapally', 'Palimela', 'Regonda', 'Tekumatla',
   ],
   'Jogulamba Gadwal': [
-    'Kaloor Thimmandoddi', 'Dharoor', 'Gadwal', 'Itikyala', 'Maldakal', 'Ghattu', 'Rajoli', 'Waddepally', 'Manopad', 'Undavelly', 'Alampur', 'Ieeja',
+    'Kaloor Thimmandoddi', 'Dharoor', 'Gadwal', 'Itikyala', 'Maldakal', 'Ghattu', 'Rajoli', 'Waddepally', 'Manopad', 'Undavelly', 'Alampur', 'Ieeja', 'Yerravalli',
   ],
   'Kamareddy': [
-    'Banswada', 'Bichkunda', 'Birkur', 'Jukkal', 'Madnoor', 'Nasurullabad', 'Nizamsagar', 'Pedda Kodapgal', 'Pitlam', 'Dongli', 'Bhiknoor', 'Bibipet', 'Domakonda', 'Kamareddy', 'Machareddy', 'Rajampet', 'Ramareddy', 'Sadashivanagar', 'Tadwai', 'Palvancha', 'Gandhari', 'Lingampet', 'Nagireddypet', 'Yellareddy',
+    'Banswada', 'Bichkunda', 'Birkur', 'Jukkal', 'Madnoor', 'Mohammadnagar', 'Nasurullabad', 'Nizamsagar', 'Pedda Kodapgal', 'Pitlam', 'Dongli', 'Bhiknoor', 'Bibipet', 'Domakonda', 'Kamareddy', 'Machareddy', 'Rajampet', 'Ramareddy', 'Sadashivanagar', 'Tadwai', 'Palvancha', 'Gandhari', 'Lingampet', 'Nagireddypet', 'Yellareddy',
   ],
   'Karimnagar': [
     'Chigurumamidi', 'Choppadandi', 'Gangadhara', 'Ganneruvaram', 'Karimnagar', 'Karimnagar Rural', 'Kothapally', 'Manakondur', 'Ramadugu', 'Thimmapur Lmd', 'Ellandakunta', 'Huzurabad', 'Jammikunta', 'Shankarapatnam', 'V.Saidapur', 'Veenavanka',
@@ -194,7 +194,7 @@ export const TELANGANA_DISTRICT_MANDAL_MAPPING: Record<string, string[]> = {
     'Bayyaram', 'Dornakal', 'Gangaram', 'Garla', 'Gudur', 'Kesamudram', 'Kothaguda', 'Kuravi', 'Mahabubabad', 'Seerole', 'Inugurthy', 'Chinnagudur', 'Danthalapalle', 'Maripeda', 'Narsimhulapet', 'Nellikudur', 'Peddavangara', 'Thorrur',
   ],
   'Mahabubnagar': [
-    'Addakal', 'Balanagar', 'Bhoothpur', 'Chinnachintakunta', 'Devarakadra', 'Gandeed', 'Hanwada', 'Jadcherla', 'Koilkonda', 'Mahabubnagar Rural', 'Mahabubnagar Urban', 'Midjil', 'Mohammadabad', 'Moosapet', 'Nawabpet', 'Rajapur',
+    'Addakal', 'Balanagar', 'Bhoothpur', 'Chinnachintakunta', 'Devarakadra', 'Gandeed', 'Hanwada', 'Jadcherla', 'Koilkonda', 'Koukuntla', 'Mahabubnagar Rural', 'Mahabubnagar Urban', 'Midjil', 'Mohammadabad', 'Moosapet', 'Nawabpet', 'Rajapur',
   ],
   'Mancherial': [
     'Bheemaram', 'Chennur', 'Dandepally', 'Hajipur', 'Jaipur', 'Jannaram', 'Kotapally', 'Luxettipet', 'Mancherial', 'Mandamarri', 'Naspur', 'Bellampally', 'Bheemini', 'Kannepally', 'Kasipet', 'Nennel', 'Tandur', 'Vemanpally',
@@ -206,7 +206,7 @@ export const TELANGANA_DISTRICT_MANDAL_MAPPING: Record<string, string[]> = {
     'Alwal', 'Bachupally', 'Balanagar', 'Gandimaisamma Dundiga', 'Kukatpally', 'Malkajgiri', 'Qutballapur', 'Ghatkesar', 'Kapra', 'Keesara', 'Medchal', 'Medipally', 'Muduchinthalapally', 'Shamirpet', 'Uppal',
   ],
   'Mulugu': [
-    'Eturunagaram', 'Govindaraopet', 'Kannaigudem', 'Mangapet', 'Mulug', 'Tadvai', 'Venkatapur', 'Venkatapuram', 'Wajedu',
+    'Eturunagaram', 'Govindaraopet', 'Kannaigudem', 'Mallampally', 'Mangapet', 'Mulug', 'Tadvai', 'Venkatapur', 'Venkatapuram', 'Wajedu',
   ],
   'Nagarkurnool': [
     'Achampet', 'Amrabad', 'Balmoor', 'Lingal', 'Padara', 'Uppununthala', 'Charakonda', 'Kalwakurthy', 'Urkonda', 'Vangoor', 'Veldanda', 'Kodair', 'Kollapur', 'Peddakothapally', 'Pentlavelli', 'Bijinapally', 'Nagarkurnool', 'Tadoor', 'Telkapally', 'Thimmajipet',
@@ -233,7 +233,7 @@ export const TELANGANA_DISTRICT_MANDAL_MAPPING: Record<string, string[]> = {
     'Chevella', 'Moinabad', 'Shabad', 'Shankarpalle', 'Abdullapurmet', 'Hayathnagar', 'Ibrahimpatnam', 'Madgul', 'Manchal', 'Yacharam', 'Amangal', 'Balapur', 'Kadthal', 'Kandukur', 'Maheshwaram', 'Saroornagar', 'Thalakondapally', 'Gandipet', 'Rajendranagar', 'Serilingampally', 'Shamshabad', 'Farooqnagar', 'Jilled Chowdergudem', 'Keshampet', 'Kondurg', 'Kothur', 'Nandigama', 'Shadnagar',
   ],
   'Sangareddy': [
-    'Kalher', 'Kangti', 'Manoor', 'Nagalgidda', 'Narayankhed', 'Sirgapoor', 'Ameenpur', 'Andole', 'Gummadidala', 'Hathnoora', 'Jinnaram', 'Kandi', 'Kondapur', 'Munipally', 'Patancheru', 'Pulkal', 'Ramchandrapuram', 'Sadasivpet', 'Sangareddy', 'Vatpally', 'Jharasangam', 'Kohir', 'Mogudampally', 'Nyalkal', 'Raikode', 'Zahirabad', 'Chowtakur',
+    'Kalher', 'Kangti', 'Manoor', 'Nagalgidda', 'Narayankhed', 'Sirgapoor', 'Ameenpur', 'Andole', 'Gummadidala', 'Hathnoora', 'Jinnaram', 'Kandi', 'Kondapur', 'Munipally', 'Nizampet', 'Patancheru', 'Pulkal', 'Ramchandrapuram', 'Sadasivpet', 'Sangareddy', 'Vatpally', 'Jharasangam', 'Kohir', 'Mogudampally', 'Nyalkal', 'Raikode', 'Zahirabad', 'Chowtakur',
   ],
   'Siddipet': [
     'Dubbak', 'Siddipet Rural', 'Chinnakodur', 'Nangnoor', 'Siddipet Urban', 'Thoguta', 'Mirdoddi', 'Doultabad', 'Komuravelli', 'Cherial', 'Narayanaraopet', 'Akberpet Bhoompally', 'Raipole', 'Wargal', 'Mulug', 'Markook', 'Jagdevpur', 'Gajwel', 'Kondapak', 'Kukunoorpally', 'Akkannapet', 'Bejjanki', 'Dhoolmitta', 'Husnabad', 'Koheda', 'Maddur',
@@ -242,7 +242,7 @@ export const TELANGANA_DISTRICT_MANDAL_MAPPING: Record<string, string[]> = {
     'Atmakur (S)', 'Chivemla', 'Jajireddygudem', 'Maddirala', 'Mothey', 'Nagaram', 'Nuthanakal', 'Penpahad', 'Thirumalagiri', 'Thungaturthy', 'Suryapet', 'Ananthagiri', 'Chilkur', 'Chinthalapalem', 'Kodad', 'Munagala', 'Nadigudem', 'Garidepally', 'Huzurnagar', 'Mallareddygudem', 'Mattampally', 'Mellachervu', 'Nereducherla', 'Palakeedu',
   ],
   'Vikarabad': [
-    'Basheerabad', 'Bomaraspeta', 'Doulathabad', 'Kodangal', 'Peddemul', 'Tandur', 'Yelal', 'Bantwaram', 'Doma', 'Dharur', 'Kotepally', 'Kulkacharla', 'Marpalle', 'Mominpet', 'Nawabpet', 'Pargi', 'Pudur', 'Vikarabad', 'Chowdapur',
+    'Basheerabad', 'Bomaraspeta', 'Doulathabad', 'Dudyal', 'Kodangal', 'Peddemul', 'Tandur', 'Yelal', 'Bantwaram', 'Doma', 'Dharur', 'Kotepally', 'Kulkacharla', 'Marpalle', 'Mominpet', 'Nawabpet', 'Pargi', 'Pudur', 'Vikarabad', 'Chowdapur',
   ],
   'Wanaparthy': [
     'Amarchintha', 'Atmakur', 'Chinnambavi', 'Ghanpur', 'Gopalpeta', 'Kothakota', 'Madanapur', 'Pangal', 'Pebbair', 'Peddamandadi', 'Revally', 'Srirangapur', 'Weepangandla', 'Wanaparthy', 'Yedula',
