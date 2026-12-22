@@ -7,6 +7,7 @@ import { installGlobalErrorHandlers } from '../shared/lib/errorDrain';
 import { recordSiteHit } from '../shared/lib/siteHits';
 import '../shared/lib/installPrompt';
 import './index.css';
+import '../shared/styles/modern-theme.css';
 
 declare global {
   interface Window {

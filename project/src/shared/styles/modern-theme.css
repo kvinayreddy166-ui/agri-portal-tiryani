@@ -1,0 +1,198 @@
+/*
+ * AGRONIX Modern Appearance Layer
+ * Opt-in via html[data-appearance="modern"] — toggled from Profile → Appearance.
+ * Classic appearance (default) is completely untouched.
+ */
+
+html[data-appearance='modern'] {
+  --mod-bg: #f4f7f5;
+  --mod-surface: #ffffff;
+  --mod-surface-muted: #f8faf9;
+  --mod-border: rgba(15, 23, 42, 0.08);
+  --mod-border-strong: rgba(15, 23, 42, 0.14);
+  --mod-text: #0f172a;
+  --mod-text-muted: #64748b;
+  --mod-brand: #0f5f3c;
+  --mod-brand-hover: #0b4a2f;
+  --mod-brand-soft: rgba(15, 95, 60, 0.08);
+  --mod-ring: rgba(15, 95, 60, 0.16);
+  --mod-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 28px -18px rgba(15, 23, 42, 0.18);
+  --mod-shadow-hover: 0 4px 10px rgba(15, 23, 42, 0.06), 0 16px 36px -18px rgba(15, 23, 42, 0.22);
+}
+
+html.dark[data-appearance='modern'] {
+  --mod-bg: #0b1220;
+  --mod-surface: #111b2d;
+  --mod-surface-muted: #162238;
+  --mod-border: rgba(148, 163, 184, 0.14);
+  --mod-border-strong: rgba(148, 163, 184, 0.24);
+  --mod-text: #f1f5f9;
+  --mod-text-muted: #94a3b8;
+  --mod-brand: #10b981;
+  --mod-brand-hover: #059669;
+  --mod-brand-soft: rgba(16, 185, 129, 0.12);
+  --mod-ring: rgba(16, 185, 129, 0.24);
+  --mod-shadow-card: 0 1px 2px rgba(2, 6, 23, 0.35), 0 12px 32px -18px rgba(2, 6, 23, 0.65);
+  --mod-shadow-hover: 0 4px 12px rgba(2, 6, 23, 0.45), 0 18px 40px -18px rgba(2, 6, 23, 0.78);
+}
+
+/* Smooth canvas & shell */
+html[data-appearance='modern'] body,
+html[data-appearance='modern'] #root,
+html[data-appearance='modern'] .min-h-screen.bg-\[\#f2f7f3\] {
+  background-color: var(--mod-bg);
+  color: var(--mod-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Refined typography rhythm */
+html[data-appearance='modern'] h1,
+html[data-appearance='modern'] h2,
+html[data-appearance='modern'] h3,
+html[data-appearance='modern'] .page-title,
+html[data-appearance='modern'] .portal-section-title {
+  letter-spacing: -0.022em;
+}
+
+html[data-appearance='modern'] .tabular-nums,
+html[data-appearance='modern'] table td {
+  font-variant-numeric: tabular-nums;
+}
+
+/* App-like frosted header */
+html[data-appearance='modern'] header.sticky.top-0 {
+  background: linear-gradient(135deg, rgba(11, 59, 40, 0.94) 0%, rgba(15, 95, 60, 0.92) 100%);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 6px 24px -16px rgba(2, 44, 34, 0.55);
+}
+
+html.dark[data-appearance='modern'] header.sticky.top-0 {
+  background: linear-gradient(135deg, rgba(11, 18, 32, 0.92) 0%, rgba(17, 27, 45, 0.9) 100%);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  box-shadow: 0 8px 28px -18px rgba(0, 0, 0, 0.8);
+}
+
+/* Premium cards */
+html[data-appearance='modern'] .portal-card,
+html[data-appearance='modern'] .app-card,
+html[data-appearance='modern'] .filter-panel {
+  border-radius: 1.125rem;
+  border: 1px solid var(--mod-border);
+  background: var(--mod-surface);
+  box-shadow: var(--mod-shadow-card);
+  transition: box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, transform 200ms ease;
+}
+
+html[data-appearance='modern'] .stat-card {
+  border-radius: 1.125rem;
+  border: 1px solid var(--mod-border);
+  background: var(--mod-surface);
+  box-shadow: var(--mod-shadow-card);
+}
+
+html.dark[data-appearance='modern'] .stat-card {
+  background: linear-gradient(160deg, var(--mod-surface) 0%, rgba(16, 185, 129, 0.08) 100%);
+}
+
+/* Clean rounded buttons & focus rings */
+html[data-appearance='modern'] .action-button,
+html[data-appearance='modern'] .modern-action-button {
+  border-radius: 0.75rem;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease, border-color 150ms ease;
+}
+
+html[data-appearance='modern'] .action-button-primary {
+  background: var(--mod-brand);
+  box-shadow: 0 4px 12px -4px rgba(15, 95, 60, 0.45);
+}
+
+html[data-appearance='modern'] .action-button-primary:hover {
+  background: var(--mod-brand-hover);
+  box-shadow: 0 6px 16px -4px rgba(15, 95, 60, 0.55);
+}
+
+/* Crisp inputs & selects */
+html[data-appearance='modern'] input[type='text'],
+html[data-appearance='modern'] input[type='email'],
+html[data-appearance='modern'] input[type='password'],
+html[data-appearance='modern'] input[type='number'],
+html[data-appearance='modern'] input[type='date'],
+html[data-appearance='modern'] input[type='search'],
+html[data-appearance='modern'] input[type='tel'],
+html[data-appearance='modern'] select,
+html[data-appearance='modern'] textarea {
+  border-radius: 0.75rem;
+  border-color: var(--mod-border-strong);
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+html[data-appearance='modern'] input:focus,
+html[data-appearance='modern'] select:focus,
+html[data-appearance='modern'] textarea:focus {
+  border-color: var(--mod-brand);
+  box-shadow: 0 0 0 3px var(--mod-ring);
+}
+
+/* Modern sidebar drawer */
+html[data-appearance='modern'] aside.fixed.inset-y-0.left-0 {
+  background: var(--mod-surface);
+  border-right: 1px solid var(--mod-border);
+  box-shadow: 0 24px 64px -20px rgba(2, 6, 23, 0.35);
+}
+
+/* Cleaner table presentation */
+html[data-appearance='modern'] .table-scroll,
+html[data-appearance='modern'] .overflow-x-auto > table {
+  border-radius: 0.875rem;
+}
+
+html[data-appearance='modern'] .table-scroll th,
+html[data-appearance='modern'] .overflow-x-auto > table th {
+  background: #0f5f3c;
+  color: #f8fafc;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+html.dark[data-appearance='modern'] .table-scroll th,
+html.dark[data-appearance='modern'] .overflow-x-auto > table th {
+  background: #162a3a;
+  color: #e2e8f0;
+}
+
+/* Refined modals & dialogs */
+html[data-appearance='modern'] [role='dialog'] {
+  border-radius: 1.25rem;
+}
+
+/* Subtle bottom-nav glass polish on mobile */
+html[data-appearance='modern'] nav.fixed.bottom-0 {
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-top: 1px solid var(--mod-border);
+}
+
+/* Crisp custom scrollbars */
+html[data-appearance='modern'] ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+html[data-appearance='modern'] ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html[data-appearance='modern'] ::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.28);
+  border-radius: 9999px;
+}
+
+html[data-appearance='modern'] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.45);
+}

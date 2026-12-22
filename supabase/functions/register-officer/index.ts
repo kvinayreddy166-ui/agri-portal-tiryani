@@ -121,11 +121,12 @@ Deno.serve(async (req: Request) => {
       return errorResponse(otpCheck?.error || 'Invalid or expired verification code.', status);
     }
 
-    // Create user with email already confirmed (bypasses Supabase email confirmation)
+    // Create user with email already confirmed (OTP verified), but banned at Auth layer until admin approves
     const { data: newUser, error: createError } = await supabase.auth.admin.createUser({
       email: normalizedEmail,
       password: String(password),
       email_confirm: true, // Mark email as confirmed since OTP was already verified
+      ban_duration: '87600h', // ~10 years; cleared by review-officer Edge Function on admin approval
       app_metadata: {
         role: 'officer',
       },

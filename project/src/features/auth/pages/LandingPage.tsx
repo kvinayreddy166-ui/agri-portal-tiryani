@@ -307,9 +307,9 @@ export function LandingPage() {
   const currentTab = ECOSYSTEM_TABS.find((tab) => tab.id === activeTab) || ECOSYSTEM_TABS[0];
 
   return (
-    <div className="min-h-screen bg-white text-[#17251E]">
+    <div className="min-h-screen bg-[#F6F8F6] text-[#17251E]">
       {/* ──────────────────────── Top Bar & Navbar ──────────────────────── */}
-      <header className="sticky top-0 z-50 border-b border-[#E2DAC4] bg-white/90 backdrop-blur-md">
+      <header className="sticky top-0 z-50 border-b border-[#DCE4DE] bg-[#F6F8F6]/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           {/* Brand */}
           <button
@@ -541,7 +541,7 @@ export function LandingPage() {
 
       <main>
       {/* ──────────────────────── Hero Section ──────────────────────── */}
-      <section className="relative overflow-hidden border-b border-[#E2DAC4] bg-transparent text-[#17251E]">
+      <section className="relative overflow-hidden border-b border-[#DCE4DE] bg-gradient-to-b from-[#FFFFFF] via-[#F6F8F6] to-[#EEF3EF] text-[#17251E]">
         {/* Crop-drill rows + soft field light */}
         <div className="landing-float-slow pointer-events-none absolute -right-24 top-0 h-96 w-96 rounded-full bg-emerald-700/10 blur-3xl" />
         <div className="landing-float-slow pointer-events-none absolute -bottom-32 -left-24 h-96 w-96 rounded-full bg-[#D89B18]/10 blur-3xl" style={{ animationDelay: '2.5s' }} />
@@ -706,7 +706,7 @@ export function LandingPage() {
       </section>
 
       {/* ──────────────── Stats Band — separate cards ──────────────── */}
-      <section className="border-b border-[#E2DAC4] bg-[#F0FDF4]">
+      <section className="border-b border-[#DCE4DE] bg-[#F6F8F6]">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
           <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
             {STATS.map((s, idx) => (
@@ -732,7 +732,7 @@ export function LandingPage() {
 
       {/* ──────────────── Ecosystem Tabs ──────────────── */}
       {/* ──────────────── Who Is Agronix For (Interactive 3-Pillar Ecosystem) ──────────────── */}
-      <section className="border-b border-[#E2DAC4] bg-[#DCFCE7] py-12 sm:py-14">
+      <section className="border-b border-[#DCE4DE] bg-[#EDF2EE] py-12 sm:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <span className="inline-flex items-center gap-1 rounded-full border border-emerald-800/20 bg-[#DCFCE7] px-3 py-1 text-xs font-bold text-[#166534]">
@@ -773,7 +773,7 @@ export function LandingPage() {
           </div>
 
           {/* Active Tab Showcase Card */}
-          <div key={activeTab} className="landing-tab-enter mt-8 overflow-hidden rounded-2xl border border-[#E2DAC4] bg-[#F0FDF4] p-6 shadow-sm sm:p-10">
+          <div key={activeTab} className="landing-tab-enter mt-8 overflow-hidden rounded-2xl border border-[#DCE4DE] bg-white p-6 shadow-sm sm:p-10">
             <div className="grid items-center gap-8 md:grid-cols-12">
               <div className="space-y-4 md:col-span-7">
                 <div className="inline-flex items-center gap-2 rounded-full border border-emerald-800/20 bg-[#DCFCE7] px-3 py-1 text-xs font-bold text-[#166534]">
@@ -806,7 +806,7 @@ export function LandingPage() {
 
               {/* Graphical preview badge */}
               <div className="flex justify-center md:col-span-5">
-                <div className="w-full max-w-sm rounded-xl border border-[#E2DAC4] bg-[#F0FDF4] p-6">
+                <div className="w-full max-w-sm rounded-xl border border-[#DCE4DE] bg-[#F6F8F6] p-6">
                   <div className="mb-4 flex items-center justify-between gap-2 border-b border-[#E2DAC4] pb-3">
                     <span className="truncate text-xs font-extrabold text-[#166534]">
                       {activeTab === 'officers'

@@ -42,7 +42,7 @@ export default defineConfig({
       resolveDependencies: (_filename, deps) =>
         deps.filter((dep) => {
           // Never preload heavy secondary libraries on initial load to keep main thread fast
-          if (/(vendor-pdf|vendor-doc|vendor-docx|vendor-mammoth|vendor-html2canvas|vendor-chart|vendor-xlsx|vendor-exceljs|vendor-purify|data-agrochemicals|data-crop-pests|data-statutory|office|html2canvas|purify|exceljs)/.test(dep)) {
+          if (/(vendor-pdf|vendor-doc|vendor-docx|vendor-mammoth|vendor-html2canvas|vendor-chart|vendor-exceljs|vendor-purify|data-agrochemicals|data-crop-pests|data-statutory|office|html2canvas|purify|exceljs)/.test(dep)) {
             return false;
           }
           if (/page-(?!dashboard)/.test(dep)) {
@@ -75,12 +75,9 @@ export default defineConfig({
           if (id.includes('jspdf') || id.includes('fontkit') || id.includes('canvg')) {
             return 'vendor-pdfgen';
           }
-          // Split Excel libraries so export-only and viewer/parser don't co-bundle
+          // Group ExcelJS library in its own lazy chunk
           if (id.includes('exceljs')) {
             return 'vendor-exceljs';
-          }
-          if (id.includes('xlsx')) {
-            return 'vendor-xlsx';
           }
           // Group React & routing libraries
           if (/node_modules[\/\\](react|react-dom|react-router|react-router-dom|react-helmet-async|scheduler)[\/\\]/.test(id)) {

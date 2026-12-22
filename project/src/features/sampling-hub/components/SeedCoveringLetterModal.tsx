@@ -1,7 +1,8 @@
 import { localTodayDate } from '../../../shared/utils/dateUtils';
 import React, { useEffect, useState } from 'react';
-import { Eye, FileText, Loader2, RotateCcw, Trash2, X } from 'lucide-react';
+import { Eye, FileText, Loader2, RotateCcw, Trash2 } from 'lucide-react';
 import { CoveringLetterExportButton, type CoveringLetterExportFormat } from './CoveringLetterExportButton';
+import { CoveringLetterPreviewDialog } from './CoveringLetterPreviewDialog';
 import { ConfirmDialog } from '../../../shared/components/ui/ConfirmDialog';
 import { DateClearButton } from '../../../shared/components/ui/DateInput';
 import { useCoveringLetterMetadata, COVERING_LETTER_FINANCIAL_YEARS, getDefaultCoveringLetterFinancialYear } from '../hooks/useCoveringLetterMetadata';
@@ -116,6 +117,12 @@ export function SeedCoveringLetterModal({ isOpen, onClose, officerDetails, cover
   const [previewPdfUrl, setPreviewPdfUrl] = useState<string | null>(null);
   const [letterType, setLetterType] = useState<'PMG' | 'BT Protein'>('PMG');
   const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    return () => {
+      if (previewPdfUrl) URL.revokeObjectURL(previewPdfUrl);
+    };
+  }, [previewPdfUrl]);
 
   useEffect(() => {
     if (isOpen) {
@@ -326,8 +333,9 @@ export function SeedCoveringLetterModal({ isOpen, onClose, officerDetails, cover
         window.open(pdfUrl, '_blank');
         window.setTimeout(() => URL.revokeObjectURL(pdfUrl), 60_000);
       } else {
-        const pdfData = doc.output('datauristring');
-        setPreviewPdfUrl(pdfData);
+        if (previewPdfUrl) URL.revokeObjectURL(previewPdfUrl);
+        const pdfUrl = URL.createObjectURL(doc.output('blob'));
+        setPreviewPdfUrl(pdfUrl);
         setShowPreviewDialog(true);
       }
       
@@ -448,6 +456,7 @@ export function SeedCoveringLetterModal({ isOpen, onClose, officerDetails, cover
 
   const closePreviewDialog = () => {
     setShowPreviewDialog(false);
+    if (previewPdfUrl) URL.revokeObjectURL(previewPdfUrl);
     setPreviewPdfUrl(null);
   };
 
@@ -769,30 +778,11 @@ export function SeedCoveringLetterModal({ isOpen, onClose, officerDetails, cover
         </footer>
       </div>
 
-      {showPreviewDialog && previewPdfUrl && (
-        <div className="fixed inset-0 z-[110] flex items-center justify-center bg-slate-950/70 p-2 backdrop-blur-sm sm:p-4">
-          <div role="dialog" aria-modal="true" className="flex h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl dark:bg-slate-900">
-            <header className="flex shrink-0 items-center justify-between border-b border-slate-200 px-4 py-3 dark:border-slate-700">
-              <h3 className="font-[var(--font-heading)] text-sm font-black tracking-tight text-slate-900 dark:text-white">Covering Letter Preview</h3>
-              <button
-                type="button"
-                onClick={closePreviewDialog}
-                aria-label="Close preview"
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-400 hover:bg-slate-50 hover:text-slate-600 transition-colors dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-slate-200"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </header>
-            <div className="flex min-h-0 flex-1 overflow-hidden">
-              <iframe
-                src={previewPdfUrl}
-                className="h-full w-full"
-                title="PDF Preview"
-              />
-            </div>
-          </div>
-        </div>
-      )}
+      <CoveringLetterPreviewDialog
+        open={showPreviewDialog}
+        url={previewPdfUrl}
+        onClose={closePreviewDialog}
+      />
       <ConfirmDialog
         open={deleteConfirmOpen}
         title="Delete this sample?"

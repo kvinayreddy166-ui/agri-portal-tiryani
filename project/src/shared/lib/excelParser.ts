@@ -1,4 +1,6 @@
 import { supabase } from './supabase';
+import type { Worksheet } from 'exceljs';
+import { loadExcelWorkbook, worksheetToGrid, worksheetToObjects } from './excelWorkbook';
 import { fetchAllRows } from './pagedFetch';
 import { fetchFileBuffer } from './fileBlob';
 import {
@@ -78,22 +80,17 @@ function rowToDealer(
   };
 }
 
-async function rowsFromFirstHeaderSheet(sheet: any): Promise<Record<string, unknown>[]> {
-  const XLSX = await import('xlsx');
-  const grid = XLSX.utils.sheet_to_json<unknown[]>(sheet, {
-    header: 1,
-    defval: '',
-    raw: true,
-  });
+async function rowsFromFirstHeaderSheet(sheet: Worksheet | undefined): Promise<Record<string, unknown>[]> {
+  const grid = worksheetToGrid(sheet, { raw: true });
   const headerIndex = grid.findIndex((row) =>
-    row.some((cell) => normalizeHeader(String(cell)).includes('dealer'))
+    row.some((cell) => normalizeHeader(String(cell ?? '')).includes('dealer'))
   );
 
   if (headerIndex === -1) {
-    return XLSX.utils.sheet_to_json<Record<string, unknown>>(sheet, { defval: '' });
+    return worksheetToObjects(sheet, { raw: true });
   }
 
-  const headers = grid[headerIndex].map((cell) => normalizeHeader(String(cell)));
+  const headers = grid[headerIndex].map((cell) => normalizeHeader(String(cell ?? '')));
   return grid.slice(headerIndex + 1).map((row) => {
     const record: Record<string, unknown> = {};
     headers.forEach((header, index) => {
@@ -137,10 +134,9 @@ export async function parseExcelAndImportDealers(
   attribution: { created_by?: string | null; created_by_name?: string | null } = {},
   jurisdiction?: DealerImportJurisdiction | null
 ): Promise<{ imported: number; updated: number; errors: string[] }> {
-  const XLSX = await import('xlsx');
   const buffer = await file.arrayBuffer();
-  const workbook = XLSX.read(buffer, { type: 'array', cellDates: true });
-  const sheet = workbook.Sheets[workbook.SheetNames[0]];
+  const workbook = await loadExcelWorkbook(buffer);
+  const sheet = workbook.worksheets[0];
   const raw = await rowsFromFirstHeaderSheet(sheet);
 
   const dealers: ParsedDealerRow[] = [];
@@ -323,15 +319,10 @@ export interface ExcelPreviewData {
 }
 
 async function parseExcelBuffer(buffer: ArrayBuffer, maxRows = 50): Promise<ExcelPreviewData> {
-  const XLSX = await import('xlsx');
-  const workbook = XLSX.read(buffer, { type: 'array' });
-  const sheetName = workbook.SheetNames[0];
-  const sheet = workbook.Sheets[sheetName];
-  const grid = XLSX.utils.sheet_to_json<(string | number | boolean | null)[]>(sheet, {
-    header: 1,
-    defval: '',
-    raw: false,
-  });
+  const workbook = await loadExcelWorkbook(buffer);
+  const sheet = workbook.worksheets[0];
+  const sheetName = sheet?.name || 'Sheet1';
+  const grid = worksheetToGrid(sheet, { raw: false });
 
   if (grid.length === 0) {
     return { sheetName, headers: [], rows: [] };
@@ -344,10 +335,9 @@ async function parseExcelBuffer(buffer: ArrayBuffer, maxRows = 50): Promise<Exce
 
 export async function readExcelPreview(file: File): Promise<Record<string, unknown>[]> {
   const buffer = await file.arrayBuffer();
-  const XLSX = await import('xlsx');
-  const workbook = XLSX.read(buffer, { type: 'array' });
-  const sheet = workbook.Sheets[workbook.SheetNames[0]];
-  return XLSX.utils.sheet_to_json<Record<string, unknown>>(sheet, { defval: '' }).slice(0, 5);
+  const workbook = await loadExcelWorkbook(buffer);
+  const sheet = workbook.worksheets[0];
+  return worksheetToObjects(sheet, { raw: true }).slice(0, 5);
 }
 
 export async function fetchExcelPreviewFromUrl(

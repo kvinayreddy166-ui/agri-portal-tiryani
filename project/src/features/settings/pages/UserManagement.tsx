@@ -288,17 +288,27 @@ export function UserManagement() {
     }
     setReviewingId(officer.id);
     try {
-      const { error } = await (supabase.rpc as unknown as (
-        fn: string,
-        args: Record<string, unknown>
-      ) => Promise<{ error: { message: string } | null }>)('review_officer_registration', {
-        p_officer_id: officer.id,
-        p_decision: decision,
-        p_reason: reason,
+      const { data: fnData, error: fnError } = await supabase.functions.invoke('review-officer', {
+        body: {
+          officerId: officer.id,
+          decision,
+          reason,
+        },
       });
-      if (error) {
-        toast.showError(t('Review failed', 'సమీక్ష విఫలమైంది'), error.message);
-        return;
+      if (fnError || (fnData && typeof fnData === 'object' && 'success' in fnData && !fnData.success)) {
+        // Fallback to RPC if the review-officer Edge Function is not yet deployed
+        const { error: rpcError } = await (supabase.rpc as unknown as (
+          fn: string,
+          args: Record<string, unknown>
+        ) => Promise<{ error: { message: string } | null }>)('review_officer_registration', {
+          p_officer_id: officer.id,
+          p_decision: decision,
+          p_reason: reason,
+        });
+        if (rpcError) {
+          toast.showError(t('Review failed', 'సమీక్ష విఫలమైంది'), rpcError.message);
+          return;
+        }
       }
       setActionSuccessMessage(
         decision === 'approve'

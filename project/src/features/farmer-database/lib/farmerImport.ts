@@ -1,4 +1,5 @@
-import type * as XLSX from 'xlsx';
+import type { Worksheet } from 'exceljs';
+import { loadExcelWorkbook, worksheetToGrid, worksheetToObjects } from '../../../shared/lib/excelWorkbook';
 
 export type FarmerImportRow = {
   s_no: number;
@@ -25,11 +26,10 @@ type RawRow = Record<string, unknown>;
 type RawArrayRow = unknown[];
 
 export async function parseFarmerWorkbook(file: File): Promise<FarmerImportRow[]> {
-  const XLSX = await import('xlsx');
   const buffer = await file.arrayBuffer();
-  const workbook = XLSX.read(buffer, { type: 'array' });
-  const englishRows = sheetRows(XLSX, workbook, workbook.SheetNames[0]);
-  const teluguRows = workbook.SheetNames[1] ? sheetArrayRows(XLSX, workbook, workbook.SheetNames[1]) : [];
+  const workbook = await loadExcelWorkbook(buffer);
+  const englishRows = sheetRows(workbook.worksheets[0]);
+  const teluguRows = workbook.worksheets[1] ? sheetArrayRows(workbook.worksheets[1]) : [];
   const teluguBySerial = new Map(teluguRows.map((row) => [normalText(row[0]), row]));
   const seen = new Set<string>();
   const parsed: FarmerImportRow[] = [];
@@ -145,16 +145,12 @@ function buildFarmerImportRow(row: RawRow, telugu: RawArrayRow, sNo: number): Fa
   return { ...base, search_text, identity_key, row_hash };
 }
 
-function sheetRows(xlsx: typeof XLSX, workbook: XLSX.WorkBook, sheetName: string): RawRow[] {
-  const worksheet = workbook.Sheets[sheetName];
-  if (!worksheet) return [];
-  return xlsx.utils.sheet_to_json<RawRow>(worksheet, { defval: '', raw: false });
+function sheetRows(worksheet: Worksheet | undefined): RawRow[] {
+  return worksheetToObjects(worksheet, { raw: false });
 }
 
-function sheetArrayRows(xlsx: typeof XLSX, workbook: XLSX.WorkBook, sheetName: string): RawArrayRow[] {
-  const worksheet = workbook.Sheets[sheetName];
-  if (!worksheet) return [];
-  return xlsx.utils.sheet_to_json<RawArrayRow>(worksheet, { header: 1, defval: '', raw: false }).slice(1);
+function sheetArrayRows(worksheet: Worksheet | undefined): RawArrayRow[] {
+  return worksheetToGrid(worksheet, { raw: false }).slice(1);
 }
 
 function numberValue(value: unknown) {

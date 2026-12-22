@@ -11,8 +11,14 @@ import {
   buildCropPestWhatsAppAdvisory,
   entryToAgrochemicalItem,
 } from './agrochemicalService';
-import { AGROCHEMICALS_DATA } from '../data/agrochemicalsData';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import type { AgrochemicalItem } from '../types/index';
 import { CROP_PEST_INSECTICIDES_DATA } from '../data/cropPestInsecticidesData';
+
+const AGROCHEMICALS_DATA: AgrochemicalItem[] = JSON.parse(
+  readFileSync(resolve(process.cwd(), 'public/data/agrochemicals.json'), 'utf8')
+);
 
 describe('Agrochemical Service', () => {
   describe('Dataset validation', () => {

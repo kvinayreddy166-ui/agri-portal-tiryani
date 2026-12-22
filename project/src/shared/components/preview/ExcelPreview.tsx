@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { X, ExternalLink, ChevronLeft, ChevronRight, FileSpreadsheet } from 'lucide-react';
 import { Spinner } from '../ui/Spinner';
+import { loadExcelWorkbook, worksheetToGrid } from '../../lib/excelWorkbook';
 
 interface ExcelPreviewProps {
   file: File;
@@ -35,21 +36,21 @@ export function ExcelPreview({ file, onClose, onDownload, className = '' }: Exce
         setFallbackUrl(url);
 
         const arrayBuffer = await file.arrayBuffer();
-        const XLSX = await import('xlsx');
-        const workbook = XLSX.read(arrayBuffer, { type: 'array' });
+        const workbook = await loadExcelWorkbook(arrayBuffer);
 
-        const sheetData: SheetData[] = workbook.SheetNames.map(sheetName => {
-          const worksheet = workbook.Sheets[sheetName];
-          const jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1 }) as (string | number)[][];
+        const sheetData: SheetData[] = workbook.worksheets.map(worksheet => {
+          const jsonData = worksheetToGrid(worksheet, { raw: false }).map((row) =>
+            row.map((cell) => (typeof cell === 'number' ? cell : String(cell ?? '')))
+          );
           
           if (jsonData.length === 0) {
-            return { name: sheetName, data: [], headers: [] };
+            return { name: worksheet.name, data: [], headers: [] };
           }
 
-          const headers = jsonData[0] as string[];
+          const headers = jsonData[0].map((cell) => String(cell ?? ''));
           const data = jsonData.slice(1);
 
-          return { name: sheetName, data, headers };
+          return { name: worksheet.name, data, headers };
         });
 
         if (mounted) {

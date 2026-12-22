@@ -36,8 +36,7 @@
     "react-error-boundary": "^6.1.6",
     "react-helmet-async": "^3.0.0",
     "react-router-dom": "^6.30.4",
-    "recharts": "^3.8.1",
-    "xlsx": "^0.18.5"
+    "recharts": "^3.8.1"
   },
   "devDependencies": {
     "@capacitor/android": "^8.4.1",

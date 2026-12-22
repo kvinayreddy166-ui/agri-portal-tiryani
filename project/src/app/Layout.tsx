@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState, ReactNode } from 'react';
 import {
-  ChevronLeft, ChevronRight, X, Moon, Sun, Globe, LogOut, Settings,
+  ChevronLeft, ChevronRight, X, Moon, Sun, Globe, LogOut, Settings, Sparkles,
 } from 'lucide-react';
 import { PortalLogo } from '../shared/components/ui/PortalLogo';
 import { ConfirmDialog } from '../shared/components/ui/ConfirmDialog';
@@ -58,7 +58,7 @@ export function Layout({ children, currentPage, onNavigate, onBack }: LayoutProp
   const { user, isAdminUser, isElevatedOfficerUser, isDealerUser, isOfficerUser, officerProfile, dealerName, signOut } = useAuth();
   const hiddenModulesByRole = useRoleModuleVisibility();
   const { language, toggleLanguage, t } = useLanguage();
-  const { isDark, toggleTheme } = useTheme();
+  const { isDark, toggleTheme, appearance, setAppearance } = useTheme();
   const pageMeta = useMemo(() => getPageMeta(currentPage, t), [currentPage, t]);
   const [trailCrumbs, setTrailCrumbs] = useState<BreadcrumbTrailCrumb[]>([]);
 
@@ -228,7 +228,7 @@ export function Layout({ children, currentPage, onNavigate, onBack }: LayoutProp
                 <div className="fixed inset-0 z-40" onClick={profileOverlay.closeOverlay} aria-hidden />
 
                 <div
-                  className="animate-pop-in absolute right-0 top-full z-50 mt-2 w-60 origin-top-right overflow-hidden rounded-2xl border border-slate-200 bg-white text-slate-900 shadow-xl shadow-slate-950/15 dark:border-slate-800 dark:bg-slate-900 dark:text-white"
+                  className="animate-pop-in absolute right-0 top-full z-50 mt-2 w-64 origin-top-right overflow-hidden rounded-2xl border border-slate-200 bg-white text-slate-900 shadow-xl shadow-slate-950/15 dark:border-slate-800 dark:bg-slate-900 dark:text-white"
                   role="menu"
                   onPointerMove={resetProfileIdle}
                   onPointerDown={resetProfileIdle}
@@ -260,6 +260,36 @@ export function Layout({ children, currentPage, onNavigate, onBack }: LayoutProp
                           onClick={() => selectLanguage(opt.id)}
                           className={`rounded-full px-2.5 py-1 text-[11px] font-black transition ${
                             language === opt.id
+                              ? 'bg-emerald-700 text-white shadow-sm'
+                              : 'text-slate-500 hover:text-emerald-700 dark:text-slate-400 dark:hover:text-emerald-300'
+                          }`}
+                        >
+                          {opt.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-between gap-2.5 border-b border-slate-100 px-3.5 py-2.5 dark:border-slate-800">
+                    <span className="flex items-center gap-2.5 text-[13px] font-bold text-slate-700 dark:text-slate-200">
+                      <Sparkles className="h-4 w-4 shrink-0 text-slate-400" />
+                      {t('Appearance', 'రూపం')}
+                    </span>
+                    <div className="flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 p-0.5 dark:border-slate-700 dark:bg-slate-800">
+                      {([
+                        { id: 'classic', label: t('Classic', 'క్లాసిక్') },
+                        { id: 'modern', label: t('Modern', 'మోడర్న్') },
+                      ] as const).map((opt) => (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          role="menuitemradio"
+                          aria-checked={appearance === opt.id}
+                          onClick={() => {
+                            setAppearance(opt.id);
+                            resetProfileIdle();
+                          }}
+                          className={`rounded-full px-2.5 py-1 text-[11px] font-black transition ${
+                            appearance === opt.id
                               ? 'bg-emerald-700 text-white shadow-sm'
                               : 'text-slate-500 hover:text-emerald-700 dark:text-slate-400 dark:hover:text-emerald-300'
                           }`}

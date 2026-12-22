@@ -44,7 +44,15 @@ const INITIAL_AVAILABLE_LETTERS = [
 let agrochemicalsDataPromise: Promise<AgrochemicalItem[]> | null = null;
 function loadAgrochemicalsData(): Promise<AgrochemicalItem[]> {
   if (!agrochemicalsDataPromise) {
-    agrochemicalsDataPromise = import('../data/agrochemicalsData').then((m) => m.AGROCHEMICALS_DATA);
+    agrochemicalsDataPromise = fetch('/data/agrochemicals.json')
+      .then((res) => {
+        if (!res.ok) throw new Error(`Failed to load agrochemicals data (${res.status})`);
+        return res.json() as Promise<AgrochemicalItem[]>;
+      })
+      .catch((err) => {
+        agrochemicalsDataPromise = null;
+        throw err;
+      });
   }
   return agrochemicalsDataPromise;
 }
