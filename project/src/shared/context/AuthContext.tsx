@@ -411,6 +411,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (error.message === 'Invalid login credentials') {
           return { error: new Error('Invalid email or password.') };
         }
+        if (/user is banned/i.test(error.message)) {
+          return {
+            error: new Error(
+              'Your account is awaiting approval from the Administrator (or has been rejected/suspended). You will be able to sign in once approved.'
+            ),
+          };
+        }
         return { error };
       }
 

@@ -43,7 +43,7 @@ const FULL_SCREEN_PAGE_KEYS = new Set([
 
 function AppContent() {
   const { user, loading, authChecked, appReady, isAdminUser, isElevatedOfficerUser, isTestUser, isDealerUser, isOfficerUser, officerProfile } = useAuth();
-  const { isDark } = useTheme();
+  const { isDark, appearance } = useTheme();
   const location = useLocation();
   const navigate = useNavigate();
   const navigationType = useNavigationType();
@@ -288,11 +288,17 @@ function AppContent() {
   useEffect(() => {
     const root = document.documentElement;
     const effectiveDark = isDark && !isLightOnlyRoute;
+    const effectiveModern = appearance === 'modern' && !isLightOnlyRoute;
     root.classList.toggle('dark', effectiveDark);
+    if (effectiveModern) {
+      root.setAttribute('data-appearance', 'modern');
+    } else {
+      root.removeAttribute('data-appearance');
+    }
     document
       .querySelector('meta[name="theme-color"]')
       ?.setAttribute('content', effectiveDark ? '#020617' : '#f0fdf4');
-  }, [isDark, isLightOnlyRoute]);
+  }, [isDark, appearance, isLightOnlyRoute]);
 
   const shellReady = isHydrated && (authChecked || currentPathIsPublic || forceAppShell) && (appReady || currentPathIsPublic || forceAppShell);
   useAppBootReady(shellReady);

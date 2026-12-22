@@ -40,15 +40,11 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     safeStorage.setItem(STORAGE_KEY, theme);
   }, [theme]);
 
+  // The `.dark` class and `data-appearance` attribute on <html> are applied by
+  // AppContent, which knows both the route and auth state — public/landing pages
+  // must stay light + classic even when the stored internal appearance is modern.
   useEffect(() => {
     safeStorage.setItem(APPEARANCE_KEY, appearance);
-    if (typeof document !== 'undefined') {
-      if (appearance === 'modern') {
-        document.documentElement.setAttribute('data-appearance', 'modern');
-      } else {
-        document.documentElement.removeAttribute('data-appearance');
-      }
-    }
   }, [appearance]);
 
   const toggleTheme = useCallback(() => setTheme((t) => (t === 'dark' ? 'light' : 'dark')), []);
