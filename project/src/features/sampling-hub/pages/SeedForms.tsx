@@ -740,7 +740,7 @@ export function SeedForms({
           <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-orange-500/10">
             <Save className="h-3.5 w-3.5 text-orange-600 dark:text-orange-300" />
           </div>
-          <p className="text-[10px] font-black uppercase tracking-widest text-orange-700 dark:text-orange-300">SAVED DRAFTS</p>
+          <p className="text-xs font-semibold text-orange-800 dark:text-orange-300">Saved Drafts</p>
         </div>
         {savedDrafts.length === 0 ? (
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1063,28 +1063,29 @@ function Card({ title, children, color = 'slate', onReset }: any) {
   };
   
   return (
-    <div className={`rounded-lg border ${colorStyles[color]} bg-white p-3 shadow-sm dark:bg-slate-900`}>
-      <div className={`flex items-center justify-between mb-2.5 pb-2 border-b ${dividerStyles[color]}`}>
-        <div className="flex items-center gap-2">
+    <div className={`rounded-xl border ${colorStyles[color]} bg-white p-4 shadow-sm transition-shadow hover:shadow-md dark:bg-slate-900`}>
+      <div className={`mb-3.5 flex items-center justify-between border-b pb-2.5 ${dividerStyles[color]}`}>
+        <div className="flex items-center gap-2.5">
           {SectionIcon && (
-            <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md ${SECTION_ICON_CHIP[color]}`}>
+            <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${SECTION_ICON_CHIP[color]}`}>
               <SectionIcon className="h-3.5 w-3.5" />
             </span>
           )}
-          <h3 className={`text-sm font-black ${headerColors[color]}`}>{title}</h3>
+          <h3 className={`text-sm font-extrabold uppercase tracking-wide ${headerColors[color]}`}>{title}</h3>
         </div>
         {onReset && (
           <button
             type="button"
             onClick={onReset}
-            className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border ${iconButtonColors[color]}`}
+            className={`inline-flex h-7 shrink-0 items-center justify-center gap-1 rounded-lg border px-2 text-[11px] font-semibold transition ${iconButtonColors[color]}`}
             title={`Reset ${title}`}
           >
-            <RotateCcw className="h-3.5 w-3.5" />
+            <RotateCcw className="h-3 w-3" />
+            <span className="hidden sm:inline">Reset</span>
           </button>
         )}
       </div>
-      <div className="grid gap-2">{children}</div>
+      <div className="grid gap-2.5">{children}</div>
     </div>
   );
 }
@@ -1101,10 +1102,10 @@ function PreviewCard({ title, lines }: any) {
 }
 
 function Input({ label, value, onChange, type = 'text', textarea = false, placeholder = '', skipValidation = false }: any) {
-  const className = 'w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-2.5 py-1.5 text-sm text-slate-950 dark:text-white outline-none focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-100 dark:focus:bg-slate-800 dark:focus:ring-emerald-900/40';
+  const className = 'w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/60 px-3 py-2 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-500/15 dark:focus:bg-slate-800 dark:focus:ring-emerald-500/20';
   return (
     <div data-validate-skip={skipValidation ? '' : undefined}>
-      <div className="mb-0.5 flex items-center justify-between gap-2 text-[11px] font-black uppercase tracking-wide text-slate-600 dark:text-slate-300">
+      <div className="mb-1 flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wide text-slate-700 dark:text-slate-200">
         <span>{label}</span>
         {type === 'date' && value ? (
           <DateClearButton onClick={() => onChange('')} />
@@ -1122,8 +1123,8 @@ function Input({ label, value, onChange, type = 'text', textarea = false, placeh
 function Select({ label, value, onChange, options }: any) {
   return (
     <label>
-      <span className="mb-0.5 block text-[11px] font-black uppercase tracking-wide text-slate-600 dark:text-slate-300">{label}</span>
-      <select value={value} onChange={(event) => onChange(event.target.value)} className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-2.5 py-1.5 text-sm text-slate-950 dark:text-white outline-none focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-100 dark:focus:bg-slate-800 dark:focus:ring-emerald-900/40">
+      <span className="mb-1 block text-[11px] font-bold uppercase tracking-wide text-slate-700 dark:text-slate-200">{label}</span>
+      <select value={value} onChange={(event) => onChange(event.target.value)} className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/60 px-3 py-2 text-sm text-slate-900 dark:text-white outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-500/15 dark:focus:bg-slate-800 dark:focus:ring-emerald-500/20">
         <option value="">Select...</option>
         {options.map((option: any) => (
           <option key={option.value} value={option.value}>{option.label}</option>

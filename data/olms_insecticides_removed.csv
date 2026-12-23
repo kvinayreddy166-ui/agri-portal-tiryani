@@ -1,0 +1,987 @@
+insecticide_name,reason
+,empty_name
+"""2",no_letters_or_numeric_only
+15,no_letters_or_numeric_only
+"2,4-D AMINE SALT 22.5",duplicate_variant
+"2,4 D AMINE SALT 22.5",duplicate_variant
+"2,4-D Amine Salt 58",duplicate_variant
+"2,4-D Ethyl Ester (Having 2,4-D, Acid 34 w/w) 38",duplicate_variant
+"2,4-D ETHYL ESTER 20",duplicate_variant
+"2,4-D Ethyl Ester 38",duplicate_variant
+"2,4-D Sodium Salt 44% + Metribuzin 35% + Pyrazosulfuron ethyl 1.0%",duplicate_variant
+"2,4-D SODIUM SALT 80",duplicate_variant
+"2,4-D Sodium Technical",duplicate_variant
+27,no_letters_or_numeric_only
+28,no_letters_or_numeric_only
+29,no_letters_or_numeric_only
+36,no_letters_or_numeric_only
+43,no_letters_or_numeric_only
+"579""",no_letters_or_numeric_only
+66,no_letters_or_numeric_only
+75,no_letters_or_numeric_only
+Abamectin 1.7+Chlorantraniliprole 4.3,duplicate_variant
+Abamectin 1.9,duplicate_variant
+ACEPHATE 25% + FENVALE RATE 3%,duplicate_variant
+ACEPHATE 25+FENVALE RATE 3,duplicate_variant
+ACEPHATE 35+Buprofezin 15,duplicate_variant
+Acephate 45% + CYPERMETHRIN 5%,duplicate_variant
+Acephate 45+CYPERMETHRIN 5,duplicate_variant
+Acephate 50 % + Bifenthrin 10%,duplicate_variant
+Acephate 50 %+ Bifenthrin 10%,duplicate_variant
+Acephate 50 %+Bifenthrin 10,duplicate_variant
+ACEPHATE 50 %+Bifenthrin 10,duplicate_variant
+Acephate 50 %+Fipronil 5,duplicate_variant
+ACEPHATE 50 %+Fipronil 5,duplicate_variant
+Acephate 50 %+IMIDACLOPRID 1.8,duplicate_variant
+ACEPHATE 50 %+IMIDACLOPRID 1.8,duplicate_variant
+Acephate 50 +IMIDACLOPRID 1.8,duplicate_variant
+ACEPHATE 50% + Bifenthrin 10%,duplicate_variant
+ACEPHATE 50% + Fipronil 5%,duplicate_variant
+ACEPHATE 50% + IMIDACLOPRID 1.8%,duplicate_variant
+ACEPHATE 50%+ Bifenthrin 10%,duplicate_variant
+ACEPHATE 50%+ IMIDACLOPRID 1.8%,duplicate_variant
+ACEPHATE 50%+IMIDACLOPRID 1.8%,duplicate_variant
+ACEPHATE 50+Bifenthrin 10,duplicate_variant
+ACEPHATE 50+Fipronil 5,duplicate_variant
+ACEPHATE 50+IMIDACLOPRID 1.8,duplicate_variant
+ACEPHATE 75,duplicate_variant
+Acephate 95,duplicate_variant
+Acetamiprid 0.4% + Chlorpyrifos 20%,duplicate_variant
+Acetamiprid 0.4+Chlorpyrifos 20,duplicate_variant
+ACETAMIPRID 1.1+CYPERMETHRIN 5.5,duplicate_variant
+Acetamiprid 20,duplicate_variant
+Acetamiprid 20%,duplicate_variant
+Acetamiprid 25% + Bifenthrin 25%,duplicate_variant
+Allethrin 0.5,duplicate_variant
+Alphacypermethrin 10,duplicate_variant
+Alphacypermethrin 5,duplicate_variant
+Alphanaphthyl Acetic Acid 4.5,duplicate_variant
+Aluminium phosphide *(R) 6,duplicate_variant
+Aluminium phosphide 15,duplicate_variant
+Aluminium Phosphide 56,duplicate_variant
+Aluminium phosphide R 56,duplicate_variant
+Aluminum Phosphide 6,duplicate_variant
+Aluminum Phosphide 77.5,duplicate_variant
+Ametoctradin 25% w/w + METALAXYL 20% w/w,duplicate_variant
+Ametryn 80,duplicate_variant
+AMMONIUM SALT OF GLYPHOSATE 71%,duplicate_variant
+AMMONIUM SALTOF GLYPHOSATE 71%,duplicate_variant
+AMMONIUMSALTOF GLYPHOSATE 71,duplicate_variant
+AMMONIUMSALTOF GLYPHOSATE 71%,duplicate_variant
+"ANILOFOS 24% + 2,4-D Ethyl Ester 32%",duplicate_variant
+"ANILOFOS 24+2,4-D Ethyl Ester 32",duplicate_variant
+Anilofos 30,duplicate_variant
+Atrazine 50,duplicate_variant
+Aureofungin 46.15,duplicate_variant
+Azadirachtin 0.15,duplicate_variant
+Azoxystrobin 11 %+Tebuconazole 18.3,duplicate_variant
+AZOXYSTROBIN 11.5% + MANCOZEB 30%,duplicate_variant
+AZOXYSTROBIN 11.5%+ MANCOZEB 30%,duplicate_variant
+AZOXYSTROBIN 11.5+MANCOZEB 30,duplicate_variant
+Azoxystrobin 11% + Tebuconazole 18.3%,duplicate_variant
+Azoxystrobin 11%+ Tebuconazole 18.3%,duplicate_variant
+Azoxystrobin 11%+Tebuconazole 18.3%,duplicate_variant
+Azoxystrobin 11+Tebuconazole 18.3,duplicate_variant
+Azoxystrobin 12.5 %+Tebuconazole 12.5,duplicate_variant
+Azoxystrobin 12.5% + Tebuconazole 12.5%,duplicate_variant
+Azoxystrobin 12.5+Tebuconazole 12.5,duplicate_variant
+Azoxystrobin 14%+ Epoxiconazole 9%,duplicate_variant
+AZOXYSTROBIN 16.7 %+TRICYCLAZOLE 33.3,duplicate_variant
+AZOXYSTROBIN 16.7% + TRICYCLAZOLE 33.3%,duplicate_variant
+AZOXYSTROBIN 16.7%+ TRICYCLAZOLE 33.3%,duplicate_variant
+AZOXYSTROBIN 16.7+TRICYCLAZOLE 33.3,duplicate_variant
+Azoxystrobin 18.2 %+Difenoconazole 11.4,duplicate_variant
+Azoxystrobin 18.2% +  Difenoconazole 11.4%,duplicate_variant
+Azoxystrobin 18.2% + Difenoconazole 11.4%,duplicate_variant
+Azoxystrobin 18.2%+ Difenoconazole 11.4%,duplicate_variant
+Azoxystrobin 18.2%+Difenoconazole 11.4%,duplicate_variant
+Azoxystrobin 18.2+Difenoconazole 11.4,duplicate_variant
+Azoxystrobin 2.5 %+Thiophanate methyl 11.25 %+THIAMETHOXAM 25,duplicate_variant
+Azoxystrobin 2.5% + Thiophanate methyl 11.25% + THIAMETHOXAM 25%,duplicate_variant
+Azoxystrobin 2.5%+ Thiophanate methyl 11.25%+ Thiomethoxam 25%,duplicate_variant
+Azoxystrobin 20% + Thifluzamide 15%,duplicate_variant
+AZOXYSTROBIN 20% + Thifluzamide 15%,duplicate_variant
+Azoxystrobin 23,duplicate_variant
+Azoxystrobin 4.7% + Mancozeb 59.7% + Tebuconazole 5.6%,duplicate_variant
+AZOXYSTROBIN 4.8% + CHLOROTHALONIL 40.0%,duplicate_variant
+AZOXYSTROBIN 4.8%+ CHLOROTHALONIL 40%,duplicate_variant
+AZOXYSTROBIN 4.8+CHLOROTHALONIL 40.0,duplicate_variant
+Azoxystrobin 5.1+Tebuconazole 9.1+Prochloraz 18.2,duplicate_variant
+AZOXYSTROBIN 7.1 %+PROPICONAZOLE 11.9,duplicate_variant
+AZOXYSTROBIN 7.1% + PROPICONAZOLE 11.9%,duplicate_variant
+AZOXYSTROBIN 7.1+PROPICONAZOLE 11.9,duplicate_variant
+Azoxystrobin 8.3% + Mancozeb 66.7%,duplicate_variant
+Azoxystrobin 8.3%+ Mancozeb 66.7%,duplicate_variant
+Azoxystrobin 8.3+Mancozeb 66.7,duplicate_variant
+Bacillus subtilis 1.5,duplicate_variant
+Bacillus thuringiensis var. kurstaki 0.5,duplicate_variant
+Beauveria bassiana 1.5,duplicate_variant
+Benfuracarb 3.0,duplicate_variant
+Bensulfuron methyl 0.6 %+Pretilachlor 6,duplicate_variant
+Bensulfuron methyl 0.6% + Pretilachlor 6.0%,duplicate_variant
+Bensulfuron methyl 0.6% + Pretilachlor 6%,duplicate_variant
+Bensulfuron methyl 0.6%+ Pretilachlor 6.0%,duplicate_variant
+Bensulfuron methyl 0.6%+ Pretilachlor 6%,duplicate_variant
+Benzpryrimoxan 10,duplicate_variant
+Benzpyrimoxan 10,duplicate_variant
+benzpyrimoxan 10,duplicate_variant
+Beta cyfluthrin 2.45,duplicate_variant
+Betacyfluthrin 8.49% + Imidacloprid 19.81%,duplicate_variant
+Betacyfluthrin 8.49%+ Imidacloprid 19.81%,duplicate_variant
+Betacyfluthrin 8.49%+Imidacloprid 19.81%,duplicate_variant
+Bifenthrin 0.05,duplicate_variant
+Bifenthrin 10,duplicate_variant
+Bifenthrin 2.5,duplicate_variant
+Bifenthrin 3 %+Chlorpyriphos 30,duplicate_variant
+Bifenthrin 3% + Chlorpyriphos 30%,duplicate_variant
+Bifenthrin 3+Chlorpyriphos 30,duplicate_variant
+Bifenthrin 8 %+Clothianidin 10,duplicate_variant
+Bifenthrin 8.8,duplicate_variant
+Bifenthrin 8,duplicate_variant
+Bifenthrin 8% + clothianidin 10%,duplicate_variant
+Bispyribac Sodium 0.25% + Penoxsulam 0.25% + Pyrazosulfuron Ethyl 0.20%,duplicate_variant
+Bispyribac sodium 10,duplicate_variant
+Bispyribac Sodium 20 %+PYRAZOSULFURON ETHYL 15,duplicate_variant
+Bispyribac Sodium 20% + PYRAZOSULFURON ETHYL 15%,duplicate_variant
+Bispyribac Sodium 20%+ PYRAZOSULFURON ETHYL 15%,duplicate_variant
+Bispyribac sodium 38 +Chlorimuron ethyl 2.5 +Metsulfuron methyl 2.5,duplicate_variant
+Bispyribac Sodium9.5 %+Penoxsulam 7.8,duplicate_variant
+Bitertanol 25,duplicate_variant
+Boscalid 25.2% + Pyraclostrobin 12.8%,duplicate_variant
+Brodifacoum 0.005,duplicate_variant
+Broflanilide 20,duplicate_variant
+Bromadiolone 0.005,duplicate_variant
+Buprofezin 15% + ACEPHATE 35%,duplicate_variant
+Buprofezin 15%+ ACEPHATE 35%,duplicate_variant
+Buprofezin 15+ACEPHATE 35,duplicate_variant
+Buprofezin 20 %+ACEPHATE 50,duplicate_variant
+Buprofezin 20% + ACEPHATE 50%,duplicate_variant
+Buprofezin 20%+ ACEPHATE 50%,duplicate_variant
+Buprofezin 20%+Acephate 50 %,duplicate_variant
+Buprofezin 20+ACEPHATE 50,duplicate_variant
+BUPROFEZIN 22% + FIPRONIL 3%,duplicate_variant
+BUPROFEZIN 23.1+FIPRONIL 3.85,duplicate_variant
+BUPROFEZIN 25,duplicate_variant
+Buprofezin 70.0,duplicate_variant
+Butachlor 50,duplicate_variant
+CAPTAN 50,duplicate_variant
+Captan 70% + Hexaconazole 5%,duplicate_variant
+CAPTAN 70% + Hexaconazole 5%,duplicate_variant
+CAPTAN 70%+ Hexaconazole 5%,duplicate_variant
+CAPTAN 70%+Hexaconazole 5%,duplicate_variant
+CAPTAN 70+Hexaconazole 5,duplicate_variant
+Captan 75,duplicate_variant
+Carbendazim 1.92% + Mancozeb 10.08%,duplicate_variant
+Carbendazim 1.92+Mancozeb 10.08,duplicate_variant
+CARBENDAZIM 12% + MANCOZEB 63%,duplicate_variant
+CARBENDAZIM 12%+ MANCOZEB 63%,duplicate_variant
+CARBENDAZIM 12%+MANCOZEB 63%,duplicate_variant
+CARBENDAZIM 12+MANCOZEB 63,duplicate_variant
+CARBENDAZIM 12+MANCOZEB 64,duplicate_variant
+Carbendazim 25% + FLUSILAZOLE 12.5%,duplicate_variant
+Carbendazim 25% + Mancozeb 50%,duplicate_variant
+Carbendazim 25%+FLUSILAZOLE 12.5%,duplicate_variant
+Carbendazim 25%+Mancozeb 50%,duplicate_variant
+Carbendazim 25+Mancozeb 50,duplicate_variant
+Carbendazim 46.27,duplicate_variant
+Carbendazim 5,duplicate_variant
+Carbendazim 50,duplicate_variant
+Carbofuran 3,duplicate_variant
+Carbosulfan 25,duplicate_variant
+Carbosulfan 6,duplicate_variant
+CARBOXIN 17.5% + THIRAM 17.5%,duplicate_variant
+CARBOXIN 17.5%+ THIRAM 17.5%,duplicate_variant
+CARBOXIN 17.5+THIRAM 17.5,duplicate_variant
+CARBOXIN 37.5% + THIRAM 37.5%,duplicate_variant
+CARBOXIN 37.5%+ THIRAM 37.5%,duplicate_variant
+CARBOXIN 37.5+THIRAM 37.5,duplicate_variant
+Carboxin 75,duplicate_variant
+Carfentrazone Ethyl 0.43% + Glyphosate 30.82%,duplicate_variant
+Carfentrazone-ethyl 40,duplicate_variant
+Carfentrazone-ethyl 40%,duplicate_variant
+Carpropamid 27.8,duplicate_variant
+Cartap Hydrochloride 4,duplicate_variant
+Cartap Hydrochloride 4% + FIPRONIL 0.5%,duplicate_variant
+Cartap Hydrochloride 4%+ FIPRONIL 0.5%,duplicate_variant
+Cartap Hydrochloride 4%+FIPRONIL 0.5%,duplicate_variant
+Cartap Hydrochloride 50,duplicate_variant
+Cartap Hydrochloride 50% + BUPROFEZIN 10%,duplicate_variant
+Cartap Hydrochloride 50%+ BUPROFEZIN 10%,duplicate_variant
+Cartap Hydrochloride 50+BUPROFEZIN 10,duplicate_variant
+CARTAP HYDROCHLORIDE 7.5% + EMAMECTIN BENZOATE 0.25%,duplicate_variant
+Cartap Hydrochloride 75,duplicate_variant
+Chlopropham 50,duplicate_variant
+Chlorantraniliprole 0.4,duplicate_variant
+Chlorantraniliprole 0.53% + Fipronil 0.8%,duplicate_variant
+Chlorantraniliprole 18.5,duplicate_variant
+Chlorantraniliprole 35,duplicate_variant
+Chlorantraniliprole 4.3% + Abamectin 1.7%,duplicate_variant
+Chlorantraniliprole 4.3% w/w + Abamectin 1.7%,duplicate_variant
+Chlorantraniliprole 4.3% W/W + Abamectin 1.7%,duplicate_variant
+Chlorantraniliprole 4.3+Abamectin 1.7,duplicate_variant
+Chlorantraniliprole 50,duplicate_variant
+Chlorantraniliprole 8.8% + Thiamethoxam 17.5%,duplicate_variant
+Chlorantraniliprole 8.8%+ Thiamethoxam 17.5 %,duplicate_variant
+Chlorantraniliprole 8.8%+ Thiamethoxam 17.5%,duplicate_variant
+Chlorantraniliprole 9.3 %+Lambda-cyhalothrin 4.6,duplicate_variant
+Chlorantraniliprole 9.3 %+Lambdacyhalothrin 4.6,duplicate_variant
+Chlorantraniliprole 9.3% + Lambda-cyhalothrin 4.6%,duplicate_variant
+Chlorantraniliprole 9.3% + Lambdacyhalothrin 4.6 %,duplicate_variant
+Chlorantraniliprole 9.3% + Lambdacyhalothrin 4.6%,duplicate_variant
+Chlorantraniliprole 9.3%+ Lambda-cyhalothrin 4.6%,duplicate_variant
+Chlorantraniliprole 9.3%+ Lambda-cyhalothrin 4.9%,duplicate_variant
+Chlorantraniliprole 9.3%+ Lambdacyhalothrin 4.6%,duplicate_variant
+Chlorantraniliprole 9.3%+Lambda-cyhalothrin 4.6%,duplicate_variant
+Chlorantraniliprole 9.3+Lambdacyhalothrin 4.6,duplicate_variant
+Chlorantraniliprole4.3  %+Abamectin 1.7,duplicate_variant
+Chlorantraniliprole4.3 % + Abamectin 1.7%,duplicate_variant
+Chlorfenapyr 10,duplicate_variant
+Chlorfenapyr 240G/L,duplicate_variant
+Chlorfluazuron 5.4,duplicate_variant
+Chlorimuron Ethyl 25,duplicate_variant
+Chlorimuron ethyl 25,duplicate_variant
+Chlormequat Chloride 50,duplicate_variant
+Chlorothalonil 35% + Cymoxanil 15% +  Metalaxyl 2%,duplicate_variant
+Chlorothalonil 75,duplicate_variant
+Chlorpyrifos 16% + Alphacypermethrin 1%,duplicate_variant
+Chlorpyrifos 16+Alphacypermethrin 1,duplicate_variant
+Chlorpyrifos 20,duplicate_variant
+CHLORPYRIFOS 35+Fipronil 3.5,duplicate_variant
+CHLORPYRIFOS 50 %+CYPERMETHRIN 5,duplicate_variant
+CHLORPYRIFOS 50,duplicate_variant
+CHLORPYRIFOS 50% + CYPERMETHRIN 5%,duplicate_variant
+CHLORPYRIFOS 50%+CYPERMETHRIN 5%,duplicate_variant
+CHLORPYRIFOS 50+CYPERMETHRIN 5,duplicate_variant
+Chlorpyriphos 1.5,duplicate_variant
+Chlorpyriphos 10,duplicate_variant
+Chlorpyriphos 16% + Alphacypermethrin 1%,duplicate_variant
+Chlorpyriphos 16+Alphacypermethrin 1,duplicate_variant
+Chlorpyriphos 2,duplicate_variant
+Chlorpyriphos 20,duplicate_variant
+Chlorpyriphos 50,duplicate_variant
+Chlorpyriphos 50% + CYPERMETHRIN 5%,duplicate_variant
+Chlorpyriphos 50%+ CYPERMETHRIN 5%,duplicate_variant
+Chlorpyriphos 50+CYPERMETHRIN 5,duplicate_variant
+Chlorpyriphos 75,duplicate_variant
+Chlorpyriphos Methyl 40,duplicate_variant
+Clethodim 25,duplicate_variant
+CLODINAFOP PROPARGYL 15,duplicate_variant
+CLODINAFOP PROPARGYL 15 %+Metsulfuron Methyl 1,duplicate_variant
+CLODINAFOP PROPARGYL 15%,duplicate_variant
+CLODINAFOP PROPARGYL 15% + Metsulfuron Methyl 1%,duplicate_variant
+CLODINAFOP PROPARGYL 15%+ Metsulfuron Methyl 1%,duplicate_variant
+CLODINAFOP PROPARGYL 15+Metsulfuron Methyl 1,duplicate_variant
+CLODINAFOP PROPARGYL 9 %+Metribuzin 20,duplicate_variant
+CLODINAFOP PROPARGYL 9% + Metribuzin 20%,duplicate_variant
+CLODINAFOP PROPARGYL 9+Metribuzin 20,duplicate_variant
+Clodinafop-Propargyl (Piroxofop-Propinyl) 15,duplicate_variant
+"clomazone 20% + 2,4-D Ethyl Ester 30%",duplicate_variant
+Clomazone 50,duplicate_variant
+Clothianidin 0.5,duplicate_variant
+Clothianidin 50,duplicate_variant
+Copper Hydroxide 77,duplicate_variant
+Copper Oxychloride 50,duplicate_variant
+Copper Oxychloride containing Copper as its active ingredient 50,duplicate_variant
+Copper Oxychloride containing copper contents 50.00,duplicate_variant
+Copper Oxychloride containing copper contents 50,duplicate_variant
+Copper Sulphate 47.15% + MANCOZEB 30%,duplicate_variant
+Copper Sulphate 47.15+MANCOZEB 30,duplicate_variant
+Cyantraniliprole 10.26,duplicate_variant
+Cyantraniliprole 16.9% + Lufenuron 16.9%,duplicate_variant
+Cyantraniliprole 19.8% + Thiamethoxam 19.8%,duplicate_variant
+Cyantraniliprole 19.8+Thiamethoxam 19.8,duplicate_variant
+Cyazofamid 34.5,duplicate_variant
+Cyclaniliprole 9.3,duplicate_variant
+Cyfluthrin 10,duplicate_variant
+Cyfluthrin 5,duplicate_variant
+Cyhalofop butyl 10,duplicate_variant
+Cymoxanil 50,duplicate_variant
+Cymoxanil 8 %+MANCOZEB 64,duplicate_variant
+Cymoxanil 8% + MANCOZEB 64%,duplicate_variant
+Cymoxanil 8%+ MANCOZEB 64%,duplicate_variant
+Cymoxanil 8%+MANCOZEB 64%,duplicate_variant
+Cymoxanil 8+MANCOZEB 64,duplicate_variant
+Cypermethrin 0.1,duplicate_variant
+Cypermethrin 0.11% + PYRETHRIN 0.2%,duplicate_variant
+Cypermethrin 0.25,duplicate_variant
+Cypermethrin 1,duplicate_variant
+Cypermethrin 10,duplicate_variant
+Cypermethrin 10% + Indoxacarb 10%,duplicate_variant
+Cypermethrin 10+Indoxacarb 10,duplicate_variant
+Cypermethrin 25,duplicate_variant
+CYPERMETHRIN 3,duplicate_variant
+CYPERMETHRIN 3% + Quinalphos 20%,duplicate_variant
+CYPERMETHRIN 3+Quinalphos 20,duplicate_variant
+d - trans Allethrin 0.25,duplicate_variant
+D-trans allethrin 0.1,duplicate_variant
+d-trans Allethrin 0.25,duplicate_variant
+d-trans Allethrin 0.25%,duplicate_variant
+Delatamethrin 11,duplicate_variant
+"Deltamethrin 0,72 %+BUPROFEZIN 5.65",duplicate_variant
+Deltamethrin 0.5,duplicate_variant
+DELTAMETHRIN 0.72 W/W %+BUPROFEZIN 5.65,duplicate_variant
+DELTAMETHRIN 0.72+BUPROFEZIN 5.65,duplicate_variant
+DELTAMETHRIN 1.25,duplicate_variant
+DELTAMETHRIN 1.8,duplicate_variant
+DELTAMETHRIN 11,duplicate_variant
+DELTAMETHRIN 2.5,duplicate_variant
+Deltamethrin 2.5,duplicate_variant
+DELTAMETHRIN 2.8,duplicate_variant
+DELTAMETHRIN 2,duplicate_variant
+Deltamethrin 25,duplicate_variant
+Diafenthiuron 18% + Fipronil 8% + Dinotefuran 5%,duplicate_variant
+Diafenthiuron 25,duplicate_variant
+Diafenthiuron 30% + Pyriproxyfen 8%,duplicate_variant
+Diafenthiuron 30%+ Pyriproxyfen 8%,duplicate_variant
+Diafenthiuron 30%+Pyriproxyfen 8%,duplicate_variant
+Diafenthiuron 40.1% + ACETAMIPRID 3.9%,duplicate_variant
+Diafenthiuron 40.1%+ ACETAMIPRID 3.9%,duplicate_variant
+Diafenthiuron 40.1%+ACETAMIPRID 3.9%,duplicate_variant
+Diafenthiuron 40.1+ACETAMIPRID 3.9,duplicate_variant
+DIAFENTHIURON 47 %+BIFENTHRIN 9.4,duplicate_variant
+Diafenthiuron 47.8,duplicate_variant
+DIAFENTHIURON 47% + BIFENTHRIN 9.4%,duplicate_variant
+DIAFENTHIURON 47%+ BIFENTHRIN 9.4%,duplicate_variant
+DIAFENTHIURON 47%+BIFENTHRIN 9.4%,duplicate_variant
+DIAFENTHIURON 47+BIFENTHRIN 9.4,duplicate_variant
+Diafenthiuron 48 + Dinotefuran 8,duplicate_variant
+Diafenthiuron 50,duplicate_variant
+Diclosulam 0.9% + PENDIMETHALIN 35%,duplicate_variant
+Diclosulam 84,duplicate_variant
+Difenoconazole 25,duplicate_variant
+DIFLUBENZURON 20+DELTAMETHRIN 2,duplicate_variant
+Dimethoate 20% + CYPERMETHRIN 3%,duplicate_variant
+Dimethoate 30,duplicate_variant
+Dimethomorph 12% + Pyraclostrobin 6.7%,duplicate_variant
+Dimethomorph 50,duplicate_variant
+Dinotefuran 15 %+Pymetrozine 45,duplicate_variant
+Dinotefuran 15% + Pymetrozine 45%,duplicate_variant
+Dinotefuran 15%+ Pymetrozine 45%,duplicate_variant
+Dinotefuran 15%+Pymetrozine 45%,duplicate_variant
+Dinotefuran 15+Pymetrozine 45,duplicate_variant
+Dinotefuran 20,duplicate_variant
+Dinotefuran 4 %+ACEPHATE 50,duplicate_variant
+Dinotefuran 4% + Acephate 50 %,duplicate_variant
+Dinotefuran 4% + ACEPHATE 50%,duplicate_variant
+Dinotefuran 4+Acephate 50,duplicate_variant
+Dinotefuran 70,duplicate_variant
+Diuron 80,duplicate_variant
+Dodine 40,duplicate_variant
+Dodine 65,duplicate_variant
+Ediphenphos 50,duplicate_variant
+Emamectin benzoate 1.5% + Fipronil 3.5%,duplicate_variant
+Emamectin Benzoate 1.5% + Fipronil 3.5%,duplicate_variant
+Emamectin benzoate 1.5% + Profenofos 35%,duplicate_variant
+Emamectin Benzoate 1.5% + Profenofos 35%,duplicate_variant
+Emamectin Benzoate 1.5%+ Fipronil 3.5%,duplicate_variant
+Emamectin Benzoate 1.5+Fipronil 3.5,duplicate_variant
+Emamectin Benzoate 1.9,duplicate_variant
+Emamectin Benzoate 3.0% + Thiamethoxam 12.0%,duplicate_variant
+Emamectin Benzoate 3.0%+ Thiamethoxam 12.0%,duplicate_variant
+Emamectin Benzoate 3.0+Thiamethoxam 12.0,duplicate_variant
+Emamectin Benzoate 5,duplicate_variant
+Emamectin Benzoate 5% + Lufenuron 40%,duplicate_variant
+Emamectin benzote 1.5% + Profenofos 35%,duplicate_variant
+Emamectin benzote 1.5%+Fipronil 3.5%,duplicate_variant
+Ethephon 39,duplicate_variant
+ETHION 40 %+CYPERMETHRIN 5,duplicate_variant
+ETHION 40% + CYPERMETHRIN 5%,duplicate_variant
+ETHION 40%+ CYPERMETHRIN 5%,duplicate_variant
+ETHION 40%+CYPERMETHRIN 5%,duplicate_variant
+ETHION 40+CYPERMETHRIN 5,duplicate_variant
+Ethion 50,duplicate_variant
+Ethiprole 10.7% + Pymetrozine 40%,duplicate_variant
+Ethiprole 40% + IMIDACLOPRID 40%,duplicate_variant
+Etofenprox 10,duplicate_variant
+Etoxazole 10,duplicate_variant
+Famoxadone 16.6 %+CYMOXANIL 22.1,duplicate_variant
+Fenamidone 10% + Mancozeb 50%,duplicate_variant
+Fenamidone 4.44+Fosetel AL 66.67,duplicate_variant
+Fenazaquin 10,duplicate_variant
+Fenazaquin 10% + Bifenthrin 4%,duplicate_variant
+Fenobucarb (BPMC) 20% + Buprofezin 5%,duplicate_variant
+Fenobucarb (BPMC) 20+Buprofezin 5,duplicate_variant
+Fenobucarb (BPMC) 50,duplicate_variant
+Fenoxanil 5+Isoprothiolane 30,duplicate_variant
+Fenoxaprop-p-ethyl 10,duplicate_variant
+Fenoxaprop-p-ethyl 6.7,duplicate_variant
+Fenoxaprop-p-ethyl 9.3,duplicate_variant
+Fenoxaprop-p-ethyl 9,duplicate_variant
+Fenpropathrin 10,duplicate_variant
+Fenpropathrin 30,duplicate_variant
+Fenpyroximate 5,duplicate_variant
+Fenvalerate 0.4,duplicate_variant
+Fenvalerate 20,duplicate_variant
+Fenxaprop-p-ethyl 7.77 %+Metribuzin 13.6,duplicate_variant
+Fenxaprop-p-ethyl 7.77 %+METRIBUZIN 13.6,duplicate_variant
+FENXAPROP-P-ETHYL 7.77 %+Metribuzin 13.6,duplicate_variant
+FENXAPROP-P-ETHYL 7.77 %+METRIBUZIN 13.6,duplicate_variant
+Fenxaprop-p-ethyl 7.77 +Metribuzin 13.6,duplicate_variant
+FENXAPROP-P-ETHYL 7.77% + METRIBUZIN 13.6%,duplicate_variant
+Fipronil 0.05,duplicate_variant
+Fipronil 0.3,duplicate_variant
+FIPRONIL 0.5,duplicate_variant
+Fipronil 0.6,duplicate_variant
+Fipronil 10% + Diafenthiuron 30%,duplicate_variant
+Fipronil 15 %+DELTAMETHRIN 2.5,duplicate_variant
+Fipronil 15% + Chlorantraniliprole 5%,duplicate_variant
+Fipronil 15% + DELTAMETHRIN 2.5%,duplicate_variant
+Fipronil 18.87,duplicate_variant
+Fipronil 2.92,duplicate_variant
+FIPRONIL 4% + ACETAMIPRID 4%,duplicate_variant
+FIPRONIL 4% + Thiamethoxam 4%,duplicate_variant
+FIPRONIL 4%+ Thiamethoxam 4%,duplicate_variant
+FIPRONIL 4%+ACETAMIPRID 4%,duplicate_variant
+FIPRONIL 4+ACETAMIPRID 4,duplicate_variant
+FIPRONIL 4+Thiamethoxam 4,duplicate_variant
+FIPRONIL 40% + IMIDACLOPRID 40%,duplicate_variant
+FIPRONIL 40%+ IMIDACLOPRID 40%,duplicate_variant
+FIPRONIL 40%+IMIDACLOPRID 40%,duplicate_variant
+FIPRONIL 40+IMIDACLOPRID 40,duplicate_variant
+Fipronil 5,duplicate_variant
+FIPRONIL 7 %+HEXITHIAZOX 2,duplicate_variant
+FIPRONIL 7% + HEXITHIAZOX 2%,duplicate_variant
+FIPRONIL 7% + Hexythiazox 2%,duplicate_variant
+FIPRONIL 7%+ Hexythiazox 2%,duplicate_variant
+FIPRONIL 7+HEXITHIAZOX 2,duplicate_variant
+Fipronil 80,duplicate_variant
+FLONICAMID 11.7% + Diafenthiuron 36%,duplicate_variant
+Flonicamid 20% + Fipronil 8%,duplicate_variant
+flonicamid 50,duplicate_variant
+Florpyrauxifen-benzyl 1.31+Penoxsulam 2.1,duplicate_variant
+Florpyrauxifen-benzyl 2.13+Cyhalofop-butyl 10.64,duplicate_variant
+Fluazifop-p-butyl 13.4,duplicate_variant
+FLUBENDIAMIDE 0.7,duplicate_variant
+FLUBENDIAMIDE 19.92 %+Thiacloprid 19.92,duplicate_variant
+FLUBENDIAMIDE 19.92% + Thiacloprid 19.92%,duplicate_variant
+FLUBENDIAMIDE 19.92+Thiacloprid 19.92,duplicate_variant
+Flubendiamide 20,duplicate_variant
+FLUBENDIAMIDE 3.5% + Hexaconazole 5%,duplicate_variant
+FLUBENDIAMIDE 3.5%+ Hexaconazole 5%,duplicate_variant
+FLUBENDIAMIDE 3.5+Hexaconazole 5,duplicate_variant
+Flubendiamide 39.35,duplicate_variant
+FLUBENDIAMIDE 8.33% + DELTAMETHRIN 5.56%,duplicate_variant
+FLUBENDIAMIDE 8.33+DELTAMETHRIN 5.56,duplicate_variant
+Fluopicolide 10 % + DIMETHOMORPH 20 %,duplicate_variant
+Fluopicolide 4.44+Fosetly Aluminum 66.67,duplicate_variant
+FLUOPICOLIDE 5.56% + PROPAMOCARB HYDROCHLORIDE 55.6,duplicate_variant
+Fluopicolide 5.56 %+PROPAMOCARB HYDROCHLORIDE 55.6,duplicate_variant
+FLUOPICOLIDE 5.56 %+Propamocarb Hydrochloride 55.6,duplicate_variant
+FLUOPICOLIDE 5.56 %+PROPAMOCARB HYDROCHLORIDE 55.6,duplicate_variant
+Fluopicolide 5.56% + PROPAMOCARB HYDROCHLORIDE 55.6 %,duplicate_variant
+Fluopicolide 5.56% + Propamocarb Hydrochloride 55.6%,duplicate_variant
+FLUOPYRAM 17.7% + TEBUCONAZOLE 17.7%,duplicate_variant
+Fluopyram 34.48,duplicate_variant
+Flupyrimin 10,duplicate_variant
+Flupyrimin 2,duplicate_variant
+Flusilazole 40,duplicate_variant
+Fluxametamide 3.8 % %+Pyridaben 9.5,duplicate_variant
+Fluxametamide 5.81% + Bifenthrin 5.81%,duplicate_variant
+Fomesafen 11.1% + Fluazifop-p-butyl 11.1%,duplicate_variant
+Fomesafen 12% + Quizalofop ethyl 3%,duplicate_variant
+Fomesafen 16.8% + Propaquizafop 5.2%,duplicate_variant
+Forchlorfenuron (CPPU) 0.1,duplicate_variant
+Gibberellic Acid 0.001,duplicate_variant
+Gibberellic acid 0.1,duplicate_variant
+Gibberellic Acid 0.186,duplicate_variant
+GIBBERELLIC ACID 0.45,duplicate_variant
+Gibberellic Acid 40,duplicate_variant
+Gibberellic Acid Tech. 90,duplicate_variant
+Glufosinate Ammonium 13.5,duplicate_variant
+Glufosinate Ammonium 50.0,duplicate_variant
+Glufosinate ammonium13.5,duplicate_variant
+Glufosinate ammonium13.5 %,duplicate_variant
+Glyphosate 20.2,duplicate_variant
+Glyphosate 41,duplicate_variant
+Glyphosate Ammonium Salt 20,duplicate_variant
+Glyphosate ammonium salt 71,duplicate_variant
+Halosulfuron Methyl 12% + Metribuzin 55%,duplicate_variant
+Halosulfuron Methyl 12%+ Metribuzin 55%,duplicate_variant
+Halosulfuron Methyl 5% + Atrazine 48%,duplicate_variant
+Halosulfuron Methyl 5%+ Atrazine 48%,duplicate_variant
+Halosulfuron methyl 75,duplicate_variant
+Haloxyfop R Methyl 10.5,duplicate_variant
+Haloxyfop R Methyl Ester 10.5,duplicate_variant
+HEXACONAZOLE 0.5,duplicate_variant
+Hexaconazole 2,duplicate_variant
+HEXACONAZOLE 4% + Carbendazim 16%,duplicate_variant
+HEXACONAZOLE 4% + ZINEB 68%,duplicate_variant
+HEXACONAZOLE 4%+ZINEB 68%,duplicate_variant
+HEXACONAZOLE 4+Carbendazim 16,duplicate_variant
+HEXACONAZOLE 4+ZINEB 68,duplicate_variant
+Hexaconazole 5,duplicate_variant
+Hexaconazole 5% + Validamycin 2.5%,duplicate_variant
+Hexaconazole 5%+ Validamycin 2.5%,duplicate_variant
+Hexaconazole 5%+Validamycin 2.5%,duplicate_variant
+Hexaconazole 5+Validamycin 2.5,duplicate_variant
+Hexaconazole 75,duplicate_variant
+Hexythiazox 3.5% + Diafenthiuron 42%,duplicate_variant
+Hexythiazox 5.45,duplicate_variant
+Imazamox 35 %+Imazethapyr 35,duplicate_variant
+Imazethapyr 10,duplicate_variant
+Imazethapyr 10%,duplicate_variant
+Imazethapyr 35% + Imazamox 35%,duplicate_variant
+Imazethapyr 70,duplicate_variant
+Imidacloprid 0.3,duplicate_variant
+Imidacloprid 17.8,duplicate_variant
+Imidacloprid 18.5% + Hexaconazole 1.5%,duplicate_variant
+Imidacloprid 18.5%+ Hexaconazole 1.5%,duplicate_variant
+Imidacloprid 18.5+Hexaconazole 1.5,duplicate_variant
+IMIDACLOPRID 2.15,duplicate_variant
+Imidacloprid 21% + Beta cyfluthrin 10.5%,duplicate_variant
+Imidacloprid 21+Beta cyfluthrin 10.5,duplicate_variant
+Imidacloprid 30.5,duplicate_variant
+Imidacloprid 48,duplicate_variant
+IMIDACLOPRID 6 %+LAMBDA CYHALOTHRIN 4,duplicate_variant
+IMIDACLOPRID 6% + LAMBDA CYHALOTHRIN 4%,duplicate_variant
+IMIDACLOPRID 6+LAMBDA CYHALOTHRIN 4,duplicate_variant
+Imidacloprid 70,duplicate_variant
+Imiprothrin 0.07% + Cypermethrin 0.2%,duplicate_variant
+Indoxacarb 14.5,duplicate_variant
+Indoxacarb 14.5% + ACETAMIPRID 7.7%,duplicate_variant
+Indoxacarb 14.5%+ ACETAMIPRID 7.7%,duplicate_variant
+Indoxacarb 14.5+ACETAMIPRID 7.7,duplicate_variant
+Indoxacarb 15.8,duplicate_variant
+Indoxacarb 5% + Fipronil 5%,duplicate_variant
+IPA SALT OF GLYPHOSATE 54,duplicate_variant
+Iprobenfos (Kitazin) 48,duplicate_variant
+Iprodione 25% + Carbendazim 25%,duplicate_variant
+Iprodione 50,duplicate_variant
+IPROVALICARB 5.5% + Propineb 61.25%,duplicate_variant
+Isoprothiolane 28% + Fipronil 5%,duplicate_variant
+Isoprothiolane 28%+ Fipronil 5%,duplicate_variant
+Isoprothiolane 40,duplicate_variant
+Isoproturon 75,duplicate_variant
+Kasugamycin 3,duplicate_variant
+Kasugamycin 5 %+Copper Oxychloride 45,duplicate_variant
+Kasugamycin 5% + Copper Oxychloride 45%,duplicate_variant
+Kasugamycin 5%+Copper Oxychloride 45%,duplicate_variant
+Kasugamycin 5+Copper Oxychloride 45,duplicate_variant
+KASUGAMYCIN 6% + THIFLUZAMIDE 26%,duplicate_variant
+KASUGAMYCIN 6+THIFLUZAMIDE 26,duplicate_variant
+KITAZINE 48,duplicate_variant
+KRESOXIM METHYL 15% + CHLOROTHALONIL 56%,duplicate_variant
+KRESOXIM METHYL 18% + MANCOZEB 54%,duplicate_variant
+KRESOXIM METHYL 40% + HEXACONAZOLE 8%,duplicate_variant
+KRESOXIM-METHYL 15% + CHLOROTHALONIL 56%,duplicate_variant
+KRESOXIM-METHYL 44.30,duplicate_variant
+LAMBDA CYHALOTHRIN 10,duplicate_variant
+Lambda cyhalothrin 2.5,duplicate_variant
+LAMBDA CYHALOTHRIN 5,duplicate_variant
+Lambda-cyhalothrin 0.5,duplicate_variant
+Lambda-cyhalothrin 10,duplicate_variant
+LAMBDA CYHALOTHRIN 10%,duplicate_variant
+Lambda-cyhalothrin 2.5,duplicate_variant
+Lambda-cyhalothrin 2.5%,duplicate_variant
+Lambda-cyhalothrin 4.9,duplicate_variant
+Lambda-cyhalothrin 5,duplicate_variant
+LAMBDA CYHALOTHRIN 5%,duplicate_variant
+Lambda-cyhalothrin 9.7,duplicate_variant
+LAMBDACYHALOTHRIN 5%,duplicate_variant
+Lime Sulphur 22,duplicate_variant
+Lufenuron 5.4,duplicate_variant
+Malathion 25,duplicate_variant
+Malathion 5,duplicate_variant
+Malathion 50,duplicate_variant
+MANCOZEB 40 %+AZOXYSTROBIN 7,duplicate_variant
+MANCOZEB 40% + AZOXYSTROBIN 7%,duplicate_variant
+MANCOZEB 40+AZOXYSTROBIN 7,duplicate_variant
+Mancozeb 50% + Thiophanate methyl 25%,duplicate_variant
+Mancozeb 60%+ Pyraclostrobin 5%,duplicate_variant
+MANCOZEB 64+METALAXYL 8,duplicate_variant
+Mancozeb 75,duplicate_variant
+Mandipropamid 23.4,duplicate_variant
+Mepiquat Chloride 5,duplicate_variant
+Mesotrione 2.27% + Atrazine 22.7%,duplicate_variant
+Mesotrione 2.27%+ Atrazine 22.7%,duplicate_variant
+Mesotrione 2.27+Atrazine 22.7,duplicate_variant
+Mesotrione 7.5% + Atrazine 60% + Halosulfuron-methyl 3.7%,duplicate_variant
+METALAXYL 35,duplicate_variant
+METALAXYL 8 %+MANCOZEB 64,duplicate_variant
+METALAXYL 8% + MANCOZEB 64%,duplicate_variant
+METALAXYL 8%+ MANCOZEB 64%,duplicate_variant
+METALAXYL 8%+MANCOZEB 64%,duplicate_variant
+METALAXYL 8+MANCOZEB 64,duplicate_variant
+Metalaxyl - M 31.8,duplicate_variant
+Metalaxyl-M 3.3% + Chlorothalonil 33.1%,duplicate_variant
+Metalaxyl-M 3.3+Chlorothalonil 33.1,duplicate_variant
+Metalaxyl-M 4 %+MANCOZEB 64,duplicate_variant
+Metalaxyl-M 4% + MANCOZEB 64%,duplicate_variant
+Metalaxyl-M 4+MANCOZEB 64,duplicate_variant
+Metaldehyde 2.5,duplicate_variant
+Metarhizium anisopliae 1 WP%,duplicate_variant
+Metarhiziumanisopliae 1.5,duplicate_variant
+Methoxyfenazide 21.8,duplicate_variant
+Methoxyfenozide 20% + Chlorantraniliprole 5%,duplicate_variant
+Metiram 44% + Dimethomorph 9%,duplicate_variant
+Metiram 55% + Pyraclostrobin 5%,duplicate_variant
+Metiram 70,duplicate_variant
+Metolachlor 50,duplicate_variant
+Metribuzin 42 %+Clodinafop propagyl 12,duplicate_variant
+Metribuzin 42% + Clodinafop propagyl 12%,duplicate_variant
+Metribuzin 42+Clodinafop propagyl 12,duplicate_variant
+Metribuzin 70,duplicate_variant
+Metsulfuron Methyl 10 %+Chlorimuron Ethyl 10,duplicate_variant
+Metsulfuron Methyl 10% + Carfentrazone-ethyl 40%,duplicate_variant
+Metsulfuron Methyl 10% + Chlorimuron Ethyl 10%,duplicate_variant
+Metsulfuron Methyl 10% w/w + Chlorimuron Ethyl 10%,duplicate_variant
+Metsulfuron Methyl 10%+ Chlorimuron Ethyl 10%,duplicate_variant
+Metsulfuron Methyl 10%+Chlorimuron Ethyl 10%,duplicate_variant
+Metsulfuron Methyl 10+Chlorimuron Ethyl 10,duplicate_variant
+Metsulfuron methyl 20,duplicate_variant
+Monocrotophos 15,duplicate_variant
+MONOCROTOPHOS 36,duplicate_variant
+Myclobutanil 10,duplicate_variant
+NEEM BASED GRANULAR FORMULATION CONTAINING AZADIRACHTIN 0.15,duplicate_variant
+NEEM BASED GRANULAR FORMULATION CONTAINING AZADIRACHTIN 0.15,duplicate_variant
+NEEM BASED GRANULAR FORMULATION CONTAINING AZADIRACHTIN 0.15%,duplicate_variant
+NEEM EXTRACT CONCENTRATE CONTAINING AZADIRACHTIN 5,duplicate_variant
+Neem Extracts Concentrate Containing Azadirachtin 10,duplicate_variant
+NEEM KERNEL BASED EC CONTAINING AZADIRACHTIN 0.3,duplicate_variant
+NEEM KERNEL BASED EC CONTAINING AZADIRACHTIN 0.3%,duplicate_variant
+NEEM KERNEL BASED EC CONTAINING AZADIRACHTIN 1,duplicate_variant
+NEEM OIL BASED EC CONTAINING AZADIRACHTIN 0.03,duplicate_variant
+Neem Oil Based EC containing Azadirachtin 0.03,duplicate_variant
+NEEM SEED KERNEL BASED EC (TRITERPENOIDS) CONTAINING AZADIRACHTIN 0.15,duplicate_variant
+NEEM SEED KERNEL BASED EC CONTAINING AZADIRACHTIN 0.15,duplicate_variant
+Neem Seed Kernel Based EC Containing Azadirachtin 0.15,duplicate_variant
+NEEM SEED KERNEL BASED EC CONTAINING AZADIRACHTIN 0.15%,duplicate_variant
+NEEM SEED KERNEL BASED EC CONTAINING AZADIRACHTIN 1.0,duplicate_variant
+NEEM SEED KERNEL BASED EC CONTAINING AZADIRACHTIN 1,duplicate_variant
+Neem Seed Kernel Based EC Containing Azadirachtin- 1%,duplicate_variant
+Neem Seed Kernel Based EC Containing Azadirachtin-1%,duplicate_variant
+Nitrobenzene 20,duplicate_variant
+Novaluron 10,duplicate_variant
+NOVALURON 5.25 %+EMAMECTIN BENZOATE 0.9,duplicate_variant
+NOVALURON 5.25 %+INDOXACARB 4.5,duplicate_variant
+NOVALURON 5.25% + EMAMECTIN BENZOATE 0.9%,duplicate_variant
+NOVALURON 5.25% + INDOXACARB 4.5%,duplicate_variant
+NOVALURON 5.25%+ EMAMECTIN BENZOATE 0.9%,duplicate_variant
+NOVALURON 5.25%+ INDOXACARB 4.5%,duplicate_variant
+NOVALURON 5.25%+EMAMECTIN BENZOATE 0.9%,duplicate_variant
+NOVALURON 5.25%+INDOXACARB 4.5%,duplicate_variant
+NOVALURON 5.25+EMAMECTIN BENZOATE 0.9,duplicate_variant
+NOVALURON 5.25+INDOXACARB 4.5,duplicate_variant
+Oxadiargyl 6,duplicate_variant
+Oxadiargyl 80,duplicate_variant
+Oxadiazon 25,duplicate_variant
+Oxycarboxin 20,duplicate_variant
+Oxydemeton-methyl 25,duplicate_variant
+OXYFLOURFEN (w/w) 23.5,duplicate_variant
+OXYFLOURFEN 23.5,duplicate_variant
+Oxyfluorfen 2.5 %+Isopropyl amine salt of Glyphosate 41,duplicate_variant
+Oxyfluorfen 2.5 %+ISOPROPYL AMINE SALT OF GLYPHOSATE 41,duplicate_variant
+OXYFLUORFEN 2.5 %+Isopropyl amine salt of Glyphosate 41,duplicate_variant
+OXYFLUORFEN 2.5 %+ISOPROPYL AMINE SALT OF GLYPHOSATE 41,duplicate_variant
+OXYFLUORFEN 2.5% + Isopropyl amine salt of Glyphosate 41 %,duplicate_variant
+OXYFLUORFEN 2.5% + ISOPROPYL AMINE SALT OF GLYPHOSATE 41%,duplicate_variant
+Oxyfluorfen 23.5,duplicate_variant
+Paclobutrazol 23,duplicate_variant
+PACLOBUTRAZOL 40,duplicate_variant
+Paclobutrazole 23,duplicate_variant
+Paclobutrazole 40,duplicate_variant
+Paecilomyces lilacinus 1.5,duplicate_variant
+Paraquat Dichloride 24,duplicate_variant
+Paraquat dichloride 24,duplicate_variant
+Paraquat dichloride 24%,duplicate_variant
+Penconazole 10,duplicate_variant
+Pendimethalin 15 +Pyrazosulfuron Ethyl 0.15,duplicate_variant
+Pendimethalin 30 %+IMAZETHAPYR 2,duplicate_variant
+Pendimethalin 30,duplicate_variant
+PENDIMETHALIN 30%,duplicate_variant
+Pendimethalin 30% + IMAZETHAPYR 2%,duplicate_variant
+Pendimethalin 30%+ IMAZETHAPYR 2%,duplicate_variant
+Pendimethalin 30+IMAZETHAPYR 2,duplicate_variant
+PENDIMETHALIN 35% + METRIBUZIN 3.5%,duplicate_variant
+PENDIMETHALIN 38.4 %+PYRAZOSULFURON ETHYL 0.85,duplicate_variant
+PENDIMETHALIN 38.4% + PYRAZOSULFURON ETHYL 0.85%,duplicate_variant
+PENDIMETHALIN 38.4+PYRAZOSULFURON ETHYL 0.85,duplicate_variant
+Pendimethalin 38.7,duplicate_variant
+PENDIMETHALIN 40+METRIBUZIN 8,duplicate_variant
+Penflufen 13.28% + Trifloxystrobin 13.28%,duplicate_variant
+Penoxsulam 0.97 %+Butachlor 38.8,duplicate_variant
+Penoxsulam 0.97% + Butachlor 38.8%,duplicate_variant
+Penoxsulam 0.97%+ Butachlor 38.8%,duplicate_variant
+Penoxsulam 0.97+Butachlor 38.8,duplicate_variant
+Penoxsulam 1.02 %+Cyhalofop-butyl 5.1,duplicate_variant
+Penoxsulam 1.02% + Cyhalofop-butyl 5.1%,duplicate_variant
+Penoxsulam 1.02%+ Cyhalofop-butyl 5.1%,duplicate_variant
+Penoxsulam 1.02%+Cyhalofop-butyl 5.1%,duplicate_variant
+Penoxsulam 1.02+Cyhalofop-butyl 5.1,duplicate_variant
+Penoxsulam 1% + Pendimethalin 24 %,duplicate_variant
+Penoxsulam 1% + Pendimethalin 24%,duplicate_variant
+Penoxsulam 1+Pendimethalin 24,duplicate_variant
+Penoxsulam 2.67,duplicate_variant
+Penoxsulam 21.7,duplicate_variant
+Penoxulam 0.97% + Butachlor 38.8%,duplicate_variant
+Penoxulam 0.97+Butachlor 38.8,duplicate_variant
+Penoxulam 0.97+Butachor 38.8,duplicate_variant
+Permethrin 25,duplicate_variant
+Phenthoate 50,duplicate_variant
+Phosalone 35,duplicate_variant
+Picoxystrobin 22.52,duplicate_variant
+Picoxystrobin 6.78% + Tricyclazole 20.33%,duplicate_variant
+Picoxystrobin 6.78+Tricyclazole 20.33,duplicate_variant
+Picoxystrobin 7.05% + Propiconazole 11.71%,duplicate_variant
+Pinoxaden 5.1,duplicate_variant
+Piroxofop-Propanyl (Clodinafop-Propargyl) 15,duplicate_variant
+Prallethrin 0.05,duplicate_variant
+Prallethrin 2.4,duplicate_variant
+Pretilachlor 30.7,duplicate_variant
+PRETILACHLOR 30% + PYRAZOSULFURON ETHYL 0.75%,duplicate_variant
+PRETILACHLOR 30+PYRAZOSULFURON ETHYL 0.75,duplicate_variant
+Pretilachlor 37.0,duplicate_variant
+Pretilachlor 37%,duplicate_variant
+Pretilachlor 50,duplicate_variant
+Pretilachlor 50%,duplicate_variant
+Pretilachlor 6 %+Pyrazosulfuron Ethyl 0.15,duplicate_variant
+Pretilachlor 6.0 %+Pyrazosulfuron Ethyl 0.15,duplicate_variant
+Pretilachlor 6.0% + Pyrazosulfuron Ethyl 0.15%,duplicate_variant
+Pretilachlor 6.0%+Pyrazosulfuron Ethyl 0.15%,duplicate_variant
+Pretilachlor 6.0+Pyrazosulfuron Ethy 0.15,duplicate_variant
+Pretilachlor 6.0+Pyrazosulfuron Ethyl 0.15,duplicate_variant
+Pretilachlor 6% + Pyrazosulfuron Ethyl 0.15 %,duplicate_variant
+Pretilachlor 6% + Pyrazosulfuron Ethyl 0.15%,duplicate_variant
+Prochloraz 23.5% + Tricyclazole 20%,duplicate_variant
+Prochloraz 24.4% + Tebuconazole 12.1%,duplicate_variant
+PROFENOFOS 40 % %+CYPERMETHRIN 4,duplicate_variant
+PROFENOFOS 40 %+CYPERMETHRIN 4,duplicate_variant
+PROFENOFOS 40% + CYPERMETHRIN 4%,duplicate_variant
+PROFENOFOS 40% + Fenpyroximate 2.5%,duplicate_variant
+PROFENOFOS 40%+ CYPERMETHRIN 4%,duplicate_variant
+PROFENOFOS 40%+CYPERMETHRIN 4%,duplicate_variant
+PROFENOFOS 40+CYPERMETHRIN 4,duplicate_variant
+PROFENOFOS 50,duplicate_variant
+Profenofos 50,duplicate_variant
+PROFENOFOS 50% + CYPERMETHRIN 4%,duplicate_variant
+Profenophos 40% + CYPERMETHRIN 4%,duplicate_variant
+Profenophos 40%+ CYPERMETHRIN 4%,duplicate_variant
+Profenophos 40+CYPERMETHRIN 4,duplicate_variant
+Profenophos 50,duplicate_variant
+Propanil 35,duplicate_variant
+Propanil 80,duplicate_variant
+Propaquizafop 10,duplicate_variant
+Propaquizafop 2.5% + Imazethapyr 3.75%,duplicate_variant
+Propaquizafop 5% + Oxyfluorfen 12%,duplicate_variant
+Propargite 42% + Hexythiazox 2%,duplicate_variant
+Propargite 42%+HEXITHIAZOX 2%,duplicate_variant
+Propargite 50% + Bifenthrin 5%,duplicate_variant
+Propargite 50+Bifenthrin 5,duplicate_variant
+PROPARGITE 57,duplicate_variant
+Propergite 57,duplicate_variant
+Propiconazole 10.7% + Tricyclazole 34.2%,duplicate_variant
+Propiconazole 10.7%+ Tricyclazole 34.2%,duplicate_variant
+Propiconazole 10.7%+Tricyclazole 34.2%,duplicate_variant
+Propiconazole 10.7+Tricyclazole 34.2,duplicate_variant
+PROPICONAZOLE 13.9% + DIFENOCONAZOLE 13.9%,duplicate_variant
+PROPICONAZOLE 13.9%+ DIFENOCONAZOLE 13.9%,duplicate_variant
+PROPICONAZOLE 13.9+DIFENOCONAZOLE 13.9,duplicate_variant
+Propiconazole 25,duplicate_variant
+PROPINEB 54.2% + TRICYCLAZOLE 15%,duplicate_variant
+PROPINEB 54.2+TRICYCLAZOLE 15,duplicate_variant
+Propineb 70,duplicate_variant
+Propoxur 1,duplicate_variant
+Propoxur 2,duplicate_variant
+Propoxur 20,duplicate_variant
+Pseudomonas flouroscens 1,duplicate_variant
+Pseudomonas flurescens 1.0,duplicate_variant
+Pymetrozine 25 %+Thiamethoxam 17.5 %+Hexaconazole 12.5,duplicate_variant
+Pymetrozine 25 +Thiamethoxam 17.5+Hexaconazole 12.5,duplicate_variant
+Pymetrozine 30% + Dinotefuran 10% + Pyraclostrobin  20%,duplicate_variant
+Pymetrozine 30% + DINOTEFURAN 10% + Pyraclostrobin 20%,duplicate_variant
+Pymetrozine 50,duplicate_variant
+Pyraclostrobin 10% + Thifluzamide 10%,duplicate_variant
+Pyraclostrobin 100,duplicate_variant
+Pyraclostrobin 100G/L,duplicate_variant
+Pyraclostrobin 20,duplicate_variant
+Pyraclostrobin 3.5% + Thiram 15% + Clothianidin 22.5%,duplicate_variant
+Pyraclostrobin 3.5+Thiram 15+Clothianidin 22.5,duplicate_variant
+Pyrazosulfuron -ethyl 10,duplicate_variant
+Pyrazosulfuron ethyl 10%,duplicate_variant
+PYRETHRUM 2,duplicate_variant
+PYRIFLUQUINAZON 20,duplicate_variant
+Pyriproxifen 0.5,duplicate_variant
+Pyriproxifen 10,duplicate_variant
+Pyriproxifen 10% + Bifenthrin 10%,duplicate_variant
+Pyriproxifen 10%+ Bifenthrin 10%,duplicate_variant
+Pyriproxifen 10+Bifenthrin 10,duplicate_variant
+Pyriproxyfen 10 %+Bifenthrin 10,duplicate_variant
+Pyriproxyfen 10,duplicate_variant
+Pyriproxyfen 10% + Bifenthrin 10%,duplicate_variant
+Pyriproxyfen 10%+Bifenthrin 10%,duplicate_variant
+Pyriproxyfen 10+Bifenthrin 10,duplicate_variant
+PYRIPROXYFEN 5 %+Diafenthiuron 25,duplicate_variant
+PYRIPROXYFEN 5% + Diafenthiuron 25%,duplicate_variant
+PYRIPROXYFEN 5% + FENPROPATHRIN 15%,duplicate_variant
+Pyriproxyfen 5%% + Diafenthiuron 25%,duplicate_variant
+PYRIPROXYFEN 5%+ Diafenthiuron 25%,duplicate_variant
+PYRIPROXYFEN 5%+Diafenthiuron 25%,duplicate_variant
+PYRIPROXYFEN 5+Diafenthiuron 25,duplicate_variant
+PYRIPROXYFEN 5+FENPROPATHRIN 15,duplicate_variant
+Pyriproxyfen 8% + Dinotefuran 5 % + Diafenthiuron 18%,duplicate_variant
+Pyriproxyfen 8% + Dinotefuran 5% + Diafenthiuron 18%,duplicate_variant
+Pyriproxyfen 8%+ Dinotefuran 5 %+ Diafenthiuron 18%,duplicate_variant
+Pyriproxyfen 8%+ Dinotefuran 5%+ Diafenthiuron 18%,duplicate_variant
+Pyriproxyfen 8+Dinotefuran 5+Diafenthiuron 18,duplicate_variant
+Pyrithiobac Sodium 10,duplicate_variant
+Pyrithiobac Sodium 4.5 w/w %+Glyphosate 60 w/w,duplicate_variant
+Pyrithiobac Sodium 6% + Quizalofop Ethyl 4%,duplicate_variant
+Pyrithiobac- Sodium 10%,duplicate_variant
+Pyroxasulfone 85,duplicate_variant
+Pyroxasulfone 85%,duplicate_variant
+Quinalphos 1.5,duplicate_variant
+Quinalphos 25,duplicate_variant
+Quizalofop Ethyl 10,duplicate_variant
+Quizalofop ethyl 10,duplicate_variant
+Quizalofop ethyl 10% + Chlorimuron ethyl 25% + Surfacant(0.2) Herbicide (Twin Pack) %,duplicate_variant
+Quizalofop ethyl 10% EC %,duplicate_variant
+Quizalofop ethyl 10% EC %+Chlorimuron ethyl 25 % WP %+Surfacant(0.2) Herbicide (Twin Pack),duplicate_variant
+Quizalofop ethyl 10% EC +Surfacant(0.2) Herbicide (Twin Pack) +Chlorimuron ethyl 25 % WP,duplicate_variant
+Quizalofop Ethyl 4 %+Oxyfluorfen 6,duplicate_variant
+Quizalofop Ethyl 4% + Oxyfluorfen 6%,duplicate_variant
+Quizalofop ethyl 5,duplicate_variant
+Quizalofop ethyl 7.5% + Imazethapyr 15%,duplicate_variant
+Quizalofop ethyl 7.5+Imazethapyr 15,duplicate_variant
+Quizalofop-ethyl 10,duplicate_variant
+Quizalofop-ethyl 10%,duplicate_variant
+Quizalofop-ethyl 5%,duplicate_variant
+Sodium acifluorfen 16.5 %+Clodinafop-Propargyl 8,duplicate_variant
+Sodium acifluorfen 16.5% + CLODINAFOP PROPARGYL 8%,duplicate_variant
+Sodium acifluorfen 16.5% + Clodinafop-Propargyl 8%,duplicate_variant
+Sodium acifluorfen 16.5+CLODINAFOP PROPARGYL 8,duplicate_variant
+Sodium paranitrophenolate 0.3,duplicate_variant
+Spinetoram 11.7,duplicate_variant
+Spinosad 2.5,duplicate_variant
+Spinosad 45,duplicate_variant
+Spinoteram 5.66 %+Methoxyfenozide 28.3,duplicate_variant
+Spiromesifen 22.9,duplicate_variant
+Spirotetramat 11.01% + Imidacloprid 11.01%,duplicate_variant
+Spirotetramat 15.31,duplicate_variant
+Streptomycin Sulphate %+Tetracycline Hydrochloride,duplicate_variant
+Streptomycin Sulphate +Tetracycline Hydrochloride,duplicate_variant
+STREPTOMYCIN SULPHATE 90+TETRACYCLINHYDROCLORIDE 10,duplicate_variant
+Sulfentrazone 28% + Clomazone 30%,duplicate_variant
+Sulfentrazone 39.6,duplicate_variant
+Sulfosulfuron 75,duplicate_variant
+Sulfosulfuron 75% + Metsulfuron Methyl 5%,duplicate_variant
+Sulfosulfuron 75%+ Metsulfuron Methyl 5%,duplicate_variant
+Sulfosulfuron 75+Metsulfuron Methyl 5,duplicate_variant
+Sulphur 40,duplicate_variant
+Sulphur 58.5% w/w (84% w/v)% + Azoxystrobin 4.2% w/w  (6% w/v)%,duplicate_variant
+Sulphur 80,duplicate_variant
+Sulphur 85,duplicate_variant
+Tebuconazole 10% + Sulphur 65%,duplicate_variant
+Tebuconazole 10%+ Sulphur 65%,duplicate_variant
+Tebuconazole 10%+Sulphur 65%,duplicate_variant
+Tebuconazole 10+Sulphur 65,duplicate_variant
+Tebuconazole 15% + Zineb 57%,duplicate_variant
+Tebuconazole 2,duplicate_variant
+Tebuconazole 25.9,duplicate_variant
+Tebuconazole 25,duplicate_variant
+Tebuconazole 38.39,duplicate_variant
+Tebuconazole 5.36,duplicate_variant
+Tebuconazole 5.4,duplicate_variant
+Tebuconazole 50% + Trifloxystrobin 25%,duplicate_variant
+Tebuconazole 50%+Trifloxystrobin 25%,duplicate_variant
+Tebuconazole 6.7 %+Captan 26.9,duplicate_variant
+Tebuconazole 6.7% + Captan 26.9%,duplicate_variant
+Tebuconazole 6.7%+ Captan 26.9%,duplicate_variant
+Tebuconazole 6.7+Captan 26.9,duplicate_variant
+TEBUFENPYRAD 20%,duplicate_variant
+Tembotrione 34.4,duplicate_variant
+Temephos 1,duplicate_variant
+Temephos 50,duplicate_variant
+Tetraconazole 3.8,duplicate_variant
+Thiacloprid 21.7,duplicate_variant
+THIAMETHOXAM 0.9 %+FIPRONIL 0.2,duplicate_variant
+THIAMETHOXAM 0.9% + FIPRONIL 0.2%,duplicate_variant
+THIAMETHOXAM 0.9%+ FIPRONIL 0.2%,duplicate_variant
+THIAMETHOXAM 0.9+FIPRONIL 0.2,duplicate_variant
+THIAMETHOXAM 0.9+FIPRONIL GR 0.2,duplicate_variant
+Thiamethoxam 1.0 %+Chlorantraniliprole 0.5,duplicate_variant
+Thiamethoxam 1.0% + Chlorantraniliprole 0.5%,duplicate_variant
+Thiamethoxam 1.0%+ Chlorantraniliprole 0.5%,duplicate_variant
+Thiamethoxam 1.0%+Chlorantraniliprole 0.5%,duplicate_variant
+Thiamethoxam 1.0+Chlorantraniliprole 0.5,duplicate_variant
+Thiamethoxam 12.6 %+Lambda-Cyhalothrin 9.5,duplicate_variant
+Thiamethoxam 12.6% + Lambda cyhalothrin 9.5%,duplicate_variant
+Thiamethoxam 12.6% + Lambda-Cyhalothrin 9.5%,duplicate_variant
+Thiamethoxam 12.6%+ Lambda cyhalothrin 9.5%,duplicate_variant
+Thiamethoxam 12.6%+ Lambda-Cyhalothrin 9.5%,duplicate_variant
+Thiamethoxam 12.6%+Lambda-Cyhalothrin 9.5%,duplicate_variant
+Thiamethoxam 12.6+Lambda cyhalothrin 9.5,duplicate_variant
+Thiamethoxam 12.6+Lambda-Cyhalothrin 9.5,duplicate_variant
+THIAMETHOXAM 25,duplicate_variant
+Thiamethoxam 30,duplicate_variant
+Thiamethoxam 70,duplicate_variant
+Thiamethoxam 75,duplicate_variant
+Thifluzamide 24,duplicate_variant
+Thiocyclam hydrogen oxalate 4,duplicate_variant
+Thiocyclam hydrogen oxalate 50,duplicate_variant
+Thiodicarb 75,duplicate_variant
+Thiomethoxam 25,duplicate_variant
+Thiomethoxam 30,duplicate_variant
+Thiomethoxam 75,duplicate_variant
+Thiophanate methyl 38% + Kasugamycin 2.21%,duplicate_variant
+Thiophanate methyl 41.7,duplicate_variant
+Thiophanate-methyl 450 %+Pyraclostrobin 50,duplicate_variant
+Thiophanate-methyl 450 G/L+Pyraclostrobin 50,duplicate_variant
+Thiophanate-methyl 450% + Pyraclostrobin 50%,duplicate_variant
+Thiophanate-methyl 70,duplicate_variant
+Thiophanate-methyl 70%,duplicate_variant
+Thiram 40,duplicate_variant
+Thiram 75,duplicate_variant
+Tolfenpyrad 15,duplicate_variant
+Tolfenpyrad 15 % EC for indigenous manufacture%,duplicate_variant
+Tolfenpyrad 15%,duplicate_variant
+Tolfenpyrad 15% + Bifenthrin 7.5 %,duplicate_variant
+Tolfenpyrad 15% + Bifenthrin 7.5%,duplicate_variant
+Topramezone 336,duplicate_variant
+Transfluthrin 0.03,duplicate_variant
+Transfluthrin 0.88,duplicate_variant
+TRANSFLUTHRIN 1.0+Cypermethrin 0.25,duplicate_variant
+Transfluthrin 1.2,duplicate_variant
+Transfluthrin 1.6,duplicate_variant
+Transfluthrin 1,duplicate_variant
+Transfluthrin 12.0,duplicate_variant
+Transfluthrin 20,duplicate_variant
+TRIACONTANOL 0.05,duplicate_variant
+Triacontanol 0.1,duplicate_variant
+triacontanol ec 0.05,duplicate_variant
+TRIACONTANOL EW 0.1,duplicate_variant
+Triacontanol EW 0.1,duplicate_variant
+TRIACONTANOL EW 0.1%,duplicate_variant
+TRIACONTANOL GR 0.05,duplicate_variant
+Triacontanol GR 0.05,duplicate_variant
+TRIACONTANOL GR 0.05%,duplicate_variant
+TRIADIMEFON 25,duplicate_variant
+Trichoderma harzianum 1.0,duplicate_variant
+Trichoderma harzianum 2.0,duplicate_variant
+TRICHODERMA VIRIDE 1.5,duplicate_variant
+Trichoderma viride 1.5,duplicate_variant
+TRICHODERMA VIRIDE 1.5%,duplicate_variant
+Tricontanol 0.1,duplicate_variant
+Tricontanol EC 0.05,duplicate_variant
+Tricontanol ew 0.1,duplicate_variant
+TRICYCLAZOLE 18% + MANCOZEB 62%,duplicate_variant
+TRICYCLAZOLE 18% + TEBUCONAZOLE 14.4%,duplicate_variant
+TRICYCLAZOLE 18+MANCOZEB 62,duplicate_variant
+TRICYCLAZOLE 20.4%+ AZOXYSTROBIN 6.8%,duplicate_variant
+TRICYCLAZOLE 20.4+AZOXYSTROBIN 6.8,duplicate_variant
+Tricyclazole 45 %+Hexaconazole 10,duplicate_variant
+Tricyclazole 45% + Hexaconazole 10%,duplicate_variant
+Tricyclazole 45+Hexaconazole 10,duplicate_variant
+Tricyclazole 70,duplicate_variant
+Tricyclazole 75,duplicate_variant
+Triflumezopyrim 10,duplicate_variant
+TRIFLUMEZOPYRIM 20,duplicate_variant
+Trifluralin 48,duplicate_variant
+Validamycin 3,duplicate_variant
+Verticillium lecanii 1.15,duplicate_variant
+Verticilliumlecanii 1.5,duplicate_variant
+ZINC PHOPHIDE 2,duplicate_variant
+Zinc Phosphide 2,duplicate_variant
+Zinc Phosphide 80,duplicate_variant
+Zineb 75,duplicate_variant
+Ziram 27,duplicate_variant
+Ziram 80,duplicate_variant

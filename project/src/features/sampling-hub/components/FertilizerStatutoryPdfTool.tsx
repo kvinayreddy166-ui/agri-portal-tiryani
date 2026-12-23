@@ -1628,8 +1628,8 @@ export function FertilizerStatutoryPdfTool({ onClose }: { onClose: () => void })
                 <FlaskConical className="h-5 w-5" />
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-[10px] font-black uppercase tracking-widest text-white/75">Fertilizer sampling</p>
-                <h2 className="max-w-full whitespace-normal text-base font-black leading-tight text-white sm:text-lg">Generate FORM J / FORM K / FORM P</h2>
+                <p className="text-[11px] font-extrabold uppercase tracking-widest text-amber-300">Fertilizer Sampling</p>
+                <h2 className="max-w-full whitespace-normal text-base font-bold leading-snug tracking-tight text-white sm:text-lg">Generate FORM J / FORM K / FORM P</h2>
               </div>
             </div>
             <div className="relative flex shrink-0 items-center gap-1.5">
@@ -1671,7 +1671,7 @@ export function FertilizerStatutoryPdfTool({ onClose }: { onClose: () => void })
                 <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-500/10">
                   <Save className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-300" />
                 </div>
-                <p className="text-[10px] font-black uppercase tracking-widest text-emerald-700 dark:text-emerald-300">SAVED DRAFTS</p>
+                <p className="text-xs font-semibold text-emerald-800 dark:text-emerald-300">Saved Drafts</p>
               </div>
               {savedDrafts.length === 0 ? (
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -2421,7 +2421,7 @@ function FieldSection({ title, children, color = 'slate', onReset, isCollapsible
                   <SectionIcon className="h-3.5 w-3.5" />
                 </span>
               )}
-              <h3 className={`text-sm font-black ${headerColors[color]}`}>{title}</h3>
+              <h3 className={`text-sm font-extrabold uppercase tracking-wide ${headerColors[color]}`}>{title}</h3>
             </div>
             {subtitle && <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{subtitle}</p>}
           </div>
@@ -2436,14 +2436,14 @@ function FieldSection({ title, children, color = 'slate', onReset, isCollapsible
             </button>
           )}
         </div>
-        {!isCollapsed && <div className="grid gap-2">{children}</div>}
+        {!isCollapsed && <div className="grid gap-2.5">{children}</div>}
       </div>
     );
   }
   
   return (
-    <div className={`rounded-lg border ${colorStyles[color]} bg-white p-3 shadow-sm dark:bg-slate-900`}>
-      <div className={`flex items-center justify-between mb-2.5 pb-2 border-b ${dividerStyles[color]}`}>
+    <div className={`rounded-xl border ${colorStyles[color]} bg-white p-4 shadow-sm transition-shadow hover:shadow-md dark:bg-slate-900`}>
+      <div className={`mb-3.5 flex items-center justify-between border-b pb-2.5 ${dividerStyles[color]}`}>
         <div className="flex-1">
           <div className="flex items-center gap-2">
             {isCollapsible && onToggle && (
@@ -2461,7 +2461,7 @@ function FieldSection({ title, children, color = 'slate', onReset, isCollapsible
                 <SectionIcon className="h-3.5 w-3.5" />
               </span>
             )}
-            <h3 className={`text-sm font-black ${headerColors[color]}`}>{title}</h3>
+            <h3 className={`text-sm font-extrabold uppercase tracking-wide ${headerColors[color]}`}>{title}</h3>
           </div>
           {subtitle && <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{subtitle}</p>}
         </div>
@@ -2476,7 +2476,7 @@ function FieldSection({ title, children, color = 'slate', onReset, isCollapsible
           </button>
         )}
       </div>
-      {!isCollapsed && <div className="grid gap-2">{children}</div>}
+      {!isCollapsed && <div className="grid gap-2.5">{children}</div>}
     </div>
   );
 }
@@ -2540,7 +2540,7 @@ function PdfInput({
   values: FertilizerPdfValues;
 }) {
   const commonClass =
-    'w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-sm text-slate-950 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-100 dark:border-slate-700 dark:bg-slate-800/60 dark:text-white dark:focus:bg-slate-800 dark:focus:ring-emerald-900/40';
+    'w-full rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-500/15 dark:border-slate-700 dark:bg-slate-800/60 dark:text-white dark:placeholder:text-slate-500 dark:focus:bg-slate-800 dark:focus:ring-emerald-500/20';
 
   const displayLabel = field.dynamicLabel && values?.designation === 'Asst. Director of Agriculture' && field.key === 'mandal'
     ? 'Division'
@@ -2669,7 +2669,7 @@ function PdfInput({
   if (field.key === 'manualDivision') {
     return (
       <div data-field-key={field.key}>
-        <div className="mb-0.5 flex items-center justify-between gap-2 text-[11px] font-black tracking-wide text-slate-600 dark:text-slate-300">
+        <div className="mb-1 flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wide text-slate-700 dark:text-slate-200">
           <span>{displayLabel}</span>
         </div>
         <DivisionPicker
@@ -2727,7 +2727,7 @@ function PdfInput({
 
   return (
     <div data-field-key={field.key} data-validate-skip={field.key === 'composition' ? '' : undefined} className={field.type === 'textarea' ? 'sm:col-span-2' : ''}>
-      <div className="mb-0.5 flex items-center justify-between gap-2 text-[11px] font-black tracking-wide text-slate-600 dark:text-slate-300">
+      <div className="mb-1 flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wide text-slate-700 dark:text-slate-200">
         <span>{displayLabel}</span>
         {field.type === 'date' && value ? (
           <DateClearButton onClick={() => onChange('')} />

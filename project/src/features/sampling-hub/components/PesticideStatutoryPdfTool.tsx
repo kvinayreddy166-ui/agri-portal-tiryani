@@ -44,6 +44,10 @@ import { useDealers, dealerAddressLine } from '../../../shared/hooks/useDealers'
 import { DealerPartySelect } from '../../../shared/components/DealerPartySelect';
 import { useSampleTargets } from '../../../shared/hooks/useSampleTargets';
 import { SampleTargetSelect } from './SampleTargetSelect';
+import { TechnicalNameSearchInput } from './TechnicalNameSearchInput';
+import { ManufacturerSearchInput } from './ManufacturerSearchInput';
+import type { CibrcFormulation } from '../data/cibrcFormulationsData';
+import type { OlmsManufacturer } from '../data/olmsManufacturersData';
 import type { Dealer } from '../../../shared/types/database';
 type FieldConfig = {
   key: keyof PesticidePdfValues;
@@ -78,43 +82,71 @@ const formulationTypeOptions = [
   { label: 'AF', value: 'AF' },
   { label: 'AI', value: 'AI' },
   { label: 'AS', value: 'AS' },
+  { label: 'Aerosol', value: 'Aerosol' },
+  { label: 'Anti Insect Enamel', value: 'Anti Insect Enamel' },
+  { label: 'Aqueous', value: 'Aqueous' },
   { label: 'B', value: 'B' },
   { label: 'BB', value: 'BB' },
   { label: 'BR', value: 'BR' },
+  { label: 'Bait', value: 'Bait' },
+  { label: 'Block Bait', value: 'Block Bait' },
   { label: 'C', value: 'C' },
+  { label: 'CB', value: 'CB' },
   { label: 'CG', value: 'CG' },
+  { label: 'CL', value: 'CL' },
   { label: 'CM', value: 'CM' },
   { label: 'CS', value: 'CS' },
+  { label: 'Chalk', value: 'Chalk' },
+  { label: 'Coil', value: 'Coil' },
   { label: 'D', value: 'D' },
   { label: 'DC', value: 'DC' },
   { label: 'DF', value: 'DF' },
   { label: 'DP', value: 'DP' },
   { label: 'DS', value: 'DS' },
+  { label: 'Dust', value: 'Dust' },
   { label: 'E', value: 'E' },
   { label: 'EC', value: 'EC' },
   { label: 'ES', value: 'ES' },
+  { label: 'EU', value: 'EU' },
   { label: 'EW', value: 'EW' },
   { label: 'F', value: 'F' },
+  { label: 'FF', value: 'FF' },
   { label: 'FL', value: 'FL' },
   { label: 'FS', value: 'FS' },
   { label: 'FU', value: 'FU' },
+  { label: 'Flow', value: 'Flow' },
+  { label: 'Flowable', value: 'Flowable' },
   { label: 'G', value: 'G' },
   { label: 'GL', value: 'GL' },
   { label: 'GR', value: 'GR' },
+  { label: 'Gel', value: 'Gel' },
+  { label: 'Gel Bait', value: 'Gel Bait' },
+  { label: 'HN', value: 'HN' },
   { label: 'L', value: 'L' },
   { label: 'LC', value: 'LC' },
+  { label: 'LF', value: 'LF' },
+  { label: 'LLIN', value: 'LLIN' },
   { label: 'LS', value: 'LS' },
   { label: 'LV', value: 'LV' },
   { label: 'M', value: 'M' },
+  { label: 'MC', value: 'MC' },
   { label: 'ME', value: 'ME' },
   { label: 'MTF', value: 'MTF' },
+  { label: 'MUP', value: 'MUP' },
+  { label: 'Mat', value: 'Mat' },
   { label: 'OD', value: 'OD' },
+  { label: 'OL', value: 'OL' },
+  { label: 'OP', value: 'OP' },
+  { label: 'OS', value: 'OS' },
   { label: 'P', value: 'P' },
   { label: 'PA', value: 'PA' },
   { label: 'PGP', value: 'PGP' },
   { label: 'PGR', value: 'PGR' },
   { label: 'PS', value: 'PS' },
+  { label: 'Paste', value: 'Paste' },
+  { label: 'Powder', value: 'Powder' },
   { label: 'RB', value: 'RB' },
+  { label: 'RB Gel', value: 'RB Gel' },
   { label: 'RTU', value: 'RTU' },
   { label: 'S', value: 'S' },
   { label: 'SC', value: 'SC' },
@@ -123,11 +155,16 @@ const formulationTypeOptions = [
   { label: 'SG', value: 'SG' },
   { label: 'SL', value: 'SL' },
   { label: 'SP', value: 'SP' },
+  { label: 'Smoke Generator', value: 'Smoke Generator' },
+  { label: 'Spray', value: 'Spray' },
   { label: 'TB', value: 'TB' },
   { label: 'TC', value: 'TC' },
   { label: 'TK', value: 'TK' },
+  { label: 'Tablet', value: 'Tablet' },
+  { label: 'Termite Bait', value: 'Termite Bait' },
   { label: 'ULV', value: 'ULV' },
   { label: 'VP', value: 'VP' },
+  { label: 'Vaporizer', value: 'Vaporizer' },
   { label: 'W', value: 'W' },
   { label: 'WDG', value: 'WDG' },
   { label: 'WG', value: 'WG' },
@@ -140,6 +177,12 @@ const formulationTypeOptions = [
   { label: 'ZC', value: 'ZC' },
   { label: 'Others', value: 'Others' },
 ];
+
+const KNOWN_FORMULATION_MAP = new Map(
+  formulationTypeOptions
+    .filter((opt) => opt.value !== 'Others')
+    .map((opt) => [opt.value.toUpperCase(), opt.value])
+);
 
 const fieldSections: { title: string; fields: FieldConfig[] }[] = [
   {
@@ -224,6 +267,59 @@ export function PesticideStatutoryPdfTool({ onClose }: { onClose: () => void }) 
       dealerAddress: dealerAddressLine(dealer),
       authorizationLicenseNumber: dealer.license_number || current.authorizationLicenseNumber,
       licenseDate: dealer.issue_date || current.licenseDate,
+    }));
+  };
+
+  const applyCibrcFormulationSelect = (item: CibrcFormulation) => {
+    setValues((current) => {
+      const next = { ...current, technicalName: item.technicalName };
+      const isCombo = isCombinationProduct(item.technicalName);
+      const techNames = extractIngredientNames(item.technicalName);
+      const concParts = item.activeIngredient
+        ? item.activeIngredient.split('+').map((part) => part.trim()).filter(Boolean)
+        : [];
+
+      if (isCombo && techNames.length > 0) {
+        const newActiveIngredients: ActiveIngredient[] = techNames.map((name, index) => ({
+          name: name.trim(),
+          concentration: concParts[index] || '',
+        }));
+        next.activeIngredients = newActiveIngredients;
+        next.activeIngredient = buildActiveIngredientString(newActiveIngredients);
+      } else {
+        const concentration = item.activeIngredient || '';
+        next.activeIngredients = [{ name: '', concentration }];
+        next.activeIngredient = concentration;
+      }
+
+      if (item.formulationType) {
+        const matchedValue = KNOWN_FORMULATION_MAP.get(item.formulationType.trim().toUpperCase());
+        if (matchedValue) {
+          next.formulationType = matchedValue;
+          next.manualFormulationType = '';
+        } else {
+          next.formulationType = 'Others';
+          next.manualFormulationType = item.formulationType.trim();
+        }
+      }
+
+      return next;
+    });
+  };
+
+  const applyOlmsManufacturerSelect = (item: OlmsManufacturer) => {
+    const addr = item.completeAddress.trim();
+    const formatted =
+      addr && !addr.toLowerCase().startsWith(item.manufacturerName.trim().toLowerCase())
+        ? `${item.manufacturerName}, ${addr}`
+        : addr || item.manufacturerName;
+
+    setValues((current) => ({
+      ...current,
+      manufacturedBy: formatted,
+      marketedBy: formatted,
+      distributorName: formatted,
+      manufacturingLicenseNumber: item.licenseId || current.manufacturingLicenseNumber,
     }));
   };
   const draftsKey = user ? `${DRAFTS_KEY}_${user.id}` : DRAFTS_KEY;
@@ -1033,8 +1129,8 @@ export function PesticideStatutoryPdfTool({ onClose }: { onClose: () => void }) 
               <Bug className="h-5 w-5" />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="text-[10px] font-black uppercase tracking-widest text-white/75">Pesticide sampling</p>
-              <h2 className="max-w-full whitespace-normal text-base font-black leading-tight text-white sm:text-lg">Generate FORM V(C) / V(D) / V(E) / Docket Sheet</h2>
+              <p className="text-[11px] font-extrabold uppercase tracking-widest text-amber-300">Pesticide Sampling</p>
+              <h2 className="max-w-full whitespace-normal text-base font-bold leading-snug tracking-tight text-white sm:text-lg">Generate FORM V(C) / V(D) / V(E) & Docket Sheet</h2>
             </div>
           </div>
           <div className="relative flex shrink-0 items-center gap-1.5">
@@ -1076,7 +1172,7 @@ export function PesticideStatutoryPdfTool({ onClose }: { onClose: () => void }) 
               <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-500/10">
                 <Save className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-300" />
               </div>
-              <p className="text-[10px] font-black uppercase tracking-widest text-emerald-700 dark:text-emerald-300">SAVED DRAFTS</p>
+              <p className="text-xs font-semibold text-emerald-800 dark:text-emerald-300">Saved Drafts</p>
             </div>
             {savedDrafts.length === 0 ? (
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1125,7 +1221,7 @@ export function PesticideStatutoryPdfTool({ onClose }: { onClose: () => void }) 
           {previewError && <div className="mb-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs font-bold text-red-700 dark:border-red-800 dark:bg-red-950/40 dark:text-red-300">{previewError}</div>}
           {message && <div className="mb-2 rounded-lg border border-red-600 bg-white px-3 py-2 text-xs font-bold text-red-600 dark:border-red-800 dark:bg-slate-900 dark:text-red-300">{message}</div>}
 
-          <div className="grid gap-3">
+          <div className="grid gap-4">
             {sections.map((section) => {
               const colorMap: Record<string, 'emerald' | 'blue' | 'amber' | 'slate' | 'purple'> = {
                 'INSPECTOR DETAILS': 'emerald',
@@ -1307,6 +1403,34 @@ export function PesticideStatutoryPdfTool({ onClose }: { onClose: () => void }) 
                       const fieldValue = values[field.key];
                       if (typeof fieldValue !== 'string') {
                         return null;
+                      }
+
+                      if (field.key === 'technicalName') {
+                        return (
+                          <PdfInput
+                            key={field.key}
+                            field={field}
+                            value={fieldValue}
+                            onChange={(value) => setField(field.key, value)}
+                            onSelectFormulation={applyCibrcFormulationSelect}
+                            options={fieldOptions}
+                            values={values}
+                          />
+                        );
+                      }
+
+                      if (field.key === 'manufacturedBy') {
+                        return (
+                          <PdfInput
+                            key={field.key}
+                            field={field}
+                            value={fieldValue}
+                            onChange={(value) => setField(field.key, value)}
+                            onSelectManufacturer={applyOlmsManufacturerSelect}
+                            options={fieldOptions}
+                            values={values}
+                          />
+                        );
                       }
                       
                       // Show a calculator icon after stockAfterSampling field that opens the calculation modal
@@ -1579,25 +1703,39 @@ function FieldSection({ title, children, color = 'slate', onReset }: { title: st
     purple: 'border-purple-300 bg-purple-100 text-purple-600 hover:bg-purple-200 dark:border-purple-700 dark:bg-purple-900/40 dark:text-purple-300 dark:hover:bg-purple-900/60',
   };
   
+  const sectionLabels: Record<string, { label: string; subtitle: string }> = {
+    'INSPECTOR DETAILS': { label: 'Inspector Details', subtitle: 'Officer credentials & collection jurisdiction' },
+    'PRODUCT DETAILS': { label: 'Product Details', subtitle: 'Search registered CIB&RC formulations or enter manually' },
+    'MANUFACTURER DETAILS': { label: 'Manufacturer Details', subtitle: 'Manufacturing unit, license & batch dates' },
+    'DEALER DETAILS': { label: 'Dealer Details', subtitle: 'Licensee firm, address & authorization details' },
+  };
+  const displayMeta = sectionLabels[title];
+
   return (
-    <div className={`rounded-lg border ${colorStyles[color]} bg-white p-3 shadow-sm dark:bg-slate-900`}>
-      <div className={`flex items-center justify-between mb-2.5 pb-2 border-b ${dividerStyles[color]}`}>
-        <div className="flex items-center gap-2">
+    <div className={`rounded-xl border ${colorStyles[color]} bg-white p-4 shadow-sm transition-shadow hover:shadow-md dark:bg-slate-900`}>
+      <div className={`mb-3.5 flex items-center justify-between border-b pb-2.5 ${dividerStyles[color]}`}>
+        <div className="flex items-center gap-2.5">
           {SectionIcon && (
-            <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md ${SECTION_ICON_CHIP[color]}`}>
+            <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${SECTION_ICON_CHIP[color]}`}>
               <SectionIcon className="h-3.5 w-3.5" />
             </span>
           )}
-          <h3 className={`text-sm font-black ${headerColors[color]}`}>{title}</h3>
+          <div>
+            <h3 className={`text-sm font-extrabold uppercase tracking-wide ${headerColors[color]}`}>{displayMeta?.label || title}</h3>
+            {displayMeta?.subtitle && (
+              <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">{displayMeta.subtitle}</p>
+            )}
+          </div>
         </div>
         {onReset && (
           <button
             type="button"
             onClick={onReset}
-            className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border ${iconButtonColors[color]}`}
-            title={`Reset ${title}`}
+            className={`inline-flex h-7 shrink-0 items-center justify-center gap-1 rounded-lg border px-2 text-[11px] font-semibold transition ${iconButtonColors[color]}`}
+            title={`Reset ${displayMeta?.label || title}`}
           >
-            <RotateCcw className="h-3.5 w-3.5" />
+            <RotateCcw className="h-3 w-3" />
+            <span className="hidden sm:inline">Reset</span>
           </button>
         )}
       </div>
@@ -1606,12 +1744,23 @@ function FieldSection({ title, children, color = 'slate', onReset }: { title: st
   );
 }
 
-function PdfInput({ field, value, onChange, options, values }: { field: FieldConfig; value: string; onChange: (value: string) => void; options?: { label: string; value: string }[]; values?: PesticidePdfValues }) {
-  const commonClass = 'w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-sm text-slate-950 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-100 dark:border-slate-700 dark:bg-slate-800/60 dark:text-white dark:focus:bg-slate-800 dark:focus:ring-emerald-900/40';
-  
-  const displayLabel = field.dynamicLabel && values?.designation === 'Asst. Director of Agriculture' && field.key === 'mandal'
+function PdfInput({ field, value, onChange, onSelectFormulation, onSelectManufacturer, options, values }: { field: FieldConfig; value: string; onChange: (value: string) => void; onSelectFormulation?: (item: CibrcFormulation) => void; onSelectManufacturer?: (item: OlmsManufacturer) => void; options?: { label: string; value: string }[]; values?: PesticidePdfValues }) {
+  const commonClass = 'w-full rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-500/15 dark:border-slate-700 dark:bg-slate-800/60 dark:text-white dark:placeholder:text-slate-500 dark:focus:bg-slate-800 dark:focus:ring-emerald-500/20';
+
+  const toReadableLabel = (raw: string) =>
+    raw
+      .toLowerCase()
+      .replace(/\b\w/g, (ch) => ch.toUpperCase())
+      .replace(/\bNo\.?\b/g, 'No.')
+      .replace(/\bId\b/g, 'ID')
+      .replace(/\bP\.T\.L\.\b/g, 'P.T.L.')
+      .replace(/\bC & Da\b/g, 'C & DA')
+      .replace(/\bA\.O\.\/A\.D\.A\.\/D\.D\.A\b/g, 'A.O./A.D.A./D.D.A');
+
+  const rawLabel = field.dynamicLabel && values?.designation === 'Asst. Director of Agriculture' && field.key === 'mandal'
     ? 'DIVISION'
     : field.label;
+  const displayLabel = toReadableLabel(rawLabel);
   
   const selectOptions = options || field.options || [];
 
@@ -1632,7 +1781,23 @@ function PdfInput({ field, value, onChange, options, values }: { field: FieldCon
     );
   }
 
-  const inputElement = field.type === 'textarea' ? (
+  const inputElement = field.key === 'technicalName' && onSelectFormulation ? (
+    <TechnicalNameSearchInput
+      value={value}
+      onChange={onChange}
+      onSelect={onSelectFormulation}
+      placeholder={field.placeholder}
+      className={commonClass}
+    />
+  ) : field.key === 'manufacturedBy' && onSelectManufacturer ? (
+    <ManufacturerSearchInput
+      value={value}
+      onChange={onChange}
+      onSelect={onSelectManufacturer}
+      placeholder={field.placeholder}
+      className={commonClass}
+    />
+  ) : field.type === 'textarea' ? (
     <textarea value={value} onChange={(event) => onChange(event.target.value)} rows={2} placeholder={field.placeholder} className={commonClass} />
   ) : field.type === 'select' ? (
     <select value={value} onChange={(event) => onChange(event.target.value)} className={commonClass}>
@@ -1647,22 +1812,27 @@ function PdfInput({ field, value, onChange, options, values }: { field: FieldCon
 
   return (
     <div data-field-key={field.key} data-validate-skip={field.key === 'otherInformation' ? '' : undefined} className={field.type === 'textarea' ? 'sm:col-span-2' : ''}>
-      <div className="mb-0.5 flex items-center justify-between gap-2 text-[11px] font-black tracking-wide text-slate-600 dark:text-slate-300">
+      <div className="mb-1 flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wide text-slate-700 dark:text-slate-200">
         <span>{displayLabel}</span>
         {field.type === 'date' && value ? (
           <DateClearButton onClick={() => onChange('')} />
         ) : null}
       </div>
       {field.key === 'dealerAddress' && (
-        <span className="mb-1 block text-[10px] font-semibold leading-tight text-slate-400 dark:text-slate-500">
+        <span className="mb-1.5 block text-[10px] font-medium leading-tight text-slate-400 dark:text-slate-500">
           {(isAssistantDirectorOfAgriculture((values?.designation ?? "")) ? effectiveLocationValue((values?.sampleDrawingMandal ?? ""), (values?.manualPlaceOfCollection ?? "")) : effectiveLocationValue((values?.mandal ?? ""), (values?.manualMandal ?? ""))) || 'Mandal'} Mandal,<br />
           {effectiveLocationValue((values?.district ?? ""), (values?.manualDistrict ?? "")) || 'District'} District. (auto-added)
         </span>
       )}
             {inputElement}
       {field.key === 'technicalName' && (
-        <span className="mt-1 block text-[10px] font-bold leading-tight text-red-600 dark:text-red-400">
-          [Enter only technical name. Do not enter formulation / active ingredient % in this field.]
+        <span className="mt-1.5 block text-[10px] font-medium leading-tight text-emerald-700/80 dark:text-emerald-400/90">
+          Type to search registered formulations — selecting auto-fills Active Ingredient % and Formulation Type. Enter only the technical name.
+        </span>
+      )}
+      {field.key === 'manufacturedBy' && (
+        <span className="mt-1.5 block text-[10px] font-medium leading-tight text-blue-700/80 dark:text-blue-400/90">
+          Search by name, city, or license — auto-fills address &amp; license no.
         </span>
       )}
     </div>
