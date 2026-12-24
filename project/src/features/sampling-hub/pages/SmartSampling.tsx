@@ -143,9 +143,11 @@ export function SamplingHub() {
           <button
             type="button"
             onClick={openTool}
-            className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-emerald-800 to-emerald-700 px-4 py-2 text-xs sm:text-sm font-black text-white shadow-sm shadow-emerald-950/20 transition hover:from-emerald-900 hover:to-emerald-800 hover:shadow-md"
+            className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-transparent bg-gradient-to-r from-emerald-800 to-emerald-700 px-3.5 py-2 text-xs sm:text-sm font-black text-white shadow-sm shadow-emerald-950/20 transition hover:from-emerald-900 hover:to-emerald-800 hover:shadow-md"
           >
-            <FileText className="h-4 w-4" />
+            <span className="flex h-6 w-6 items-center justify-center rounded-md bg-white/15 text-white shadow-sm">
+              <FileText className="h-3.5 w-3.5" />
+            </span>
             {t('Start New Sample Drawal', 'కొత్త నమూనా డ్రాయింగ్‌ను ప్రారంభించండి')}
           </button>
         </div>
@@ -197,8 +199,8 @@ export function SamplingHub() {
                       <Sprout className="h-5 w-5" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="text-[10px] font-black uppercase tracking-widest text-white/75">Seed sampling</p>
-                      <h2 className="max-w-full whitespace-normal text-base font-black leading-tight text-white sm:text-lg">Generate FORM II / FORM V / FORM VI / FORM VIII</h2>
+                      <p className="text-[11px] font-extrabold uppercase tracking-widest text-amber-300">Seed Sampling</p>
+                      <h2 className="max-w-full whitespace-normal text-base font-bold leading-snug tracking-tight text-white sm:text-lg">Generate FORM II / FORM V / FORM VI / FORM VIII</h2>
                     </div>
                   </div>
                   <div className="relative flex shrink-0 items-center gap-1.5">

@@ -8,6 +8,8 @@ import { DateClearButton } from '../../../shared/components/ui/DateInput';
 import { ConfirmDialog } from '../../../shared/components/ui/ConfirmDialog';
 import { FilePreviewModal } from '../../../shared/components/ui/FilePreviewModal';
 import { SeedCoveringLetterModal } from '../components/SeedCoveringLetterModal';
+import { SeedCompanySearchInput } from '../components/SeedCompanySearchInput';
+import { SeedVarietySearchInput } from '../components/SeedVarietySearchInput';
 import {
   QUALIFICATION_OPTIONS,
   TELANGANA_DISTRICTS,
@@ -42,7 +44,23 @@ const PDF_TITLE_SIZE = 16;
 const PDF_SUBTITLE_SIZE = 14;
 const FORM_II_COTTON_QUANTITY = '25 G * 3';
 
-const cropOptions = ['Bajra', 'Bengalgram', 'Blackgram', 'Castor', 'Cotton', 'Cowpea', 'Greengram', 'Groundnut', 'Maize', 'Paddy', 'Redgram', 'Safflower', 'Sesamum', 'Sorghum', 'Soybean', 'Sunflower', 'Other'];
+const cropOptions = [
+  'Amaranthus', 'Arhar', 'Ash Gourd', 'Bajra', 'Bajra Napier', 'Barley', 'Barnyardmillet',
+  'Basil', 'Beet Root', 'Bengalgram', 'Bhendi', 'Bitter Gourd', 'Blackgram', 'Bottle Gourd',
+  'Brinjal', 'Broccoli', 'Buckwheat', 'Cabbage', 'Cantaloupe', 'Capsicum', 'Cardamom',
+  'Carrot', 'Castor', 'Cauliflower', 'Celery', 'Chilli', 'Chive', 'Cluster Bean',
+  'Coriander', 'Cotton', 'Cowpea', 'Cucumber', 'Daincha', 'Dodamillet', 'Dolichos Bean',
+  'Drumstick', 'Exotic Herbs', 'Fenugreek', 'Field Bean', 'Fodder Bajra', 'Fodder Cowpea',
+  'Fodder Jowar', 'Fodder Maize', 'French Bean', 'Garden Pea', 'Gaur Cluster Bean',
+  'Greengram', 'Groundnut', 'Hedge Lucerne', 'Horse Gram', 'Jute', 'Khol Khol', 'Khulfa',
+  'Kohl Rabi', 'Korra', 'Lentil', 'Lettuce', 'Little Millet', 'Lucerne', 'Maize',
+  'Maize Babycorn', 'Marigold', 'Mesta', 'Musk Melon', 'Mustard', 'Onion', 'Paddy',
+  'Papaya', 'Pea', 'Pilli Pesara', 'Pole Bean', 'Potato', 'Prosomillet', 'Pumpkin',
+  'Radish', 'Ragi', 'Rapeseed', 'Redgram', 'Ricebean', 'Ridge Gourd', 'Rosemary',
+  'Rosselle', 'Safflower', 'Sesamum', 'Snake Gourd', 'Sorghum', 'Soybean', 'Spinach',
+  'Sponge Gourd', 'Squash', 'Sun Hemp', 'Sunflower', 'Sweet Corn', 'Sweet Potato',
+  'Thyme', 'Tinda', 'Tomato', 'Turnip', 'Watermelon', 'Wheat', 'Yardlong Beans', 'Other',
+];
 const natureOptions = ['Seed sample', 'Other'];
 
 const cropQuantityMapping: Record<string, string> = {
@@ -857,7 +875,15 @@ export function SeedForms({
           <SelectWithOther label="Nature of article submitted" valueKey="nature" otherKey="natureOther" form={form} setField={setField} options={natureOptions} />
           <div className="grid gap-2 sm:grid-cols-2">
             <div data-field-key="crop" className="contents"><SelectWithOther label="Crop" valueKey="crop" otherKey="cropOther" form={form} setField={setField} options={cropOptions} /></div>
-            <div data-field-key="variety" className="contents"><Input label="Variety" value={form.variety} onChange={(value: any) => setField('variety', value)} /></div>
+            <div data-field-key="variety" className="contents">
+              <SeedVarietySearchInput
+                label="Variety"
+                value={form.variety}
+                onChange={(value: any) => setField('variety', value)}
+                crop={resolved.crop}
+                company={form.sourceOfSupply}
+              />
+            </div>
             <Input label="Lot No. of sample" value={form.lotNo} onChange={(value: any) => setField('lotNo', value)} />
             <Input label="Quantity of sample drawn" value={form.quantityDrawn} onChange={(value: any) => setField('quantityDrawn', value)} />
             <Input label="Quantity of sample in lot" value={form.quantityInLot} onChange={(value: any) => setField('quantityInLot', value)} />
@@ -865,7 +891,7 @@ export function SeedForms({
             <Input label="Date of packing" type="date" value={form.packingDate} onChange={(value: any) => setField('packingDate', value)} />
           </div>
           {isCottonCrop && <Input label="Produced & Packed by" value={form.producedPackedBy} onChange={(value: any) => setField('producedPackedBy', value)} placeholder="Enter Producer Details" textarea />}
-          <Input label="Source of supply" value={form.sourceOfSupply} onChange={(value: any) => setField('sourceOfSupply', value)} placeholder="Enter Distributor/ Marketer Details" textarea />
+          <SeedCompanySearchInput label="Source of supply" value={form.sourceOfSupply} onChange={(value: any) => setField('sourceOfSupply', value)} placeholder="Search seed company or enter distributor / marketer details" />
           <SelectWithOther label="Kind of test required" valueKey="testRequired" otherKey="testRequiredOther" form={form} setField={setField} options={testOptions} />
           <Input label="Remarks" value={form.remarks} onChange={(value: any) => setField('remarks', value)} textarea skipValidation />
         </Card>
