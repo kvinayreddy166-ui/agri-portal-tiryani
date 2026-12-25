@@ -546,16 +546,16 @@ export function LandingPage() {
       <main className="pt-16">
       {/* ──────────────────────── Hero Section ──────────────────────── */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#042112] via-[#063b22] to-[#0a4f2d] text-white">
-        {/* Subtle atmospheric field photography blended beneath deep emerald scrim */}
+        {/* Lush paddy crop field photography blended beneath emerald scrim */}
         <img
           src="/images/paddy.webp"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-[0.18] mix-blend-luminosity"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-45"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#042112]/95 via-[#063b22]/85 to-[#042112]/75"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#042112]/90 via-[#063b22]/70 to-[#042112]/55"
         />
         {/* Ambient harvest light */}
         <div className="landing-float-slow pointer-events-none absolute -right-24 -top-16 h-[28rem] w-[28rem] rounded-full bg-[#D89B18]/25 blur-[110px]" />
@@ -828,9 +828,28 @@ export function LandingPage() {
                 </ul>
               </div>
 
-              {/* High-contrast Deep Emerald live desk preview */}
+              {/* High-contrast Deep Emerald live desk preview with tab-specific imagery */}
               <div className="flex justify-center md:col-span-5">
-                <div className="w-full max-w-sm rounded-2xl border border-emerald-800/40 bg-gradient-to-br from-[#042112] via-[#063b22] to-[#0a4f2d] p-6 text-white shadow-[0_24px_48px_-18px_rgba(4,33,18,0.45)]">
+                <div className="relative w-full max-w-sm overflow-hidden rounded-2xl border border-emerald-800/40 bg-gradient-to-br from-[#042112] via-[#063b22] to-[#0a4f2d] p-6 text-white shadow-[0_24px_48px_-18px_rgba(4,33,18,0.45)]">
+                  <img
+                    src={
+                      activeTab === 'officers'
+                        ? '/images/ecosystem-officers.jpg'
+                        : activeTab === 'dealers'
+                        ? '/images/ecosystem-dealers.jpg'
+                        : '/images/ecosystem-farmers.jpg'
+                    }
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    decoding="async"
+                    className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-45"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#042112]/80 via-[#042112]/70 to-[#042112]/90"
+                  />
+                  <div className="relative">
                   <div className="mb-4 flex items-center justify-between gap-2 border-b border-white/15 pb-3">
                     <span className="truncate text-xs font-extrabold tracking-wide text-[#F5D27A]">
                       {activeTab === 'officers'
@@ -890,6 +909,7 @@ export function LandingPage() {
                         <p className="truncate text-[11px] font-medium text-[#F5D27A]/90">{t('Statutory Standard', 'చట్టబద్ధ నిబంధనల ప్రమాణం')}</p>
                       </div>
                     </div>
+                  </div>
                   </div>
                 </div>
               </div>
@@ -988,6 +1008,18 @@ export function LandingPage() {
       <section id="help" className="scroll-mt-20 bg-white py-10 sm:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#042112] via-[#063b22] to-[#0d5431] p-8 text-white shadow-[0_28px_60px_-24px_rgba(4,33,18,0.55)] sm:p-12">
+            <img
+              src="/images/fertilizer-banner.jpg"
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              decoding="async"
+              className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-50"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#042112]/90 via-[#063b22]/70 to-[#042112]/45"
+            />
             <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-72 w-72 rounded-full bg-[#D89B18]/25 blur-[90px]" />
             <div aria-hidden="true" className="pointer-events-none absolute -bottom-20 -left-12 h-64 w-64 rounded-full bg-emerald-400/20 blur-[90px]" />
             <div className="relative grid items-center gap-8 md:grid-cols-12">
@@ -1223,6 +1255,18 @@ export function LandingPage() {
 
           {/* Vision Statement */}
           <div className="relative mt-10 overflow-hidden rounded-3xl border border-[#E6D5A7] bg-gradient-to-br from-white via-[#FFFDF6] to-[#F4FBF6] p-8 shadow-[0_18px_40px_-24px_rgba(5,46,22,0.18)] sm:p-10">
+            <img
+              src="/images/vision-banner.jpg"
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              decoding="async"
+              className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-35"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/80 via-white/75 to-[#F4FBF6]/85"
+            />
             <div className="relative mx-auto max-w-3xl text-center">
               <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#E6AA24] to-[#B77F14] text-white shadow-md">
                 <Sparkles className="h-6 w-6" />
@@ -1247,38 +1291,52 @@ export function LandingPage() {
       {/* ──────────────── Call to Action Banner ──────────────── */}
       <section className="bg-white py-14 sm:py-16">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl border border-emerald-900/10 bg-gradient-to-br from-emerald-50/90 via-white to-[#FDF8EC] px-6 py-12 text-center shadow-[0_20px_50px_-28px_rgba(5,46,22,0.25)] sm:px-10">
-            <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0f4c29] to-[#15803D] text-[#F5D27A] shadow-lg">
-              <Tractor className="h-7 w-7" />
-            </div>
+          <div className="relative overflow-hidden rounded-3xl border border-emerald-900/15 bg-gradient-to-br from-[#042112] via-[#063b22] to-[#0a4f2d] px-6 py-12 text-center text-white shadow-[0_24px_56px_-22px_rgba(4,33,18,0.45)] sm:px-10">
+            <img
+              src="/images/cotton.webp"
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              decoding="async"
+              className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-40"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#042112]/85 via-[#063b22]/70 to-[#042112]/85"
+            />
+            <div className="relative">
+              <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#E6AA24] to-[#B77F14] text-[#042112] shadow-lg">
+                <Tractor className="h-7 w-7" />
+              </div>
 
-            <h2 className={`font-[var(--font-stylish)] text-2xl font-extrabold text-[#112119] sm:text-3xl ${language === 'te' ? 'leading-snug tracking-normal' : 'tracking-tight'}`}>
-              {t('Ready to Experience Modern Agricultural Management?', 'ఆధునిక వ్యవసాయ పరిపాలనా వేదికను ప్రారంభించడానికి సిద్ధమా?')}
-            </h2>
-            <p className="mx-auto mt-3 max-w-xl text-sm text-[#4B5D52]">
-              {t(
-                'Sign in with your officer credentials or dealer phone number to access all portal tools.',
-                'అన్ని పోర్టల్ సాధనాలను ఉపయోగించుకోవడానికి మీ అధికారి వివరాలు లేదా డీలర్ మొబైల్ నంబర్‌తో లాగిన్ అవ్వండి.'
-              )}
-            </p>
+              <h2 className={`font-[var(--font-stylish)] text-2xl font-extrabold text-white sm:text-3xl ${language === 'te' ? 'leading-snug tracking-normal' : 'tracking-tight'}`}>
+                {t('Ready to Experience Modern Agricultural Management?', 'ఆధునిక వ్యవసాయ పరిపాలనా వేదికను ప్రారంభించడానికి సిద్ధమా?')}
+              </h2>
+              <p className="mx-auto mt-3 max-w-xl text-sm text-emerald-50/90">
+                {t(
+                  'Sign in with your officer credentials or dealer phone number to access all portal tools.',
+                  'అన్ని పోర్టల్ సాధనాలను ఉపయోగించుకోవడానికి మీ అధికారి వివరాలు లేదా డీలర్ మొబైల్ నంబర్‌తో లాగిన్ అవ్వండి.'
+                )}
+              </p>
 
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
-              <button
-                type="button"
-                onClick={() => navigate('/login')}
-                className="inline-flex cursor-pointer items-center gap-2.5 rounded-xl bg-gradient-to-r from-[#0f4c29] to-[#15803D] px-7 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-emerald-950/20 transition hover:from-[#0b3d21] hover:to-[#166534] active:scale-[0.98]"
-              >
-                <LogIn className="h-4 w-4" />
-                <span>{t('Direct to Login Page', 'నేరుగా లాగిన్ అవ్వండి')}</span>
-                <ArrowRight className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => navigate('/register')}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-emerald-700/30 bg-white px-7 py-3.5 text-sm font-bold text-[#0f4c29] shadow-sm transition hover:border-emerald-700 hover:bg-emerald-50"
-              >
-                <span>{t('Register as New Officer', 'కొత్త అధికారిగా నమోదు చేసుకోండి')}</span>
-              </button>
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+                <button
+                  type="button"
+                  onClick={() => navigate('/login')}
+                  className="inline-flex cursor-pointer items-center gap-2.5 rounded-xl bg-gradient-to-r from-[#E6AA24] to-[#C8880E] px-7 py-3.5 text-sm font-extrabold text-[#042112] shadow-[0_14px_28px_-10px_rgba(216,155,24,0.65)] transition hover:from-[#F2B935] hover:to-[#D89B18] active:scale-[0.98]"
+                >
+                  <LogIn className="h-4 w-4" />
+                  <span>{t('Direct to Login Page', 'నేరుగా లాగిన్ అవ్వండి')}</span>
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigate('/register')}
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-7 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition hover:border-[#F5D27A]/60 hover:bg-white/20"
+                >
+                  <span>{t('Register as New Officer', 'కొత్త అధికారిగా నమోదు చేసుకోండి')}</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>

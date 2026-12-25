@@ -74,6 +74,7 @@ export function FloatingActions() {
   const [grievanceStatus, setGrievanceStatus] = useState<string | null>(null);
   const [grievanceSubmitting, setGrievanceSubmitting] = useState(false);
   const [installMessage, setInstallMessage] = useState<string | null>(null);
+  const [installChecking, setInstallChecking] = useState(false);
   const [appInstalled, setAppInstalled] = useState(() => isAppInstalled());
   const showInstallButton = !appInstalled;
 
@@ -160,42 +161,67 @@ export function FloatingActions() {
   };
 
   const handleInstallApp = async () => {
+    if (installChecking) return;
     if (appInstalled) {
       setInstallMessage(t('App is already installed.', 'యాప్ ఇప్పటికే ఇన్‌స్టాల్ చేయబడింది.'));
       return;
     }
 
+    setInstallMessage(null);
     const outcome = await promptAppInstall();
     if (outcome === 'accepted') {
       setInstallMessage(t('Installing app...', 'యాప్ ఇన్‌స్టాల్ అవుతోంది...'));
       return;
     }
     if (outcome === 'dismissed') return;
+
     const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
     if (isIos) {
       setInstallMessage(t('On iPhone/iPad: tap Share, then Add to Home Screen.', 'iPhone/iPadలో Share నొక్కి, Add to Home Screen ఎంచుకోండి.'));
       return;
     }
 
-    // No deferred prompt yet — the browser may still be waiting for the
-    // service worker to finish installing/activating before firing
-    // beforeinstallprompt. Wait for the event (up to ~8s), then prompt once.
-    if ('serviceWorker' in navigator) {
-      try {
-        await navigator.serviceWorker.ready;
-      } catch (error) {
-        console.warn('Service worker not ready for install:', error);
-      }
-    }
-
-    await waitForInstallPrompt(8000);
-    const retry = await promptAppInstall();
-    if (retry === 'accepted') {
-      setInstallMessage(t('Installing app...', 'యాప్ ఇన్‌స్టాల్ అవుతోంది...'));
+    // In Vite dev mode the service worker is intentionally unregistered, so
+    // navigator.serviceWorker.ready never resolves and beforeinstallprompt won't fire.
+    if (import.meta.env.DEV) {
+      setInstallMessage(
+        t(
+          'Install prompt is disabled on the local dev server (service worker is off in dev). Open the deployed HTTPS site or use the browser menu (⋮ → Install app).',
+          'లోకల్ డెవ్ సర్వర్‌లో ఇన్‌స్టాల్ ప్రాంప్ట్ పనిచేయదు. దయచేసి లైవ్ HTTPS సైట్‌ను తెరిచి లేదా బ్రౌజర్ మెనూ (⋮ → Install app) ద్వారా ఇన్‌స్టాల్ చేయండి.'
+        )
+      );
       return;
     }
-    if (retry === 'dismissed') return;
-    setInstallMessage(t('The install prompt is not available yet. Make sure you are online, then refresh the page and tap Install again. You can also use the browser menu (⋮ → Install app).', 'ఇన్‌స్టాల్ ప్రాంప్ట్ ఇంకా అందుబాటులో లేదు. దయచేసి ఆన్‌లైన్‌లో ఉండండి, తర్వాత పేజీని రిఫ్రెష్ చేసి Install నొక్కండి. లేదా బ్రౌజర్ మెనూ (⋮ → Install app) ఉపయోగించండి.'));
+
+    // Production: wait briefly for SW activation (with timeout so it never hangs)
+    // and then wait up to 3.5s for beforeinstallprompt to arrive.
+    setInstallChecking(true);
+    try {
+      if ('serviceWorker' in navigator) {
+        const swTimeout = new Promise<void>((resolve) => window.setTimeout(resolve, 2500));
+        await Promise.race([
+          navigator.serviceWorker.ready.then(() => undefined).catch(() => undefined),
+          swTimeout,
+        ]);
+      }
+
+      await waitForInstallPrompt(3500);
+      const retry = await promptAppInstall();
+      if (retry === 'accepted') {
+        setInstallMessage(t('Installing app...', 'యాప్ ఇన్‌స్టాల్ అవుతోంది...'));
+        return;
+      }
+      if (retry === 'dismissed') return;
+
+      setInstallMessage(
+        t(
+          'Tap the browser menu (⋮) → "Install app" or the install icon in the address bar to install Agronix.',
+          'Agronix ఇన్‌స్టాల్ చేయడానికి బ్రౌజర్ మెనూ (⋮) → "Install app" లేదా అడ్రస్ బార్‌లోని ఇన్‌స్టాల్ ఐకాన్‌ను నొక్కండి.'
+        )
+      );
+    } finally {
+      setInstallChecking(false);
+    }
   };
 
   return (
@@ -206,18 +232,30 @@ export function FloatingActions() {
       <button
         type="button"
         onClick={handleInstallApp}
+        disabled={installChecking}
         aria-label={t('Install App', 'యాప్ ఇన్‌స్టాల్ చేయండి')}
         title={t('Install App', 'యాప్ ఇన్‌స్టాల్ చేయండి')}
-        className="fixed bottom-4 left-4 z-50 inline-flex animate-slide-up items-center gap-2 rounded-full bg-gradient-to-r from-gold-300 via-gold-400 to-amber-300 py-3 pl-3 pr-4 text-sm font-bold text-emerald-950 shadow-xl shadow-amber-500/30 ring-1 ring-gold-200/60 backdrop-blur transition hover:-translate-y-0.5 hover:from-gold-200 hover:via-gold-300 hover:to-amber-200"
+        className="fixed bottom-4 left-4 z-50 inline-flex animate-slide-up items-center gap-2 rounded-full bg-gradient-to-r from-gold-300 via-gold-400 to-amber-300 py-3 pl-3 pr-4 text-sm font-bold text-emerald-950 shadow-xl shadow-amber-500/30 ring-1 ring-gold-200/60 backdrop-blur transition hover:-translate-y-0.5 hover:from-gold-200 hover:via-gold-300 hover:to-amber-200 disabled:cursor-wait disabled:opacity-80"
       >
         <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-900/15">
-          <Smartphone className="h-3.5 w-3.5" />
+          {installChecking ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Smartphone className="h-3.5 w-3.5" />}
         </span>
-        {t('Install', 'ఇన్‌స్టాల్')}
+        {installChecking ? t('Checking...', 'తనిఖీ చేస్తోంది...') : t('Install', 'ఇన్‌స్టాల్')}
       </button>
       {installMessage && (
-        <div className="fixed bottom-20 left-4 z-50 max-w-xs animate-pop-in rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 shadow-xl shadow-slate-950/15 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
-          {installMessage}
+        <div
+          role="status"
+          className="fixed bottom-20 left-4 z-50 flex max-w-xs animate-pop-in items-start gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs font-semibold leading-snug text-slate-700 shadow-xl shadow-slate-950/15 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+        >
+          <span className="flex-1">{installMessage}</span>
+          <button
+            type="button"
+            onClick={() => setInstallMessage(null)}
+            aria-label={t('Dismiss', 'మూసివేయండి')}
+            className="shrink-0 rounded p-0.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-white"
+          >
+            <X className="h-3.5 w-3.5" />
+          </button>
         </div>
       )}
       </>
