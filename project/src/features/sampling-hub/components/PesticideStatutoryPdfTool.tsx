@@ -229,7 +229,7 @@ const fieldSections: { title: string; fields: FieldConfig[] }[] = [
       { key: 'stockAfterSampling', label: 'STOCK AFTER SAMPLING', placeholder: 'Auto-calculated. Edit if needed.' },
       { key: 'otherInformation', label: 'ANY OTHER RELEVANT INFORMATION', type: 'textarea' },
       { key: 'dispatchDate', label: 'DATE OF DISPATCH', type: 'date' },
-      { key: 'ptlNameMode', label: 'NAME OF THE P.T.L.', type: 'select', options: [{ label: 'DEFAULT', value: 'default' }, { label: 'EMPTY', value: 'empty' }] },
+      { key: 'ptlNameMode', label: 'NAME OF THE P.T.L.', type: 'select', options: [{ label: 'Pesticide Testing Laboratory & Coding Centre, SAMETI Complex, Old Malakpet, Hyderabad - 500036', value: 'default' }, { label: 'EMPTY', value: 'empty' }] },
     ],
   },
   {

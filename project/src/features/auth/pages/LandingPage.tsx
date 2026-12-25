@@ -307,9 +307,9 @@ export function LandingPage() {
   const currentTab = ECOSYSTEM_TABS.find((tab) => tab.id === activeTab) || ECOSYSTEM_TABS[0];
 
   return (
-    <div className="min-h-screen bg-white text-[#17251E]">
+    <div className="min-h-screen bg-[#f5f7f4] text-[#112119]">
       {/* ──────────────────────── Top Bar & Navbar ──────────────────────── */}
-      <header className="sticky top-0 z-50 border-b border-[#E2DAC4] bg-white/90 backdrop-blur-md">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-emerald-950/15 bg-white shadow-[0_4px_20px_-8px_rgba(5,46,22,0.22)] transform-gpu">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           {/* Brand */}
           <button
@@ -323,11 +323,11 @@ export function LandingPage() {
             <div className="min-w-0">
               <span className="agronix-wordmark block truncate text-base font-extrabold tracking-[0.04em] sm:text-lg">
                 {'Agronix'.split('').map((ch, i) => (
-                  <span key={i} className={`agronix-letter ${'text-[#14532D]'}`} style={{ animationDelay: `${i * 35}ms` }} aria-hidden="true">{ch}</span>
+                  <span key={i} className="agronix-letter text-[#0f4c29]" style={{ animationDelay: `${i * 35}ms` }} aria-hidden="true">{ch}</span>
                 ))}
                 <span className="sr-only">Agronix</span>
               </span>
-              <p className="truncate text-[10px] font-semibold tracking-wide text-[#8F6113]">
+              <p className="truncate text-[11px] font-bold tracking-wide text-[#9A6A14]">
                 Agriculture Meets Intelligence
               </p>
             </div>
@@ -339,17 +339,17 @@ export function LandingPage() {
             <div
               role="group"
               aria-label={language === 'en' ? 'Swap to Telugu' : 'Swap to English'}
-              className="relative flex h-8 items-center rounded-full border border-emerald-700/40 bg-emerald-50 p-0.5 shadow-sm"
+              className="relative flex h-8 items-center rounded-full border border-emerald-700/30 bg-emerald-50/90 p-0.5 shadow-sm"
             >
               <span
                 aria-hidden="true"
-                className={`absolute left-0.5 top-0.5 h-7 w-[calc(50%-2px)] rounded-full bg-gradient-to-r from-[#15803D] to-[#166534] shadow-md ring-1 ring-[#D89B18]/50 transition-transform duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)] ${language === 'te' ? 'translate-x-[calc(100%+0px)]' : 'translate-x-0'}`}
+                className={`absolute left-0.5 top-0.5 h-7 w-[calc(50%-2px)] rounded-full bg-gradient-to-r from-[#15803D] to-[#0f4c29] shadow-md ring-1 ring-[#D89B18]/60 transition-transform duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)] ${language === 'te' ? 'translate-x-[calc(100%+0px)]' : 'translate-x-0'}`}
               />
               <button
                 type="button"
                 onClick={() => language !== 'en' && toggleLanguage()}
                 aria-pressed={language === 'en'}
-                className={`relative z-10 flex h-7 w-9 items-center justify-center rounded-full text-[10px] font-black transition-colors duration-200 ${language === 'en' ? 'text-white' : 'text-[#5A6B60] hover:text-[#17251E]'}`}
+                className={`relative z-10 flex h-7 w-9 items-center justify-center rounded-full text-[11px] font-black transition-colors duration-200 ${language === 'en' ? 'text-white' : 'text-[#4B5D52] hover:text-[#112119]'}`}
               >
                 EN
               </button>
@@ -357,7 +357,7 @@ export function LandingPage() {
                 type="button"
                 onClick={() => language !== 'te' && toggleLanguage()}
                 aria-pressed={language === 'te'}
-                className={`relative z-10 flex h-7 w-9 items-center justify-center rounded-full text-[10px] font-black transition-colors duration-200 ${language === 'te' ? 'text-white' : 'text-[#5A6B60] hover:text-[#17251E]'}`}
+                className={`relative z-10 flex h-7 w-9 items-center justify-center rounded-full text-[11px] font-black transition-colors duration-200 ${language === 'te' ? 'text-white' : 'text-[#4B5D52] hover:text-[#112119]'}`}
               >
                 తె
               </button>
@@ -379,158 +379,162 @@ export function LandingPage() {
                 <div
                   role="menu"
                   aria-orientation="vertical"
-                  className="absolute right-0 top-full z-50 mt-3 w-80 overflow-hidden rounded-2xl border border-emerald-950/15 bg-white p-2 shadow-2xl shadow-emerald-950/15 transition-all duration-200"
+                  className="absolute right-0 top-full z-50 mt-3 w-[21rem] overflow-hidden rounded-2xl border border-emerald-950/15 bg-white shadow-[0_28px_64px_-16px_rgba(4,33,18,0.38)] transition-all duration-200"
                 >
-                  {/* Account / Access Section */}
-                  <div className="space-y-1">
-                    {user ? (
-                      <div className="mb-2 rounded-xl bg-emerald-50/80 p-3 border border-emerald-100/80">
-                        <div className="flex items-center gap-2.5">
-                          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-700 text-xs font-bold text-white shadow-sm">
-                            {user.email?.charAt(0).toUpperCase() || 'O'}
-                          </div>
-                          <div className="min-w-0 flex-1">
-                            <span className="block truncate text-xs font-bold text-slate-800">
-                              {user.email}
-                            </span>
-                            <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-emerald-700">
-                              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                              {t('Active Session', 'యాక్టివ్ సెషన్')}
-                            </span>
+                  {/* Signature emerald-gold accent bar */}
+                  <div aria-hidden="true" className="h-1 bg-gradient-to-r from-[#0f4c29] via-[#D89B18] to-[#0f4c29]" />
+
+                  <div className="p-2.5">
+                    {/* Account / Access Section */}
+                    <div className="space-y-1">
+                      {user ? (
+                        <div className="mb-2.5 rounded-xl bg-gradient-to-br from-[#042112] via-[#063b22] to-[#0a4f2d] p-3 text-white shadow-md">
+                          <div className="flex items-center gap-3">
+                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#E6AA24] to-[#B77F14] text-xs font-extrabold text-[#042112] shadow-sm ring-2 ring-[#F5D27A]/40">
+                              {user.email?.charAt(0).toUpperCase() || 'O'}
+                            </div>
+                            <div className="min-w-0 flex-1">
+                              <span className="block truncate text-xs font-bold text-white">
+                                {user.email}
+                              </span>
+                              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-200">
+                                <span className="h-1.5 w-1.5 rounded-full bg-[#4ADE80] animate-pulse" />
+                                {t('Active Session', 'యాక్టివ్ సెషన్')}
+                              </span>
+                            </div>
                           </div>
                         </div>
-                      </div>
-                    ) : null}
+                      ) : null}
 
-                    {/* Sign In / Dashboard */}
-                    <button
-                      type="button"
-                      role="menuitem"
-                      onClick={() => { setMenuOpen(false); navigate(user ? '/dashboard' : '/login'); }}
-                      className="group flex w-full cursor-pointer items-center justify-between rounded-xl p-2.5 text-left transition-colors duration-150 hover:bg-emerald-50/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
-                    >
-                      <div className="flex items-center gap-3 min-w-0">
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-100/70 text-emerald-800 ring-1 ring-emerald-600/20 transition-all duration-150 group-hover:bg-emerald-600 group-hover:text-white group-hover:ring-emerald-600">
-                          <LogIn className="h-4 w-4" />
-                        </span>
-                        <div className="min-w-0">
-                          <span className="block text-sm font-bold text-slate-800 transition-colors group-hover:text-emerald-900">
-                            {user ? t('Go to Dashboard', 'డ్యాష్‌బోర్డ్‌కి వెళ్లండి') : t('Sign In', 'లాగిన్')}
-                          </span>
-                          <span className="block text-[11px] font-medium text-slate-500">
-                            {user ? t('Open officer workspace', 'అధికారి వర్క్‌స్పేస్') : t('Officer or Dealer login', 'అధికారి లేదా డీలర్ లాగిన్')}
-                          </span>
-                        </div>
-                      </div>
-                      <ChevronRight className="h-4 w-4 shrink-0 text-slate-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-emerald-700" />
-                    </button>
-
-                    {/* Register as Officer (when not logged in) */}
-                    {!user && (
+                      {/* Sign In / Dashboard */}
                       <button
                         type="button"
                         role="menuitem"
-                        onClick={() => { setMenuOpen(false); navigate('/register'); }}
-                        className="group flex w-full cursor-pointer items-center justify-between rounded-xl p-2.5 text-left transition-colors duration-150 hover:bg-emerald-50/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+                        onClick={() => { setMenuOpen(false); navigate(user ? '/dashboard' : '/login'); }}
+                        className="group flex w-full cursor-pointer items-center justify-between rounded-xl border border-transparent p-2.5 text-left transition-all duration-150 hover:border-emerald-700/15 hover:bg-emerald-50/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-100/70 text-emerald-800 ring-1 ring-emerald-600/20 transition-all duration-150 group-hover:bg-emerald-600 group-hover:text-white group-hover:ring-emerald-600">
-                            <UserPlus className="h-4 w-4" />
+                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0f4c29] to-[#15803D] text-white shadow-sm ring-1 ring-[#D89B18]/30 transition-transform duration-150 group-hover:scale-105">
+                            <LogIn className="h-4 w-4" />
                           </span>
                           <div className="min-w-0">
-                            <span className="block text-sm font-bold text-slate-800 transition-colors group-hover:text-emerald-900">
-                              {t('Register as Officer', 'అధికారి నమోదు')}
+                            <span className="block text-sm font-extrabold text-[#112119] transition-colors group-hover:text-[#0f4c29]">
+                              {user ? t('Go to Dashboard', 'డ్యాష్‌బోర్డ్‌కి వెళ్లండి') : t('Sign In', 'లాగిన్')}
                             </span>
-                            <span className="block text-[11px] font-medium text-slate-500">
-                              {t('New officer registration', 'కొత్త అధికారి ఖాతా నమోదు')}
+                            <span className="block text-[11px] font-medium text-[#4B5D52]">
+                              {user ? t('Open officer workspace', 'అధికారి వర్క్‌స్పేస్') : t('Officer or Dealer login', 'అధికారి లేదా డీలర్ లాగిన్')}
                             </span>
                           </div>
                         </div>
-                        <ChevronRight className="h-4 w-4 shrink-0 text-slate-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-emerald-700" />
+                        <ChevronRight className="h-4 w-4 shrink-0 text-slate-400 transition-all duration-150 group-hover:translate-x-0.5 group-hover:text-[#0f4c29]" />
                       </button>
-                    )}
-                  </div>
 
-                  {/* Section Divider */}
-                  <div className="my-2 border-t border-slate-100" />
-
-                  {/* Navigation & Help Links */}
-                  <div className="space-y-1">
-                    <button
-                      type="button"
-                      role="menuitem"
-                      onClick={() => { setMenuOpen(false); document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' }); }}
-                      className="group flex w-full cursor-pointer items-center justify-between rounded-xl p-2.5 text-left transition-colors duration-150 hover:bg-emerald-50/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
-                    >
-                      <div className="flex items-center gap-3 min-w-0">
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-700 transition-all duration-150 group-hover:bg-emerald-100 group-hover:text-emerald-800">
-                          <Sparkles className="h-4 w-4" />
-                        </span>
-                        <div className="min-w-0">
-                          <span className="block text-sm font-bold text-slate-800 transition-colors group-hover:text-emerald-900">
-                            {t('Features & Tools', 'ఫీచర్లు & సాధనాలు')}
-                          </span>
-                          <span className="block text-[11px] font-medium text-slate-500">
-                            {t('All modules & inspection hub', 'అన్ని మాడ్యూల్‌లు & సాధనాలు')}
-                          </span>
-                        </div>
-                      </div>
-                      <ChevronRight className="h-4 w-4 shrink-0 text-slate-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-emerald-700" />
-                    </button>
-
-                    <button
-                      type="button"
-                      role="menuitem"
-                      onClick={() => { setMenuOpen(false); document.getElementById('help')?.scrollIntoView({ behavior: 'smooth' }); }}
-                      className="group flex w-full cursor-pointer items-center justify-between rounded-xl p-2.5 text-left transition-colors duration-150 hover:bg-emerald-50/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
-                    >
-                      <div className="flex items-center gap-3 min-w-0">
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-700 transition-all duration-150 group-hover:bg-emerald-100 group-hover:text-emerald-800">
-                          <HelpCircle className="h-4 w-4" />
-                        </span>
-                        <div className="min-w-0">
-                          <span className="block text-sm font-bold text-slate-800 transition-colors group-hover:text-emerald-900">
-                            {t('Help & FAQs', 'సహాయం & గైడ్‌లు')}
-                          </span>
-                          <span className="block text-[11px] font-medium text-slate-500">
-                            {t('Step-by-step guides & answers', 'గైడ్‌లు & ప్రశ్నలు')}
-                          </span>
-                        </div>
-                      </div>
-                      <ChevronRight className="h-4 w-4 shrink-0 text-slate-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-emerald-700" />
-                    </button>
-
-                    <a
-                      href="https://wa.me/918308487046"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      role="menuitem"
-                      onClick={() => setMenuOpen(false)}
-                      className="group flex w-full cursor-pointer items-center justify-between rounded-xl p-2.5 text-left transition-colors duration-150 hover:bg-emerald-50/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
-                    >
-                      <div className="flex items-center gap-3 min-w-0">
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-700 transition-all duration-150 group-hover:bg-emerald-100 group-hover:text-emerald-800">
-                          <Smartphone className="h-4 w-4" />
-                        </span>
-                        <div className="min-w-0">
-                          <span className="block text-sm font-bold text-slate-800 transition-colors group-hover:text-emerald-900">
-                            {t('WhatsApp Helpdesk', 'వాట్సాప్ హెల్ప్‌డెస్క్')}
-                          </span>
-                          <span className="block text-[11px] font-medium text-slate-500">
-                            {t('Direct officer assistance', 'అధికారుల ప్రత్యక్ష సహాయం')}
-                          </span>
-                        </div>
-                      </div>
-                      <ChevronRight className="h-4 w-4 shrink-0 text-slate-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-emerald-700" />
-                    </a>
-                  </div>
-
-                  {/* Refined Footer */}
-                  <div className="mt-2 -mx-2 -mb-2 border-t border-slate-100 bg-slate-50 px-4 py-2.5 rounded-b-2xl flex items-center justify-center">
-                    <div className="flex items-center gap-1.5">
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
-                      <span className="text-[10px] font-bold tracking-wider text-slate-700">AGRONIX</span>
+                      {/* Register as Officer (when not logged in) */}
+                      {!user && (
+                        <button
+                          type="button"
+                          role="menuitem"
+                          onClick={() => { setMenuOpen(false); navigate('/register'); }}
+                          className="group flex w-full cursor-pointer items-center justify-between rounded-xl border border-transparent p-2.5 text-left transition-all duration-150 hover:border-[#D89B18]/30 hover:bg-[#FDF8EC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+                        >
+                          <div className="flex items-center gap-3 min-w-0">
+                            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#E6AA24] to-[#B77F14] text-white shadow-sm transition-transform duration-150 group-hover:scale-105">
+                              <UserPlus className="h-4 w-4" />
+                            </span>
+                            <div className="min-w-0">
+                              <span className="block text-sm font-extrabold text-[#112119] transition-colors group-hover:text-[#734C08]">
+                                {t('Register as Officer', 'అధికారి నమోదు')}
+                              </span>
+                              <span className="block text-[11px] font-medium text-[#4B5D52]">
+                                {t('New officer registration', 'కొత్త అధికారి ఖాతా నమోదు')}
+                              </span>
+                            </div>
+                          </div>
+                          <ChevronRight className="h-4 w-4 shrink-0 text-slate-400 transition-all duration-150 group-hover:translate-x-0.5 group-hover:text-[#9A6A14]" />
+                        </button>
+                      )}
                     </div>
+
+                    {/* Section Divider */}
+                    <div className="my-2 border-t border-slate-100" />
+
+                    {/* Navigation & Help Links */}
+                    <div className="space-y-1">
+                      <button
+                        type="button"
+                        role="menuitem"
+                        onClick={() => { setMenuOpen(false); document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' }); }}
+                        className="group flex w-full cursor-pointer items-center justify-between rounded-xl border border-transparent p-2.5 text-left transition-all duration-150 hover:border-emerald-700/15 hover:bg-[#f4f7f4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+                      >
+                        <div className="flex items-center gap-3 min-w-0">
+                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-[#0f4c29] ring-1 ring-emerald-700/15 transition-all duration-150 group-hover:bg-[#0f4c29] group-hover:text-[#F5D27A]">
+                            <Sparkles className="h-4 w-4" />
+                          </span>
+                          <div className="min-w-0">
+                            <span className="block text-sm font-extrabold text-[#112119] transition-colors group-hover:text-[#0f4c29]">
+                              {t('Features & Tools', 'ఫీచర్లు & సాధనాలు')}
+                            </span>
+                            <span className="block text-[11px] font-medium text-[#4B5D52]">
+                              {t('All modules & inspection hub', 'అన్ని మాడ్యూల్‌లు & సాధనాలు')}
+                            </span>
+                          </div>
+                        </div>
+                        <ChevronRight className="h-4 w-4 shrink-0 text-slate-400 transition-all duration-150 group-hover:translate-x-0.5 group-hover:text-[#0f4c29]" />
+                      </button>
+
+                      <button
+                        type="button"
+                        role="menuitem"
+                        onClick={() => { setMenuOpen(false); document.getElementById('help')?.scrollIntoView({ behavior: 'smooth' }); }}
+                        className="group flex w-full cursor-pointer items-center justify-between rounded-xl border border-transparent p-2.5 text-left transition-all duration-150 hover:border-[#D89B18]/25 hover:bg-[#FDF8EC]/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+                      >
+                        <div className="flex items-center gap-3 min-w-0">
+                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FDF6E3] text-[#9A6A14] ring-1 ring-[#D89B18]/25 transition-all duration-150 group-hover:bg-[#D89B18] group-hover:text-white">
+                            <HelpCircle className="h-4 w-4" />
+                          </span>
+                          <div className="min-w-0">
+                            <span className="block text-sm font-extrabold text-[#112119] transition-colors group-hover:text-[#734C08]">
+                              {t('Help & FAQs', 'సహాయం & గైడ్‌లు')}
+                            </span>
+                            <span className="block text-[11px] font-medium text-[#4B5D52]">
+                              {t('Step-by-step guides & answers', 'గైడ్‌లు & ప్రశ్నలు')}
+                            </span>
+                          </div>
+                        </div>
+                        <ChevronRight className="h-4 w-4 shrink-0 text-slate-400 transition-all duration-150 group-hover:translate-x-0.5 group-hover:text-[#9A6A14]" />
+                      </button>
+
+                      <a
+                        href="https://wa.me/918308487046"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        role="menuitem"
+                        onClick={() => setMenuOpen(false)}
+                        className="group flex w-full cursor-pointer items-center justify-between rounded-xl border border-transparent p-2.5 text-left transition-all duration-150 hover:border-emerald-600/20 hover:bg-emerald-50/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+                      >
+                        <div className="flex items-center gap-3 min-w-0">
+                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E8F8EE] text-[#15803D] ring-1 ring-[#25D366]/30 transition-all duration-150 group-hover:bg-[#25D366] group-hover:text-white">
+                            <Smartphone className="h-4 w-4" />
+                          </span>
+                          <div className="min-w-0">
+                            <span className="block text-sm font-extrabold text-[#112119] transition-colors group-hover:text-[#0f4c29]">
+                              {t('WhatsApp Helpdesk', 'వాట్సాప్ హెల్ప్‌డెస్క్')}
+                            </span>
+                            <span className="block text-[11px] font-medium text-[#4B5D52]">
+                              {t('Direct officer assistance', 'అధికారుల ప్రత్యక్ష సహాయం')}
+                            </span>
+                          </div>
+                        </div>
+                        <ChevronRight className="h-4 w-4 shrink-0 text-slate-400 transition-all duration-150 group-hover:translate-x-0.5 group-hover:text-[#15803D]" />
+                      </a>
+                    </div>
+                  </div>
+
+                  {/* Deep Forest Brand Strip */}
+                  <div className="flex items-center justify-center gap-2 bg-[#042112] px-4 py-2.5">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#F5D27A]" />
+                    <span className="text-[11px] font-extrabold tracking-[0.18em] text-white">AGRONIX</span>
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#F5D27A]" />
                   </div>
                 </div>
               )}
@@ -539,31 +543,42 @@ export function LandingPage() {
         </div>
       </header>
 
-      <main>
+      <main className="pt-16">
       {/* ──────────────────────── Hero Section ──────────────────────── */}
-      <section className="relative overflow-hidden border-b border-[#E2DAC4] bg-transparent text-[#17251E]">
-        {/* Crop-drill rows + soft field light */}
-        <div className="landing-float-slow pointer-events-none absolute -right-24 top-0 h-96 w-96 rounded-full bg-emerald-700/10 blur-3xl" />
-        <div className="landing-float-slow pointer-events-none absolute -bottom-32 -left-24 h-96 w-96 rounded-full bg-[#D89B18]/10 blur-3xl" style={{ animationDelay: '2.5s' }} />
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#042112] via-[#063b22] to-[#0a4f2d] text-white">
+        {/* Subtle atmospheric field photography blended beneath deep emerald scrim */}
+        <img
+          src="/images/paddy.webp"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-[0.18] mix-blend-luminosity"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#042112]/95 via-[#063b22]/85 to-[#042112]/75"
+        />
+        {/* Ambient harvest light */}
+        <div className="landing-float-slow pointer-events-none absolute -right-24 -top-16 h-[28rem] w-[28rem] rounded-full bg-[#D89B18]/25 blur-[110px]" />
+        <div className="landing-float-slow pointer-events-none absolute -bottom-32 -left-24 h-96 w-96 rounded-full bg-emerald-400/20 blur-[110px]" style={{ animationDelay: '2.5s' }} />
 
-        <div className="relative mx-auto max-w-7xl px-4 pb-14 pt-10 sm:px-6 sm:pb-16 sm:pt-14 lg:px-8 lg:pb-20 lg:pt-16">
-          <div className="grid items-start gap-10 lg:grid-cols-12">
+        <div className="relative mx-auto max-w-7xl px-4 pb-20 pt-12 sm:px-6 sm:pb-24 sm:pt-16 lg:px-8 lg:pb-28 lg:pt-20">
+          <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Left Column: Headlines & CTA */}
             <div className="space-y-6 lg:col-span-7">
-              <h1 className={`landing-fade-up font-[var(--font-stylish)] text-3xl font-extrabold sm:text-4xl md:text-5xl ${language === 'te' ? 'leading-[1.45] tracking-normal' : 'leading-[1.08] tracking-tight'}`}>
+              <h1 className={`landing-fade-up font-[var(--font-stylish)] text-3xl font-extrabold text-white sm:text-4xl md:text-5xl lg:text-[3.4rem] ${language === 'te' ? 'leading-[1.45] tracking-normal' : 'leading-[1.08] tracking-tight'}`}>
                 {t('Empowering Agriculture Through', 'వ్యవసాయానికి ఆధునిక సాంకేతికత')}
                 <br />
                 <ShinyText
                   text={t('Digital Intelligence & Enforcement', 'డిజిటల్ సాధనాలు & చట్టబద్ధ పర్యవేక్షణ')}
-                  color="#15803D"
-                  shineColor="#D89B18"
-                  speed={5}
-                  shineWidth={60}
+                  color="#F5D27A"
+                  shineColor="#FFF8E1"
+                  speed={4.5}
+                  shineWidth={55}
                   trigger="view"
                 />
               </h1>
 
-              <p className="landing-fade-up max-w-2xl text-sm leading-relaxed text-justify text-[#3E4A42] sm:text-base" style={{ animationDelay: '90ms' }}>
+              <p className="landing-fade-up max-w-2xl text-sm leading-relaxed text-emerald-50/90 sm:text-base" style={{ animationDelay: '90ms' }}>
                 {t(
                   'A high-performance platform uniting Agriculture Officers, authorized Input Dealers, and Farmers. From statutory inspections (Seeds, Fertilizers, Insecticides) to precision farm calculators and AI diagnostic advisory — built to work 100% offline in the field.',
                   'వ్యవసాయ అధికారులు, అధీకృత డీలర్లు మరియు రైతులకు అనుసంధాన వేదిక. చట్టబద్ధ తనిఖీలు (విత్తనాలు, ఎరువులు, పురుగుమందులు), శాస్త్రీయ కాలిక్యులేటర్లు మరియు AI పంట సలహాలతో — క్షేత్రస్థాయిలో 100% ఆఫ్‌లైన్‌లో పనిచేసేలా రూపొందించబడింది.'
@@ -571,11 +586,11 @@ export function LandingPage() {
               </p>
 
               {/* Action Buttons */}
-              <div className="landing-fade-up flex flex-wrap items-center gap-3 pt-2" style={{ animationDelay: '180ms' }}>
+              <div className="landing-fade-up flex flex-wrap items-center gap-3.5 pt-2" style={{ animationDelay: '180ms' }}>
                 <button
                   type="button"
                   onClick={() => navigate(user ? '/dashboard' : '/login')}
-                  className="group inline-flex cursor-pointer items-center gap-2.5 rounded-lg bg-emerald-700 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-emerald-950/15 transition hover:bg-emerald-800 active:scale-[0.98]"
+                  className="group inline-flex cursor-pointer items-center gap-2.5 rounded-xl bg-gradient-to-r from-[#E6AA24] to-[#C8880E] px-6 py-3.5 text-sm font-extrabold text-[#042112] shadow-[0_14px_30px_-10px_rgba(216,155,24,0.65)] transition hover:from-[#F2B935] hover:to-[#D89B18] active:scale-[0.98]"
                 >
                   <LogIn className="h-4 w-4" />
                   <span>{user ? t('Go to Dashboard', 'డ్యాష్‌బోర్డ్‌కి వెళ్లండి') : t('Officer & Dealer Login', 'అధికారి & డీలర్ లాగిన్')}</span>
@@ -585,25 +600,25 @@ export function LandingPage() {
                 <button
                   type="button"
                   onClick={() => navigate('/officer-toolkit/farm-calculators')}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-emerald-700/30 bg-transparent px-6 py-3.5 text-sm font-bold text-[#15803D] transition hover:border-emerald-700 hover:bg-emerald-100 active:scale-[0.98]"
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition hover:border-[#F5D27A]/60 hover:bg-white/20 active:scale-[0.98]"
                 >
-                  <Calculator className="h-4 w-4" />
+                  <Calculator className="h-4 w-4 text-[#F5D27A]" />
                   <span>{t('Try Free Calculators', 'ఉచిత కాలిక్యులేటర్లు')}</span>
                 </button>
               </div>
 
               {/* Badges / Trust points */}
-              <div className="landing-fade-up flex flex-wrap items-center gap-x-4 gap-y-2 pt-4 text-xs font-semibold text-[#4A5A50]" style={{ animationDelay: '260ms' }}>
+              <div className="landing-fade-up flex flex-wrap items-center gap-x-5 gap-y-2.5 pt-4 text-xs font-semibold text-emerald-100/90" style={{ animationDelay: '260ms' }}>
                 <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#16A34A]" />
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#4ADE80]" />
                   <span>{t('FCO 1985, Seeds Act 1966, Insecticide Act 1968 Ready', 'FCO 1985, విత్తనాల చట్టం 1966, పురుగుమందుల చట్టం 1968 నిబంధనలు')}</span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#16A34A]" />
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#4ADE80]" />
                   <span>{t('Zero-Loss Offline Sync', 'పూర్తి ఆఫ్‌లైన్ వర్కింగ్ & ఆటో సింక్')}</span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#16A34A]" />
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#4ADE80]" />
                   <span>{t('English & Telugu Support', 'తెలుగు & ఇంగ్లీష్ ద్విభాషా సదుపాయం')}</span>
                 </div>
               </div>
@@ -611,20 +626,20 @@ export function LandingPage() {
 
             {/* Right Column: Officer Registration + Specimen notice */}
             <div className="space-y-5 lg:col-span-5">
-              <div className="landing-fade-up rounded-2xl border border-[#E2DAC4] bg-emerald-50 p-5 shadow-sm transition-shadow duration-300 hover:shadow-md" style={{ animationDelay: '140ms' }}>
+              <div className="landing-fade-up rounded-2xl border border-white/15 bg-white/[0.08] p-5 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.5)] backdrop-blur-md transition-all duration-300 hover:border-[#F5D27A]/40 hover:bg-white/[0.11]" style={{ animationDelay: '140ms' }}>
                 <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-100 text-[#166534] ring-1 ring-[#E2DAC4]">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#E6AA24] to-[#C8880E] text-[#042112] shadow-md">
                     <UserCheck className="h-5 w-5" />
                   </span>
                   <div className="min-w-0">
-                    <h2 className="text-sm font-extrabold text-[#17251E]">{t('Officer Registration', 'అధికారి నమోదు')}</h2>
-                    <p className="truncate text-[11px] font-semibold text-[#5A6B60]">
+                    <h2 className="text-sm font-extrabold text-white">{t('Officer Registration', 'అధికారి నమోదు')}</h2>
+                    <p className="truncate text-[11px] font-semibold text-emerald-100/80">
                       {t('DAO · ADA · MAO · AEO — verified email access', 'DAO · ADA · MAO · AEO — ధ్రువీకరించిన ఇమెయిల్')}
                     </p>
                   </div>
                 </div>
 
-                <p className="mt-4 text-xs leading-relaxed text-justify text-[#3E4A42] sm:text-sm">
+                <p className="mt-4 text-xs leading-relaxed text-emerald-50/85 sm:text-sm">
                   {t(
                     'Register as an Agriculture Officer for statutory inspection tools, forms, notices, dealer stock reconciliation, and offline field sync.',
                     'చట్టబద్ధ తనిఖీ సాధనాలు, ఫారాలు, నోటీసులు, డీలర్ స్టాక్ సమన్వయం మరియు ఆఫ్‌లైన్ ఫీల్డ్ సింక్ సేవల కోసం వ్యవసాయ అధికారిగా నమోదు చేసుకోండి.'
@@ -634,7 +649,7 @@ export function LandingPage() {
                 <button
                   type="button"
                   onClick={() => navigate('/register')}
-                  className="group mt-5 flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-emerald-700 px-5 py-3 text-sm font-bold text-white shadow-md transition hover:bg-emerald-800 active:scale-[0.98]"
+                  className="group mt-5 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#F5D27A]/40 bg-emerald-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-950/40 transition hover:bg-emerald-500 active:scale-[0.98]"
                 >
                   <UserPlus className="h-4 w-4" />
                   <span>{t('Register as Agriculture Officer', 'వ్యవసాయ అధికారిగా నమోదు చేసుకోండి')}</span>
@@ -642,23 +657,23 @@ export function LandingPage() {
                 </button>
               </div>
 
-              {/* Specimen statutory notice — the artifact Agronix generates */}
-              <div className="landing-notice-in relative -rotate-1 rounded-md border border-[#C9BFA3] bg-emerald-50 p-5 shadow-[0_20px_45px_-20px_rgba(23,37,30,0.4)] transition-all duration-300 hover:rotate-0 hover:-translate-y-1 hover:shadow-[0_24px_50px_-18px_rgba(23,37,30,0.45)]">
-                <div className="flex items-start justify-between gap-3 border-b border-[#E2DAC4] pb-3">
+              {/* Specimen statutory notice — authentic ivory paper artifact */}
+              <div className="landing-notice-in relative -rotate-1 rounded-xl border border-[#E6D9B8] bg-[#FFFDF7] p-5 text-[#17251E] shadow-[0_26px_55px_-20px_rgba(0,0,0,0.65)] transition-all duration-300 hover:rotate-0 hover:-translate-y-1 hover:shadow-[0_30px_60px_-18px_rgba(0,0,0,0.72)]">
+                <div className="flex items-start justify-between gap-3 border-b border-[#E8DFC8] pb-3">
                   <div>
-                    <p className="font-[var(--font-stylish)] text-sm font-extrabold tracking-wide text-[#17251E]">
+                    <p className="font-[var(--font-stylish)] text-sm font-extrabold tracking-wide text-[#0f4c29]">
                       {t('STOP SALE NOTICE', 'స్టాప్ సేల్ నోటీసు')}
                     </p>
-                    <p className="mt-0.5 text-[10px] font-semibold text-[#5A6B60]">
+                    <p className="mt-0.5 text-[11px] font-semibold text-[#5A6B60]">
                       {t('Under Fertilizer (Control) Order, 1985', 'ఎరువుల (నియంత్రణ) ఉత్తర్వు, 1985 ప్రకారం')}
                     </p>
                   </div>
-                  <span className="rounded-sm border border-[#B3261E]/40 px-1.5 py-0.5 text-[9px] font-black tracking-widest text-[#B3261E]">
+                  <span className="rounded border border-[#B3261E]/50 bg-[#FEF2F2] px-2 py-0.5 text-[11px] font-black tracking-wider text-[#B3261E]">
                     {t('SPECIMEN', 'నమూనా')}
                   </span>
                 </div>
 
-                <dl className="mt-3 space-y-1.5 text-[11px] leading-snug">
+                <dl className="mt-3 space-y-1.5 text-xs leading-snug">
                   <div className="flex gap-2">
                     <dt className="w-24 shrink-0 font-bold text-[#17251E]">{t('Notice No.', 'నోటీసు నం.')}</dt>
                     <dd className="font-semibold text-[#3E4A42]">FCO/TSK/2026/0147 · 28-11-2026</dd>
@@ -679,77 +694,93 @@ export function LandingPage() {
                   </div>
                 </dl>
 
-                <div className="mt-4 border-t border-dashed border-[#C9BFA3] pt-3">
-                  <p className="text-[10px] font-semibold text-[#5A6B60]">
-                    {t('Issued by: Mandal Agriculture Officer, Tiryani Mandal', 'జారీ agência: మండల వ్యవసాయ అధికారి, తిర్యాణి మండలం')}
+                <div className="mt-4 border-t border-dashed border-[#D6C7A3] pt-3">
+                  <p className="text-[11px] font-semibold text-[#5A6B60]">
+                    {t('Issued by: Mandal Agriculture Officer, Tiryani Mandal', 'జారీ అధికారి: మండల వ్యవసాయ అధికారి, తిర్యాణి మండలం')}
                   </p>
                   <div className="mt-4 flex items-end justify-between">
-                    <p className="font-[var(--font-stylish)] text-[10px] font-bold italic text-[#8F6113]">{t('Agronix', 'అగ్రోనిక్స్')}</p>
-                    <div className="border-t border-[#17251E]/40 px-6 pt-1 text-center text-[9px] font-bold text-[#5A6B60]">
+                    <p className="font-[var(--font-stylish)] text-[11px] font-bold italic text-[#9A6A14]">{t('Agronix', 'అగ్రోనిక్స్')}</p>
+                    <div className="border-t border-[#17251E]/40 px-6 pt-1 text-center text-[11px] font-bold text-[#5A6B60]">
                       {t('Signature of Issuing Officer', 'జారీ చేసే అధికారి సంతకం')}
                     </div>
                   </div>
                 </div>
               </div>
-              <p className="px-1 text-[11px] leading-relaxed text-[#5A6B60]">
+              <p className="px-1 text-[11px] leading-relaxed text-emerald-100/80">
                 {t(
                   'Every notice Agronix generates arrives pre-filled — dealer licence, batch and Act section — ready to print or share.',
                   'AGRONIX రూపొందించే ప్రతి నోటీసు ముందుగా పూరించబడి ఉంటుంది — డీలర్ లైసెన్స్, బ్యాచ్ మరియు చట్ట సెక్షన్ — ముద్రించడానికి లేదా పంచుకోవడానికి సిద్ధం.'
                 )}
               </p>
-
-
             </div>
-
           </div>
         </div>
       </section>
 
-      {/* ──────────────── Stats Band — separate cards ──────────────── */}
-      <section className="border-b border-[#E2DAC4] bg-emerald-50">
-        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      {/* ──────────────── Stats Band — elevated floating cards ──────────────── */}
+      <section className="relative z-10 -mt-10 pb-8">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {STATS.map((s, idx) => (
-              <div
-                key={s.label}
-                className="landing-reveal rounded-xl border border-[#E2DAC4] bg-emerald-50 px-5 py-6 text-center shadow-sm transition duration-300 hover:-translate-y-1 hover:border-emerald-700/40 hover:shadow-md"
-                style={{ transitionDelay: `${idx * 65}ms` }}
-              >
-                <dd className="font-[var(--font-stylish)] text-3xl font-extrabold tracking-tight text-[#166534] sm:text-4xl">
-                  <ShinyText text={s.value} color="#15803D" shineColor="#D89B18" speed={3} shineWidth={60} trigger="view" />
-                </dd>
-                <dt className="mt-1.5 text-xs font-bold text-[#3E4A42]">
-                  {language === 'te' ? s.labelTe : s.label}
-                </dt>
-                <dd className={`text-[11px] font-semibold text-[#8F6113] ${language === 'te' ? 'leading-normal' : ''}`}>
-                  {language === 'te' ? s.subTe : s.sub}
-                </dd>
-              </div>
-            ))}
+            {STATS.map((s, idx) => {
+              const isGold = idx % 2 === 1;
+              return (
+                <div
+                  key={s.label}
+                  className="landing-reveal group rounded-2xl border border-slate-200/80 bg-white px-5 py-6 text-center shadow-[0_18px_40px_-20px_rgba(5,46,22,0.22)] transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-18px_rgba(5,46,22,0.3)]"
+                  style={{ transitionDelay: `${idx * 65}ms` }}
+                >
+                  <div
+                    className={`mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl text-white shadow-md ${
+                      isGold
+                        ? 'bg-gradient-to-br from-[#E6AA24] to-[#B77F14]'
+                        : 'bg-gradient-to-br from-[#166534] to-[#0a4f2d]'
+                    }`}
+                  >
+                    <s.icon className="h-5 w-5" />
+                  </div>
+                  <dd className="font-[var(--font-stylish)] text-3xl font-extrabold tracking-tight text-[#0f4c29] tabular-nums sm:text-4xl">
+                    <ShinyText
+                      text={s.value}
+                      color={isGold ? '#B77F14' : '#0f4c29'}
+                      shineColor={isGold ? '#F5D27A' : '#16A34A'}
+                      speed={3.2}
+                      shineWidth={60}
+                      trigger="view"
+                    />
+                  </dd>
+                  <dt className="mt-1.5 text-xs font-extrabold text-[#112119]">
+                    {language === 'te' ? s.labelTe : s.label}
+                  </dt>
+                  <dd className={`mt-0.5 text-[11px] font-semibold text-[#64746B] ${language === 'te' ? 'leading-normal' : ''}`}>
+                    {language === 'te' ? s.subTe : s.sub}
+                  </dd>
+                </div>
+              );
+            })}
           </dl>
         </div>
       </section>
 
       {/* ──────────────── Ecosystem Tabs ──────────────── */}
       {/* ──────────────── Who Is Agronix For (Interactive 3-Pillar Ecosystem) ──────────────── */}
-      <section className="border-b border-[#E2DAC4] bg-emerald-100 py-12 sm:py-14">
+      <section className="border-b border-slate-200/80 bg-[#f5f7f4] py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <span className="inline-flex items-center gap-1 rounded-full border border-emerald-800/20 bg-emerald-100 px-3 py-1 text-xs font-bold text-[#166534]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-700/20 bg-emerald-50 px-3.5 py-1 text-xs font-extrabold text-[#0f4c29] shadow-sm">
               <Users className="h-3.5 w-3.5" />
               {t('Stakeholder Ecosystem', 'భాగస్వామ్య వ్యవస్థ')}
             </span>
-            <h2 className={`mt-3 font-[var(--font-stylish)] text-2xl font-extrabold text-[#17251E] sm:text-3xl ${language === 'te' ? 'leading-snug tracking-normal' : 'tracking-tight'}`}>
+            <h2 className={`mt-3 font-[var(--font-stylish)] text-2xl font-extrabold text-[#112119] sm:text-3xl ${language === 'te' ? 'leading-snug tracking-normal' : 'tracking-tight'}`}>
               {t('One Platform Built for Three Core Communities', 'ఒకే పోర్టల్ — ముగ్గురు కీలక భాగస్వాములకు')}
             </h2>
-            <p className="mt-2 text-sm text-[#3E4A42]">
+            <p className="mt-2 text-sm text-[#4B5D52]">
               {t('Seamlessly bridging agricultural administration, input retail, and field-level farming.', 'వ్యవసాయ పాలన, డీలర్ నెట్‌వర్క్ మరియు రైతు సేవల అనుసంధానం.')}
             </p>
           </div>
 
           {/* Tab selector */}
-          <div className="mt-10 flex justify-center">
-            <div className="inline-flex max-w-full overflow-x-auto rounded-full border border-[#E2DAC4] bg-emerald-100 p-1">
+          <div className="mt-9 flex justify-center">
+            <div className="inline-flex max-w-full overflow-x-auto rounded-full border border-slate-200/90 bg-white p-1.5 shadow-sm">
               {ECOSYSTEM_TABS.map((tab) => {
                 const isActive = activeTab === tab.id;
                 return (
@@ -758,10 +789,10 @@ export function LandingPage() {
                     type="button"
                     onClick={() => setActiveTab(tab.id as 'officers' | 'dealers' | 'farmers')}
                     aria-pressed={isActive}
-                    className={`flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-xs font-bold transition sm:text-sm ${
+                    className={`flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full px-5 py-2.5 text-xs font-bold transition-all sm:text-sm ${
                       isActive
-                        ? 'bg-emerald-700 text-white shadow-sm'
-                        : 'text-[#5A6B60] hover:text-[#17251E]'
+                        ? 'bg-gradient-to-r from-[#0f4c29] to-[#15803D] text-white shadow-md ring-1 ring-[#D89B18]/40'
+                        : 'text-[#4B5D52] hover:bg-emerald-50 hover:text-[#0f4c29]'
                     }`}
                   >
                     <tab.icon className="h-4 w-4" />
@@ -773,94 +804,90 @@ export function LandingPage() {
           </div>
 
           {/* Active Tab Showcase Card */}
-          <div key={activeTab} className="landing-tab-enter mt-8 overflow-hidden rounded-2xl border border-[#E2DAC4] bg-emerald-50 p-6 shadow-sm sm:p-10">
+          <div key={activeTab} className="landing-tab-enter mt-8 overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-6 shadow-[0_20px_50px_-24px_rgba(5,46,22,0.18)] sm:p-10">
             <div className="grid items-center gap-8 md:grid-cols-12">
               <div className="space-y-4 md:col-span-7">
-                <div className="inline-flex items-center gap-2 rounded-full border border-emerald-800/20 bg-emerald-100 px-3 py-1 text-xs font-bold text-[#166534]">
-                  <currentTab.icon className="h-4 w-4" />
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#D89B18]/35 bg-[#FDF6E3] px-3.5 py-1 text-xs font-extrabold text-[#8A5A0A]">
+                  <currentTab.icon className="h-4 w-4 text-[#B77F14]" />
                   <span>{language === 'te' ? currentTab.labelTe : currentTab.label}</span>
                 </div>
-                <h3 className={`font-[var(--font-stylish)] text-xl font-extrabold text-[#17251E] sm:text-2xl ${language === 'te' ? 'leading-[1.45] tracking-normal' : ''}`}>
-                  <ShinyText
-                    text={language === 'te' ? currentTab.headlineTe : currentTab.headline}
-                    color="#15803D"
-                    shineColor="#D89B18"
-                    speed={4}
-                    shineWidth={45}
-                    trigger="view"
-                  />
+                <h3 className={`font-[var(--font-stylish)] text-xl font-extrabold text-[#0f4c29] sm:text-2xl ${language === 'te' ? 'leading-[1.45] tracking-normal' : 'tracking-tight'}`}>
+                  {language === 'te' ? currentTab.headlineTe : currentTab.headline}
                 </h3>
-                <p className="text-sm leading-relaxed text-justify text-[#3E4A42]">
+                <p className="text-sm leading-relaxed text-[#3E4E45]">
                   {language === 'te' ? currentTab.descriptionTe : currentTab.description}
                 </p>
 
-                <ul className="space-y-2.5 border-t border-[#E2DAC4] pt-4">
+                <ul className="space-y-2.5 border-t border-slate-100 pt-4">
                   {(language === 'te' ? currentTab.featuresTe : currentTab.features).map((feat, i) => (
-                    <li key={i} className="flex items-start gap-2.5 text-xs font-semibold text-[#2A382F] sm:text-sm">
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#16A34A]" />
+                    <li key={i} className="flex items-start gap-2.5 text-xs font-semibold text-[#1E3328] sm:text-sm">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
                       <span>{feat}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              {/* Graphical preview badge */}
+              {/* High-contrast Deep Emerald live desk preview */}
               <div className="flex justify-center md:col-span-5">
-                <div className="w-full max-w-sm rounded-xl border border-[#E2DAC4] bg-emerald-50 p-6">
-                  <div className="mb-4 flex items-center justify-between gap-2 border-b border-[#E2DAC4] pb-3">
-                    <span className="truncate text-xs font-extrabold text-[#166534]">
+                <div className="w-full max-w-sm rounded-2xl border border-emerald-800/40 bg-gradient-to-br from-[#042112] via-[#063b22] to-[#0a4f2d] p-6 text-white shadow-[0_24px_48px_-18px_rgba(4,33,18,0.45)]">
+                  <div className="mb-4 flex items-center justify-between gap-2 border-b border-white/15 pb-3">
+                    <span className="truncate text-xs font-extrabold tracking-wide text-[#F5D27A]">
                       {activeTab === 'officers'
                         ? t('MAO / ADA Desk', 'MAO / ADA డెస్క్')
                         : activeTab === 'dealers'
                         ? t('Stock & Allocation', 'స్టాక్ & కేటాయింపులు')
                         : t('Farmer Advisory', 'రైతు సలహా కేంద్రం')}
                     </span>
-                    <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-emerald-500" />
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-200">
+                      <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-[#4ADE80]" />
+                      {t('Live', 'లైవ్')}
+                    </span>
                   </div>
                   <div className="space-y-3">
-                    <div className="flex items-center gap-3 rounded-lg border border-[#E2DAC4]/70 bg-emerald-50 p-2.5">
-                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-emerald-100 text-[#166534]">
+                    <div className="flex items-center gap-3 rounded-xl border border-white/15 bg-white/[0.08] p-3 backdrop-blur-sm">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-500/25 text-emerald-200 ring-1 ring-emerald-400/30">
                         <FileText className="h-4 w-4" />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-xs font-bold text-[#17251E]">
+                        <p className="truncate text-xs font-bold text-white">
                           {activeTab === 'officers'
                             ? t('Form VIII (Sampling Notice)', 'ఫారం VIII (శాంప్లింగ్ నోటీసు)')
                             : activeTab === 'dealers'
                             ? t('Dealer Quota Receipt #2026', 'డీలర్ కోటా రసీదు #2026')
                             : t('Crop Diagnostic: Cotton BG-II', 'పంట నిర్ధారణ: పత్తి BG-II')}
                         </p>
-                        <p className="truncate text-[10px] text-[#8F6113]">{t('Kumurambheem Asifabad', 'కొమరం భీమ్ ఆసిఫాబాద్')}</p>
+                        <p className="truncate text-[11px] font-medium text-[#F5D27A]/90">{t('Kumurambheem Asifabad', 'కొమరం భీమ్ ఆసిఫాబాద్')}</p>
                       </div>
                     </div>
-                    <div className="flex items-center gap-3 rounded-lg border border-[#E2DAC4]/70 bg-emerald-50 p-2.5">
-                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#F3E7C8] text-[#6D4A12]">
+                    <div className="flex items-center gap-3 rounded-xl border border-white/15 bg-white/[0.08] p-3 backdrop-blur-sm">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#D89B18]/25 text-[#F5D27A] ring-1 ring-[#F5D27A]/30">
                         <Calculator className="h-4 w-4" />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-xs font-bold text-[#17251E]">
+                        <p className="truncate text-xs font-bold text-white">
                           {activeTab === 'officers'
                             ? t('Stop Sale Order Generator', 'స్టాప్ సేల్ ఆర్డర్ జెనరేటర్')
                             : activeTab === 'dealers'
                             ? t('Fertilizer POS Reconciliation', 'ఎరువుల POS రికార్డుల సరిపోలిక')
                             : t('Optimal N-P-K & Micronutrient Dosing', 'ఖచ్చితమైన N-P-K & పోషకాల మోతాదు')}
                         </p>
-                        <p className="truncate text-[10px] text-[#8F6113]">{t('Verified Fertilizer Spec', 'ధ్రువీకృత ఎరువుల ప్రమాణాలు')}</p>
+                        <p className="truncate text-[11px] font-medium text-[#F5D27A]/90">{t('Verified Fertilizer Spec', 'ధ్రువీకృత ఎరువుల ప్రమాణాలు')}</p>
                       </div>
                     </div>
-                    <div className="flex items-center gap-3 rounded-lg border border-[#E2DAC4]/70 bg-emerald-50 p-2.5">
-                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#E7EFE7] text-[#166534]">
+                    <div className="flex items-center gap-3 rounded-xl border border-white/15 bg-white/[0.08] p-3 backdrop-blur-sm">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-500/25 text-emerald-200 ring-1 ring-emerald-400/30">
                         <ShieldCheck className="h-4 w-4" />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-xs font-bold text-[#17251E]">
+                        <p className="truncate text-xs font-bold text-white">
                           {activeTab === 'officers'
                             ? t('Enforcement Tracker & Case Log', 'ఎన్‌ఫోర్స్‌మెంట్ ట్రాకర్ & కేసుల రికార్డు')
                             : activeTab === 'dealers'
                             ? t('License Renewal Status: Active', 'లైసెన్స్ రెన్యువల్ స్థితి: యాక్టివ్')
                             : t('Official Officer Directory Support', 'అధికారుల సంప్రదింపుల మద్దతు')}
                         </p>
-                        <p className="truncate text-[10px] text-[#8F6113]">{t('Statutory Standard', 'చట్టబద్ధ నిబంధనల ప్రమాణం')}</p>
+                        <p className="truncate text-[11px] font-medium text-[#F5D27A]/90">{t('Statutory Standard', 'చట్టబద్ధ నిబంధనల ప్రమాణం')}</p>
                       </div>
                     </div>
                   </div>
@@ -872,86 +899,107 @@ export function LandingPage() {
       </section>
 
       {/* ──────────────── Core Capabilities & Modules Grid ──────────────── */}
-      <section id="features" className="scroll-mt-20 bg-transparent py-12 sm:py-14">
+      <section id="features" className="scroll-mt-20 bg-white py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D89B18]/40 bg-[#F3E7C8] px-3 py-1 text-xs font-bold text-[#6D4A12]">
-              <Sparkles className="h-3.5 w-3.5" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D89B18]/45 bg-[#FDF6E3] px-3.5 py-1 text-xs font-extrabold text-[#8A5A0A] shadow-sm">
+              <Sparkles className="h-3.5 w-3.5 text-[#B77F14]" />
               {t('Full System Capabilities', 'సమగ్ర మాడ్యూల్స్')}
             </span>
-            <h2 className={`mt-3 font-[var(--font-stylish)] text-2xl font-extrabold text-[#17251E] sm:text-3xl ${language === 'te' ? 'leading-snug tracking-normal' : 'tracking-tight'}`}>
+            <h2 className={`mt-3 font-[var(--font-stylish)] text-2xl font-extrabold text-[#112119] sm:text-3xl ${language === 'te' ? 'leading-snug tracking-normal' : 'tracking-tight'}`}>
               {t('A Modern Toolkit Built Around Field Reality', 'క్షేత్రస్థాయి అవసరాలకు తగిన సాధనాలు')}
             </h2>
-            <p className="mt-2 text-sm text-[#3E4A42]">
+            <p className="mt-2 text-sm text-[#4B5D52]">
               {t('Engineered without bloated fluff — every module directly serves statutory compliance or agricultural productivity.', 'ఎటువంటి అనవసరపు హంగులు లేకుండా, వాస్తవ అవసరాల కోసమే రూపొందించబడింది.')}
             </p>
           </div>
 
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {MODULE_HIGHLIGHTS.map((mod, idx) => (
-              <div
-                key={mod.title}
-                className="landing-reveal group flex h-full flex-col rounded-xl border border-[#E2DAC4] bg-emerald-50 p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#24A85C]/45 hover:shadow-lg"
-                style={{ transitionDelay: `${(idx % 4) * 65}ms` }}
-              >
-                <div className="flex items-start justify-between gap-3">
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {MODULE_HIGHLIGHTS.map((mod, idx) => {
+              const isGold = mod.badgeColor === 'gold';
+              return (
+                <div
+                  key={mod.title}
+                  className={`landing-reveal group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/85 bg-white p-5 shadow-[0_8px_24px_-16px_rgba(5,46,22,0.16)] transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_40px_-18px_rgba(5,46,22,0.22)] ${
+                    isGold ? 'hover:border-[#D89B18]/60' : 'hover:border-emerald-600/50'
+                  }`}
+                  style={{ transitionDelay: `${(idx % 4) * 65}ms` }}
+                >
                   <div
-                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${
-                      mod.badgeColor === 'gold'
-                        ? 'bg-[#F3E7C8] text-[#6D4A12]'
-                        : 'bg-[#E7EFE7] text-[#166534]'
+                    aria-hidden="true"
+                    className={`absolute inset-x-0 top-0 h-1 transition-opacity duration-300 ${
+                      isGold
+                        ? 'bg-gradient-to-r from-[#E6AA24] to-[#B77F14]'
+                        : 'bg-gradient-to-r from-[#0f4c29] to-[#16A34A]'
                     }`}
-                  >
-                    <mod.icon className="h-5 w-5" />
+                  />
+                  <div className="flex items-start justify-between gap-3 pt-1">
+                    <div
+                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white shadow-md transition-transform duration-300 group-hover:scale-105 ${
+                        isGold
+                          ? 'bg-gradient-to-br from-[#E6AA24] to-[#B77F14]'
+                          : 'bg-gradient-to-br from-[#166534] to-[#0a4f2d]'
+                      }`}
+                    >
+                      <mod.icon className="h-5 w-5" />
+                    </div>
+                    <span
+                      className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[11px] font-extrabold ${
+                        isGold
+                          ? 'border-[#D89B18]/45 bg-[#FDF6E3] text-[#8A5A0A]'
+                          : 'border-emerald-700/20 bg-emerald-50 text-[#0f4c29]'
+                      }`}
+                    >
+                      {language === 'te' && mod.badgeTe ? mod.badgeTe : mod.badge}
+                    </span>
                   </div>
-                  <span
-                    className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[10px] font-extrabold ${
-                      mod.badgeColor === 'gold'
-                        ? 'border-[#D89B18]/50 bg-[#F3E7C8] text-[#6D4A12]'
-                        : 'border-emerald-800/25 bg-[#E7EFE7] text-[#166534]'
-                    }`}
-                  >
-                    {language === 'te' && mod.badgeTe ? mod.badgeTe : mod.badge}
-                  </span>
-                </div>
 
-                <h3 className={`mt-4 font-[var(--font-stylish)] text-base font-extrabold leading-snug text-[#17251E] ${language === 'te' ? 'leading-[1.55] tracking-normal' : ''}`}>
-                  {language === 'te' ? mod.titleTe : mod.title}
-                </h3>
-                <p className="mt-2 line-clamp-4 text-xs leading-relaxed text-justify text-[#3E4A42]">
-                  {language === 'te' ? mod.descTe : mod.desc}
-                </p>
+                  <h3 className={`mt-4 font-[var(--font-stylish)] text-base font-extrabold leading-snug text-[#112119] ${language === 'te' ? 'leading-[1.55] tracking-normal' : ''}`}>
+                    {language === 'te' ? mod.titleTe : mod.title}
+                  </h3>
+                  <p className="mt-2 line-clamp-4 text-xs leading-relaxed text-[#4B5D52]">
+                    {language === 'te' ? mod.descTe : mod.desc}
+                  </p>
 
-                <div className="mt-auto border-t border-[#E2DAC4] pt-3">
-                  <button
-                    type="button"
-                    onClick={() => navigate(user ? mod.route : '/login')}
-                    className="flex w-full cursor-pointer items-center justify-between text-xs font-bold text-[#166534] transition hover:text-[#15803D]"
-                  >
-                    <span>{t('Open Module', 'మాడ్యూల్ తెరవండి')}</span>
-                    <ChevronRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" />
-                  </button>
+                  <div className="mt-auto pt-4">
+                    <div className="border-t border-slate-100 pt-3.5">
+                    <button
+                      type="button"
+                      onClick={() => navigate(user ? mod.route : '/login')}
+                      className={`flex w-full cursor-pointer items-center justify-between text-xs font-extrabold transition ${
+                        isGold
+                          ? 'text-[#9A6A14] hover:text-[#734C08]'
+                          : 'text-[#0f4c29] hover:text-emerald-700'
+                      }`}
+                    >
+                      <span>{t('Open Module', 'మాడ్యూల్ తెరవండి')}</span>
+                      <ChevronRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" />
+                    </button>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* ──────────────── Direct Grievance & Public Helpdesk ──────────────── */}
-      <section id="help" className="scroll-mt-20 border-t border-[#E2DAC4] bg-emerald-100 py-14 sm:py-16">
+      <section id="help" className="scroll-mt-20 bg-white py-10 sm:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="relative overflow-hidden rounded-2xl border border-[#E2DAC4] bg-emerald-50 p-8 text-[#17251E] shadow-sm sm:p-12">
+          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#042112] via-[#063b22] to-[#0d5431] p-8 text-white shadow-[0_28px_60px_-24px_rgba(4,33,18,0.55)] sm:p-12">
+            <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-72 w-72 rounded-full bg-[#D89B18]/25 blur-[90px]" />
+            <div aria-hidden="true" className="pointer-events-none absolute -bottom-20 -left-12 h-64 w-64 rounded-full bg-emerald-400/20 blur-[90px]" />
             <div className="relative grid items-center gap-8 md:grid-cols-12">
               <div className="space-y-3 md:col-span-8">
-                <div className="inline-flex items-center gap-1.5 rounded-full border border-[#D89B18]/40 bg-[#F3E7C8] px-3 py-1 text-xs font-bold text-[#6D4A12]">
+                <div className="inline-flex items-center gap-1.5 rounded-full border border-[#F5D27A]/40 bg-[#D89B18]/20 px-3.5 py-1 text-xs font-extrabold text-[#F5D27A]">
                   <HelpCircle className="h-3.5 w-3.5" />
                   <span>{t('Farmer Grievance & Assistance', 'రైతు సమస్యల పరిష్కారం & సహాయం')}</span>
                 </div>
-                <h3 className={`font-[var(--font-stylish)] text-2xl font-extrabold sm:text-3xl ${language === 'te' ? 'leading-snug tracking-normal' : 'tracking-tight'} text-[#17251E]`}>
+                <h3 className={`font-[var(--font-stylish)] text-2xl font-extrabold text-white sm:text-3xl ${language === 'te' ? 'leading-snug tracking-normal' : 'tracking-tight'}`}>
                   {t('Facing Fertilizer Shortages or Seed Quality Issues?', 'ఎరువుల కొరత లేదా నాణ్యత సమస్యలు ఎదుర్కొంటున్నారా?')}
                 </h3>
-                <p className="max-w-2xl text-xs text-justify text-[#3E4A42] sm:text-sm">
+                <p className="max-w-2xl text-xs leading-relaxed text-emerald-50/90 sm:text-sm">
                   {t(
                     'Farmers can file instant grievances directly with the Agriculture Officer. Our enforcement team verifies dealer stocks, investigates quality complaints, and enforces statutory consumer protections.',
                     'రైతులు తమ సమస్యలను నేరుగా వ్యవసాయ అధికారులకు తెలియజేయవచ్చు. మా తనిఖీ బృందం డీలర్ స్టాక్‌ను తనిఖీ చేసి, నాణ్యతా లోపాలపై విచారణ జరిపి రైతులకు చట్టబద్ధ రక్షణ కల్పిస్తుంది.'
@@ -963,9 +1011,9 @@ export function LandingPage() {
                 <button
                   type="button"
                   onClick={() => navigate(user ? '/officer-toolkit/officer-contacts' : '/login')}
-                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-emerald-700 px-6 py-3.5 text-xs font-bold text-white transition hover:bg-emerald-800 active:scale-[0.98] sm:text-sm"
+                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#E6AA24] to-[#C8880E] px-6 py-3.5 text-xs font-extrabold text-[#042112] shadow-[0_14px_28px_-10px_rgba(216,155,24,0.6)] transition hover:from-[#F2B935] hover:to-[#D89B18] active:scale-[0.98] sm:text-sm"
                 >
-                  <UserCheck className="h-4 w-4 text-[#F0C85A]" />
+                  <UserCheck className="h-4 w-4" />
                   <span>{t('View Agriculture Officers Directory', 'వ్యవసాయ అధికారుల డైరెక్టరీ')}</span>
                 </button>
               </div>
@@ -975,17 +1023,17 @@ export function LandingPage() {
       </section>
 
       {/* ──────────────── About the Developer ──────────────── */}
-      <section className="bg-emerald-50 py-14 sm:py-16">
+      <section className="border-t border-slate-200/80 bg-[#f5f7f4] py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-800/20 bg-emerald-100 px-3 py-1 text-xs font-bold text-[#166534]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-700/20 bg-emerald-50 px-3.5 py-1 text-xs font-extrabold text-[#0f4c29] shadow-sm">
               <Sparkles className="h-3.5 w-3.5" />
               {t('The Visionary', 'ఆవిష్కర్త')}
             </span>
-            <h2 className={`mt-3 font-[var(--font-stylish)] text-2xl font-extrabold text-[#17251E] sm:text-3xl ${language === 'te' ? 'leading-snug tracking-normal' : 'tracking-tight'}`}>
+            <h2 className={`mt-3 font-[var(--font-stylish)] text-2xl font-extrabold text-[#112119] sm:text-3xl ${language === 'te' ? 'leading-snug tracking-normal' : 'tracking-tight'}`}>
               {t('About the Developer', 'డెవలపర్ గురించి')}
             </h2>
-            <p className="mt-2 text-sm text-[#3E4A42]">
+            <p className="mt-2 text-sm text-[#4B5D52]">
               {t('Bridging agricultural science with modern digital innovation', 'వ్యవసాయ శాస్త్రం & ఆధునిక డిజిటల్ నవీకరణకు అనుసంధానం')}
             </p>
           </div>
@@ -994,58 +1042,62 @@ export function LandingPage() {
             {/* Left Column: Profile Overview */}
             <div className="space-y-6 lg:col-span-5">
               {/* Profile Card */}
-              <div className="overflow-hidden rounded-2xl border border-[#E2DAC4] bg-gradient-to-br from-[#DCFCE7] via-[#F0FDF4]/60 to-[#F0FDF4]/30 p-6 sm:p-8">
-                <div className="flex items-start gap-4">
-                  <div className="shrink-0">
-                    <img
-                      src="/images/developer-profile.webp"
-                      alt="K. Vinay Reddy"
-                      width={80}
-                      height={80}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-20 w-20 rounded-xl object-cover shadow-md ring-4 ring-[#FFFDF6]"
-                    />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <h3 className="font-[var(--font-stylish)] text-lg font-extrabold text-[#166534]">
-                      K. Vinay Reddy, M.Sc. (Ag)
-                    </h3>
-                    <p className="mt-1 text-sm font-bold text-[#8F6113]">
-                      {t('Founder & Developer – AGRONIX', 'వ్యవస్థాపకుడు & డెవలపర్ – అగ్రోనిక్స్')}
-                    </p>
-                    <div className="mt-2 flex flex-wrap items-center gap-2">
-                      <span className="inline-flex items-center gap-1 rounded-full border border-emerald-800/20 bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-[#166534]">
-                        <Leaf className="h-3 w-3" />
-                        {t('Agricultural Professional', 'వ్యవసాయ నిపుణుడు')}
-                      </span>
-                      <span className="inline-flex items-center gap-1 rounded-full border border-[#D89B18]/40 bg-[#F3E7C8] px-2 py-0.5 text-[10px] font-bold text-[#6D4A12]">
-                        <Zap className="h-3 w-3" />
-                        {t('Technology Enthusiast', 'సాంకేతిక ప్రియుడు')}
-                      </span>
+              <div className="overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-[0_18px_40px_-22px_rgba(5,46,22,0.2)]">
+                <div className="bg-gradient-to-br from-[#042112] via-[#063b22] to-[#0a4f2d] p-6 text-white sm:p-7">
+                  <div className="flex items-start gap-4">
+                    <div className="shrink-0">
+                      <img
+                        src="/images/developer-profile.webp"
+                        alt="K. Vinay Reddy"
+                        width={84}
+                        height={84}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-20 w-20 rounded-2xl object-cover shadow-lg ring-4 ring-[#F5D27A]/80"
+                      />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <h3 className="font-[var(--font-stylish)] text-lg font-extrabold text-white">
+                        K. Vinay Reddy, M.Sc. (Ag)
+                      </h3>
+                      <p className="mt-1 text-sm font-bold text-[#F5D27A]">
+                        {t('Founder & Developer – AGRONIX', 'వ్యవస్థాపకుడు & డెవలపర్ – అగ్రోనిక్స్')}
+                      </p>
+                      <div className="mt-2.5 flex flex-wrap items-center gap-2">
+                        <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/35 bg-emerald-500/20 px-2.5 py-0.5 text-[11px] font-bold text-emerald-100">
+                          <Leaf className="h-3 w-3" />
+                          {t('Agricultural Professional', 'వ్యవసాయ నిపుణుడు')}
+                        </span>
+                        <span className="inline-flex items-center gap-1 rounded-full border border-[#F5D27A]/40 bg-[#D89B18]/20 px-2.5 py-0.5 text-[11px] font-bold text-[#F5D27A]">
+                          <Zap className="h-3 w-3" />
+                          {t('Technology Enthusiast', 'సాంకేతిక ప్రియుడు')}
+                        </span>
+                      </div>
                     </div>
                   </div>
                 </div>
 
-                <p className="mt-4 text-xs leading-relaxed text-justify text-[#3E4A42] sm:text-sm">
-                  {t(
-                    'An agricultural science professional, researcher, government agricultural officer, and technology enthusiast with a multidisciplinary background spanning agricultural sciences, plant breeding, research, fertilizer marketing, agricultural administration, and digital application development.',
-                    'వ్యవసాయ శాస్త్ర నిపుణుడు, పరిశోధకుడు, ప్రభుత్వ వ్యవసాయ అధికారి మరియు సాంకేతిక ప్రియుడు — వ్యవసాయ శాస్త్రం, మొక్కల పెంపకం, పరిశోధన, ఎరువుల మార్కెటింగ్, వ్యవసాయ పాలన మరియు డిజిటల్ అప్లికేషన్ డెవలప్‌మెంట్‌లో బహుళ నైపుణ్యం.'
-                  )}
-                </p>
+                <div className="p-6">
+                  <p className="text-xs leading-relaxed text-[#3E4E45] sm:text-sm">
+                    {t(
+                      'An agricultural science professional, researcher, government agricultural officer, and technology enthusiast with a multidisciplinary background spanning agricultural sciences, plant breeding, research, fertilizer marketing, agricultural administration, and digital application development.',
+                      'వ్యవసాయ శాస్త్ర నిపుణుడు, పరిశోధకుడు, ప్రభుత్వ వ్యవసాయ అధికారి మరియు సాంకేతిక ప్రియుడు — వ్యవసాయ శాస్త్రం, మొక్కల పెంపకం, పరిశోధన, ఎరువుల మార్కెటింగ్, వ్యవసాయ పాలన మరియు డిజిటల్ అప్లికేషన్ డెవలప్‌మెంట్‌లో బహుళ నైపుణ్యం.'
+                    )}
+                  </p>
 
-                <div className="mt-4 flex items-center gap-2 text-xs font-semibold text-[#5A6B60]">
-                  <MapPin className="h-3.5 w-3.5 text-[#16A34A]" />
-                  <span>{t('Mandal Agriculture Officer, Tiryani, Kumurambheem Asifabad District, Telangana', 'మండల వ్యవసాయ అధికారి, తిర్యాణి, కొమరం భీమ్ ఆసిఫాబాద్ జిల్లా, తెలంగాణ')}</span>
+                  <div className="mt-4 flex items-center gap-2 rounded-xl bg-emerald-50/80 px-3 py-2.5 text-xs font-semibold text-[#0f4c29]">
+                    <MapPin className="h-4 w-4 shrink-0 text-emerald-700" />
+                    <span>{t('Mandal Agriculture Officer, Tiryani, Kumurambheem Asifabad District, Telangana', 'మండల వ్యవసాయ అధికారి, తిర్యాణి, కొమరం భీమ్ ఆసిఫాబాద్ జిల్లా, తెలంగాణ')}</span>
+                  </div>
                 </div>
               </div>
 
               {/* Philosophy Card */}
-              <div className="rounded-2xl border border-[#E2DAC4] bg-emerald-100 p-5">
-                <h4 className="font-[var(--font-stylish)] text-sm font-extrabold text-[#17251E]">
+              <div className="rounded-2xl border border-[#E8D5A3] bg-[#FDF8EC] p-6 shadow-sm">
+                <h4 className="font-[var(--font-stylish)] text-sm font-extrabold text-[#734C08]">
                   {t('Professional Philosophy', 'వృత్తిపరమైన దృక్పథం')}
                 </h4>
-                <p className="mt-2 text-xs leading-relaxed text-justify text-[#3E4A42]">
+                <p className="mt-2 text-xs leading-relaxed text-[#4F3B17] sm:text-sm">
                   {t(
                     'Technology should solve real problems encountered in everyday agricultural work. Digital tools should be easy to understand, accessible, and convenient to use. Applications should prioritize accuracy, data integrity, security, and consistent performance.',
                     'సాంకేతికత రోజువారీ వ్యవసాయ క్షేత్రస్థాయి సమస్యలను పరిష్కరించాలి. డిజిటల్ సాధనాలు సులభంగా అర్థమయ్యేలా, అందరికీ అందుబాటులో ఉండేలా ఉండాలి. అప్లికేషన్లు ఖచ్చితత్వం, డేటా సమగ్రత, భద్రత మరియు స్థిరమైన పనితీరుకు అత్యున్నత ప్రాధాన్యత ఇవ్వాలి.'
@@ -1056,107 +1108,97 @@ export function LandingPage() {
 
             {/* Right Column: Journey Timeline */}
             <div className="lg:col-span-7">
-              <div className="space-y-6">
+              <div className="space-y-5">
                 {/* Academic Journey */}
-                <div className="rounded-2xl border border-[#E2DAC4] bg-emerald-50 p-5">
-                  <div className="flex items-center gap-2 mb-4">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-100 text-[#24A85C]">
+                <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
+                  <div className="mb-4 flex items-center gap-2.5">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#166534] to-[#0a4f2d] text-white shadow-sm">
                       <BookOpen className="h-4 w-4" />
                     </div>
-                    <h4 className="font-[var(--font-stylish)] text-sm font-extrabold text-[#17251E]">
+                    <h4 className="font-[var(--font-stylish)] text-sm font-extrabold text-[#112119]">
                       {t('Academic Journey', 'విద్యా ప్రస్థానం')}
                     </h4>
                   </div>
-                  <div className="space-y-3">
-                    <div className="flex gap-3">
-                      <div className="mt-1 h-2 w-2 shrink-0 rounded-full bg-emerald-600" />
-                      <div className="min-w-0 flex-1">
-                        <p className="text-xs font-bold text-[#17251E]">
-                          {t('Bachelor of Science in Agriculture (B.Sc. Agriculture)', 'బ్యాచిలర్ ఆఫ్ సైన్స్ ఇన్ అగ్రికల్చర్')}
-                        </p>
-                        <p className="text-[10px] text-[#5A6B60]">
-                          {t(
-                            'Dr. Balasaheb Sawant Konkan Krishi Vidyapeeth — First Class with Distinction',
-                            'డా. బాలాసాహెబ్ సావంత్ కొంకణ్ కృషి విద్యాపీఠం — ఫస్ట్ క్లాస్ విత్ డిస్టింక్షన్'
-                          )}
-                        </p>
-                      </div>
+                  <div className="relative space-y-4 pl-5 before:absolute before:bottom-2 before:left-[5px] before:top-2 before:w-px before:bg-slate-200">
+                    <div className="relative">
+                      <div className="absolute -left-5 top-1.5 h-2.5 w-2.5 rounded-full bg-emerald-600 ring-4 ring-emerald-50" />
+                      <p className="text-xs font-bold text-[#112119] sm:text-sm">
+                        {t('Bachelor of Science in Agriculture (B.Sc. Agriculture)', 'బ్యాచిలర్ ఆఫ్ సైన్స్ ఇన్ అగ్రికల్చర్')}
+                      </p>
+                      <p className="mt-0.5 text-[11px] text-[#4B5D52]">
+                        {t(
+                          'Dr. Balasaheb Sawant Konkan Krishi Vidyapeeth — First Class with Distinction',
+                          'డా. బాలాసాహెబ్ సావంత్ కొంకణ్ కృషి విద్యాపీఠం — ఫస్ట్ క్లాస్ విత్ డిస్టింక్షన్'
+                        )}
+                      </p>
                     </div>
-                    <div className="flex gap-3">
-                      <div className="mt-1 h-2 w-2 shrink-0 rounded-full bg-[#D89B18]" />
-                      <div className="min-w-0 flex-1">
-                        <p className="text-xs font-bold text-[#17251E]">
-                          {t('Master of Science in Agriculture — Genetics & Plant Breeding', 'మాస్టర్ ఆఫ్ సైన్స్ ఇన్ అగ్రికల్చర్ — జెనెటిక్స్ & ప్లాంట్ బ్రీడింగ్')}
-                        </p>
-                        <p className="text-[10px] text-[#5A6B60]">
-                          {t(
-                            'Professor Jayashankar Telangana Agricultural University (PJTSAU) — ICAR NET Qualified, AIR 41',
-                            'ప్రొఫెసర్ జయశంకర్ తెలంగాణ వ్యవసాయ విశ్వవిద్యాలయం (PJTSAU) — ICAR NET అర్హత, AIR 41'
-                          )}
-                        </p>
-                      </div>
+                    <div className="relative">
+                      <div className="absolute -left-5 top-1.5 h-2.5 w-2.5 rounded-full bg-[#D89B18] ring-4 ring-amber-50" />
+                      <p className="text-xs font-bold text-[#112119] sm:text-sm">
+                        {t('Master of Science in Agriculture — Genetics & Plant Breeding', 'మాస్టర్ ఆఫ్ సైన్స్ ఇన్ అగ్రికల్చర్ — జెనెటిక్స్ & ప్లాంట్ బ్రీడింగ్')}
+                      </p>
+                      <p className="mt-0.5 text-[11px] text-[#4B5D52]">
+                        {t(
+                          'Professor Jayashankar Telangana Agricultural University (PJTSAU) — ICAR NET Qualified, AIR 41',
+                          'ప్రొఫెసర్ జయశంకర్ తెలంగాణ వ్యవసాయ విశ్వవిద్యాలయం (PJTSAU) — ICAR NET అర్హత, AIR 41'
+                        )}
+                      </p>
                     </div>
                   </div>
                 </div>
 
                 {/* Career Timeline */}
-                <div className="rounded-2xl border border-[#E2DAC4] bg-emerald-50 p-5">
-                  <div className="flex items-center gap-2 mb-4">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F3E7C8] text-[#D89B18]">
+                <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
+                  <div className="mb-4 flex items-center gap-2.5">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#E6AA24] to-[#B77F14] text-white shadow-sm">
                       <Briefcase className="h-4 w-4" />
                     </div>
-                    <h4 className="font-[var(--font-stylish)] text-sm font-extrabold text-[#17251E]">
+                    <h4 className="font-[var(--font-stylish)] text-sm font-extrabold text-[#112119]">
                       {t('Professional Experience', 'వృత్తి అనుభవం')}
                     </h4>
                   </div>
-                  <div className="space-y-3">
-                    <div className="flex gap-3">
-                      <div className="mt-1 h-2 w-2 shrink-0 rounded-full bg-emerald-600" />
-                      <div className="min-w-0 flex-1">
-                        <p className="text-xs font-bold text-[#17251E]">
-                          {t('ICAR – Indian Institute of Maize Research (IIMR)', 'ICAR – భారతీయ మొక్కజొన్న పరిశోధనా సంస్థ (IIMR)')}
-                        </p>
-                        <p className="text-[10px] text-[#5A6B60]">
-                          {t('One Year — Maize Research & Crop Improvement', 'ఒక సంవత్సరం — మొక్కజొన్న పరిశోధన & పంట మెరుగుదల')}
-                        </p>
-                      </div>
+                  <div className="relative space-y-4 pl-5 before:absolute before:bottom-2 before:left-[5px] before:top-2 before:w-px before:bg-slate-200">
+                    <div className="relative">
+                      <div className="absolute -left-5 top-1.5 h-2.5 w-2.5 rounded-full bg-emerald-600 ring-4 ring-emerald-50" />
+                      <p className="text-xs font-bold text-[#112119] sm:text-sm">
+                        {t('ICAR – Indian Institute of Maize Research (IIMR)', 'ICAR – భారతీయ మొక్కజొన్న పరిశోధనా సంస్థ (IIMR)')}
+                      </p>
+                      <p className="mt-0.5 text-[11px] text-[#4B5D52]">
+                        {t('One Year — Maize Research & Crop Improvement', 'ఒక సంవత్సరం — మొక్కజొన్న పరిశోధన & పంట మెరుగుదల')}
+                      </p>
                     </div>
-                    <div className="flex gap-3">
-                      <div className="mt-1 h-2 w-2 shrink-0 rounded-full bg-[#2563EB]" />
-                      <div className="min-w-0 flex-1">
-                        <p className="text-xs font-bold text-[#17251E]">
-                          {t('National Fertilizers Limited (NFL)', 'నేషనల్ ఫెర్టిలైజర్స్ లిమిటెడ్ (NFL)')}
-                        </p>
-                        <p className="text-[10px] text-[#5A6B60]">
-                          {t('One Year — Management Trainee (Marketing)', 'ఒక సంవత్సరం — మేనేజ్‌మెంట్ ట్రైనీ (మార్కెటింగ్)')}
-                        </p>
-                      </div>
+                    <div className="relative">
+                      <div className="absolute -left-5 top-1.5 h-2.5 w-2.5 rounded-full bg-blue-600 ring-4 ring-blue-50" />
+                      <p className="text-xs font-bold text-[#112119] sm:text-sm">
+                        {t('National Fertilizers Limited (NFL)', 'నేషనల్ ఫెర్టిలైజర్స్ లిమిటెడ్ (NFL)')}
+                      </p>
+                      <p className="mt-0.5 text-[11px] text-[#4B5D52]">
+                        {t('One Year — Management Trainee (Marketing)', 'ఒక సంవత్సరం — మేనేజ్‌మెంట్ ట్రైనీ (మార్కెటింగ్)')}
+                      </p>
                     </div>
-                    <div className="flex gap-3">
-                      <div className="mt-1 h-2 w-2 shrink-0 rounded-full bg-[#D89B18]" />
-                      <div className="min-w-0 flex-1">
-                        <p className="text-xs font-bold text-[#17251E]">
-                          {t('Mandal Agriculture Officer (MAO)', 'మండల వ్యవసాయ అధికారి (MAO)')}
-                        </p>
-                        <p className="text-[10px] text-[#5A6B60]">
-                          {t('Department of Agriculture, Government of Telangana — Current Posting: Tiryani Mandal', 'వ్యవసాయ శాఖ, తెలంగాణ ప్రభుత్వం — ప్రస్తుత పోస్టింగ్: తిర్యాణి మండలం')}
-                        </p>
-                      </div>
+                    <div className="relative">
+                      <div className="absolute -left-5 top-1.5 h-2.5 w-2.5 rounded-full bg-[#D89B18] ring-4 ring-amber-50" />
+                      <p className="text-xs font-bold text-[#112119] sm:text-sm">
+                        {t('Mandal Agriculture Officer (MAO)', 'మండల వ్యవసాయ అధికారి (MAO)')}
+                      </p>
+                      <p className="mt-0.5 text-[11px] text-[#4B5D52]">
+                        {t('Department of Agriculture, Government of Telangana — Current Posting: Tiryani Mandal', 'వ్యవసాయ శాఖ, తెలంగాణ ప్రభుత్వం — ప్రస్తుత పోస్టింగ్: తిర్యాణి మండలం')}
+                      </p>
                     </div>
                   </div>
                 </div>
 
                 {/* Technical Skills */}
-                <div className="rounded-2xl border border-[#E2DAC4] bg-emerald-50 p-5">
-                  <div className="flex items-center gap-2 mb-4">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-100 text-[#24A85C]">
+                <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
+                  <div className="mb-4 flex items-center gap-2.5">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#166534] to-[#0a4f2d] text-white shadow-sm">
                       <Zap className="h-4 w-4" />
                     </div>
-                    <h4 className="font-[var(--font-stylish)] text-sm font-extrabold text-[#17251E]">
+                    <h4 className="font-[var(--font-stylish)] text-sm font-extrabold text-[#112119]">
                       {t('Technical Expertise', 'సాంకేతిక నైపుణ్యం')}
                     </h4>
                   </div>
-                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                  <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
                     {[
                       { label: 'React.js / TypeScript', icon: '⚛️' },
                       { label: 'Supabase / PostgreSQL', icon: '🗄️' },
@@ -1167,7 +1209,7 @@ export function LandingPage() {
                     ].map((skill) => (
                       <div
                         key={skill.label}
-                        className="flex items-center gap-2 rounded-lg border border-[#E2DAC4]/70 bg-emerald-50 px-3 py-2 text-xs font-semibold text-[#2A382F]"
+                        className="flex items-center gap-2 rounded-xl border border-emerald-900/10 bg-[#f5f9f6] px-3 py-2.5 text-xs font-bold text-[#1E3328] transition hover:border-emerald-600/35 hover:bg-emerald-50"
                       >
                         <span>{skill.icon}</span>
                         <span>{skill.label}</span>
@@ -1180,21 +1222,21 @@ export function LandingPage() {
           </div>
 
           {/* Vision Statement */}
-          <div className="relative mt-10 overflow-hidden rounded-2xl border border-[#E2DAC4] bg-emerald-50 p-8 shadow-sm sm:p-10">
+          <div className="relative mt-10 overflow-hidden rounded-3xl border border-[#E6D5A7] bg-gradient-to-br from-white via-[#FFFDF6] to-[#F4FBF6] p-8 shadow-[0_18px_40px_-24px_rgba(5,46,22,0.18)] sm:p-10">
             <div className="relative mx-auto max-w-3xl text-center">
-              <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-[#D89B18]/40 bg-[#F3E7C8] text-[#D89B18]">
+              <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#E6AA24] to-[#B77F14] text-white shadow-md">
                 <Sparkles className="h-6 w-6" />
               </div>
-              <h3 className="font-[var(--font-stylish)] text-xl font-extrabold text-[#17251E] sm:text-2xl">
+              <h3 className="font-[var(--font-stylish)] text-xl font-extrabold text-[#0f4c29] sm:text-2xl">
                 {t('The Vision Behind AGRONIX', 'అగ్రోనిక్స్ వెనుక దృక్పథం')}
               </h3>
-              <p className="mt-4 text-sm leading-relaxed text-justify font-serif text-[#3E4A42] sm:text-base">
+              <p className="mt-4 font-serif text-sm leading-relaxed text-[#2C3E34] sm:text-base">
                 {t(
                   'To make agricultural administration smarter, more efficient, accessible, and technology-driven. Technology should not complicate agricultural work — it should simplify processes, reduce repetitive efforts, improve accessibility, and empower the people working at the grassroots level.',
                   'వ్యవసాయ పరిపాలనను మరింత సమర్థవంతంగా, సాంకేతిక ఆధారితంగా మరియు అందరికీ అందుబాటులో ఉండేలా తీర్చిదిద్దడం. సాంకేతికత వ్యవసాయ పనులను క్లిష్టతరం చేయకూడదు — ప్రక్రియలను సులభతరం చేయాలి, పునరావృత శ్రమను తగ్గించాలి, సేవలను చేరువ చేయాలి మరియు క్షేత్రస్థాయి సిబ్బంది, రైతులకు నిజమైన సాధికారతను అందించాలి.'
                 )}
               </p>
-              <p className="mt-4 text-xs font-semibold text-[#8F6113]">
+              <p className="mt-4 text-xs font-extrabold tracking-wide text-[#9A6A14]">
                 {t('— K. Vinay Reddy, M.Sc. (Ag.)', '— కె. వినయ్ రెడ్డి, M.Sc. (Ag.)')}
               </p>
             </div>
@@ -1203,46 +1245,48 @@ export function LandingPage() {
       </section>
 
       {/* ──────────────── Call to Action Banner ──────────────── */}
-      <section className="bg-transparent py-12 sm:py-14">
-        <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald-700 bg-emerald-700 text-white shadow-md">
-            <Tractor className="h-7 w-7" />
-          </div>
+      <section className="bg-white py-14 sm:py-16">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <div className="rounded-3xl border border-emerald-900/10 bg-gradient-to-br from-emerald-50/90 via-white to-[#FDF8EC] px-6 py-12 text-center shadow-[0_20px_50px_-28px_rgba(5,46,22,0.25)] sm:px-10">
+            <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0f4c29] to-[#15803D] text-[#F5D27A] shadow-lg">
+              <Tractor className="h-7 w-7" />
+            </div>
 
-          <h2 className={`font-[var(--font-stylish)] text-2xl font-extrabold text-[#17251E] sm:text-3xl ${language === 'te' ? 'leading-snug tracking-normal' : 'tracking-tight'}`}>
-            {t('Ready to Experience Modern Agricultural Management?', 'ఆధునిక వ్యవసాయ పరిపాలనా వేదికను ప్రారంభించడానికి సిద్ధమా?')}
-          </h2>
-          <p className="mx-auto mt-3 max-w-xl text-sm text-[#3E4A42]">
-            {t(
-              'Sign in with your officer credentials or dealer phone number to access all portal tools.',
-              'అన్ని పోర్టల్ సాధనాలను ఉపయోగించుకోవడానికి మీ అధికారి వివరాలు లేదా డీలర్ మొబైల్ నంబర్‌తో లాగిన్ అవ్వండి.'
-            )}
-          </p>
+            <h2 className={`font-[var(--font-stylish)] text-2xl font-extrabold text-[#112119] sm:text-3xl ${language === 'te' ? 'leading-snug tracking-normal' : 'tracking-tight'}`}>
+              {t('Ready to Experience Modern Agricultural Management?', 'ఆధునిక వ్యవసాయ పరిపాలనా వేదికను ప్రారంభించడానికి సిద్ధమా?')}
+            </h2>
+            <p className="mx-auto mt-3 max-w-xl text-sm text-[#4B5D52]">
+              {t(
+                'Sign in with your officer credentials or dealer phone number to access all portal tools.',
+                'అన్ని పోర్టల్ సాధనాలను ఉపయోగించుకోవడానికి మీ అధికారి వివరాలు లేదా డీలర్ మొబైల్ నంబర్‌తో లాగిన్ అవ్వండి.'
+              )}
+            </p>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <button
-              type="button"
-              onClick={() => navigate('/login')}
-              className="inline-flex cursor-pointer items-center gap-2.5 rounded-lg bg-emerald-700 px-7 py-3.5 text-sm font-bold text-white shadow-lg transition hover:bg-emerald-800 active:scale-[0.98]"
-            >
-              <LogIn className="h-4 w-4" />
-              <span>{t('Direct to Login Page', 'నేరుగా లాగిన్ అవ్వండి')}</span>
-              <ArrowRight className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => navigate('/register')}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-emerald-700/30 bg-transparent px-7 py-3.5 text-sm font-bold text-[#15803D] transition hover:border-emerald-700 hover:bg-emerald-100"
-            >
-              <span>{t('Register as New Officer', 'కొత్త అధికారిగా నమోదు చేసుకోండి')}</span>
-            </button>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+              <button
+                type="button"
+                onClick={() => navigate('/login')}
+                className="inline-flex cursor-pointer items-center gap-2.5 rounded-xl bg-gradient-to-r from-[#0f4c29] to-[#15803D] px-7 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-emerald-950/20 transition hover:from-[#0b3d21] hover:to-[#166534] active:scale-[0.98]"
+              >
+                <LogIn className="h-4 w-4" />
+                <span>{t('Direct to Login Page', 'నేరుగా లాగిన్ అవ్వండి')}</span>
+                <ArrowRight className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate('/register')}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-emerald-700/30 bg-white px-7 py-3.5 text-sm font-bold text-[#0f4c29] shadow-sm transition hover:border-emerald-700 hover:bg-emerald-50"
+              >
+                <span>{t('Register as New Officer', 'కొత్త అధికారిగా నమోదు చేసుకోండి')}</span>
+              </button>
+            </div>
           </div>
         </div>
       </section>
       </main>
 
-      {/* ──────────────── Professional Footer ──────────────── */}
-      <footer className="border-t border-[#E2DAC4] bg-emerald-50 px-4 pb-10 pt-10 sm:px-6 lg:px-8">
+      {/* ──────────────── Deep Forest Footer ──────────────── */}
+      <footer className="bg-[#042112] px-4 pb-10 pt-12 text-emerald-50/85 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {/* Brand column */}
@@ -1252,26 +1296,26 @@ export function LandingPage() {
                 <div>
                   <span className="agronix-wordmark block text-base font-extrabold tracking-[0.04em]">
                     {language === 'te' ? (
-                      <span className="agronix-letter text-[#14532D]" aria-hidden="true">{t('Agronix', 'అగ్రోనిక్స్')}</span>
+                      <span className="agronix-letter text-white" aria-hidden="true">{t('Agronix', 'అగ్రోనిక్స్')}</span>
                     ) : (
                       splitGraphemes(t('Agronix', 'Agronix')).map((ch, i) => (
-                        <span key={i} className="agronix-letter text-[#14532D]" style={{ animationDelay: `${i * 35}ms` }} aria-hidden="true">{ch}</span>
+                        <span key={i} className="agronix-letter text-white" style={{ animationDelay: `${i * 35}ms` }} aria-hidden="true">{ch}</span>
                       ))
                     )}
                     <span className="sr-only">{t('Agronix', 'అగ్రోనిక్స్')}</span>
                   </span>
-                  <p className="text-[10px] font-semibold text-[#5A6B60]">
+                  <p className="text-[11px] font-semibold text-[#F5D27A]">
                     {t('Information Management System', 'సమాచార నిర్వహణ వ్యవస్థ')}
                   </p>
                 </div>
               </div>
-              <p className="max-w-md text-xs leading-relaxed text-justify text-[#3E4A42]">
+              <p className="max-w-md text-xs leading-relaxed text-emerald-100/75">
                 {t(
                   'An integrated governance and precision agriculture platform supporting Agriculture Officers, Input Retailers, and Farmers. Built with offline-first PWA architecture and enterprise security.',
                   'వ్యవసాయ అధికారులు, డీలర్లు మరియు రైతులకు సహాయపడే సమగ్ర పాలన మరియు శాస్త్రీయ వ్యవసాయ వేదిక. ఆఫ్‌లైన్-ఫస్ట్ PWA సాంకేతికతతో భద్రంగా రూపొందించబడింది.'
                 )}
               </p>
-              <p className="flex items-center gap-1.5 text-[11px] font-semibold text-[#166534]">
+              <p className="flex items-center gap-1.5 text-[11px] font-semibold text-emerald-300">
                 <MapPin className="h-3.5 w-3.5" />
                 {t('Kumurambheem Asifabad District', 'కొమరం భీమ్ ఆసిఫాబాద్ జిల్లా')}
               </p>
@@ -1279,27 +1323,27 @@ export function LandingPage() {
 
             {/* Quick Links */}
             <div>
-              <p className="text-xs font-extrabold text-black">
+              <p className="text-xs font-extrabold uppercase tracking-wider text-[#F5D27A]">
                 {t('Quick Tools', 'త్వరిత సాధనాలు')}
               </p>
-              <ul className="mt-3 space-y-2 text-xs font-medium text-[#3E4A42]">
+              <ul className="mt-3 space-y-2.5 text-xs font-medium">
                 <li>
-                  <button type="button" onClick={() => navigate(user ? '/officer-toolkit/fertilizer-calculator' : '/login')} className="cursor-pointer font-semibold text-[#166534] hover:underline">
+                  <button type="button" onClick={() => navigate(user ? '/officer-toolkit/fertilizer-calculator' : '/login')} className="cursor-pointer font-semibold text-emerald-50/90 transition hover:text-[#F5D27A] hover:underline">
                     {t('Fertilizer Calculator', 'ఎరువుల కాలిక్యులేటర్')}
                   </button>
                 </li>
                 <li>
-                  <button type="button" onClick={() => navigate(user ? '/officer-toolkit/crop-doctor' : '/login')} className="cursor-pointer font-semibold text-[#166534] hover:underline">
+                  <button type="button" onClick={() => navigate(user ? '/officer-toolkit/crop-doctor' : '/login')} className="cursor-pointer font-semibold text-emerald-50/90 transition hover:text-[#F5D27A] hover:underline">
                     {t('Crop Doctor Diagnostics', 'క్రాప్ డాక్టర్ వ్యాధి నిర్ధారణ')}
                   </button>
                 </li>
                 <li>
-                  <button type="button" onClick={() => navigate(user ? '/officer-toolkit/agrochemicals' : '/login')} className="cursor-pointer font-semibold text-[#166534] hover:underline">
+                  <button type="button" onClick={() => navigate(user ? '/officer-toolkit/agrochemicals' : '/login')} className="cursor-pointer font-semibold text-emerald-50/90 transition hover:text-[#F5D27A] hover:underline">
                     {t('CIBRC Database', 'CIBRC డేటాబేస్')}
                   </button>
                 </li>
                 <li>
-                  <button type="button" onClick={() => navigate(user ? '/officer-toolkit/acts-and-orders' : '/login')} className="cursor-pointer font-semibold text-[#166534] hover:underline">
+                  <button type="button" onClick={() => navigate(user ? '/officer-toolkit/acts-and-orders' : '/login')} className="cursor-pointer font-semibold text-emerald-50/90 transition hover:text-[#F5D27A] hover:underline">
                     {t('Acts & Ready Reckoners', 'చట్టాలు & రెడీ రెకనర్')}
                   </button>
                 </li>
@@ -1308,27 +1352,27 @@ export function LandingPage() {
 
             {/* Portal Access */}
             <div>
-              <p className="text-xs font-extrabold text-black">
+              <p className="text-xs font-extrabold uppercase tracking-wider text-[#F5D27A]">
                 {t('Portal Sign In', 'పోర్టల్ ప్రవేశం')}
               </p>
-              <ul className="mt-3 space-y-2 text-xs font-medium text-[#3E4A42]">
+              <ul className="mt-3 space-y-2.5 text-xs font-medium">
                 <li>
-                  <button type="button" onClick={() => navigate('/login')} className="cursor-pointer font-bold text-[#166534] hover:underline">
+                  <button type="button" onClick={() => navigate('/login')} className="cursor-pointer font-bold text-white transition hover:text-[#F5D27A] hover:underline">
                     {t('Officer Sign In →', 'అధికారుల లాగిన్ →')}
                   </button>
                 </li>
                 <li>
-                  <button type="button" onClick={() => navigate('/login')} className="cursor-pointer font-semibold text-[#166534] hover:underline">
+                  <button type="button" onClick={() => navigate('/login')} className="cursor-pointer font-semibold text-emerald-50/90 transition hover:text-[#F5D27A] hover:underline">
                     {t('Dealer Portal Sign In', 'డీలర్ పోర్టల్ లాగిన్')}
                   </button>
                 </li>
                 <li>
-                  <button type="button" onClick={() => navigate('/register')} className="cursor-pointer font-semibold text-[#166534] hover:underline">
+                  <button type="button" onClick={() => navigate('/register')} className="cursor-pointer font-semibold text-emerald-50/90 transition hover:text-[#F5D27A] hover:underline">
                     {t('New Officer Sign Up', 'కొత్త అధికారి నమోదు')}
                   </button>
                 </li>
                 <li>
-                  <button type="button" onClick={() => navigate('/forgot-password')} className="cursor-pointer font-semibold text-[#166534] hover:underline">
+                  <button type="button" onClick={() => navigate('/forgot-password')} className="cursor-pointer font-semibold text-emerald-50/90 transition hover:text-[#F5D27A] hover:underline">
                     {t('Reset Password', 'పాస్‌వర్డ్ రీసెట్')}
                   </button>
                 </li>
@@ -1336,29 +1380,31 @@ export function LandingPage() {
             </div>
           </div>
 
-          <div className="mt-10 border-t border-[#E2DAC4] pt-6 text-center text-xs text-[#3E4A42]">
-            <OfficialChannelsSidebar inline />
+          <div className="mt-10 border-t border-white/15 pt-6 text-center text-xs text-emerald-100/75">
+            <div className="mx-auto inline-flex rounded-full bg-white/95 px-4 py-1 shadow-md [&>div]:mt-0">
+              <OfficialChannelsSidebar inline />
+            </div>
             <div className="mt-5 flex flex-wrap items-center justify-center gap-4 text-xs font-semibold">
-              <button type="button" onClick={() => navigate('/disclaimer')} className="cursor-pointer text-[#166534] hover:underline">
+              <button type="button" onClick={() => navigate('/disclaimer')} className="cursor-pointer text-emerald-100 transition hover:text-[#F5D27A] hover:underline">
                 {t('Disclaimer', 'నిరాకరణ')}
               </button>
-              <span className="text-[#C9BFA3]">&bull;</span>
-              <button type="button" onClick={() => navigate('/privacy-policy')} className="cursor-pointer text-[#166534] hover:underline">
+              <span className="text-white/30">&bull;</span>
+              <button type="button" onClick={() => navigate('/privacy-policy')} className="cursor-pointer text-emerald-100 transition hover:text-[#F5D27A] hover:underline">
                 {t('Privacy Policy', 'గోప్యతా విధానం')}
               </button>
-              <span className="text-[#C9BFA3]">&bull;</span>
-              <button type="button" onClick={() => navigate('/terms-conditions')} className="cursor-pointer text-[#166534] hover:underline">
+              <span className="text-white/30">&bull;</span>
+              <button type="button" onClick={() => navigate('/terms-conditions')} className="cursor-pointer text-emerald-100 transition hover:text-[#F5D27A] hover:underline">
                 {t('Terms & Conditions', 'నిబంధనలు & షరతులు')}
               </button>
-              <span className="text-[#C9BFA3]">&bull;</span>
-              <button type="button" onClick={() => navigate('/security-trust')} className="cursor-pointer text-[#166534] hover:underline">
+              <span className="text-white/30">&bull;</span>
+              <button type="button" onClick={() => navigate('/security-trust')} className="cursor-pointer text-emerald-100 transition hover:text-[#F5D27A] hover:underline">
                 {t('Security & Trust', 'భద్రత & నమ్మకం')}
               </button>
             </div>
-            <p className="mt-3">
+            <p className="mt-3 text-emerald-50/85">
               &copy; 2026 {t('Agronix', 'అగ్రోనిక్స్')}, {t('All Rights Reserved.', 'సర్వ హక్కులు ప్రత్యేకించబడ్డాయి.')}
             </p>
-            <p className="mt-1 text-[11px] text-[#5A6B60]">
+            <p className="mt-1 text-[11px] text-emerald-200/70">
               {t(
                 'Developed & maintained by K. Vinay Reddy, MAO, Tiryani · Kumurambheem Asifabad District',
                 'రూపకల్పన & నిర్వహణ: కె. వినయ్ రెడ్డి, MAO, తిర్యాణి · కొమరం భీమ్ ఆసిఫాబాద్ జిల్లా'

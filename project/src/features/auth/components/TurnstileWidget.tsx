@@ -1,4 +1,5 @@
-import React, { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
+import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react';
+import { RefreshCw } from 'lucide-react';
 import { isTurnstileEnabled, loadTurnstileScript, TURNSTILE_SITE_KEY } from '../../../shared/lib/turnstile';
 
 export interface TurnstileWidgetHandle {
@@ -24,9 +25,17 @@ export const TurnstileWidget = forwardRef<TurnstileWidgetHandle, TurnstileWidget
     const widgetIdRef = useRef<string | null>(null);
     const callbacksRef = useRef({ onVerify, onExpire, onError });
     callbacksRef.current = { onVerify, onExpire, onError };
+    const [failed, setFailed] = useState(false);
+    const [attempt, setAttempt] = useState(0);
+
+    const handleRetry = useCallback(() => {
+      setFailed(false);
+      setAttempt((n) => n + 1);
+    }, []);
 
     useImperativeHandle(ref, () => ({
       reset: () => {
+        setFailed(false);
         if (widgetIdRef.current && window.turnstile) {
           try {
             window.turnstile.reset(widgetIdRef.current);
@@ -40,23 +49,46 @@ export const TurnstileWidget = forwardRef<TurnstileWidgetHandle, TurnstileWidget
     useEffect(() => {
       if (!isTurnstileEnabled()) return;
       let cancelled = false;
+      let mountTimer: ReturnType<typeof setTimeout> | null = null;
 
       loadTurnstileScript()
         .then(() => {
-          if (cancelled || !containerRef.current || !window.turnstile) return;
-          widgetIdRef.current = window.turnstile.render(containerRef.current, {
-            sitekey: TURNSTILE_SITE_KEY,
-            theme,
-            callback: (token) => callbacksRef.current.onVerify(token),
-            'expired-callback': () => callbacksRef.current.onExpire?.(),
-            'timeout-callback': () => callbacksRef.current.onExpire?.(),
-            'error-callback': () => callbacksRef.current.onError?.(),
-          });
+          if (cancelled) return;
+          // Defer render by one tick so React 18 StrictMode's immediate
+          // mount→unmount→remount doesn't race Turnstile's iframe postMessage.
+          mountTimer = setTimeout(() => {
+            if (cancelled || !containerRef.current || !window.turnstile) return;
+            containerRef.current.innerHTML = '';
+            setFailed(false);
+            widgetIdRef.current = window.turnstile.render(containerRef.current, {
+              sitekey: TURNSTILE_SITE_KEY,
+              theme,
+              callback: (token) => {
+                setFailed(false);
+                callbacksRef.current.onVerify(token);
+              },
+              'expired-callback': () => callbacksRef.current.onExpire?.(),
+              'timeout-callback': () => {
+                setFailed(true);
+                callbacksRef.current.onExpire?.();
+              },
+              'error-callback': () => {
+                setFailed(true);
+                callbacksRef.current.onError?.();
+              },
+            });
+          }, 0);
         })
-        .catch(() => callbacksRef.current.onError?.());
+        .catch(() => {
+          if (!cancelled) {
+            setFailed(true);
+            callbacksRef.current.onError?.();
+          }
+        });
 
       return () => {
         cancelled = true;
+        if (mountTimer) clearTimeout(mountTimer);
         if (widgetIdRef.current && window.turnstile) {
           try {
             window.turnstile.remove(widgetIdRef.current);
@@ -65,10 +97,30 @@ export const TurnstileWidget = forwardRef<TurnstileWidgetHandle, TurnstileWidget
           }
           widgetIdRef.current = null;
         }
+        if (containerRef.current) {
+          containerRef.current.innerHTML = '';
+        }
       };
-    }, [theme]);
+    }, [theme, attempt]);
 
     if (!isTurnstileEnabled()) return null;
-    return <div ref={containerRef} className={className} />;
+    return (
+      <div className={className}>
+        <div ref={containerRef} />
+        {failed && (
+          <div className="mt-2 flex items-center justify-center gap-2 rounded-lg border border-amber-300 bg-amber-50 px-3 py-1.5 text-[11px] font-semibold text-amber-900">
+            <span>Verification failed to load.</span>
+            <button
+              type="button"
+              onClick={handleRetry}
+              className="inline-flex items-center gap-1 rounded bg-amber-200/70 px-2 py-0.5 font-bold text-amber-950 transition hover:bg-amber-300"
+            >
+              <RefreshCw className="h-3 w-3" />
+              Retry
+            </button>
+          </div>
+        )}
+      </div>
+    );
   }
 );
