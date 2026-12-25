@@ -766,7 +766,7 @@ export function SeedForms({
             <button
               type="button"
               onClick={saveDraft}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#16A34A] bg-[#24A85C] px-3 py-1.5 text-[11px] font-black text-white shadow-sm transition hover:border-[#15803D] hover:bg-[#16A34A]"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-600 bg-[#24A85C] px-3 py-1.5 text-[11px] font-black text-white shadow-sm transition hover:border-emerald-700 hover:bg-emerald-600"
               title="Save draft"
             >
               <Save className="h-3.5 w-3.5" />
@@ -796,7 +796,7 @@ export function SeedForms({
             <button
               type="button"
               onClick={saveDraft}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#16A34A] bg-[#24A85C] px-3 py-2 text-xs font-black text-white shadow-sm transition hover:border-[#15803D] hover:bg-[#16A34A]"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-600 bg-[#24A85C] px-3 py-2 text-xs font-black text-white shadow-sm transition hover:border-emerald-700 hover:bg-emerald-600"
               title="Save draft"
             >
               <Save className="h-3.5 w-3.5" />
@@ -903,7 +903,7 @@ export function SeedForms({
           <div data-field-key="dealerName" className="contents"><Input label="Dealer / Party name" value={form.dealerName} onChange={(value: any) => setField('dealerName', value)} /></div>
           <label>
             <span className="mb-0.5 block text-[11px] font-black uppercase tracking-wide text-slate-600 dark:text-slate-300">Dealer / Party address</span>
-            <span className="mb-1 block text-[10px] font-semibold leading-tight text-slate-400 dark:text-slate-500">
+            <span className="mb-1 block text-[11px] font-semibold leading-tight text-slate-400 dark:text-slate-500">
               {(isAssistantDirectorOfAgriculture(form.designation) ? effectiveLocationValue(form.placeOfCollectionMandal, form.manualPlaceOfCollection) : effectiveLocationValue(form.mandal, form.manualMandal)) || 'Mandal'} Mandal,<br />
               {effectiveLocationValue(form.district, form.manualDistrict) || 'District'} District. (auto-added)
             </span>
@@ -922,7 +922,7 @@ export function SeedForms({
           <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-green-500/10">
             <FileText className="h-3.5 w-3.5 text-green-600 dark:text-green-300" />
           </div>
-          <p className="text-[10px] font-black uppercase tracking-widest text-green-700 dark:text-green-300">PDF Generation</p>
+          <p className="text-[11px] font-black uppercase tracking-widest text-green-700 dark:text-green-300">PDF Generation</p>
         </div>
         <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
           {isCottonCrop && <PdfAction label="Form I" onPreview={() => preview('I')} onDownload={() => generate('I')} />}
@@ -1176,7 +1176,7 @@ function PdfAction({ label, onPreview, onDownload, primary = false }: any) {
     <div className={`rounded-lg border p-2 ${primary ? 'border-emerald-300 bg-emerald-50 dark:border-emerald-800/60 dark:bg-emerald-950/30' : 'border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800/60'}`}>
       <div className="mb-1.5 flex items-center justify-between gap-2">
         <p className="truncate text-xs font-black text-slate-800 dark:text-slate-100">{label}</p>
-        {primary && <span className="rounded bg-emerald-100 dark:bg-emerald-900/40 px-1.5 py-0.5 text-[10px] font-black uppercase text-emerald-800 dark:text-emerald-300">All</span>}
+        {primary && <span className="rounded bg-emerald-100 dark:bg-emerald-900/40 px-1.5 py-0.5 text-[11px] font-black uppercase text-emerald-800 dark:text-emerald-300">All</span>}
       </div>
       <div className="grid grid-cols-2 gap-1.5">
         <button
@@ -1191,7 +1191,7 @@ function PdfAction({ label, onPreview, onDownload, primary = false }: any) {
           type="button"
           onClick={onDownload}
           className={`inline-flex items-center justify-center gap-1 rounded-md px-2 py-1.5 text-xs font-black ${
-            primary ? 'bg-[#24A85C] text-white hover:bg-[#16A34A]' : 'bg-slate-900 text-white hover:bg-slate-800'
+            primary ? 'bg-[#24A85C] text-white hover:bg-emerald-600' : 'bg-slate-900 text-white hover:bg-slate-800'
           }`}
         >
           <FileText className="h-3.5 w-3.5" />

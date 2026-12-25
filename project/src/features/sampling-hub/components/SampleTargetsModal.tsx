@@ -341,7 +341,7 @@ export function SampleTargetsModal({ open, onClose }: { open: boolean; onClose: 
                       <Icon className="h-3.5 w-3.5 shrink-0" />
                       <span className="truncate">{t(item.label, item.telugu)}</span>
                       <span
-                        className={`rounded-md px-1.5 py-0.5 text-[10px] font-bold tabular-nums ${
+                        className={`rounded-md px-1.5 py-0.5 text-[11px] font-bold tabular-nums ${
                           active
                             ? 'bg-white/20 text-white'
                             : 'bg-slate-200/80 text-slate-600 dark:bg-slate-700 dark:text-slate-300'
@@ -548,12 +548,12 @@ export function SampleTargetsModal({ open, onClose }: { open: boolean; onClose: 
                             {target.code_number}
                           </span>
                           {drawnDate ? (
-                            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-extrabold text-emerald-800 ring-1 ring-emerald-200/80 dark:bg-emerald-950/50 dark:text-emerald-300 dark:ring-emerald-800/60">
+                            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-extrabold text-emerald-800 ring-1 ring-emerald-200/80 dark:bg-emerald-950/50 dark:text-emerald-300 dark:ring-emerald-800/60">
                               <CheckCircle2 className="h-3 w-3" />
                               {t('Drawn', 'తీయబడింది')} · {drawnDate}
                             </span>
                           ) : (
-                            <span className="inline-flex shrink-0 items-center rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-extrabold text-amber-800 ring-1 ring-amber-200/80 dark:bg-amber-950/40 dark:text-amber-300 dark:ring-amber-800/60">
+                            <span className="inline-flex shrink-0 items-center rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-extrabold text-amber-800 ring-1 ring-amber-200/80 dark:bg-amber-950/40 dark:text-amber-300 dark:ring-amber-800/60">
                               {t('Available', 'అందుబాటులో')}
                             </span>
                           )}

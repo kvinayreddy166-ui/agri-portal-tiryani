@@ -1,4 +1,5 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { X } from 'lucide-react';
 import { OLMS_SEED_COMPANIES } from '../data/olmsSeedCompaniesData';
 
 const MAX_RESULTS = 20;
@@ -44,8 +45,16 @@ export function SeedCompanySearchInput({
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
 
   const suggestions = useMemo(() => (open ? searchSeedCompanies(value) : []), [open, value]);
+  const showEmpty = open && value.trim().length >= 2 && suggestions.length === 0;
+
+  useEffect(() => {
+    if (activeIndex < 0 || !listRef.current) return;
+    const el = listRef.current.children[activeIndex] as HTMLElement | undefined;
+    el?.scrollIntoView({ block: 'nearest' });
+  }, [activeIndex]);
 
   const handleSelect = (name: string) => {
     onChange(name);
@@ -79,31 +88,49 @@ export function SeedCompanySearchInput({
       <div className="mb-1 flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wide text-slate-700 dark:text-slate-200">
         <span>{label}</span>
       </div>
-      <textarea
-        ref={textareaRef}
-        rows={2}
-        value={value}
-        onChange={(event) => {
-          onChange(event.target.value);
-          setOpen(true);
-          setActiveIndex(-1);
-        }}
-        onFocus={() => setOpen(true)}
-        onBlur={() => {
-          setOpen(false);
-          setActiveIndex(-1);
-        }}
-        onKeyDown={handleKeyDown}
-        placeholder={placeholder}
-        className={className}
-        autoComplete="off"
-        role="combobox"
-        aria-expanded={open && suggestions.length > 0}
-        aria-autocomplete="list"
-      />
+      <div className="relative">
+        <textarea
+          ref={textareaRef}
+          rows={2}
+          value={value}
+          onChange={(event) => {
+            onChange(event.target.value);
+            setOpen(true);
+            setActiveIndex(-1);
+          }}
+          onFocus={() => setOpen(true)}
+          onBlur={() => {
+            setOpen(false);
+            setActiveIndex(-1);
+          }}
+          onKeyDown={handleKeyDown}
+          placeholder={placeholder}
+          className={`${className} ${value ? 'pr-8' : ''}`}
+          autoComplete="off"
+          role="combobox"
+          aria-expanded={open && (suggestions.length > 0 || showEmpty)}
+          aria-autocomplete="list"
+        />
+        {value && (
+          <button
+            type="button"
+            aria-label="Clear source of supply"
+            onMouseDown={(event) => {
+              event.preventDefault();
+              onChange('');
+              setActiveIndex(-1);
+              textareaRef.current?.focus();
+            }}
+            className="absolute right-2 top-2 rounded p-0.5 text-slate-400 transition hover:bg-slate-200/70 hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600/40 dark:hover:bg-slate-700 dark:hover:text-slate-200"
+          >
+            <X className="h-3.5 w-3.5" />
+          </button>
+        )}
+      </div>
 
       {open && suggestions.length > 0 && (
         <ul
+          ref={listRef}
           role="listbox"
           className="absolute left-0 right-0 z-50 mt-1 max-h-60 overflow-y-auto rounded-lg border border-slate-200 bg-white py-1 shadow-lg dark:border-slate-700 dark:bg-slate-900"
         >
@@ -131,7 +158,12 @@ export function SeedCompanySearchInput({
           })}
         </ul>
       )}
-      <span className="mt-1.5 block text-[10px] font-medium leading-tight text-emerald-700/80 dark:text-emerald-400/90">
+      {showEmpty && (
+        <div className="absolute left-0 right-0 z-50 mt-1 rounded-lg border border-slate-200 bg-white px-3 py-2 text-[11px] font-medium text-slate-500 shadow-lg dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400">
+          No matching company — keep typing to enter manually.
+        </div>
+      )}
+      <span className="mt-1.5 block text-[11px] font-medium leading-tight text-emerald-700/80 dark:text-emerald-400/90">
         Search by company name — edit freely to add address or distributor details.
       </span>
     </div>

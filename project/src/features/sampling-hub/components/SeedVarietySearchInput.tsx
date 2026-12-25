@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { X } from 'lucide-react';
 import { OLMS_NOTIFIED_VARIETIES } from '../data/olmsNotifiedVarietiesData';
 
 const MAX_RESULTS = 25;
@@ -99,6 +100,13 @@ export function SeedVarietySearchInput({
   const [privateMap, setPrivateMap] = useState<Record<string, string[]> | null>(cachedPrivateVarieties);
   const [loadingPrivate, setLoadingPrivate] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+
+  useEffect(() => {
+    if (activeIndex < 0 || !listRef.current) return;
+    const el = listRef.current.children[activeIndex] as HTMLElement | undefined;
+    el?.scrollIntoView({ block: 'nearest' });
+  }, [activeIndex]);
 
   useEffect(() => {
     if (!open || privateMap) return;
@@ -232,39 +240,59 @@ export function SeedVarietySearchInput({
   const className =
     'w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/60 px-3 py-2 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-500/15 dark:focus:bg-slate-800 dark:focus:ring-emerald-500/20';
 
+  const showEmpty = open && !loadingPrivate && value.trim().length >= 2 && suggestions.length === 0;
+
   return (
     <div className="relative">
       <div className="mb-1 flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wide text-slate-700 dark:text-slate-200">
         <span>{label}</span>
         {loadingPrivate && open && (
-          <span className="text-[9px] font-semibold normal-case text-slate-400">Loading private…</span>
+          <span className="text-[11px] font-medium normal-case text-slate-400">Loading private…</span>
         )}
       </div>
-      <input
-        ref={inputRef}
-        type="text"
-        value={value}
-        onChange={(event) => {
-          onChange(event.target.value);
-          setOpen(true);
-          setActiveIndex(-1);
-        }}
-        onFocus={() => setOpen(true)}
-        onBlur={() => {
-          setOpen(false);
-          setActiveIndex(-1);
-        }}
-        onKeyDown={handleKeyDown}
-        placeholder={placeholder}
-        className={className}
-        autoComplete="off"
-        role="combobox"
-        aria-expanded={open && suggestions.length > 0}
-        aria-autocomplete="list"
-      />
+      <div className="relative">
+        <input
+          ref={inputRef}
+          type="text"
+          value={value}
+          onChange={(event) => {
+            onChange(event.target.value);
+            setOpen(true);
+            setActiveIndex(-1);
+          }}
+          onFocus={() => setOpen(true)}
+          onBlur={() => {
+            setOpen(false);
+            setActiveIndex(-1);
+          }}
+          onKeyDown={handleKeyDown}
+          placeholder={placeholder}
+          className={`${className} ${value ? 'pr-8' : ''}`}
+          autoComplete="off"
+          role="combobox"
+          aria-expanded={open && (suggestions.length > 0 || showEmpty)}
+          aria-autocomplete="list"
+        />
+        {value && (
+          <button
+            type="button"
+            aria-label="Clear variety"
+            onMouseDown={(event) => {
+              event.preventDefault();
+              onChange('');
+              setActiveIndex(-1);
+              inputRef.current?.focus();
+            }}
+            className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-0.5 text-slate-400 transition hover:bg-slate-200/70 hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600/40 dark:hover:bg-slate-700 dark:hover:text-slate-200"
+          >
+            <X className="h-3.5 w-3.5" />
+          </button>
+        )}
+      </div>
 
       {open && suggestions.length > 0 && (
         <ul
+          ref={listRef}
           role="listbox"
           className="absolute left-0 right-0 z-50 mt-1 max-h-60 overflow-y-auto rounded-lg border border-slate-200 bg-white py-1 shadow-lg dark:border-slate-700 dark:bg-slate-900"
         >
@@ -290,7 +318,7 @@ export function SeedVarietySearchInput({
                 <div className="flex items-start justify-between gap-2">
                   <span className="font-bold leading-snug">{item.name}</span>
                   <span
-                    className={`shrink-0 rounded px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wide ${
+                    className={`shrink-0 rounded px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-wide ${
                       isNotified
                         ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300'
                         : 'bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-300'
@@ -299,13 +327,18 @@ export function SeedVarietySearchInput({
                     {item.source}
                   </span>
                 </div>
-                <div className="mt-0.5 truncate text-[10px] text-slate-500 dark:text-slate-400">
+                <div className="mt-0.5 truncate text-[11px] text-slate-500 dark:text-slate-400">
                   {item.context}
                 </div>
               </li>
             );
           })}
         </ul>
+      )}
+      {showEmpty && (
+        <div className="absolute left-0 right-0 z-50 mt-1 rounded-lg border border-slate-200 bg-white px-3 py-2 text-[11px] font-medium text-slate-500 shadow-lg dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400">
+          No matching variety — keep typing to enter manually.
+        </div>
       )}
     </div>
   );

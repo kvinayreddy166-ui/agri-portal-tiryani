@@ -407,7 +407,7 @@ export function FertilizerReanalysis({
                 <FlaskConical className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-xs font-bold">{c.sample.sampleCode || c.title}</span>
-                  <span className="block truncate text-[10px] text-slate-400">{c.sample.fertilizerName || c.sample.dealerName || '—'}</span>
+                  <span className="block truncate text-[11px] text-slate-400">{c.sample.fertilizerName || c.sample.dealerName || '—'}</span>
                 </span>
                 <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-300" />
               </button>
@@ -422,7 +422,7 @@ export function FertilizerReanalysis({
               <Plus className="h-4 w-4" /> New Reanalysis Case
             </button>
             {initialValues && (
-              <p className="mt-2 text-center text-[10px] font-medium text-slate-400">Prefills from the open Form J/K/P draft</p>
+              <p className="mt-2 text-center text-[11px] font-medium text-slate-400">Prefills from the open Form J/K/P draft</p>
             )}
           </div>
         </aside>
@@ -504,7 +504,7 @@ export function FertilizerReanalysis({
                     return (
                       <div key={kind} className="rounded-lg border border-slate-200 p-3 dark:border-slate-700">
                         <p className="text-xs font-black text-slate-800 dark:text-slate-100">{label}</p>
-                        <p className="mb-2 text-[10px] font-medium text-slate-400">{hint}</p>
+                        <p className="mb-2 text-[11px] font-medium text-slate-400">{hint}</p>
                         {existing.map((u) => (
                           <div key={u.id} className="mb-1 flex items-center gap-2 rounded-md bg-slate-50 px-2 py-1.5 dark:bg-slate-800">
                             <FileText className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
@@ -744,7 +744,7 @@ export function FertilizerReanalysis({
                     {active.letter.items.map((item, idx) => (
                       <div key={item.id} className="rounded-lg border border-slate-200 p-2.5 dark:border-slate-700">
                         <div className="mb-2 flex items-center justify-between">
-                          <span className="text-[10px] font-black uppercase tracking-wide text-slate-400">Item {idx + 1}</span>
+                          <span className="text-[11px] font-black uppercase tracking-wide text-slate-400">Item {idx + 1}</span>
                           <div className="flex items-center gap-1">
                             <button type="button" disabled={idx === 0} onClick={() => patch((c) => { const items = [...c.letter.items]; [items[idx - 1], items[idx]] = [items[idx], items[idx - 1]]; return { ...c, letter: { ...c.letter, items } }; })} className="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 disabled:opacity-30 dark:hover:bg-slate-800" aria-label="Move up"><ArrowUp className="h-3.5 w-3.5" /></button>
                             <button type="button" disabled={idx === active.letter.items.length - 1} onClick={() => patch((c) => { const items = [...c.letter.items]; [items[idx + 1], items[idx]] = [items[idx], items[idx + 1]]; return { ...c, letter: { ...c.letter, items } }; })} className="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 disabled:opacity-30 dark:hover:bg-slate-800" aria-label="Move down"><ArrowDown className="h-3.5 w-3.5" /></button>

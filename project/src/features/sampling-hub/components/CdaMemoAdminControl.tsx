@@ -69,7 +69,7 @@ export function CdaMemoAdminControl({
     <div className="sm:col-span-2 lg:col-span-3 rounded-lg border border-purple-200/80 bg-white/80 p-3 dark:border-purple-800/50 dark:bg-slate-900/60">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="min-w-0">
-          <span className="block text-[10px] font-black uppercase tracking-wider text-purple-700 dark:text-purple-300">
+          <span className="block text-[11px] font-black uppercase tracking-wider text-purple-700 dark:text-purple-300">
             C&amp;DA Memo Details
           </span>
           {!editing && (

@@ -430,7 +430,7 @@ export function ActsAndOrders() {
                     </div>
                     <div className="min-w-0 flex-1">
                       {currentMeta.eyebrow && (
-                        <p className="text-[10px] sm:text-xs font-black uppercase tracking-wider text-white/80 mb-0.5">
+                        <p className="text-[11px] sm:text-xs font-black uppercase tracking-wider text-white/80 mb-0.5">
                           {currentMeta.eyebrow}
                         </p>
                       )}
@@ -691,21 +691,21 @@ function InsecticideFormsPanel({ search, onSearchChange, onViewForm, accent = 'a
               </span>
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <p className={`text-[10px] font-black uppercase tracking-wide ${acc.labelText}`}>{form.formNo}</p>
-                  <span className={`rounded-full ${acc.chipAlt} px-2 py-0.5 text-[9px] font-black uppercase tracking-wide ring-1`}>{insecticideFormUserLabels[form.usedBy]}</span>
+                  <p className={`text-[11px] font-black uppercase tracking-wide ${acc.labelText}`}>{form.formNo}</p>
+                  <span className={`rounded-full ${acc.chipAlt} px-2 py-0.5 text-[11px] font-black uppercase tracking-wide ring-1`}>{insecticideFormUserLabels[form.usedBy]}</span>
                 </div>
                 <h3 className="mt-0.5 text-[13px] font-black leading-4 text-slate-950 dark:text-white">{form.title}</h3>
                 <p className="mt-0.5 text-[11px] font-semibold leading-4 text-slate-600 dark:text-slate-300">{form.purpose}</p>
                 <div className="mt-1.5 flex flex-wrap gap-1.5">
-                  <span className="rounded-full bg-gradient-to-br from-amber-50 to-orange-50 px-2 py-0.5 text-[10px] font-black uppercase tracking-wide text-amber-800 ring-1 ring-amber-200 dark:from-amber-950/40 dark:to-orange-950/30 dark:text-amber-200 dark:ring-amber-800/60 whitespace-nowrap">{form.rule}</span>
+                  <span className="rounded-full bg-gradient-to-br from-amber-50 to-orange-50 px-2 py-0.5 text-[11px] font-black uppercase tracking-wide text-amber-800 ring-1 ring-amber-200 dark:from-amber-950/40 dark:to-orange-950/30 dark:text-amber-200 dark:ring-amber-800/60 whitespace-nowrap">{form.rule}</span>
                 </div>
               </div>
             </div>
             <div className="mt-2.5 flex items-center justify-end gap-1.5 border-t border-slate-100 pt-2 dark:border-slate-900/50">
-              <button type="button" onClick={() => onViewForm(form)} aria-label={t('View', 'చూడండి')} title={t('View', 'చూడండి')} className="inline-flex min-h-7 items-center gap-1 rounded-md bg-gradient-to-br from-orange-500 via-amber-500 to-amber-600 px-2.5 py-1 text-[10px] font-black text-white shadow-sm transition hover:shadow-md hover:brightness-105">
+              <button type="button" onClick={() => onViewForm(form)} aria-label={t('View', 'చూడండి')} title={t('View', 'చూడండి')} className="inline-flex min-h-7 items-center gap-1 rounded-md bg-gradient-to-br from-orange-500 via-amber-500 to-amber-600 px-2.5 py-1 text-[11px] font-black text-white shadow-sm transition hover:shadow-md hover:brightness-105">
                 <Eye className="h-3.5 w-3.5" />
               </button>
-              <a href={form.pdfPath} download className="inline-flex min-h-7 items-center gap-1 rounded-md border border-slate-200 bg-gradient-to-br from-white to-slate-50 px-2.5 py-1 text-[10px] font-black text-slate-800 transition hover:to-slate-100 dark:border-slate-800/50 dark:from-slate-900 dark:to-slate-900 dark:text-slate-200 dark:hover:to-orange-950/30">
+              <a href={form.pdfPath} download className="inline-flex min-h-7 items-center gap-1 rounded-md border border-slate-200 bg-gradient-to-br from-white to-slate-50 px-2.5 py-1 text-[11px] font-black text-slate-800 transition hover:to-slate-100 dark:border-slate-800/50 dark:from-slate-900 dark:to-slate-900 dark:text-slate-200 dark:hover:to-orange-950/30">
                 <FileText className="h-3 w-3" /> PDF
               </a>
             </div>
@@ -869,7 +869,7 @@ function FertilizerSchedulesPanel({ search, onSearchChange }: { search: string; 
                 <ClipboardList className="h-4 w-4" />
               </span>
               <div className="min-w-0 flex-1">
-                <p className="text-[10px] font-black uppercase tracking-wide text-slate-700 dark:text-slate-300">{schedule.scheduleNo}</p>
+                <p className="text-[11px] font-black uppercase tracking-wide text-slate-700 dark:text-slate-300">{schedule.scheduleNo}</p>
                 <h3 className="mt-0.5 text-[13px] font-black leading-4 text-slate-950 dark:text-white">{schedule.title}</h3>
                 <p className="mt-0.5 line-clamp-2 text-[11px] font-semibold leading-4 text-slate-600 dark:text-slate-300">{schedule.subtitle}</p>
               </div>
@@ -1010,7 +1010,7 @@ function LegalAreaOpeningScreen({ cards, onOpen }: { cards: typeof legalAreaCard
                   <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${card.color} text-white shadow-md transition-transform duration-300 group-hover:scale-105`}>
                     <Icon className="h-6 w-6" />
                   </span>
-                  <span className={`rounded-full ${card.chip} px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider ring-1`}>
+                  <span className={`rounded-full ${card.chip} px-2.5 py-0.5 text-[11px] font-black uppercase tracking-wider ring-1`}>
                     {card.statuteShort}
                   </span>
                 </div>
@@ -1032,7 +1032,7 @@ function LegalAreaOpeningScreen({ cards, onOpen }: { cards: typeof legalAreaCard
                   {card.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-lg bg-white/80 px-2 py-0.5 text-[10px] font-bold text-slate-700 shadow-2xs border border-slate-200/80 dark:bg-slate-800/90 dark:border-slate-700 dark:text-slate-300 whitespace-nowrap"
+                      className="rounded-lg bg-white/80 px-2 py-0.5 text-[11px] font-bold text-slate-700 shadow-2xs border border-slate-200/80 dark:bg-slate-800/90 dark:border-slate-700 dark:text-slate-300 whitespace-nowrap"
                     >
                       {tag}
                     </span>
@@ -1262,7 +1262,7 @@ const fcoGlanceChipTones: Record<FcoAccent, Record<'slate' | 'amber' | 'blue' | 
 
 function FcoGlanceChip({ icon: Icon, label, tone = 'slate', accent = 'sky' }: { icon: typeof Clock; label: string; tone?: 'slate' | 'amber' | 'blue' | 'emerald'; accent?: FcoAccent }) {
   return (
-    <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-black ring-1 whitespace-nowrap ${fcoGlanceChipTones[accent][tone]}`}>
+    <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-black ring-1 whitespace-nowrap ${fcoGlanceChipTones[accent][tone]}`}>
       <Icon className="h-3 w-3" />
       {label}
     </span>
@@ -1290,7 +1290,7 @@ function FcoClauseAccordion({ clause, activeTab, bookmarked, accent = 'sky', onT
     <details id={`fco-clause-${clause.id}`} className={`group overflow-hidden rounded-lg border ${t.border} bg-white shadow-sm transition duration-300 ${t.hoverBorder} hover:shadow-md dark:bg-slate-900`} open>
       <summary className={`flex cursor-pointer list-none flex-col gap-2 border-b ${t.borderSoft} bg-gradient-to-br ${t.tint} p-2.5 sm:flex-row sm:items-start sm:justify-between`}>
         <div>
-          <p className={`text-[10px] font-black uppercase tracking-wide ${t.labelText}`}>{clause.clauseLabel ?? (isTe ? 'క్లాజ్' : 'Clause')} {clause.clauseNo} - {clause.category}</p>
+          <p className={`text-[11px] font-black uppercase tracking-wide ${t.labelText}`}>{clause.clauseLabel ?? (isTe ? 'క్లాజ్' : 'Clause')} {clause.clauseNo} - {clause.category}</p>
           <h3 className="mt-0.5 text-sm font-black text-slate-950 dark:text-white">{clause.title}</h3>
           <p className="mt-0.5 text-xs font-bold text-slate-600 dark:text-slate-300">{clause.summary}</p>
         </div>
@@ -1335,7 +1335,7 @@ function FcoClauseAccordion({ clause, activeTab, bookmarked, accent = 'sky', onT
             {subClauses.map((subClause) => (
               <details key={subClause.no} className={`overflow-hidden rounded-lg border ${t.borderSoft} bg-white dark:bg-slate-900`}>
                 <summary className="flex cursor-pointer list-none items-center gap-2 p-2">
-                  <span className={`flex h-7 min-w-10 shrink-0 items-center justify-center rounded-md bg-gradient-to-br ${t.gradient} px-1.5 text-[10px] font-black text-white shadow-sm`}>{subClause.no}</span>
+                  <span className={`flex h-7 min-w-10 shrink-0 items-center justify-center rounded-md bg-gradient-to-br ${t.gradient} px-1.5 text-[11px] font-black text-white shadow-sm`}>{subClause.no}</span>
                   <span className="text-[12px] font-bold leading-4 text-slate-800 dark:text-slate-100">{subClause.plainEnglish}</span>
                 </summary>
                 <div className={`space-y-1.5 border-t ${t.borderSoft} px-2.5 py-2 text-[12px] font-semibold text-slate-700 dark:text-slate-200`}>
@@ -1352,17 +1352,17 @@ function FcoClauseAccordion({ clause, activeTab, bookmarked, accent = 'sky', onT
         )}
         {clause.related.length > 0 && (
           <div className={`flex flex-wrap items-center gap-1.5 border-t ${t.borderSoft} pt-2`}>
-            <span className={`text-[10px] font-black uppercase tracking-wide ${t.labelText}`}>{isTe ? 'సంబంధిత సమాచారం' : 'Related'}</span>
+            <span className={`text-[11px] font-black uppercase tracking-wide ${t.labelText}`}>{isTe ? 'సంబంధిత సమాచారం' : 'Related'}</span>
             {clause.related.map((item) => {
               const match = /^(clause|section|rule)\s+(.+)$/i.exec(item.trim());
               const target = match ? fcoClauseLocationByNo.get(`${match[1]} ${match[2]}`.toLowerCase()) : undefined;
               if (!target) {
                 return (
-                  <span key={item} className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-500 ring-1 ring-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:ring-slate-700 whitespace-nowrap">{item}</span>
+                  <span key={item} className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-500 ring-1 ring-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:ring-slate-700 whitespace-nowrap">{item}</span>
                 );
               }
               return (
-                <button key={item} type="button" onClick={() => onOpenRelated(target)} className={`inline-flex items-center gap-1 rounded-full ${t.related} px-2 py-0.5 text-[10px] font-black ring-1 transition whitespace-nowrap`}>
+                <button key={item} type="button" onClick={() => onOpenRelated(target)} className={`inline-flex items-center gap-1 rounded-full ${t.related} px-2 py-0.5 text-[11px] font-black ring-1 transition whitespace-nowrap`}>
                   {item} <ArrowRight className="h-3 w-3" />
                 </button>
               );
@@ -1402,7 +1402,7 @@ function FcoTimelineStepper({ timelines, accent = 'sky' }: { timelines: string[]
   const t = fcoAccentThemes[accent];
   return (
     <div className={`rounded-lg border ${t.panelBox} p-2.5`}>
-      <p className={`text-[10px] font-black uppercase tracking-wide ${t.panelTitle}`}>{isTe ? 'గడువుల ట్రాక్' : 'Deadline track'}</p>
+      <p className={`text-[11px] font-black uppercase tracking-wide ${t.panelTitle}`}>{isTe ? 'గడువుల ట్రాక్' : 'Deadline track'}</p>
       <div className="mt-2 flex flex-wrap items-center gap-1.5">
         {timelines.map((timeline, index) => {
           const parsed = parseTimelineDuration(timeline);
@@ -1440,7 +1440,7 @@ function FcoFormsTimelines({ clause, accent = 'sky' }: { clause: FcoClause; acce
       {clause.timelines.length > 0 && <FcoTimelineStepper timelines={clause.timelines} accent={accent} />}
       {clause.forms.length > 0 && (
         <div className={`rounded-lg border ${t.panelBox} p-2.5`}>
-          <p className={`text-[10px] font-black uppercase tracking-wide ${t.panelTitle}`}>{isTe ? 'ఫారాలు' : 'Forms'}</p>
+          <p className={`text-[11px] font-black uppercase tracking-wide ${t.panelTitle}`}>{isTe ? 'ఫారాలు' : 'Forms'}</p>
           <div className="mt-1.5 flex flex-wrap gap-1.5">
             {clause.forms.map((form) => (
               <span key={form} className={`inline-flex items-center gap-1 rounded-full ${t.panelChip} px-2 py-1 text-[11px] font-black ring-1`}>
@@ -1506,13 +1506,13 @@ function FcoDashboardCards({
             <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${t.iconTile} transition group-hover:scale-105`}>
               <FileText className="h-4 w-4" />
             </span>
-            <span className={`rounded-full ${t.chip} px-2 py-0.5 text-[10px] font-black ring-1 whitespace-nowrap`}>{isTe ? '27 చట్టబద్ధమైన ఫారాలు' : '27 statutory forms'}</span>
+            <span className={`rounded-full ${t.chip} px-2 py-0.5 text-[11px] font-black ring-1 whitespace-nowrap`}>{isTe ? '27 చట్టబద్ధమైన ఫారాలు' : '27 statutory forms'}</span>
           </div>
           <h3 className="mt-2.5 text-[13px] font-black leading-4 text-slate-950 dark:text-white">{isTe ? 'చట్టబద్ధమైన ఫారాలు' : 'Forms'}</h3>
           <p className="mt-0.5 flex-1 text-[11px] font-semibold leading-4 text-slate-600 dark:text-slate-300">{isTe ? 'నమోదు, తయారీ, నమూనా సేకరణ మరియు రికార్డుల వారీగా FCO చట్టబద్ధమైన ఫారాలు.' : 'FCO statutory forms grouped for registration, manufacturing, sampling and records.'}</p>
           <div className="mt-2 flex flex-wrap gap-1.5">
             {(isTe ? ['శోధన', 'ప్రివ్యూ', 'డౌన్‌లోడ్'] : ['Search', 'Preview', 'Download']).map((item) => (
-              <span key={item} className={`rounded-full ${t.chipAlt} px-2 py-0.5 text-[10px] font-black ring-1 whitespace-nowrap`}>
+              <span key={item} className={`rounded-full ${t.chipAlt} px-2 py-0.5 text-[11px] font-black ring-1 whitespace-nowrap`}>
                 {item}
               </span>
             ))}
@@ -1537,13 +1537,13 @@ function FcoDashboardCards({
               <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${t.iconTile} transition group-hover:scale-105`}>
                 <Icon className="h-4 w-4" />
               </span>
-              <span className={`rounded-full ${t.chip} px-2 py-0.5 text-[10px] font-black ring-1 whitespace-nowrap`}>{card.clauseRange}</span>
+              <span className={`rounded-full ${t.chip} px-2 py-0.5 text-[11px] font-black ring-1 whitespace-nowrap`}>{card.clauseRange}</span>
             </div>
             <h3 className="mt-2.5 text-[13px] font-black leading-4 text-slate-950 dark:text-white">{card.cardTitle}</h3>
             <p className="mt-0.5 flex-1 text-[11px] font-semibold leading-4 text-slate-600 dark:text-slate-300">{card.summary}</p>
             <div className="mt-2 flex flex-wrap gap-1.5">
               {card.contains.slice(0, 5).map((item) => (
-                <span key={item} className={`rounded-full ${t.chipAlt} px-2 py-0.5 text-[10px] font-black ring-1 whitespace-nowrap`}>
+                <span key={item} className={`rounded-full ${t.chipAlt} px-2 py-0.5 text-[11px] font-black ring-1 whitespace-nowrap`}>
                   {item}
                 </span>
               ))}
@@ -1637,26 +1637,26 @@ function FertilizerFormsPanel({
                 <FileText className="h-4 w-4" />
               </span>
               <div className="min-w-0 flex-1">
-                <p className="text-[10px] font-black uppercase tracking-wide text-slate-700 dark:text-slate-300">{form.formNo}</p>
+                <p className="text-[11px] font-black uppercase tracking-wide text-slate-700 dark:text-slate-300">{form.formNo}</p>
                 <h3 className="mt-0.5 text-[13px] font-black leading-4 text-slate-950 dark:text-white">{form.title}</h3>
               </div>
             </div>
             <p className="mt-2 flex-1 text-[11px] font-semibold leading-4 text-slate-600 dark:text-slate-300">{form.description}</p>
             <div className="mt-2 flex flex-wrap gap-1.5">
-              <span className="rounded-full bg-gradient-to-br from-indigo-50 to-violet-50 px-2 py-0.5 text-[10px] font-black text-indigo-800 ring-1 ring-indigo-200 dark:from-violet-950/40 dark:to-indigo-950/30 dark:text-indigo-200 dark:ring-indigo-800/60 whitespace-nowrap">
+              <span className="rounded-full bg-gradient-to-br from-indigo-50 to-violet-50 px-2 py-0.5 text-[11px] font-black text-indigo-800 ring-1 ring-indigo-200 dark:from-violet-950/40 dark:to-indigo-950/30 dark:text-indigo-200 dark:ring-indigo-800/60 whitespace-nowrap">
                 {form.category}
               </span>
               {form.clause && (
-                <span className="rounded-full bg-gradient-to-br from-violet-50 to-indigo-50 px-2 py-0.5 text-[10px] font-black text-violet-800 ring-1 ring-violet-200 dark:from-indigo-950/40 dark:to-violet-950/30 dark:text-indigo-200 dark:ring-indigo-800/60 whitespace-nowrap">
+                <span className="rounded-full bg-gradient-to-br from-violet-50 to-indigo-50 px-2 py-0.5 text-[11px] font-black text-violet-800 ring-1 ring-violet-200 dark:from-indigo-950/40 dark:to-violet-950/30 dark:text-indigo-200 dark:ring-indigo-800/60 whitespace-nowrap">
                   {form.clause}
                 </span>
               )}
             </div>
             <div className="mt-2.5 flex items-center justify-end gap-1.5 border-t border-slate-100 pt-2 dark:border-slate-900/50">
-              <button type="button" onClick={() => onViewForm(form)} aria-label={isTe ? 'వీక్షించండి' : 'View'} title={isTe ? 'వీక్షించండి' : 'View'} className="inline-flex min-h-7 items-center gap-1 rounded-md bg-gradient-to-br from-indigo-400 via-indigo-500 to-violet-500 px-2.5 py-1 text-[10px] font-black text-white shadow-sm transition hover:shadow-md hover:brightness-105">
+              <button type="button" onClick={() => onViewForm(form)} aria-label={isTe ? 'వీక్షించండి' : 'View'} title={isTe ? 'వీక్షించండి' : 'View'} className="inline-flex min-h-7 items-center gap-1 rounded-md bg-gradient-to-br from-indigo-400 via-indigo-500 to-violet-500 px-2.5 py-1 text-[11px] font-black text-white shadow-sm transition hover:shadow-md hover:brightness-105">
                 <Eye className="h-3.5 w-3.5" />
               </button>
-              <a href={form.pdfPath} download className="inline-flex min-h-7 items-center gap-1 rounded-md border border-slate-200 bg-gradient-to-br from-white to-slate-50 px-2.5 py-1 text-[10px] font-black text-slate-800 transition hover:to-slate-100 dark:border-slate-800/50 dark:from-slate-900 dark:to-slate-900 dark:text-slate-200 dark:hover:to-indigo-950/30">
+              <a href={form.pdfPath} download className="inline-flex min-h-7 items-center gap-1 rounded-md border border-slate-200 bg-gradient-to-br from-white to-slate-50 px-2.5 py-1 text-[11px] font-black text-slate-800 transition hover:to-slate-100 dark:border-slate-800/50 dark:from-slate-900 dark:to-slate-900 dark:text-slate-200 dark:hover:to-indigo-950/30">
                 <FileText className="h-3 w-3" /> PDF
               </a>
             </div>
@@ -1723,15 +1723,15 @@ function FcoOffencesSection({ entries, accent = 'sky', emptyText, exportMeta }: 
               <p className="min-w-0 flex-1 text-xs font-black leading-4 text-slate-900 dark:text-white">{entry.offenceType}</p>
             </div>
             <div className="mt-2 flex flex-wrap gap-1.5">
-              <span className={`rounded-full ${t.chip} px-2 py-0.5 text-[10px] font-black ring-1 whitespace-nowrap`}>
+              <span className={`rounded-full ${t.chip} px-2 py-0.5 text-[11px] font-black ring-1 whitespace-nowrap`}>
                 {entry.contraventionProvision}
               </span>
-              <span className="rounded-full bg-gradient-to-br from-red-50 to-slate-50 px-2 py-0.5 text-[10px] font-black text-red-700 ring-1 ring-red-200 dark:from-red-950/40 dark:to-amber-950/30 dark:text-red-300 dark:ring-red-800/60 whitespace-nowrap">
+              <span className="rounded-full bg-gradient-to-br from-red-50 to-slate-50 px-2 py-0.5 text-[11px] font-black text-red-700 ring-1 ring-red-200 dark:from-red-950/40 dark:to-amber-950/30 dark:text-red-300 dark:ring-red-800/60 whitespace-nowrap">
                 {entry.punishmentProvision}
               </span>
             </div>
             {entry.useInField && (
-              <p className="mt-1.5 text-[10px] font-semibold leading-4 text-slate-500 dark:text-slate-400">{entry.useInField}</p>
+              <p className="mt-1.5 text-[11px] font-semibold leading-4 text-slate-500 dark:text-slate-400">{entry.useInField}</p>
             )}
           </article>
         ))}
@@ -1913,7 +1913,7 @@ function EnforcementDutiesPanel({ config }: { config: EnforcementDutiesConfig })
               <Clock className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${t.iconText}`} />
               <div>
                 <p className="text-[11px] font-black leading-4 text-slate-800 dark:text-slate-100">{item.limit}</p>
-                <p className="text-[10px] font-semibold leading-4 text-slate-600 dark:text-slate-300">{item.action}</p>
+                <p className="text-[11px] font-semibold leading-4 text-slate-600 dark:text-slate-300">{item.action}</p>
               </div>
             </div>
           ))}
@@ -1972,7 +1972,7 @@ function EnforcementDutiesPanel({ config }: { config: EnforcementDutiesConfig })
         </section>
       </div>
 
-      <p className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">
+      <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
         {config.sourceNote}
       </p>
     </div>

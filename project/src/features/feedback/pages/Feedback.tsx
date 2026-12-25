@@ -25,6 +25,7 @@ import {
   X,
 } from 'lucide-react';
 import { PageHeader } from '../../../shared/components/ui/PageHeader';
+import { ConfirmDialog } from '../../../shared/components/ui/ConfirmDialog';
 import { Spinner } from '../../../shared/components/ui/Spinner';
 import { ToastContainer, useToast } from '../../../shared/components/ui/Toast';
 import { useAuth } from '../../../shared/context/AuthContext';
@@ -122,6 +123,7 @@ export function Feedback() {
   const [file, setFile] = useState<File | null>(null);
   const [showOptions, setShowOptions] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const submitter = useMemo(
@@ -217,8 +219,14 @@ export function Feedback() {
     setDetail(null);
   };
 
-  const handleDelete = async (ticketId: string) => {
-    if (!window.confirm('Delete this feedback permanently? This cannot be undone.')) return;
+  const handleDelete = (ticketId: string) => {
+    setConfirmDeleteId(ticketId);
+  };
+
+  const confirmDelete = async () => {
+    if (!confirmDeleteId) return;
+    const ticketId = confirmDeleteId;
+    setConfirmDeleteId(null);
     setDeleting(true);
     try {
       await deleteMyFeedback(ticketId);
@@ -789,7 +797,7 @@ export function Feedback() {
                   <div className="border-t border-slate-200 pt-4 dark:border-slate-800">
                     <button
                       type="button"
-                      onClick={() => void handleDelete(detail.ticket.id)}
+                      onClick={() => handleDelete(detail.ticket.id)}
                       disabled={deleting}
                       className="flex w-full items-center justify-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-sm font-black text-red-600 transition hover:bg-red-100 active:scale-[0.98] disabled:opacity-60 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-300 dark:hover:bg-red-950/70"
                     >
@@ -804,6 +812,13 @@ export function Feedback() {
         </div>
       )}
 
+      <ConfirmDialog
+        open={confirmDeleteId !== null}
+        title="Delete feedback?"
+        message="This will permanently delete your feedback. This cannot be undone."
+        onConfirm={() => void confirmDelete()}
+        onCancel={() => setConfirmDeleteId(null)}
+      />
       <ToastContainer toasts={toasts} removeToast={removeToast} />
     </div>
   );

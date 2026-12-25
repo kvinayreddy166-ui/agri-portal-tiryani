@@ -2479,7 +2479,7 @@ export function TourDiary({
                                     }
                                   </p>
                                 </div>
-                                <span className={`rounded-full px-2 py-0.5 text-[10px] font-black uppercase ${
+                                <span className={`rounded-full px-2 py-0.5 text-[11px] font-black uppercase ${
                                   item.type === 'draft'
                                     ? 'bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200'
                                     : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-200'
@@ -2685,7 +2685,7 @@ export function TourDiary({
               <NotebookPen className="h-5 w-5" aria-hidden="true" />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="text-[10px] font-black uppercase tracking-widest text-white/80">
+              <p className="text-[11px] font-black uppercase tracking-widest text-white/80">
                 {t('Tour Diary', 'టూర్ డైరీ')}
               </p>
               <h2 className="max-w-full whitespace-normal text-base font-black leading-tight text-white sm:text-lg">
@@ -3039,7 +3039,7 @@ export function TourDiary({
                           <span className="text-lg font-black tabular-nums text-emerald-800 dark:text-emerald-300">
                             {tourCoveragePct}%
                           </span>
-                          <span className="text-[9px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                             Tour rate
                           </span>
                         </div>
@@ -3149,7 +3149,7 @@ export function TourDiary({
 
                     {/* Remaining unique metric not shown in bars */}
                     <div className="flex items-center justify-between rounded-xl border border-purple-200 bg-purple-100/75 px-3 py-1.5 text-purple-900 dark:border-purple-800/60 dark:bg-purple-950/50 dark:text-purple-300">
-                      <span className="text-[10px] font-bold uppercase tracking-wide text-slate-600 dark:text-slate-400">
+                      <span className="text-[11px] font-bold uppercase tracking-wide text-slate-600 dark:text-slate-400">
                         Optional holidays availed
                       </span>
                       <span className="text-base font-black tabular-nums">{summary.optionalHolidaysAvailed}</span>
@@ -3160,10 +3160,10 @@ export function TourDiary({
                 {/* Modern Non-Working Days Breakdown */}
                 <div className="border-t border-emerald-100/80 pt-2.5 dark:border-emerald-900/40">
                   <div className="mb-2 flex items-center justify-between gap-2">
-                    <span className="text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">
+                    <span className="text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">
                       Non-working days breakdown
                     </span>
-                    <span className="rounded-full bg-orange-100/80 px-2 py-0.5 text-[10px] font-extrabold tabular-nums text-orange-800 dark:bg-orange-950/50 dark:text-orange-300">
+                    <span className="rounded-full bg-orange-100/80 px-2 py-0.5 text-[11px] font-extrabold tabular-nums text-orange-800 dark:bg-orange-950/50 dark:text-orange-300">
                       {summary.sundays + summary.secondSaturdays + summary.governmentHolidays + summary.optionalHolidays} total
                     </span>
                   </div>
@@ -3286,34 +3286,34 @@ export function TourDiary({
                     </span>
                     <span className="mt-1 flex flex-wrap items-center gap-1">
                       {isSundayDay && (
-                        <span className="inline-flex items-center rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-black uppercase text-blue-800 dark:bg-blue-900/40 dark:text-blue-200">
+                        <span className="inline-flex items-center rounded-full bg-blue-100 px-2 py-0.5 text-[11px] font-black uppercase text-blue-800 dark:bg-blue-900/40 dark:text-blue-200">
                           Weekly Holiday
                         </span>
                       )}
                       {isSecondSaturdayDay && (
-                        <span className="inline-flex items-center rounded-full bg-orange-100 px-2 py-0.5 text-[10px] font-black uppercase text-orange-800 dark:bg-orange-900/40 dark:text-orange-200">
+                        <span className="inline-flex items-center rounded-full bg-orange-100 px-2 py-0.5 text-[11px] font-black uppercase text-orange-800 dark:bg-orange-900/40 dark:text-orange-200">
                           2nd Saturday
                         </span>
                       )}
                       {displayedHolidays.map((holiday) => (
-                        <span key={`${holiday.id}-${holiday.holiday_type}`} className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-black uppercase ${holiday.holiday_type === 'GENERAL' ? 'bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-200' : 'border border-purple-200 bg-purple-50 text-purple-800 dark:border-purple-800 dark:bg-purple-950/30 dark:text-purple-200'}`}>
+                        <span key={`${holiday.id}-${holiday.holiday_type}`} className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-black uppercase ${holiday.holiday_type === 'GENERAL' ? 'bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-200' : 'border border-purple-200 bg-purple-50 text-purple-800 dark:border-purple-800 dark:bg-purple-950/30 dark:text-purple-200'}`}>
                           {holiday.holiday_name} - {getHolidayTypeLabel(holiday.holiday_type)}
                           {getDateLeaveType(date) === 'OPTIONAL_HOLIDAY' && holiday.holiday_type === 'OPTIONAL' && (
-                            <span className="text-[9px]">(Availed)</span>
+                            <span className="text-[11px]">(Availed)</span>
                           )}
                         </span>
                       ))}
                       {(getDateLeaveType(date) === 'NORMAL_LEAVE' || getDateLeaveType(date) === 'OPTIONAL_HOLIDAY_LEAVE') && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-gray-100 px-2 py-0.5 text-[10px] font-black uppercase text-gray-800 dark:bg-gray-900/40 dark:text-gray-200">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-gray-100 px-2 py-0.5 text-[11px] font-black uppercase text-gray-800 dark:bg-gray-900/40 dark:text-gray-200">
                           Leave Availed
                         </span>
                       )}
                       {dayJourneys.length > 0 ? (
-                        <span className="inline-flex items-center rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-black uppercase text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200">
+                        <span className="inline-flex items-center rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-black uppercase text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200">
                           {dayJourneys.length} {dayJourneys.length === 1 ? 'journey' : 'journeys'}
                         </span>
                       ) : !entryDisabled ? (
-                        <span className="inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-black uppercase text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+                        <span className="inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-black uppercase text-slate-500 dark:bg-slate-800 dark:text-slate-400">
                           No entry
                         </span>
                       ) : null}
@@ -3335,7 +3335,7 @@ export function TourDiary({
                   <div id={`day-body-${date}`} className="mt-2">
                     {dateOverride && dateOverride.status !== 'WORKING' && (
                       <div className="mb-2 max-w-md">
-                        <label htmlFor={`holiday-name-${date}`} className="mb-1 block text-[10px] font-black uppercase text-slate-500 dark:text-slate-400">Holiday Name</label>
+                        <label htmlFor={`holiday-name-${date}`} className="mb-1 block text-[11px] font-black uppercase text-slate-500 dark:text-slate-400">Holiday Name</label>
                         <input
                           id={`holiday-name-${date}`}
                           type="text"
@@ -3360,7 +3360,7 @@ export function TourDiary({
                                 <p className="text-xs font-bold text-slate-900 dark:text-white">
                                   {journey.from_place} → {journey.to_place}
                                 </p>
-                                <p className="text-[10px] font-medium text-slate-500 dark:text-slate-400">
+                                <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
                                   {formatTime(journey.time_from)} - {formatTime(journey.time_to)}
                                 </p>
                               </div>
@@ -3387,11 +3387,11 @@ export function TourDiary({
                               {journey.mode === 'Others' ? journey.custom_mode_of_journey : journey.mode} | {journey.purposes && journey.purposes.length > 0 ? journey.purposes.join(', ') : 'No purpose'}
                             </p>
                             {journey.remarks && (
-                              <p className="mt-0.5 text-[10px] font-medium text-slate-500 dark:text-slate-400">
+                              <p className="mt-0.5 text-[11px] font-medium text-slate-500 dark:text-slate-400">
                                 Remarks: {journey.remarks}
                               </p>
                             )}
-                            <p className="text-[10px] font-medium text-slate-500 dark:text-slate-400">
+                            <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
                               Meter: {journey.meter_from.toFixed(1)} → {journey.meter_to.toFixed(1)}
                             </p>
                           </div>
@@ -3403,28 +3403,28 @@ export function TourDiary({
 
                 <div className="mt-2 flex flex-wrap items-center justify-end gap-1.5 border-t border-slate-100 pt-2 dark:border-slate-800">
                   {dateOverride?.status === 'WORKING' && getDateLeaveType(date) !== 'NONE' && (
-                    <button type="button" onClick={() => cancelLeave(date)} className="rounded-full border border-slate-300 bg-slate-100 px-2.5 py-1 text-[10px] font-black uppercase text-slate-700 hover:bg-slate-200 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100">Cancel Leave</button>
+                    <button type="button" onClick={() => cancelLeave(date)} className="rounded-full border border-slate-300 bg-slate-100 px-2.5 py-1 text-[11px] font-black uppercase text-slate-700 hover:bg-slate-200 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100">Cancel Leave</button>
                   )}
                   {dateOverride?.status === 'WORKING' && getDateLeaveType(date) === 'NONE' && (
-                    <button type="button" onClick={() => restoreDefaultStatus(date)} className="rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-[10px] font-black uppercase text-amber-800 hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-200">Restore Default</button>
+                    <button type="button" onClick={() => restoreDefaultStatus(date)} className="rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] font-black uppercase text-amber-800 hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-200">Restore Default</button>
                   )}
                   {dateOverride?.status !== 'WORKING' && (isSundayDay || isSecondSaturdayDay || displayedHolidays.some(h => h.holiday_type === 'GENERAL')) && !displayedHolidays.some(h => h.holiday_type === 'OPTIONAL') && (
-                    <button type="button" onClick={() => markAsWorkingDay(date)} className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[10px] font-black uppercase text-emerald-800 hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-200">Mark Working Day</button>
+                    <button type="button" onClick={() => markAsWorkingDay(date)} className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-black uppercase text-emerald-800 hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-200">Mark Working Day</button>
                   )}
                   {dateOverride?.status !== 'WORKING' && !isSundayDay && !isSecondSaturdayDay && !displayedHolidays.some(h => h.holiday_type === 'GENERAL') && !displayedHolidays.some(h => h.holiday_type === 'OPTIONAL') && getDateLeaveType(date) === 'NONE' && (
-                    <button type="button" onClick={() => availLeave(date)} className="rounded-full border border-rose-200 bg-rose-50 px-2.5 py-1 text-[10px] font-black uppercase text-rose-800 hover:bg-rose-100 dark:border-rose-800 dark:bg-rose-950/30 dark:text-rose-200">Avail Leave</button>
+                    <button type="button" onClick={() => availLeave(date)} className="rounded-full border border-rose-200 bg-rose-50 px-2.5 py-1 text-[11px] font-black uppercase text-rose-800 hover:bg-rose-100 dark:border-rose-800 dark:bg-rose-950/30 dark:text-rose-200">Avail Leave</button>
                   )}
                   {dateOverride?.status !== 'WORKING' && displayedHolidays.some(h => h.holiday_type === 'OPTIONAL') && getDateLeaveType(date) === 'NONE' && (
                     <>
-                      <button type="button" onClick={() => availOptionalHoliday(date)} className="rounded-full border border-purple-200 bg-purple-50 px-2.5 py-1 text-[10px] font-black uppercase text-purple-800 hover:bg-purple-100 dark:border-purple-800 dark:bg-purple-950/30 dark:text-purple-200">Avail Optional Holiday</button>
-                      <button type="button" onClick={() => availLeaveOnOptionalHoliday(date)} className="rounded-full border border-rose-200 bg-rose-50 px-2.5 py-1 text-[10px] font-black uppercase text-rose-800 hover:bg-rose-100 dark:border-rose-800 dark:bg-rose-950/30 dark:text-rose-200">Avail Leave</button>
+                      <button type="button" onClick={() => availOptionalHoliday(date)} className="rounded-full border border-purple-200 bg-purple-50 px-2.5 py-1 text-[11px] font-black uppercase text-purple-800 hover:bg-purple-100 dark:border-purple-800 dark:bg-purple-950/30 dark:text-purple-200">Avail Optional Holiday</button>
+                      <button type="button" onClick={() => availLeaveOnOptionalHoliday(date)} className="rounded-full border border-rose-200 bg-rose-50 px-2.5 py-1 text-[11px] font-black uppercase text-rose-800 hover:bg-rose-100 dark:border-rose-800 dark:bg-rose-950/30 dark:text-rose-200">Avail Leave</button>
                     </>
                   )}
                   {dateOverride?.status !== 'WORKING' && displayedHolidays.some(h => h.holiday_type === 'OPTIONAL') && getDateLeaveType(date) === 'OPTIONAL_HOLIDAY' && (
-                    <button type="button" onClick={() => cancelOptionalHoliday(date)} className="rounded-full border border-slate-300 bg-slate-100 px-2.5 py-1 text-[10px] font-black uppercase text-slate-700 hover:bg-slate-200 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100">Cancel Optional Holiday</button>
+                    <button type="button" onClick={() => cancelOptionalHoliday(date)} className="rounded-full border border-slate-300 bg-slate-100 px-2.5 py-1 text-[11px] font-black uppercase text-slate-700 hover:bg-slate-200 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100">Cancel Optional Holiday</button>
                   )}
                   {dateOverride?.status !== 'WORKING' && displayedHolidays.some(h => h.holiday_type === 'OPTIONAL') && getDateLeaveType(date) === 'OPTIONAL_HOLIDAY_LEAVE' && (
-                    <button type="button" onClick={() => cancelLeave(date)} className="rounded-full border border-slate-300 bg-slate-100 px-2.5 py-1 text-[10px] font-black uppercase text-slate-700 hover:bg-slate-200 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100">Cancel Leave</button>
+                    <button type="button" onClick={() => cancelLeave(date)} className="rounded-full border border-slate-300 bg-slate-100 px-2.5 py-1 text-[11px] font-black uppercase text-slate-700 hover:bg-slate-200 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100">Cancel Leave</button>
                   )}
                 </div>
               </div>

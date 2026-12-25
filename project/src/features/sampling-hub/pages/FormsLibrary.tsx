@@ -819,7 +819,7 @@ export function FormsLibrary() {
             <Layers className="h-3.5 w-3.5" />
             <span>{t('All', 'అన్నీ')}</span>
             <span
-              className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
+              className={`rounded-full px-1.5 py-0.5 text-[11px] font-bold ${
                 subGroupFilter === 'all'
                   ? 'bg-white/20 text-white'
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
@@ -853,7 +853,7 @@ export function FormsLibrary() {
                 <GroupIcon className="h-3.5 w-3.5" />
                 <span>{language === 'te' ? meta.telugu : meta.label}</span>
                 <span
-                  className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
+                  className={`rounded-full px-1.5 py-0.5 text-[11px] font-bold ${
                     isSelected
                       ? 'bg-white/20 text-white'
                       : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400'

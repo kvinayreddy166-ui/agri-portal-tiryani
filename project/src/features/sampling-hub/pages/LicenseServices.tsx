@@ -1164,14 +1164,14 @@ export function LicenseServices() {
                   { label: 'Non-Contingency', val: 'N' },
                 ].map((item, idx) => (
                   <div key={idx} className="rounded-xl border border-slate-200/80 bg-slate-50/60 p-2.5 dark:border-slate-800 dark:bg-slate-800/40">
-                    <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    <span className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                       {item.label}
                     </span>
                     <p className="mt-0.5 text-sm font-black text-slate-900 dark:text-white font-mono">
                       {item.val}
                     </p>
                     {item.sub && (
-                      <p className="text-[10px] font-medium text-slate-400 truncate" title={item.sub}>
+                      <p className="text-[11px] font-medium text-slate-400 truncate" title={item.sub}>
                         {item.sub}
                       </p>
                     )}
@@ -1669,7 +1669,7 @@ export function LicenseServices() {
                   <p className="text-base font-bold text-slate-900 dark:text-white">
                     {getChallanHeads().majorHead.split(' ')[0]}
                   </p>
-                  <p className="text-[10px] font-medium text-slate-500 dark:text-slate-400">
+                  <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
                     {getChallanHeads().majorHead.split(' ').slice(1).join(' ')}
                   </p>
                 </div>
@@ -1696,7 +1696,7 @@ export function LicenseServices() {
                   <p className="text-base font-bold text-slate-900 dark:text-white">
                     {getChallanHeads().minorHead.split(' ')[0]}
                   </p>
-                  <p className="text-[10px] font-medium text-slate-500 dark:text-slate-400">
+                  <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
                     {getChallanHeads().minorHead.split(' ').slice(1).join(' ')}
                   </p>
                 </div>
@@ -1723,7 +1723,7 @@ export function LicenseServices() {
                   <p className="text-base font-bold text-slate-900 dark:text-white">
                     {getChallanHeads().subHead.split(' ')[0]}
                   </p>
-                  <p className="text-[10px] font-medium text-slate-500 dark:text-slate-400">
+                  <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
                     {getChallanHeads().subHead.split(' ').slice(1).join(' ')}
                   </p>
                 </div>

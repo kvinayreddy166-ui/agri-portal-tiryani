@@ -244,7 +244,7 @@ export function IrrigationCalculator({ embedded = false }: { embedded?: boolean 
                       <Droplets className="h-5 w-5 sm:h-[22px] sm:w-[22px] text-white" aria-label="Irrigation Calculator" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="text-[10px] sm:text-xs font-black uppercase tracking-wider text-cyan-100 mb-0.5">
+                      <p className="text-[11px] sm:text-xs font-black uppercase tracking-wider text-cyan-100 mb-0.5">
                         {t('Farm Calculators', 'వ్యవసాయ కాలిక్యులేటర్లు')}
                       </p>
                       <h1 className="text-base sm:text-lg md:text-xl font-black text-white leading-snug tracking-tight">
@@ -345,7 +345,7 @@ export function IrrigationCalculator({ embedded = false }: { embedded?: boolean 
                         {isActive && <Check className="h-3.5 w-3.5 text-white" />}
                       </div>
                       <span className="font-black truncate w-full">{t(preset.name, preset.nameTe)}</span>
-                      <span className={`text-[10px] ${isActive ? 'text-cyan-100' : 'text-slate-500 dark:text-slate-400'}`}>
+                      <span className={`text-[11px] ${isActive ? 'text-cyan-100' : 'text-slate-500 dark:text-slate-400'}`}>
                         {preset.rowSpacing}{preset.rowSpacingUnit} × {preset.plantSpacing}{preset.plantSpacingUnit}
                       </span>
                     </button>
@@ -369,7 +369,7 @@ export function IrrigationCalculator({ embedded = false }: { embedded?: boolean 
                         {isActive && <Check className="h-3.5 w-3.5 text-white" />}
                       </div>
                       <span className="font-black truncate w-full">{t(preset.name, preset.nameTe)}</span>
-                      <span className={`text-[10px] ${isActive ? 'text-sky-100' : 'text-slate-500 dark:text-slate-400'}`}>
+                      <span className={`text-[11px] ${isActive ? 'text-sky-100' : 'text-slate-500 dark:text-slate-400'}`}>
                         {preset.targetDepthMm}mm depth
                       </span>
                     </button>
@@ -448,7 +448,7 @@ export function IrrigationCalculator({ embedded = false }: { embedded?: boolean 
                         <select
                           value={dripForm.rowSpacingUnit}
                           onChange={(e) => setDripForm({ ...dripForm, rowSpacingUnit: e.target.value as LengthUnit })}
-                          className="text-[10px] font-bold text-slate-500 bg-transparent border-0 p-0 cursor-pointer focus:ring-0"
+                          className="text-[11px] font-bold text-slate-500 bg-transparent border-0 p-0 cursor-pointer focus:ring-0"
                         >
                           <option value="m">m</option>
                           <option value="cm">cm</option>
@@ -472,7 +472,7 @@ export function IrrigationCalculator({ embedded = false }: { embedded?: boolean 
                         <select
                           value={dripForm.plantSpacingUnit}
                           onChange={(e) => setDripForm({ ...dripForm, plantSpacingUnit: e.target.value as LengthUnit })}
-                          className="text-[10px] font-bold text-slate-500 bg-transparent border-0 p-0 cursor-pointer focus:ring-0"
+                          className="text-[11px] font-bold text-slate-500 bg-transparent border-0 p-0 cursor-pointer focus:ring-0"
                         >
                           <option value="m">m</option>
                           <option value="cm">cm</option>
@@ -500,7 +500,7 @@ export function IrrigationCalculator({ embedded = false }: { embedded?: boolean 
                         <select
                           value={dripForm.emitterSpacingUnit}
                           onChange={(e) => setDripForm({ ...dripForm, emitterSpacingUnit: e.target.value as LengthUnit })}
-                          className="text-[10px] font-bold text-slate-500 bg-transparent border-0 p-0 cursor-pointer focus:ring-0"
+                          className="text-[11px] font-bold text-slate-500 bg-transparent border-0 p-0 cursor-pointer focus:ring-0"
                         >
                           <option value="m">m</option>
                           <option value="cm">cm</option>
@@ -519,7 +519,7 @@ export function IrrigationCalculator({ embedded = false }: { embedded?: boolean 
                     <div>
                       <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                         {t('Emitter Discharge', 'డ్రిప్పర్ ఉత్సర్గ')}
-                        <span className="text-[10px] font-normal text-slate-500 ml-1">(LPH)</span>
+                        <span className="text-[11px] font-normal text-slate-500 ml-1">(LPH)</span>
                       </label>
                       <input
                         type="number"
@@ -537,7 +537,7 @@ export function IrrigationCalculator({ embedded = false }: { embedded?: boolean 
                     <div>
                       <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                         {t('Water Requirement', 'నీటి అవసరం')}
-                        <span className="text-[10px] font-normal text-slate-500 ml-1">(L/plant/day)</span>
+                        <span className="text-[11px] font-normal text-slate-500 ml-1">(L/plant/day)</span>
                       </label>
                       <input
                         type="number"
@@ -551,7 +551,7 @@ export function IrrigationCalculator({ embedded = false }: { embedded?: boolean 
                     <div>
                       <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                         {t('Pump Capacity (Optional)', 'మోటారు సామర్థ్యం')}
-                        <span className="text-[10px] font-normal text-slate-500 ml-1">(HP)</span>
+                        <span className="text-[11px] font-normal text-slate-500 ml-1">(HP)</span>
                       </label>
                       <input
                         type="number"
@@ -618,7 +618,7 @@ export function IrrigationCalculator({ embedded = false }: { embedded?: boolean 
                     <div>
                       <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                         {t('Sprinkler Spacing (Sm)', 'స్ప్రింక్లర్ల మధ్య దూరం')}
-                        <span className="text-[10px] font-normal text-slate-500 ml-1">(m)</span>
+                        <span className="text-[11px] font-normal text-slate-500 ml-1">(m)</span>
                       </label>
                       <input
                         type="number"
@@ -632,7 +632,7 @@ export function IrrigationCalculator({ embedded = false }: { embedded?: boolean 
                     <div>
                       <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                         {t('Lateral Spacing (Sl)', 'పైపుల మధ్య దూరం')}
-                        <span className="text-[10px] font-normal text-slate-500 ml-1">(m)</span>
+                        <span className="text-[11px] font-normal text-slate-500 ml-1">(m)</span>
                       </label>
                       <input
                         type="number"
@@ -650,7 +650,7 @@ export function IrrigationCalculator({ embedded = false }: { embedded?: boolean 
                     <div>
                       <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                         {t('Nozzle Discharge', 'స్ప్రింక్లర్ ఉత్సర్గ')}
-                        <span className="text-[10px] font-normal text-slate-500 ml-1">(LPH/nozzle)</span>
+                        <span className="text-[11px] font-normal text-slate-500 ml-1">(LPH/nozzle)</span>
                       </label>
                       <input
                         type="number"
@@ -681,7 +681,7 @@ export function IrrigationCalculator({ embedded = false }: { embedded?: boolean 
                     <div>
                       <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                         {t('Irrigation Depth', 'నీటి లోతు')}
-                        <span className="text-[10px] font-normal text-slate-500 ml-1">(mm)</span>
+                        <span className="text-[11px] font-normal text-slate-500 ml-1">(mm)</span>
                       </label>
                       <input
                         type="number"
@@ -695,7 +695,7 @@ export function IrrigationCalculator({ embedded = false }: { embedded?: boolean 
                     <div>
                       <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                         {t('Pump Capacity (Optional)', 'మోటారు సామర్థ్యం')}
-                        <span className="text-[10px] font-normal text-slate-500 ml-1">(HP)</span>
+                        <span className="text-[11px] font-normal text-slate-500 ml-1">(HP)</span>
                       </label>
                       <input
                         type="number"
@@ -760,7 +760,7 @@ export function IrrigationCalculator({ embedded = false }: { embedded?: boolean 
                     <div className="mt-1 text-base font-black text-cyan-700 dark:text-cyan-300">
                       {formatWhole(dripResult.dailyWaterVolumeLitres)} <span className="text-xs font-bold">L</span>
                     </div>
-                    <div className="text-[10px] text-slate-500">
+                    <div className="text-[11px] text-slate-500">
                       ≈ {formatNumber(dripResult.dailyWaterVolumeLitres / 1000, 2)} m³
                     </div>
                   </div>
@@ -772,7 +772,7 @@ export function IrrigationCalculator({ embedded = false }: { embedded?: boolean 
                     <div className="mt-1 text-base font-black text-blue-700 dark:text-blue-300">
                       {formatNumber(dripResult.systemDischargeM3Hr, 2)} <span className="text-xs font-bold">m³/hr</span>
                     </div>
-                    <div className="text-[10px] text-slate-500">
+                    <div className="text-[11px] text-slate-500">
                       {formatWhole(dripResult.systemDischargeLph)} LPH
                     </div>
                   </div>
@@ -784,7 +784,7 @@ export function IrrigationCalculator({ embedded = false }: { embedded?: boolean 
                     <div className="mt-1 text-base font-black text-emerald-700 dark:text-emerald-300">
                       {formatWhole(dripResult.totalPlants)}
                     </div>
-                    <div className="text-[10px] text-slate-500">
+                    <div className="text-[11px] text-slate-500">
                       {t('plants in area', 'పొలంలో మొక్కలు')}
                     </div>
                   </div>
@@ -796,7 +796,7 @@ export function IrrigationCalculator({ embedded = false }: { embedded?: boolean 
                     <div className="mt-1 text-base font-black text-slate-800 dark:text-slate-200">
                       {formatWhole(dripResult.totalEmitters)}
                     </div>
-                    <div className="text-[10px] text-slate-500">
+                    <div className="text-[11px] text-slate-500">
                       {formatNumber(dripResult.emittersPerPlant, 1)} {t('per plant', '/మొక్కకు')}
                     </div>
                   </div>
@@ -808,7 +808,7 @@ export function IrrigationCalculator({ embedded = false }: { embedded?: boolean 
                     <div className="mt-1 text-base font-black text-slate-800 dark:text-slate-200">
                       {formatWhole(dripResult.totalLateralLengthMeters)} <span className="text-xs font-bold">m</span>
                     </div>
-                    <div className="text-[10px] text-slate-500">
+                    <div className="text-[11px] text-slate-500">
                       ≈ {formatWhole(dripResult.totalLateralLengthMeters * 3.28084)} ft
                     </div>
                   </div>
@@ -822,7 +822,7 @@ export function IrrigationCalculator({ embedded = false }: { embedded?: boolean 
                       <div className="mt-1 text-base font-black text-amber-800 dark:text-amber-200">
                         {formatNumber(dripResult.estimatedPowerKwh, 1)} <span className="text-xs font-bold">kWh</span>
                       </div>
-                      <div className="text-[10px] text-amber-600 dark:text-amber-400">
+                      <div className="text-[11px] text-amber-600 dark:text-amber-400">
                         ({dripForm.pumpHorsePower} HP {t('motor', 'మోటారు')})
                       </div>
                     </div>
@@ -874,7 +874,7 @@ export function IrrigationCalculator({ embedded = false }: { embedded?: boolean 
                     <div className="mt-1 text-base font-black text-sky-700 dark:text-sky-300">
                       {sprinklerResult.totalShiftsRequired} <span className="text-xs font-bold">{t('shifts', 'సెట్లు')}</span>
                     </div>
-                    <div className="text-[10px] text-slate-500">
+                    <div className="text-[11px] text-slate-500">
                       {t('for entire field area', 'మొత్తం పొలం విస్తీర్ణానికి')}
                     </div>
                   </div>
@@ -886,7 +886,7 @@ export function IrrigationCalculator({ embedded = false }: { embedded?: boolean 
                     <div className="mt-1 text-base font-black text-indigo-700 dark:text-indigo-300">
                       {sprinklerResult.formattedTotalTime.text}
                     </div>
-                    <div className="text-[10px] text-slate-500">
+                    <div className="text-[11px] text-slate-500">
                       {formatNumber(sprinklerResult.totalFieldIrrigationHours, 1)} {t('total hrs', 'మొత్తం గంటలు')}
                     </div>
                   </div>
@@ -898,7 +898,7 @@ export function IrrigationCalculator({ embedded = false }: { embedded?: boolean 
                     <div className="mt-1 text-base font-black text-cyan-700 dark:text-cyan-300">
                       {formatWhole(sprinklerResult.totalWaterVolumeLitres / 1000)} <span className="text-xs font-bold">m³</span>
                     </div>
-                    <div className="text-[10px] text-slate-500">
+                    <div className="text-[11px] text-slate-500">
                       ≈ {formatWhole(sprinklerResult.totalWaterVolumeLitres)} L
                     </div>
                   </div>
@@ -910,7 +910,7 @@ export function IrrigationCalculator({ embedded = false }: { embedded?: boolean 
                     <div className="mt-1 text-base font-black text-slate-800 dark:text-slate-200">
                       {formatNumber(sprinklerResult.setDischargeM3Hr, 1)} <span className="text-xs font-bold">m³/hr</span>
                     </div>
-                    <div className="text-[10px] text-slate-500">
+                    <div className="text-[11px] text-slate-500">
                       {formatWhole(sprinklerResult.setDischargeLph)} LPH
                     </div>
                   </div>
@@ -922,7 +922,7 @@ export function IrrigationCalculator({ embedded = false }: { embedded?: boolean 
                     <div className="mt-1 text-base font-black text-slate-800 dark:text-slate-200">
                       {formatNumber(sprinklerResult.areaCoveredPerSetM2, 0)} <span className="text-xs font-bold">m²</span>
                     </div>
-                    <div className="text-[10px] text-slate-500">
+                    <div className="text-[11px] text-slate-500">
                       ≈ {formatNumber(sprinklerResult.areaCoveredPerSetM2 / 4046.86, 2)} {t('acres', 'ఎకరాలు')}
                     </div>
                   </div>
@@ -936,7 +936,7 @@ export function IrrigationCalculator({ embedded = false }: { embedded?: boolean 
                       <div className="mt-1 text-base font-black text-amber-800 dark:text-amber-200">
                         {formatNumber(sprinklerResult.estimatedPowerKwh, 1)} <span className="text-xs font-bold">kWh</span>
                       </div>
-                      <div className="text-[10px] text-amber-600 dark:text-amber-400">
+                      <div className="text-[11px] text-amber-600 dark:text-amber-400">
                         ({sprinklerForm.pumpHorsePower} HP {t('motor', 'మోటారు')})
                       </div>
                     </div>

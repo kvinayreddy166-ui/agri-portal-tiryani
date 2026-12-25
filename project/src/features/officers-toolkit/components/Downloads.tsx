@@ -150,7 +150,7 @@ function SampleDocumentBadges({ doc, t }: { doc: OfficerDocumentArchiveRecord; t
     <span className="inline-flex flex-wrap items-center gap-1">
       {commodity && (
         <span
-          className={`inline-flex items-center rounded-md px-1.5 py-0.5 text-[10px] font-black uppercase ring-1 ${COMMODITY_BADGE_STYLES[commodity]}`}
+          className={`inline-flex items-center rounded-md px-1.5 py-0.5 text-[11px] font-black uppercase ring-1 ${COMMODITY_BADGE_STYLES[commodity]}`}
           title={t('Sample commodity', 'నమూనా వస్తువు')}
         >
           {t(COMMODITY_LABELS[commodity].en, COMMODITY_LABELS[commodity].te)}
@@ -159,7 +159,7 @@ function SampleDocumentBadges({ doc, t }: { doc: OfficerDocumentArchiveRecord; t
       {products.map((label, index) => (
         <span
           key={`${doc.id}-product-${index}`}
-          className="inline-flex max-w-[220px] items-center overflow-hidden rounded-md bg-violet-50 px-1.5 py-0.5 text-[10px] font-bold text-violet-800 ring-1 ring-violet-200 dark:bg-violet-950/50 dark:text-violet-300 dark:ring-violet-800/60"
+          className="inline-flex max-w-[220px] items-center overflow-hidden rounded-md bg-violet-50 px-1.5 py-0.5 text-[11px] font-bold text-violet-800 ring-1 ring-violet-200 dark:bg-violet-950/50 dark:text-violet-300 dark:ring-violet-800/60"
           title={label}
         >
           <span className="truncate">{label}</span>
@@ -213,7 +213,7 @@ function RecordProductBadges({ record }: { record: UnifiedOfficerRecord }) {
       {labels.map((label, index) => (
         <span
           key={`${record.id}-product-${index}`}
-          className="inline-flex max-w-[220px] items-center overflow-hidden rounded-md bg-violet-50 px-1.5 py-0.5 text-[10px] font-bold text-violet-800 ring-1 ring-violet-200 dark:bg-violet-950/50 dark:text-violet-300 dark:ring-violet-800/60"
+          className="inline-flex max-w-[220px] items-center overflow-hidden rounded-md bg-violet-50 px-1.5 py-0.5 text-[11px] font-bold text-violet-800 ring-1 ring-violet-200 dark:bg-violet-950/50 dark:text-violet-300 dark:ring-violet-800/60"
           title={label}
         >
           <span className="truncate">{label}</span>
@@ -1842,35 +1842,35 @@ export function OfficerRecordsHub() {
         );
       case 'uploading':
         return (
-          <span className="inline-flex items-center gap-1 rounded-full bg-blue-50 px-2 py-0.5 text-[10px] font-bold text-blue-700 dark:bg-blue-950/40 dark:text-blue-300 border border-blue-200">
+          <span className="inline-flex items-center gap-1 rounded-full bg-blue-50 px-2 py-0.5 text-[11px] font-bold text-blue-700 dark:bg-blue-950/40 dark:text-blue-300 border border-blue-200">
             <Loader2 className="h-3 w-3 animate-spin" />
             <span>Uploading</span>
           </span>
         );
       case 'compressing':
         return (
-          <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-700 dark:bg-amber-950/40 dark:text-amber-300 border border-amber-200">
+          <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-bold text-amber-700 dark:bg-amber-950/40 dark:text-amber-300 border border-amber-200">
             <Loader2 className="h-3 w-3 animate-spin" />
             <span>Compressing</span>
           </span>
         );
       case 'pending_retry':
         return (
-          <span className="inline-flex items-center gap-1 rounded-full bg-orange-50 px-2 py-0.5 text-[10px] font-bold text-orange-700 dark:bg-orange-950/40 dark:text-orange-300 border border-orange-200">
+          <span className="inline-flex items-center gap-1 rounded-full bg-orange-50 px-2 py-0.5 text-[11px] font-bold text-orange-700 dark:bg-orange-950/40 dark:text-orange-300 border border-orange-200">
             <RefreshCw className="h-3 w-3" />
             <span>Pending Retry</span>
           </span>
         );
       case 'upload_failed':
         return (
-          <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2 py-0.5 text-[10px] font-bold text-rose-700 dark:bg-rose-950/40 dark:text-rose-300 border border-rose-200">
+          <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2 py-0.5 text-[11px] font-bold text-rose-700 dark:bg-rose-950/40 dark:text-rose-300 border border-rose-200">
             <AlertTriangle className="h-3 w-3" />
             <span>Upload Failed</span>
           </span>
         );
       case 'local_only':
         return (
-          <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+          <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
             <CheckCircle2 className="h-3 w-3 text-slate-500" />
             <span>{t('Local Draft', 'స్థానిక డ్రాఫ్ట్')}</span>
           </span>
@@ -1878,7 +1878,7 @@ export function OfficerRecordsHub() {
       case 'generated':
       default:
         return (
-          <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+          <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
             <FileText className="h-3 w-3" />
             <span>Generated</span>
           </span>
@@ -2001,7 +2001,7 @@ export function OfficerRecordsHub() {
                 {t('Compressed cloud footprint', 'కంప్రెస్డ్ నిల్వ')}
               </p>
               {displayedStorageStats.storageSavedBytes > 0 && (
-                <p className="mt-1 inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300">
+                <p className="mt-1 inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300">
                   <CheckCircle2 className="h-3 w-3" />
                   {t(
                     `${formatBytes(displayedStorageStats.storageSavedBytes)} saved (${displayedStorageStats.compressionPercentage}%)`,
@@ -2071,7 +2071,7 @@ export function OfficerRecordsHub() {
                 <MapPin className="h-4 w-4 text-emerald-600" />
                 <span>{t('Filters', 'ఫిల్టర్లు')}</span>
                 {activeCount > 0 && (
-                  <span className="rounded-full bg-emerald-700 px-1.5 py-0.5 text-[10px] font-black text-white">
+                  <span className="rounded-full bg-emerald-700 px-1.5 py-0.5 text-[11px] font-black text-white">
                     {activeCount}
                   </span>
                 )}
@@ -2440,7 +2440,7 @@ export function OfficerRecordsHub() {
                         ].filter(Boolean).join(' · ')
                       : t('All records and documents are backed up to cloud', 'అన్ని రికార్డులు & పత్రాలు క్లౌడ్‌కు బ్యాకప్ అయ్యాయి')}
                   </span>
-                  <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">
+                  <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                     ({filteredCloudRecordCount}/{filteredRecords.length} {t('records', 'రికార్డులు')} · {displayedStorageStats.successfullyUploaded}/{filteredDocuments.length} {t('docs', 'పత్రాలు')} {t('in cloud', 'క్లౌడ్‌లో')})
                   </span>
                 </div>
@@ -2542,7 +2542,7 @@ export function OfficerRecordsHub() {
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-1.5">
                         <span
-                          className={`inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[10px] font-bold ${
+                          className={`inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] font-bold ${
                             isOrder
                               ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300'
                               : isInspection
@@ -2575,7 +2575,7 @@ export function OfficerRecordsHub() {
                         ) : (
                           <span
                             title={t('Saved locally on device', 'పరికరంలో స్థానికంగా ఉంది')}
-                            className="flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-400"
+                            className="flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-400"
                           >
                             <Smartphone className="h-3 w-3" />
                             <span>Local</span>
@@ -2657,7 +2657,7 @@ export function OfficerRecordsHub() {
                           {doc.document_name}
                         </button>
 
-                        <span className="inline-flex items-center uppercase rounded-md bg-emerald-50 px-1.5 py-0.5 text-[10px] font-bold text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300">
+                        <span className="inline-flex items-center uppercase rounded-md bg-emerald-50 px-1.5 py-0.5 text-[11px] font-bold text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300">
                           {doc.document_category}
                         </span>
 
@@ -2794,7 +2794,7 @@ export function OfficerRecordsHub() {
                       ) : (
                         <span
                           title={t('Saved locally on device', 'పరికరంలో స్థానికంగా ఉంది')}
-                          className="flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-400"
+                          className="flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-400"
                         >
                           <Smartphone className="h-3 w-3" />
                           <span>Local</span>
@@ -3011,12 +3011,12 @@ export function OfficerRecordsHub() {
                 <PortalLogo size="sm" />
                 <div>
                   <div className="text-sm font-black tracking-tight text-slate-900">AGRONIX</div>
-                  <div className="text-[9px] font-semibold text-slate-500">
+                  <div className="text-[11px] font-semibold text-slate-500">
                     {t('Information Management System', 'సమాచార నిర్వహణ వ్యవస్థ')}
                   </div>
                 </div>
               </div>
-              <div className="text-right text-[9px] font-semibold uppercase tracking-wider text-slate-500">
+              <div className="text-right text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                 {t('Record Summary', 'రికార్డు సారాంశం')}
               </div>
             </div>

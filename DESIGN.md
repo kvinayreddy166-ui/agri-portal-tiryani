@@ -41,6 +41,7 @@ AGRONIX is an enterprise agricultural operations platform. It adheres to **Opera
 - **Primary UI / Data Face:** `Inter`, `Noto Sans Telugu`, `system-ui`, sans-serif
 - **Official Brand Display:** `Atkinson Hyperlegible Next`, `Inter`
 - **Type Scale Ratio:** 1.125–1.2 (Tight enterprise ratio)
+  - `min` (`text-[11px]`): Statutory field labels, compact chips, uppercase section eyebrows (do not use `9px` or `10px` in UI for outdoor/Telugu legibility)
   - `xs`: 0.75rem (12px) — Badges, secondary metadata, helper text
   - `sm`: 0.875rem (14px) — Table cells, standard form inputs, list items
   - `base`: 1.0rem (16px) — Card titles, primary navigation labels, modal headers

@@ -548,7 +548,7 @@ export function SeedCoveringLetterModal({ isOpen, onClose, officerDetails, cover
                     className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 placeholder:text-[13px] placeholder:font-medium dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                   />
                   {letterType === 'BT Protein' && metadata.letterNumber && (
-                    <p className="mt-1 text-[10px] text-emerald-600 font-medium">
+                    <p className="mt-1 text-[11px] text-emerald-600 font-medium">
                       BT Protein will use: {incrementSerialNumber(metadata.letterNumber)}
                     </p>
                   )}
@@ -649,13 +649,13 @@ export function SeedCoveringLetterModal({ isOpen, onClose, officerDetails, cover
                   <table className="min-w-full divide-y divide-slate-200 dark:divide-slate-700">
                     <thead className="bg-slate-50 dark:bg-slate-800/80">
                       <tr>
-                        <th className="px-2 py-2 text-left text-[10px] font-bold text-gray-500 uppercase tracking-wider w-12 dark:text-slate-400">S.No</th>
-                        <th className="px-2 py-2 text-left text-[10px] font-bold text-gray-500 uppercase tracking-wider dark:text-slate-400">Crop Name</th>
-                        <th className="px-2 py-2 text-left text-[10px] font-bold text-gray-500 uppercase tracking-wider dark:text-slate-400">Variety</th>
-                        <th className="px-2 py-2 text-left text-[10px] font-bold text-gray-500 uppercase tracking-wider dark:text-slate-400">Code No. of Sample</th>
-                        <th className="px-2 py-2 text-left text-[10px] font-bold text-gray-500 uppercase tracking-wider dark:text-slate-400">Quantity</th>
-                        <th className="px-2 py-2 text-left text-[10px] font-bold text-gray-500 uppercase tracking-wider dark:text-slate-400">Sampling Date</th>
-                        <th className="px-2 py-2 text-left text-[10px] font-bold text-gray-500 uppercase tracking-wider w-20 dark:text-slate-400">Actions</th>
+                        <th className="px-2 py-2 text-left text-[11px] font-bold text-gray-500 uppercase tracking-wider w-12 dark:text-slate-400">S.No</th>
+                        <th className="px-2 py-2 text-left text-[11px] font-bold text-gray-500 uppercase tracking-wider dark:text-slate-400">Crop Name</th>
+                        <th className="px-2 py-2 text-left text-[11px] font-bold text-gray-500 uppercase tracking-wider dark:text-slate-400">Variety</th>
+                        <th className="px-2 py-2 text-left text-[11px] font-bold text-gray-500 uppercase tracking-wider dark:text-slate-400">Code No. of Sample</th>
+                        <th className="px-2 py-2 text-left text-[11px] font-bold text-gray-500 uppercase tracking-wider dark:text-slate-400">Quantity</th>
+                        <th className="px-2 py-2 text-left text-[11px] font-bold text-gray-500 uppercase tracking-wider dark:text-slate-400">Sampling Date</th>
+                        <th className="px-2 py-2 text-left text-[11px] font-bold text-gray-500 uppercase tracking-wider w-20 dark:text-slate-400">Actions</th>
                       </tr>
                     </thead>
                     <tbody className="bg-white divide-y divide-slate-200 dark:bg-slate-800/60 dark:divide-slate-700">
@@ -667,7 +667,7 @@ export function SeedCoveringLetterModal({ isOpen, onClose, officerDetails, cover
                               type="text"
                               value={item.seedName}
                               onChange={(e) => handleSeedNameChange(index, e.target.value)}
-                              className="w-full rounded border border-slate-300 px-2 py-1 text-xs placeholder:text-[10px] dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
+                              className="w-full rounded border border-slate-300 px-2 py-1 text-xs placeholder:text-[11px] dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
                               placeholder="Crop Name"
                             />
                           </td>
@@ -676,7 +676,7 @@ export function SeedCoveringLetterModal({ isOpen, onClose, officerDetails, cover
                               type="text"
                               value={item.variety}
                               onChange={(e) => handleVarietyChange(index, e.target.value)}
-                              className="w-full rounded border border-slate-300 px-2 py-1 text-xs placeholder:text-[10px] dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
+                              className="w-full rounded border border-slate-300 px-2 py-1 text-xs placeholder:text-[11px] dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
                               placeholder="Variety"
                             />
                           </td>
@@ -685,11 +685,11 @@ export function SeedCoveringLetterModal({ isOpen, onClose, officerDetails, cover
                               type="text"
                               value={item.sampleCode}
                               onChange={(e) => handleSampleCodeChange(index, e.target.value)}
-                              className={`w-full rounded border px-2 py-1 text-xs placeholder:text-[10px] ${validationErrors[index] ? 'border-red-500 bg-red-50 dark:border-red-700 dark:bg-red-950/40' : 'border-slate-300 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100'}`}
+                              className={`w-full rounded border px-2 py-1 text-xs placeholder:text-[11px] ${validationErrors[index] ? 'border-red-500 bg-red-50 dark:border-red-700 dark:bg-red-950/40' : 'border-slate-300 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100'}`}
                               placeholder="Sample Code"
                             />
                             {validationErrors[index] && (
-                              <p className="mt-1 text-[10px] text-red-600 dark:text-red-400">{validationErrors[index]}</p>
+                              <p className="mt-1 text-[11px] text-red-600 dark:text-red-400">{validationErrors[index]}</p>
                             )}
                           </td>
                           <td className="px-2 py-2">
@@ -697,7 +697,7 @@ export function SeedCoveringLetterModal({ isOpen, onClose, officerDetails, cover
                               type="text"
                               value={item.quantity}
                               onChange={(e) => handleQuantityChange(index, e.target.value)}
-                              className="w-full rounded border border-slate-300 px-2 py-1 text-xs placeholder:text-[10px] dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
+                              className="w-full rounded border border-slate-300 px-2 py-1 text-xs placeholder:text-[11px] dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
                               placeholder="Quantity"
                             />
                           </td>

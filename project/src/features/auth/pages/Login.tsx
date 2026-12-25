@@ -158,7 +158,7 @@ export function Login() {
             <div className="flex items-center justify-between mb-3">
               <Link
                 to="/"
-                className="group inline-flex h-8 items-center gap-1.5 rounded-full border border-[#15803D]/30 bg-[#E7EFE7] px-3 text-xs font-bold text-[#166534] transition hover:border-[#15803D]/50 hover:bg-[#D1F2D6] active:scale-95"
+                className="group inline-flex h-8 items-center gap-1.5 rounded-full border border-emerald-700/30 bg-[#E7EFE7] px-3 text-xs font-bold text-[#166534] transition hover:border-emerald-700/50 hover:bg-[#D1F2D6] active:scale-95"
               >
                 <Home className="h-3.5 w-3.5 text-[#166534] transition-transform group-hover:scale-110" />
                 <span>{t('Home', 'హోమ్')}</span>
@@ -167,7 +167,7 @@ export function Login() {
               <div
                 role="group"
                 aria-label={language === 'en' ? 'Swap to Telugu' : 'Swap to English'}
-                className="relative flex h-8 items-center rounded-full border border-[#15803D]/30 bg-[#E7EFE7] p-0.5"
+                className="relative flex h-8 items-center rounded-full border border-emerald-700/30 bg-[#E7EFE7] p-0.5"
               >
                 <span
                   aria-hidden="true"
@@ -212,7 +212,7 @@ export function Login() {
                 <button
                   type="button"
                   onClick={() => { setLoginMode('officer'); setError(null); setSuccessMessage(null); }}
-                  className={`rounded-lg px-2 py-2 transition font-bold flex items-center justify-center gap-1.5 ${loginMode === 'officer' ? 'bg-[#15803D] text-white shadow-sm' : 'text-[#5A6B60] hover:text-[#17251E]'}`}
+                  className={`rounded-lg px-2 py-2 transition font-bold flex items-center justify-center gap-1.5 ${loginMode === 'officer' ? 'bg-emerald-700 text-white shadow-sm' : 'text-[#5A6B60] hover:text-[#17251E]'}`}
                 >
                   <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
                   <span>{t('Officer', 'అధికారి')}</span>
@@ -220,7 +220,7 @@ export function Login() {
                 <button
                   type="button"
                   onClick={() => { setLoginMode('dealer'); setError(null); setSuccessMessage(null); }}
-                  className={`rounded-lg px-2 py-2 transition font-bold ${loginMode === 'dealer' ? 'bg-[#15803D] text-white shadow-sm' : 'text-[#5A6B60] hover:text-[#17251E]'}`}
+                  className={`rounded-lg px-2 py-2 transition font-bold ${loginMode === 'dealer' ? 'bg-emerald-700 text-white shadow-sm' : 'text-[#5A6B60] hover:text-[#17251E]'}`}
                 >
                   {t('Dealer', 'డీలర్')}
                 </button>
@@ -284,7 +284,7 @@ export function Login() {
                     <button
                       type="submit"
                       disabled={loading}
-                      className="mt-3 flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-[#15803D] bg-[#15803D] px-4 text-sm font-bold text-white shadow-sm transition hover:bg-[#166534] active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed"
+                      className="mt-3 flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-emerald-700 bg-emerald-700 px-4 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-800 active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed"
                     >
                       {loading ? <Loader2 className="h-4 w-4 animate-spin shrink-0" /> : <LogIn className="h-4 w-4 shrink-0" />}
                       <span>{loading ? t('Signing in...', 'లాగిన్ అవుతోంది...') : t('Sign In as Officer', 'అధికారిగా లాగిన్ అవ్వండి')}</span>
@@ -352,7 +352,7 @@ export function Login() {
                     <button
                       type="submit"
                       disabled={loading}
-                      className="mt-3 flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-[#15803D] bg-[#15803D] px-4 text-sm font-bold text-white shadow-sm transition hover:bg-[#166534] active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed"
+                      className="mt-3 flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-emerald-700 bg-emerald-700 px-4 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-800 active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed"
                     >
                       {loading ? <Loader2 className="h-4 w-4 animate-spin shrink-0" /> : loginMode === 'dealer' ? <Store className="h-4 w-4 shrink-0" /> : <LogIn className="h-4 w-4 shrink-0" />}
                       <span>{loading ? t('Signing in...', 'లాగిన్ అవుతోంది...') : loginMode === 'dealer' ? t('Dealer Sign In', 'డీలర్ లాగిన్') : t('Sign In', 'లాగిన్')}</span>

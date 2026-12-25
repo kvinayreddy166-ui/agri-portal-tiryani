@@ -1180,7 +1180,7 @@ export function PesticideStatutoryPdfTool({ onClose }: { onClose: () => void }) 
                 <button
                   type="button"
                   onClick={saveDraft}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#16A34A] bg-[#24A85C] px-3 py-1.5 text-[11px] font-black text-white shadow-sm transition hover:border-[#15803D] hover:bg-[#16A34A]"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-600 bg-[#24A85C] px-3 py-1.5 text-[11px] font-black text-white shadow-sm transition hover:border-emerald-700 hover:bg-emerald-600"
                   title="Save draft"
                 >
                   <Save className="h-3.5 w-3.5" />
@@ -1206,7 +1206,7 @@ export function PesticideStatutoryPdfTool({ onClose }: { onClose: () => void }) 
                 <button
                   type="button"
                   onClick={saveDraft}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#16A34A] bg-[#24A85C] px-3 py-2 text-xs font-black text-white shadow-sm transition hover:border-[#15803D] hover:bg-[#16A34A]"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-600 bg-[#24A85C] px-3 py-2 text-xs font-black text-white shadow-sm transition hover:border-emerald-700 hover:bg-emerald-600"
                   title="Save draft"
                 >
                   <Save className="h-3.5 w-3.5" />
@@ -1449,7 +1449,7 @@ export function PesticideStatutoryPdfTool({ onClose }: { onClose: () => void }) 
                                 type="button"
                                 onClick={() => setShowStockCalcModal(true)}
                                 title="Calculation"
-                                className="mt-1.5 inline-flex items-center gap-1.5 rounded-lg border border-[#16A34A] bg-[#24A85C] px-2.5 py-1.5 text-[11px] font-bold text-white shadow-sm transition hover:border-[#15803D] hover:bg-[#16A34A]"
+                                className="mt-1.5 inline-flex items-center gap-1.5 rounded-lg border border-emerald-600 bg-[#24A85C] px-2.5 py-1.5 text-[11px] font-bold text-white shadow-sm transition hover:border-emerald-700 hover:bg-emerald-600"
                               >
                                 <Calculator className="h-3.5 w-3.5" />
                                 Calculation
@@ -1481,7 +1481,7 @@ export function PesticideStatutoryPdfTool({ onClose }: { onClose: () => void }) 
               <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-green-500/10">
                 <FileText className="h-3.5 w-3.5 text-green-600 dark:text-green-300" />
               </div>
-              <p className="text-[10px] font-black uppercase tracking-widest text-green-700 dark:text-green-300">PDF Generation</p>
+              <p className="text-[11px] font-black uppercase tracking-widest text-green-700 dark:text-green-300">PDF Generation</p>
             </div>
             <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
               <PesticidePdfAction label="Form V(C)" busy={busy} onPreview={() => preview('VC')} onDownload={() => download('VC')} />
@@ -1516,7 +1516,7 @@ export function PesticideStatutoryPdfTool({ onClose }: { onClose: () => void }) 
                       <Calculator className="h-5 w-5" />
                     </div>
                     <div>
-                      <p className="text-[9px] font-black uppercase tracking-widest text-[#16A34A] dark:text-[#4ADE80]">Pesticide sampling</p>
+                      <p className="text-[11px] font-black uppercase tracking-widest text-[#16A34A] dark:text-[#4ADE80]">Pesticide sampling</p>
                       <h3 className="text-base font-black leading-tight text-slate-900 dark:text-white">Stock Calculation</h3>
                     </div>
                   </div>
@@ -1537,7 +1537,7 @@ export function PesticideStatutoryPdfTool({ onClose }: { onClose: () => void }) 
                     </div>
                   ) : (
                     <>
-                      <div className="flex justify-between gap-4 rounded-lg border border-[#24A85C]/25 bg-[#F0FDF4] px-3 py-2.5 dark:border-[#24A85C]/40 dark:bg-emerald-950/30">
+                      <div className="flex justify-between gap-4 rounded-lg border border-[#24A85C]/25 bg-emerald-50 px-3 py-2.5 dark:border-[#24A85C]/40 dark:bg-emerald-950/30">
                         <span className="text-slate-500 dark:text-slate-400">Balance stock:</span>
                         <span className="text-right font-black text-[#15803D] dark:text-[#4ADE80]">{stockBreakdown.balanceStock}</span>
                       </div>
@@ -1819,19 +1819,19 @@ function PdfInput({ field, value, onChange, onSelectFormulation, onSelectManufac
         ) : null}
       </div>
       {field.key === 'dealerAddress' && (
-        <span className="mb-1.5 block text-[10px] font-medium leading-tight text-slate-400 dark:text-slate-500">
+        <span className="mb-1.5 block text-[11px] font-medium leading-tight text-slate-400 dark:text-slate-500">
           {(isAssistantDirectorOfAgriculture((values?.designation ?? "")) ? effectiveLocationValue((values?.sampleDrawingMandal ?? ""), (values?.manualPlaceOfCollection ?? "")) : effectiveLocationValue((values?.mandal ?? ""), (values?.manualMandal ?? ""))) || 'Mandal'} Mandal,<br />
           {effectiveLocationValue((values?.district ?? ""), (values?.manualDistrict ?? "")) || 'District'} District. (auto-added)
         </span>
       )}
             {inputElement}
       {field.key === 'technicalName' && (
-        <span className="mt-1.5 block text-[10px] font-medium leading-tight text-emerald-700/80 dark:text-emerald-400/90">
+        <span className="mt-1.5 block text-[11px] font-medium leading-tight text-emerald-700/80 dark:text-emerald-400/90">
           Type to search registered formulations — selecting auto-fills Active Ingredient % and Formulation Type. Enter only the technical name.
         </span>
       )}
       {field.key === 'manufacturedBy' && (
-        <span className="mt-1.5 block text-[10px] font-medium leading-tight text-blue-700/80 dark:text-blue-400/90">
+        <span className="mt-1.5 block text-[11px] font-medium leading-tight text-blue-700/80 dark:text-blue-400/90">
           Search by name, city, or license — auto-fills address &amp; license no.
         </span>
       )}
@@ -1844,14 +1844,14 @@ function PesticidePdfAction({ label, onPreview, onDownload, busy, primary = fals
     <div className={`rounded-lg border p-2 ${primary ? 'border-emerald-300 bg-emerald-50 dark:border-emerald-800/60 dark:bg-emerald-950/30' : 'border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800/60'}`}>
       <div className="mb-1.5 flex items-center justify-between gap-2">
         <p className="truncate text-xs font-black text-slate-800 dark:text-slate-100">{label}</p>
-        {primary && <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-black uppercase text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">All</span>}
+        {primary && <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-[11px] font-black uppercase text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">All</span>}
       </div>
       <div className="grid grid-cols-2 gap-1.5">
         <button type="button" onClick={onPreview} disabled={busy} className="inline-flex items-center justify-center gap-1 rounded-md border border-emerald-200 bg-white px-2 py-1.5 text-xs font-black text-emerald-800 hover:bg-emerald-50 disabled:opacity-60 dark:border-emerald-800 dark:bg-slate-900 dark:text-emerald-300 dark:hover:bg-emerald-950/40">
           <Eye className="h-3.5 w-3.5" />
           Preview
         </button>
-        <button type="button" onClick={onDownload} disabled={busy} className={`inline-flex items-center justify-center gap-1 rounded-md px-2 py-1.5 text-xs font-black disabled:opacity-60 ${primary ? 'bg-[#24A85C] text-white hover:bg-[#16A34A]' : 'bg-slate-900 text-white hover:bg-slate-800'}`}>
+        <button type="button" onClick={onDownload} disabled={busy} className={`inline-flex items-center justify-center gap-1 rounded-md px-2 py-1.5 text-xs font-black disabled:opacity-60 ${primary ? 'bg-[#24A85C] text-white hover:bg-emerald-600' : 'bg-slate-900 text-white hover:bg-slate-800'}`}>
           <FileText className="h-3.5 w-3.5" />
           Download
         </button>

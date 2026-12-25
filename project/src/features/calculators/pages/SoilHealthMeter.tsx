@@ -593,7 +593,7 @@ export function SoilHealthMeter({ embedded = false }: { embedded?: boolean } = {
                       <FlaskConical className="h-5 w-5 sm:h-[22px] sm:w-[22px] text-white" aria-label="Soil Health Meter" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="text-[10px] sm:text-xs font-black uppercase tracking-wider text-teal-100 mb-0.5">
+                      <p className="text-[11px] sm:text-xs font-black uppercase tracking-wider text-teal-100 mb-0.5">
                         {t('Farm Calculators', 'వ్యవసాయ కాలిక్యులేటర్లు')}
                       </p>
                       <h1 className="text-base sm:text-lg md:text-xl font-black text-white leading-snug tracking-tight">
@@ -680,13 +680,13 @@ export function SoilHealthMeter({ embedded = false }: { embedded?: boolean } = {
                   <MapPinned className="h-4 w-4 text-teal-600" />
                   {t('Auto-fill from SoilGrids (ISRIC)', 'SoilGrids (ISRIC) నుండి ఆటో-ఫిల్')}
                 </h3>
-                <span className="text-[10px] font-bold text-slate-400">
+                <span className="text-[11px] font-bold text-slate-400">
                   {t('Model estimate — verify with lab test', 'అంచనా — ప్రయోగశాల పరీక్షతో ధృవీకరించండి')}
                 </span>
               </div>
               <div className="flex flex-wrap items-end gap-2">
                 <label className="flex flex-col gap-1">
-                  <span className="text-[10px] font-black uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                  <span className="text-[11px] font-black uppercase tracking-wide text-slate-500 dark:text-slate-400">
                     {t('Latitude', 'అక్షాంశం')}
                   </span>
                   <input
@@ -699,7 +699,7 @@ export function SoilHealthMeter({ embedded = false }: { embedded?: boolean } = {
                   />
                 </label>
                 <label className="flex flex-col gap-1">
-                  <span className="text-[10px] font-black uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                  <span className="text-[11px] font-black uppercase tracking-wide text-slate-500 dark:text-slate-400">
                     {t('Longitude', 'రేఖాంశం')}
                   </span>
                   <input
@@ -744,7 +744,7 @@ export function SoilHealthMeter({ embedded = false }: { embedded?: boolean } = {
                   )}
                 </div>
               )}
-              <p className="mt-2 text-[10px] font-medium leading-snug text-slate-400 dark:text-slate-500">
+              <p className="mt-2 text-[11px] font-medium leading-snug text-slate-400 dark:text-slate-500">
                 {t('Fills pH and Organic Carbon only — N, P, K are not available from SoilGrids; enter lab values for those.', 'Fills pH and Organic Carbon only — N, P, K are not available from SoilGrids; enter lab values for those.')}
               </p>
             </section>
@@ -771,7 +771,7 @@ export function SoilHealthMeter({ embedded = false }: { embedded?: boolean } = {
                     <label className="text-xs font-black text-slate-800 dark:text-slate-200">
                       {t('Soil Reaction (pH)', 'మట్టి ప్రతిచర్య (pH)')}
                     </label>
-                    <span className={`text-[10px] font-black px-2 py-0.5 rounded border ${labScoreDetails.phColor}`}>
+                    <span className={`text-[11px] font-black px-2 py-0.5 rounded border ${labScoreDetails.phColor}`}>
                       {labScoreDetails.phStatus}
                     </span>
                   </div>
@@ -797,7 +797,7 @@ export function SoilHealthMeter({ embedded = false }: { embedded?: boolean } = {
                     <label className="text-xs font-black text-slate-800 dark:text-slate-200">
                       {t('Electrical Conductivity (EC - dS/m)', 'విద్యుత్ వాహకత (EC - dS/m)')}
                     </label>
-                    <span className={`text-[10px] font-black px-2 py-0.5 rounded border ${labScoreDetails.ecColor}`}>
+                    <span className={`text-[11px] font-black px-2 py-0.5 rounded border ${labScoreDetails.ecColor}`}>
                       {labScoreDetails.ecStatus}
                     </span>
                   </div>
@@ -821,7 +821,7 @@ export function SoilHealthMeter({ embedded = false }: { embedded?: boolean } = {
                     <label className="text-xs font-black text-slate-800 dark:text-slate-200">
                       {t('Organic Carbon (OC - %)', 'సేంద్రీయ కర్బనం (OC - %)')}
                     </label>
-                    <span className={`text-[10px] font-black px-2 py-0.5 rounded border ${labScoreDetails.ocColor}`}>
+                    <span className={`text-[11px] font-black px-2 py-0.5 rounded border ${labScoreDetails.ocColor}`}>
                       {labScoreDetails.ocStatus}
                     </span>
                   </div>
@@ -845,7 +845,7 @@ export function SoilHealthMeter({ embedded = false }: { embedded?: boolean } = {
                     <label className="text-xs font-black text-slate-800 dark:text-slate-200">
                       {t('Available Nitrogen (N - kg/ha)', 'లభ్య నత్రజని (N - kg/ha)')}
                     </label>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-50 text-blue-700 dark:bg-blue-950/40 border border-blue-200">
+                    <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-blue-50 text-blue-700 dark:bg-blue-950/40 border border-blue-200">
                       {labScoreDetails.nAdj}
                     </span>
                   </div>
@@ -871,7 +871,7 @@ export function SoilHealthMeter({ embedded = false }: { embedded?: boolean } = {
                     <label className="text-xs font-black text-slate-800 dark:text-slate-200">
                       {t('Available Phosphorus (P₂O₅ - kg/ha)', 'లభ్య భాస్వరం (P₂O₅ - kg/ha)')}
                     </label>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-purple-50 text-purple-700 dark:bg-purple-950/40 border border-purple-200">
+                    <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-purple-50 text-purple-700 dark:bg-purple-950/40 border border-purple-200">
                       {labScoreDetails.pAdj}
                     </span>
                   </div>
@@ -897,7 +897,7 @@ export function SoilHealthMeter({ embedded = false }: { embedded?: boolean } = {
                     <label className="text-xs font-black text-slate-800 dark:text-slate-200">
                       {t('Available Potassium (K₂O - kg/ha)', 'లభ్య పొటాష్ (K₂O - kg/ha)')}
                     </label>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 border border-emerald-200">
+                    <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 border border-emerald-200">
                       {labScoreDetails.kAdj}
                     </span>
                   </div>
@@ -973,7 +973,7 @@ export function SoilHealthMeter({ embedded = false }: { embedded?: boolean } = {
                     <label className="text-xs font-black text-slate-800 dark:text-slate-200">
                       {t('Available Sulfur (S - ppm)', 'లభ్య గంధకం (S - ppm)')}
                     </label>
-                    <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded ${labForm.sBracket === '1' ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-800'}`}>
+                    <span className={`text-[11px] font-bold px-1.5 py-0.5 rounded ${labForm.sBracket === '1' ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-800'}`}>
                       {labForm.sBracket === '1' ? t('Deficient', 'లోపం') : t('OK', 'సరిపడా')}
                     </span>
                   </div>
@@ -993,7 +993,7 @@ export function SoilHealthMeter({ embedded = false }: { embedded?: boolean } = {
                     <label className="text-xs font-black text-slate-800 dark:text-slate-200">
                       {t('Zinc (Zn - ppm)', 'జింక్ (Zn - ppm)')}
                     </label>
-                    <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded ${labForm.znBracket === '1' ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-800'}`}>
+                    <span className={`text-[11px] font-bold px-1.5 py-0.5 rounded ${labForm.znBracket === '1' ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-800'}`}>
                       {labForm.znBracket === '1' ? t('Deficient', 'లోపం') : t('OK', 'సరిపడా')}
                     </span>
                   </div>
@@ -1030,7 +1030,7 @@ export function SoilHealthMeter({ embedded = false }: { embedded?: boolean } = {
                     <label className="text-xs font-black text-slate-800 dark:text-slate-200">
                       {t('Iron (Fe - ppm)', 'ఇనుము (Fe - ppm)')}
                     </label>
-                    <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded ${labForm.feBracket === '1' ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-800'}`}>
+                    <span className={`text-[11px] font-bold px-1.5 py-0.5 rounded ${labForm.feBracket === '1' ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-800'}`}>
                       {labForm.feBracket === '1' ? t('Deficient', 'లోపం') : t('OK', 'సరిపడా')}
                     </span>
                   </div>
@@ -1066,7 +1066,7 @@ export function SoilHealthMeter({ embedded = false }: { embedded?: boolean } = {
                     <label className="text-xs font-black text-slate-800 dark:text-slate-200">
                       {t('Boron (B - ppm)', 'బోరాన్ (B - ppm)')}
                     </label>
-                    <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded ${labForm.bBracket === '1' ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-800'}`}>
+                    <span className={`text-[11px] font-bold px-1.5 py-0.5 rounded ${labForm.bBracket === '1' ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-800'}`}>
                       {labForm.bBracket === '1' ? t('Deficient', 'లోపం') : t('OK', 'సరిపడా')}
                     </span>
                   </div>
@@ -1112,7 +1112,7 @@ export function SoilHealthMeter({ embedded = false }: { embedded?: boolean } = {
                     <span className="text-xs font-black text-slate-800 dark:text-slate-200">
                       {t('1. Soil Structure & Tilth', '1. నేల ఆకృతి మరియు సహజ పొడి పొడి తనం')}
                     </span>
-                    <span className={`text-[10px] font-black px-2 py-0.5 rounded ${
+                    <span className={`text-[11px] font-black px-2 py-0.5 rounded ${
                       fieldState.soilStructure === 1 ? 'bg-emerald-100 text-emerald-800' : fieldState.soilStructure === 2 ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800'
                     }`}>
                       {fieldState.soilStructure === 1 ? t('Good', 'మంచిది') : fieldState.soilStructure === 2 ? t('Medium', 'మధ్యస్థం') : t('Poor', 'సమస్యాత్మకం')}
@@ -1146,7 +1146,7 @@ export function SoilHealthMeter({ embedded = false }: { embedded?: boolean } = {
                     <span className="text-xs font-black text-slate-800 dark:text-slate-200">
                       {t('2. Drainage & Water Infiltration', '2. నీటి పారుదల మరియు ఇంకుడు శక్తి')}
                     </span>
-                    <span className={`text-[10px] font-black px-2 py-0.5 rounded ${
+                    <span className={`text-[11px] font-black px-2 py-0.5 rounded ${
                       fieldState.drainage === 1 ? 'bg-emerald-100 text-emerald-800' : fieldState.drainage === 2 ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800'
                     }`}>
                       {fieldState.drainage === 1 ? t('Good', 'మంచిది') : fieldState.drainage === 2 ? t('Medium', 'మధ్యస్థం') : t('Poor', 'సమస్యాత్మకం')}
@@ -1180,7 +1180,7 @@ export function SoilHealthMeter({ embedded = false }: { embedded?: boolean } = {
                     <span className="text-xs font-black text-slate-800 dark:text-slate-200">
                       {t('3. Moisture Retention & Drought Tolerance', '3. తేమ నిలుపుదల సామర్థ్యం')}
                     </span>
-                    <span className={`text-[10px] font-black px-2 py-0.5 rounded ${
+                    <span className={`text-[11px] font-black px-2 py-0.5 rounded ${
                       fieldState.waterHolding === 1 ? 'bg-emerald-100 text-emerald-800' : fieldState.waterHolding === 2 ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800'
                     }`}>
                       {fieldState.waterHolding === 1 ? t('Good', 'మంచిది') : fieldState.waterHolding === 2 ? t('Medium', 'మధ్యస్థం') : t('Poor', 'సమస్యాత్మకం')}
@@ -1214,7 +1214,7 @@ export function SoilHealthMeter({ embedded = false }: { embedded?: boolean } = {
                     <span className="text-xs font-black text-slate-800 dark:text-slate-200">
                       {t('4. Subsurface Compaction / Hardpan', '4. ఉపరితల గట్టిదనం / హార్డ్‌పాన్')}
                     </span>
-                    <span className={`text-[10px] font-black px-2 py-0.5 rounded ${
+                    <span className={`text-[11px] font-black px-2 py-0.5 rounded ${
                       fieldState.compaction === 1 ? 'bg-emerald-100 text-emerald-800' : fieldState.compaction === 2 ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800'
                     }`}>
                       {fieldState.compaction === 1 ? t('Good', 'మంచిది') : fieldState.compaction === 2 ? t('Medium', 'మధ్యస్థం') : t('Poor', 'సమస్యాత్మకం')}
@@ -1248,7 +1248,7 @@ export function SoilHealthMeter({ embedded = false }: { embedded?: boolean } = {
                     <span className="text-xs font-black text-slate-800 dark:text-slate-200">
                       {t('5. Soil Erosion & Runoff Quality', '5. నేల కోత మరియు కొట్టుకుపోవడం')}
                     </span>
-                    <span className={`text-[10px] font-black px-2 py-0.5 rounded ${
+                    <span className={`text-[11px] font-black px-2 py-0.5 rounded ${
                       fieldState.erosion === 1 ? 'bg-emerald-100 text-emerald-800' : fieldState.erosion === 2 ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800'
                     }`}>
                       {fieldState.erosion === 1 ? t('Good', 'మంచిది') : fieldState.erosion === 2 ? t('Medium', 'మధ్యస్థం') : t('Poor', 'సమస్యాత్మకం')}
@@ -1302,7 +1302,7 @@ export function SoilHealthMeter({ embedded = false }: { embedded?: boolean } = {
                     <span className="text-xs font-black text-slate-800 dark:text-slate-200">
                       {t('6. Organic Matter & Soil Colour', '6. సేంద్రీయ పదార్థం & పైపొర నేల రంగు')}
                     </span>
-                    <span className={`text-[10px] font-black px-2 py-0.5 rounded ${
+                    <span className={`text-[11px] font-black px-2 py-0.5 rounded ${
                       fieldState.organicMatter === 1 ? 'bg-emerald-100 text-emerald-800' : fieldState.organicMatter === 2 ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800'
                     }`}>
                       {fieldState.organicMatter === 1 ? t('Good', 'మంచిది') : fieldState.organicMatter === 2 ? t('Medium', 'మధ్యస్థం') : t('Poor', 'సమస్యాత్మకం')}
@@ -1336,7 +1336,7 @@ export function SoilHealthMeter({ embedded = false }: { embedded?: boolean } = {
                     <span className="text-xs font-black text-slate-800 dark:text-slate-200">
                       {t('7. Earthworm Activity', '7. వానపాముల ఉనికి & బొరియలు')}
                     </span>
-                    <span className={`text-[10px] font-black px-2 py-0.5 rounded ${
+                    <span className={`text-[11px] font-black px-2 py-0.5 rounded ${
                       fieldState.earthworms === 1 ? 'bg-emerald-100 text-emerald-800' : fieldState.earthworms === 2 ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800'
                     }`}>
                       {fieldState.earthworms === 1 ? t('Good', 'మంచిది') : fieldState.earthworms === 2 ? t('Medium', 'మధ్యస్థం') : t('Poor', 'సమస్యాత్మకం')}
@@ -1370,7 +1370,7 @@ export function SoilHealthMeter({ embedded = false }: { embedded?: boolean } = {
                     <span className="text-xs font-black text-slate-800 dark:text-slate-200">
                       {t('8. Crop Vigor & Foliage Condition', '8. పంట ఏపు & ఆకుల రంగు')}
                     </span>
-                    <span className={`text-[10px] font-black px-2 py-0.5 rounded ${
+                    <span className={`text-[11px] font-black px-2 py-0.5 rounded ${
                       fieldState.cropCondition === 1 ? 'bg-emerald-100 text-emerald-800' : fieldState.cropCondition === 2 ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800'
                     }`}>
                       {fieldState.cropCondition === 1 ? t('Good', 'మంచిది') : fieldState.cropCondition === 2 ? t('Medium', 'మధ్యస్థం') : t('Poor', 'సమస్యాత్మకం')}
@@ -1404,7 +1404,7 @@ export function SoilHealthMeter({ embedded = false }: { embedded?: boolean } = {
                     <span className="text-xs font-black text-slate-800 dark:text-slate-200">
                       {t('9. Microbial Activity & Residue Decay', '9. సూక్ష్మజీవుల చర్య & నేల వాసన')}
                     </span>
-                    <span className={`text-[10px] font-black px-2 py-0.5 rounded ${
+                    <span className={`text-[11px] font-black px-2 py-0.5 rounded ${
                       fieldState.microbial === 1 ? 'bg-emerald-100 text-emerald-800' : fieldState.microbial === 2 ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800'
                     }`}>
                       {fieldState.microbial === 1 ? t('Good', 'మంచిది') : fieldState.microbial === 2 ? t('Medium', 'మధ్యస్థం') : t('Poor', 'సమస్యాత్మకం')}
@@ -1438,7 +1438,7 @@ export function SoilHealthMeter({ embedded = false }: { embedded?: boolean } = {
                     <span className="text-xs font-black text-slate-800 dark:text-slate-200">
                       {t('10. Root Growth & Penetration', '10. వేరు వ్యవస్థ అభివృద్ధి')}
                     </span>
-                    <span className={`text-[10px] font-black px-2 py-0.5 rounded ${
+                    <span className={`text-[11px] font-black px-2 py-0.5 rounded ${
                       fieldState.rootGrowth === 1 ? 'bg-emerald-100 text-emerald-800' : fieldState.rootGrowth === 2 ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800'
                     }`}>
                       {fieldState.rootGrowth === 1 ? t('Good', 'మంచిది') : fieldState.rootGrowth === 2 ? t('Medium', 'మధ్యస్థం') : t('Poor', 'సమస్యాత్మకం')}
@@ -1549,15 +1549,15 @@ export function SoilHealthMeter({ embedded = false }: { embedded?: boolean } = {
                   </div>
                   <div className="grid grid-cols-3 gap-2 text-center text-xs">
                     <div className="p-2 rounded bg-white dark:bg-slate-900 border border-blue-100 dark:border-blue-900">
-                      <span className="text-[10px] text-slate-500 font-bold block">Nitrogen (N)</span>
+                      <span className="text-[11px] text-slate-500 font-bold block">Nitrogen (N)</span>
                       <span className="font-black text-blue-700 dark:text-blue-300">{labScoreDetails.nAdj}</span>
                     </div>
                     <div className="p-2 rounded bg-white dark:bg-slate-900 border border-blue-100 dark:border-blue-900">
-                      <span className="text-[10px] text-slate-500 font-bold block">Phosphorus (P)</span>
+                      <span className="text-[11px] text-slate-500 font-bold block">Phosphorus (P)</span>
                       <span className="font-black text-purple-700 dark:text-purple-300">{labScoreDetails.pAdj}</span>
                     </div>
                     <div className="p-2 rounded bg-white dark:bg-slate-900 border border-blue-100 dark:border-blue-900">
-                      <span className="text-[10px] text-slate-500 font-bold block">Potash (K)</span>
+                      <span className="text-[11px] text-slate-500 font-bold block">Potash (K)</span>
                       <span className="font-black text-emerald-700 dark:text-emerald-300">{labScoreDetails.kAdj}</span>
                     </div>
                   </div>
@@ -1588,7 +1588,7 @@ export function SoilHealthMeter({ embedded = false }: { embedded?: boolean } = {
                             {language === 'te' ? item.remedyTe : item.remedy}
                           </span>
                         </div>
-                        <span className={`text-[9px] font-black shrink-0 px-1.5 py-0.5 rounded ${item.isLow ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-800'}`}>
+                        <span className={`text-[11px] font-black shrink-0 px-1.5 py-0.5 rounded ${item.isLow ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-800'}`}>
                           {language === 'te' ? item.statusTe : item.status}
                         </span>
                       </div>
@@ -1672,8 +1672,8 @@ export function SoilHealthMeter({ embedded = false }: { embedded?: boolean } = {
                     <circle cx="180" cy="100" r="8" fill="#10b981" />
 
                     {/* Scale Reference Labels */}
-                    <text x="20" y="116" textAnchor="middle" className="text-[10px] font-black fill-slate-400 dark:fill-slate-500">0</text>
-                    <text x="180" y="116" textAnchor="middle" className="text-[10px] font-black fill-slate-400 dark:fill-slate-500">100</text>
+                    <text x="20" y="116" textAnchor="middle" className="text-[11px] font-black fill-slate-400 dark:fill-slate-500">0</text>
+                    <text x="180" y="116" textAnchor="middle" className="text-[11px] font-black fill-slate-400 dark:fill-slate-500">100</text>
 
                     {/* Indicator Needle with Drop Shadow */}
                     <g
@@ -1750,37 +1750,37 @@ export function SoilHealthMeter({ embedded = false }: { embedded?: boolean } = {
               {/* Sub-scores 3-box Grid */}
               <div className="grid grid-cols-3 gap-2.5 pt-1">
                 <div className="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white/80 dark:bg-slate-800/80 p-2.5 text-center">
-                  <div className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wide">
+                  <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wide">
                     {t('Lab Chemical', 'రసాయన పరీక్ష')}
                   </div>
                   <div className="text-base font-black text-slate-900 dark:text-white mt-0.5">
                     {labScoreDetails.totalLabScore}%
                   </div>
-                  <div className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">
+                  <div className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">
                     {labScoreDetails.totalLabScore >= 75 ? t('Optimal', 'అనుకూలం') : t('Attention', 'గమనించాలి')}
                   </div>
                 </div>
 
                 <div className="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white/80 dark:bg-slate-800/80 p-2.5 text-center">
-                  <div className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wide">
+                  <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wide">
                     {t('Physical Stand', 'భౌతిక లక్షణాలు')}
                   </div>
                   <div className="text-base font-black text-slate-900 dark:text-white mt-0.5">
                     {fieldScoreDetails.physPercent}%
                   </div>
-                  <div className="text-[10px] text-teal-600 dark:text-teal-400 font-semibold">
+                  <div className="text-[11px] text-teal-600 dark:text-teal-400 font-semibold">
                     {fieldScoreDetails.physPercent >= 70 ? t('Well Aerated', 'మంచి ఆకృతి') : t('Compacted', 'గట్టిపడినది')}
                   </div>
                 </div>
 
                 <div className="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white/80 dark:bg-slate-800/80 p-2.5 text-center">
-                  <div className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wide">
+                  <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wide">
                     {t('Biological Life', 'జీవ లక్షణాలు')}
                   </div>
                   <div className="text-base font-black text-slate-900 dark:text-white mt-0.5">
                     {fieldScoreDetails.bioPercent}%
                   </div>
-                  <div className="text-[10px] text-lime-600 dark:text-lime-400 font-semibold">
+                  <div className="text-[11px] text-lime-600 dark:text-lime-400 font-semibold">
                     {fieldScoreDetails.bioPercent >= 70 ? t('Active Flora', 'సమృద్ధిగా') : t('Depleted', 'క్షీణించినది')}
                   </div>
                 </div>

@@ -605,7 +605,7 @@ export function ProfitabilityCalculator({ embedded = false }: { embedded?: boole
                     <CircleDollarSign className="h-5 w-5 sm:h-[22px] sm:w-[22px] text-white" aria-hidden="true" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-[10px] sm:text-xs font-black uppercase tracking-wider text-emerald-100 mb-0.5">
+                    <p className="text-[11px] sm:text-xs font-black uppercase tracking-wider text-emerald-100 mb-0.5">
                       {t('Farm Calculators', 'వ్యవసాయ కాలిక్యులేటర్లు')}
                     </p>
                     <h1 className="text-base sm:text-lg md:text-xl font-black text-white leading-snug tracking-tight">
@@ -830,11 +830,11 @@ export function ProfitabilityCalculator({ embedded = false }: { embedded?: boole
                 <div className="rounded-xl border border-slate-200 bg-slate-50/60 p-3 dark:border-slate-800 dark:bg-slate-800/40">
                   <div className="flex items-center justify-between">
                     <label className="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
-                      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-amber-200/80 text-[10px] font-black text-amber-900 dark:bg-amber-950 dark:text-amber-300">1</span>
+                      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-amber-200/80 text-[11px] font-black text-amber-900 dark:bg-amber-950 dark:text-amber-300">1</span>
                       {t('Land Preparation', 'నేల తయారీ')}
                     </label>
                   </div>
-                  <p className="mt-0.5 text-[10px] font-medium text-slate-400">
+                  <p className="mt-0.5 text-[11px] font-medium text-slate-400">
                     {t('Ploughing, harrowing, rotavator, ridges & furrows', 'దుక్కి, రోటవేటర్, గట్లు, నాగలి ఖర్చులు')}
                   </p>
                   <div className="mt-2 relative">
@@ -854,11 +854,11 @@ export function ProfitabilityCalculator({ embedded = false }: { embedded?: boole
                 <div className="rounded-xl border border-slate-200 bg-slate-50/60 p-3 dark:border-slate-800 dark:bg-slate-800/40">
                   <div className="flex items-center justify-between">
                     <label className="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
-                      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-200/80 text-[10px] font-black text-emerald-900 dark:bg-emerald-950 dark:text-emerald-300">2</span>
+                      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-200/80 text-[11px] font-black text-emerald-900 dark:bg-emerald-950 dark:text-emerald-300">2</span>
                       {t('Seeds & Sowing', 'విత్తనాలు & విత్తడం')}
                     </label>
                   </div>
-                  <p className="mt-0.5 text-[10px] font-medium text-slate-400">
+                  <p className="mt-0.5 text-[11px] font-medium text-slate-400">
                     {t('Seed packets/kg, seed treatment & sowing', 'విత్తనాల ఖర్చు, విత్తన శుద్ధి & విత్తే ఖర్చు')}
                   </p>
                   <div className="mt-2 relative">
@@ -878,11 +878,11 @@ export function ProfitabilityCalculator({ embedded = false }: { embedded?: boole
                 <div className="rounded-xl border border-slate-200 bg-slate-50/60 p-3 dark:border-slate-800 dark:bg-slate-800/40">
                   <div className="flex items-center justify-between">
                     <label className="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
-                      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-teal-200/80 text-[10px] font-black text-teal-900 dark:bg-teal-950 dark:text-teal-300">3</span>
+                      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-teal-200/80 text-[11px] font-black text-teal-900 dark:bg-teal-950 dark:text-teal-300">3</span>
                       {t('Fertilizers & Nutrients', 'ఎరువులు & పోషకాలు')}
                     </label>
                   </div>
-                  <p className="mt-0.5 text-[10px] font-medium text-slate-400">
+                  <p className="mt-0.5 text-[11px] font-medium text-slate-400">
                     {t('DAP, Urea, MOP, Complex, FYM manure & micro-nutrients', 'రసాయన ఎరువులు, సేంద్రీయ ఎరువు & సూక్ష్మ పోషకాలు')}
                   </p>
                   <div className="mt-2 relative">
@@ -902,11 +902,11 @@ export function ProfitabilityCalculator({ embedded = false }: { embedded?: boole
                 <div className="rounded-xl border border-slate-200 bg-slate-50/60 p-3 dark:border-slate-800 dark:bg-slate-800/40">
                   <div className="flex items-center justify-between">
                     <label className="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
-                      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-rose-200/80 text-[10px] font-black text-rose-900 dark:bg-rose-950 dark:text-rose-300">4</span>
+                      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-rose-200/80 text-[11px] font-black text-rose-900 dark:bg-rose-950 dark:text-rose-300">4</span>
                       {t('Pesticides & Chemicals', 'పురుగుమందులు & రసాయనాలు')}
                     </label>
                   </div>
-                  <p className="mt-0.5 text-[10px] font-medium text-slate-400">
+                  <p className="mt-0.5 text-[11px] font-medium text-slate-400">
                     {t('Weedicides, insecticides, fungicides & spray labor', 'కలుపు మందులు, క్రిమిసంహారకాలు & స్ప్రేయింగ్ ఖర్చు')}
                   </p>
                   <div className="mt-2 relative">
@@ -926,11 +926,11 @@ export function ProfitabilityCalculator({ embedded = false }: { embedded?: boole
                 <div className="rounded-xl border border-slate-200 bg-slate-50/60 p-3 dark:border-slate-800 dark:bg-slate-800/40">
                   <div className="flex items-center justify-between">
                     <label className="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
-                      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-indigo-200/80 text-[10px] font-black text-indigo-900 dark:bg-indigo-950 dark:text-indigo-300">5</span>
+                      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-indigo-200/80 text-[11px] font-black text-indigo-900 dark:bg-indigo-950 dark:text-indigo-300">5</span>
                       {t('Labour & Operations', 'కూలీల ఖర్చులు')}
                     </label>
                   </div>
-                  <p className="mt-0.5 text-[10px] font-medium text-slate-400">
+                  <p className="mt-0.5 text-[11px] font-medium text-slate-400">
                     {t('Intercultivation, weeding, harvesting & picking', 'ఎడతెగని కలుపుతీత, నీటి పారుదల & కోత / తీత కూలీలు')}
                   </p>
                   <div className="mt-2 relative">
@@ -950,11 +950,11 @@ export function ProfitabilityCalculator({ embedded = false }: { embedded?: boole
                 <div className="rounded-xl border border-slate-200 bg-slate-50/60 p-3 dark:border-slate-800 dark:bg-slate-800/40">
                   <div className="flex items-center justify-between">
                     <label className="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
-                      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-slate-200 text-[10px] font-black text-slate-900 dark:bg-slate-800 dark:text-slate-300">6</span>
+                      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-slate-200 text-[11px] font-black text-slate-900 dark:bg-slate-800 dark:text-slate-300">6</span>
                       {t('Machinery & Transport', 'యంత్రాలు & రవాణా ఖర్చులు')}
                     </label>
                   </div>
-                  <p className="mt-0.5 text-[10px] font-medium text-slate-400">
+                  <p className="mt-0.5 text-[11px] font-medium text-slate-400">
                     {t('Threshing rent, gunny bags, mandi transport & misc.', 'నూర్పిడి, గోనె సంచులు, మార్కెట్ రవాణా & ఇతరులు')}
                   </p>
                   <div className="mt-2 relative">
@@ -1052,7 +1052,7 @@ export function ProfitabilityCalculator({ embedded = false }: { embedded?: boole
                       className="w-full rounded-xl border border-slate-200 bg-white py-2 pl-7 pr-3 text-sm font-black text-slate-900 outline-none transition focus:border-green-500 focus:ring-2 focus:ring-green-200 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
                     />
                   </div>
-                  <span className="mt-1 block text-[10px] font-semibold text-slate-500">
+                  <span className="mt-1 block text-[11px] font-semibold text-slate-500">
                     {t('Per', 'యూనిట్:')} {t(YIELD_UNIT_META[yieldUnit].label, YIELD_UNIT_META[yieldUnit].labelTe)}
                   </span>
                 </div>
@@ -1144,7 +1144,7 @@ export function ProfitabilityCalculator({ embedded = false }: { embedded?: boole
               {/* High-level metrics row */}
               <div className="mt-5 grid grid-cols-2 gap-2.5 border-t border-white/15 pt-4">
                 <div className="rounded-xl bg-white/10 p-2.5 backdrop-blur-xs">
-                  <span className="block text-[10px] font-bold uppercase tracking-wider text-white/70">
+                  <span className="block text-[11px] font-bold uppercase tracking-wider text-white/70">
                     {t('Gross Income', 'మొత్తం ఆదాయం')}
                   </span>
                   <span className="text-base font-black text-white">
@@ -1153,7 +1153,7 @@ export function ProfitabilityCalculator({ embedded = false }: { embedded?: boole
                 </div>
 
                 <div className="rounded-xl bg-white/10 p-2.5 backdrop-blur-xs">
-                  <span className="block text-[10px] font-bold uppercase tracking-wider text-white/70">
+                  <span className="block text-[11px] font-bold uppercase tracking-wider text-white/70">
                     {t('Total Cost', 'సాగు ఖర్చు')}
                   </span>
                   <span className="text-base font-black text-white">
@@ -1165,7 +1165,7 @@ export function ProfitabilityCalculator({ embedded = false }: { embedded?: boole
               {/* B:C Ratio & Cost of Production */}
               <div className="mt-2.5 grid grid-cols-2 gap-2.5">
                 <div className="rounded-xl bg-white/10 p-2.5 backdrop-blur-xs">
-                  <span className="block text-[10px] font-bold uppercase tracking-wider text-white/70">
+                  <span className="block text-[11px] font-bold uppercase tracking-wider text-white/70">
                     {t('Benefit-Cost (B:C)', 'లాభ-ఖర్చు నిష్పత్తి')}
                   </span>
                   <div className="flex items-center gap-1.5 mt-0.5">
@@ -1173,7 +1173,7 @@ export function ProfitabilityCalculator({ embedded = false }: { embedded?: boole
                       {calculations.bcRatio.toFixed(2)} : 1
                     </span>
                     <span
-                      className={`rounded px-1.5 py-0.5 text-[9px] font-black ${
+                      className={`rounded px-1.5 py-0.5 text-[11px] font-black ${
                         calculations.bcRatio >= 1.5
                           ? 'bg-emerald-400/30 text-emerald-200'
                           : calculations.bcRatio >= 1.0
@@ -1187,7 +1187,7 @@ export function ProfitabilityCalculator({ embedded = false }: { embedded?: boole
                 </div>
 
                 <div className="rounded-xl bg-white/10 p-2.5 backdrop-blur-xs">
-                  <span className="block text-[10px] font-bold uppercase tracking-wider text-white/70">
+                  <span className="block text-[11px] font-bold uppercase tracking-wider text-white/70">
                     {t('Cost / Unit Produced', 'యూనిట్ ఉత్పత్తి ఖర్చు')}
                   </span>
                   <span className="text-base font-black text-white">

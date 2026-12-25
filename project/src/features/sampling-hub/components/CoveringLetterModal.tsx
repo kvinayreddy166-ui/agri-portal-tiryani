@@ -517,7 +517,7 @@ export function CoveringLetterModal({ isOpen, onClose, officerDetails, coveringL
                     className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold text-slate-700 placeholder:text-[13px] placeholder:font-medium dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                   />
                   {letterType === 'safe-custody' && metadata.letterNumber && (
-                    <p className="mt-1 text-[10px] text-emerald-600 font-medium">
+                    <p className="mt-1 text-[11px] text-emerald-600 font-medium">
                       Portion III will use: {incrementSerialNumber(metadata.letterNumber)}
                     </p>
                   )}
@@ -616,12 +616,12 @@ export function CoveringLetterModal({ isOpen, onClose, officerDetails, coveringL
                   <table className="min-w-full divide-y divide-gray-200 dark:divide-slate-700">
                     <thead className="bg-gray-50 dark:bg-slate-800/80">
                       <tr>
-                        <th className="px-2 py-2 text-left text-[10px] font-bold text-gray-500 uppercase tracking-wider dark:text-slate-400">S.No</th>
-                        <th className="px-2 py-2 text-left text-[10px] font-bold text-gray-500 uppercase tracking-wider dark:text-slate-400">Fertilizer Name</th>
-                        <th className="px-2 py-2 text-left text-[10px] font-bold text-gray-500 uppercase tracking-wider dark:text-slate-400">Sample Code</th>
-                        <th className="px-2 py-2 text-left text-[10px] font-bold text-gray-500 uppercase tracking-wider dark:text-slate-400">Quantity</th>
-                        <th className="px-2 py-2 text-left text-[10px] font-bold text-gray-500 uppercase tracking-wider dark:text-slate-400">Sampling Date</th>
-                        <th className="px-2 py-2 text-left text-[10px] font-bold text-gray-500 uppercase tracking-wider dark:text-slate-400">Actions</th>
+                        <th className="px-2 py-2 text-left text-[11px] font-bold text-gray-500 uppercase tracking-wider dark:text-slate-400">S.No</th>
+                        <th className="px-2 py-2 text-left text-[11px] font-bold text-gray-500 uppercase tracking-wider dark:text-slate-400">Fertilizer Name</th>
+                        <th className="px-2 py-2 text-left text-[11px] font-bold text-gray-500 uppercase tracking-wider dark:text-slate-400">Sample Code</th>
+                        <th className="px-2 py-2 text-left text-[11px] font-bold text-gray-500 uppercase tracking-wider dark:text-slate-400">Quantity</th>
+                        <th className="px-2 py-2 text-left text-[11px] font-bold text-gray-500 uppercase tracking-wider dark:text-slate-400">Sampling Date</th>
+                        <th className="px-2 py-2 text-left text-[11px] font-bold text-gray-500 uppercase tracking-wider dark:text-slate-400">Actions</th>
                       </tr>
                     </thead>
                     <tbody className="bg-white divide-y divide-gray-200 dark:bg-slate-800/60 dark:divide-slate-700">
@@ -633,7 +633,7 @@ export function CoveringLetterModal({ isOpen, onClose, officerDetails, coveringL
                               type="text"
                               value={item.fertilizerName}
                               onChange={(e) => handleFertilizerNameChange(index, e.target.value)}
-                              className="w-full px-1.5 py-1 border border-gray-300 rounded-md text-xs placeholder:text-[10px] focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
+                              className="w-full px-1.5 py-1 border border-gray-300 rounded-md text-xs placeholder:text-[11px] focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
                               placeholder="Enter Fertilizer Name"
                             />
                           </td>
@@ -642,7 +642,7 @@ export function CoveringLetterModal({ isOpen, onClose, officerDetails, coveringL
                               type="text"
                               value={item.sampleCode}
                               onChange={(e) => handleSampleCodeChange(index, e.target.value)}
-                              className={`w-full px-1.5 py-1 border rounded-md text-xs placeholder:text-[10px] focus:outline-none focus:ring-2 ${
+                              className={`w-full px-1.5 py-1 border rounded-md text-xs placeholder:text-[11px] focus:outline-none focus:ring-2 ${
                                 validationErrors[index]
                                   ? 'border-red-300 focus:ring-red-500 bg-red-50 dark:border-red-700 dark:bg-red-950/40'
                                   : 'border-gray-300 focus:ring-emerald-500 focus:border-emerald-500 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100'
@@ -650,7 +650,7 @@ export function CoveringLetterModal({ isOpen, onClose, officerDetails, coveringL
                               placeholder="Enter Sample Code"
                             />
                             {validationErrors[index] && (
-                              <p className="text-red-600 text-[10px] mt-0.5">{validationErrors[index]}</p>
+                              <p className="text-red-600 text-[11px] mt-0.5">{validationErrors[index]}</p>
                             )}
                           </td>
                           <td className="px-2 py-2 whitespace-nowrap text-xs">
@@ -658,7 +658,7 @@ export function CoveringLetterModal({ isOpen, onClose, officerDetails, coveringL
                               type="text"
                               value={item.quantity}
                               onChange={(e) => handleQuantityChange(index, e.target.value)}
-                              className="w-full px-1.5 py-1 border border-gray-300 rounded-md text-xs placeholder:text-[10px] focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
+                              className="w-full px-1.5 py-1 border border-gray-300 rounded-md text-xs placeholder:text-[11px] focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
                               placeholder="Enter Quantity"
                             />
                           </td>

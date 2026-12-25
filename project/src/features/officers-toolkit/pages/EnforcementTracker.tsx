@@ -1175,11 +1175,11 @@ export function EnforcementTracker({
                   </button>
                   <p className="mt-0.5 text-[11px] font-semibold text-slate-500">
                     {order.order_number} · {t(COMMODITY_LABELS[order.commodity].en, COMMODITY_LABELS[order.commodity].te)} · {order.order_date}
-                    <span className="ml-1.5 rounded-full bg-slate-100 px-1.5 py-0.5 text-[9px] font-black uppercase text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+                    <span className="ml-1.5 rounded-full bg-slate-100 px-1.5 py-0.5 text-[11px] font-black uppercase text-slate-500 dark:bg-slate-800 dark:text-slate-400">
                       {order.order_type.replace('_', ' ')}
                     </span>
                     {order._local && (
-                      <span className="ml-1.5 rounded-full bg-slate-100 px-1.5 py-0.5 text-[9px] font-black uppercase text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+                      <span className="ml-1.5 rounded-full bg-slate-100 px-1.5 py-0.5 text-[11px] font-black uppercase text-slate-500 dark:bg-slate-800 dark:text-slate-400">
                         {t('local', 'లోకల్')}
                       </span>
                     )}
@@ -1220,7 +1220,7 @@ export function EnforcementTracker({
                       key={rs}
                       type="button"
                       onClick={() => void handleUpdateReplyStatus(order, rs)}
-                      className={`rounded-full px-2 py-1 text-[10px] font-black transition ${
+                      className={`rounded-full px-2 py-1 text-[11px] font-black transition ${
                         (order.reply_status ?? 'PENDING') === rs
                           ? 'bg-emerald-700 text-white'
                           : 'bg-slate-100 text-slate-500 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-400'
@@ -1309,18 +1309,18 @@ export function EnforcementTracker({
                   <p className="mt-0.5 text-[11px] font-semibold text-slate-500">
                     {t(COMMODITY_LABELS[insp.commodity].en, COMMODITY_LABELS[insp.commodity].te)} · {insp.date}
                     {insp.local && (
-                      <span className="ml-1.5 rounded-full bg-slate-100 px-1.5 py-0.5 text-[9px] font-black uppercase text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+                      <span className="ml-1.5 rounded-full bg-slate-100 px-1.5 py-0.5 text-[11px] font-black uppercase text-slate-500 dark:bg-slate-800 dark:text-slate-400">
                         {t('local', 'లోకల్')}
                       </span>
                     )}
                   </p>
                   {(insp.licenseNumber || insp.inspectorName || insp.mandal || insp.district) && (
-                    <p className="mt-1 truncate text-[10px] font-semibold text-slate-400 dark:text-slate-500">
+                    <p className="mt-1 truncate text-[11px] font-semibold text-slate-400 dark:text-slate-500">
                       {[insp.licenseNumber ? `Lic: ${insp.licenseNumber}` : '', insp.inspectorName, [insp.mandal, insp.district].filter(Boolean).join(', ')].filter(Boolean).join(' · ')}
                     </p>
                   )}
                   {insp.address && (
-                    <p className="mt-0.5 truncate text-[10px] font-medium text-slate-400 dark:text-slate-500" title={insp.address}>
+                    <p className="mt-0.5 truncate text-[11px] font-medium text-slate-400 dark:text-slate-500" title={insp.address}>
                       {insp.address}
                     </p>
                   )}
@@ -1439,7 +1439,7 @@ export function EnforcementTracker({
                         </span>
                       </p>
                     </div>
-                    <span className={`flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-black uppercase ring-1 ${meta.pill}`}>
+                    <span className={`flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-black uppercase ring-1 ${meta.pill}`}>
                       <span className={`h-1.5 w-1.5 rounded-full ${meta.dot}`} aria-hidden />
                       {s.riskLevel} · {s.riskScore}
                     </span>
@@ -1454,7 +1454,7 @@ export function EnforcementTracker({
                     ].map((m) => (
                       <div key={m.label} className="min-w-0 flex-1 px-1.5 py-2 text-center">
                         <p className={`text-base font-black leading-none ${m.cls}`}>{m.value}</p>
-                        <p className="mt-1 truncate text-[9px] font-black uppercase tracking-wide text-slate-400 dark:text-slate-500">{m.label}</p>
+                        <p className="mt-1 truncate text-[11px] font-black uppercase tracking-wide text-slate-400 dark:text-slate-500">{m.label}</p>
                       </div>
                     ))}
                   </div>
@@ -1575,7 +1575,7 @@ export function EnforcementTracker({
                 <p className={`mb-2 flex items-center gap-1.5 text-xs font-black uppercase tracking-wide ${statusStyle.text}`}>
                   <FlaskConical className={`h-3.5 w-3.5 ${statusStyle.icon}`} />
                   {t(LAB_STATUS_LABELS[status].en, LAB_STATUS_LABELS[status].te)}
-                  <span className={`rounded-full px-1.5 py-0.5 text-[10px] font-black normal-case ${statusStyle.count}`}>{items.length}</span>
+                  <span className={`rounded-full px-1.5 py-0.5 text-[11px] font-black normal-case ${statusStyle.count}`}>{items.length}</span>
                 </p>
                 <div className="space-y-1.5">
                   {items.map((s) => (
@@ -1589,27 +1589,27 @@ export function EnforcementTracker({
                         >
                           {s.dealerName}
                         </button>
-                        <p className="text-[10px] font-semibold text-slate-500">
+                        <p className="text-[11px] font-semibold text-slate-500">
                           {s.sampleCode} · {t(COMMODITY_LABELS[s.commodity].en, COMMODITY_LABELS[s.commodity].te)} · {s.sampledDate} · {s.daysInStage}d {t('in stage', 'స్టేజ్‌లో')}
                         </p>
                         {s.productLabel && (
-                          <p className="mt-0.5 truncate text-[10px] font-bold text-violet-600 dark:text-violet-300" title={s.productLabel}>
+                          <p className="mt-0.5 truncate text-[11px] font-bold text-violet-600 dark:text-violet-300" title={s.productLabel}>
                             {s.productLabel}
                           </p>
                         )}
                       </div>
                       <div className="flex flex-wrap items-center gap-1.5">
                         {status === 'DRAFT' && (
-                          <button type="button" onClick={() => void handleUpdateSampleStatus(s.id, 'DISPATCHED', true)} className="rounded-lg bg-emerald-700 px-2 py-1 text-[10px] font-black text-white hover:bg-emerald-600">
+                          <button type="button" onClick={() => void handleUpdateSampleStatus(s.id, 'DISPATCHED', true)} className="rounded-lg bg-emerald-700 px-2 py-1 text-[11px] font-black text-white hover:bg-emerald-600">
                             {t('Mark Dispatched', 'పంపబడింది మార్క్')}
                           </button>
                         )}
                         {status === 'DISPATCHED' && (
                           <>
-                            <button type="button" onClick={() => void handleUpdateSampleStatus(s.id, 'RECEIVED_LAB')} className="rounded-lg bg-sky-600 px-2 py-1 text-[10px] font-black text-white hover:bg-sky-500">
+                            <button type="button" onClick={() => void handleUpdateSampleStatus(s.id, 'RECEIVED_LAB')} className="rounded-lg bg-sky-600 px-2 py-1 text-[11px] font-black text-white hover:bg-sky-500">
                               {t('Reached Lab', 'ల్యాబ్‌కు చేరింది')}
                             </button>
-                            <button type="button" onClick={() => void handleUpdateSampleStatus(s.id, 'TEST_PASSED', false, true)} className="rounded-lg bg-emerald-600 px-2 py-1 text-[10px] font-black text-white hover:bg-emerald-500">
+                            <button type="button" onClick={() => void handleUpdateSampleStatus(s.id, 'TEST_PASSED', false, true)} className="rounded-lg bg-emerald-600 px-2 py-1 text-[11px] font-black text-white hover:bg-emerald-500">
                               {t('Pass', 'పాస్')}
                             </button>
                             {(() => {
@@ -1623,7 +1623,7 @@ export function EnforcementTracker({
                                     setReportRefInput('');
                                     setReportRemarksInput('');
                                   }}
-                                  className={`rounded-lg px-2.5 py-1 text-[10px] font-black transition shadow-xs ${finding.buttonCls}`}
+                                  className={`rounded-lg px-2.5 py-1 text-[11px] font-black transition shadow-xs ${finding.buttonCls}`}
                                   title={t(`Mark dispatched sample as ${finding.label}`, finding.buttonTelugu)}
                                 >
                                   <span className="flex items-center gap-1">
@@ -1636,7 +1636,7 @@ export function EnforcementTracker({
                             <button
                               type="button"
                               onClick={() => void handleUpdateSampleStatus(s.id, 'DRAFT')}
-                              className="rounded-lg border border-slate-200 bg-white dark:bg-slate-800 dark:border-slate-700 px-1.5 py-1 text-[9px] font-bold text-slate-500 hover:text-slate-700"
+                              className="rounded-lg border border-slate-200 bg-white dark:bg-slate-800 dark:border-slate-700 px-1.5 py-1 text-[11px] font-bold text-slate-500 hover:text-slate-700"
                               title={t('Revert to Draft', 'డ్రాఫ్ట్‌కు రీవర్ట్ చేయండి')}
                             >
                               {t('Revert', 'రీవర్ట్')}
@@ -1645,7 +1645,7 @@ export function EnforcementTracker({
                         )}
                         {status === 'RECEIVED_LAB' && (
                           <>
-                            <button type="button" onClick={() => void handleUpdateSampleStatus(s.id, 'TEST_PASSED', false, true)} className="rounded-lg bg-emerald-600 px-2 py-1 text-[10px] font-black text-white hover:bg-emerald-500">
+                            <button type="button" onClick={() => void handleUpdateSampleStatus(s.id, 'TEST_PASSED', false, true)} className="rounded-lg bg-emerald-600 px-2 py-1 text-[11px] font-black text-white hover:bg-emerald-500">
                               {t('Pass', 'పాస్')}
                             </button>
                             {(() => {
@@ -1659,7 +1659,7 @@ export function EnforcementTracker({
                                     setReportRefInput('');
                                     setReportRemarksInput('');
                                   }}
-                                  className={`rounded-lg px-2.5 py-1 text-[10px] font-black transition shadow-xs ${finding.buttonCls}`}
+                                  className={`rounded-lg px-2.5 py-1 text-[11px] font-black transition shadow-xs ${finding.buttonCls}`}
                                   title={t(`Mark sample as ${finding.label}`, finding.buttonTelugu)}
                                 >
                                   <span className="flex items-center gap-1">
@@ -1672,7 +1672,7 @@ export function EnforcementTracker({
                             <button
                               type="button"
                               onClick={() => void handleUpdateSampleStatus(s.id, 'DISPATCHED')}
-                              className="rounded-lg border border-slate-200 bg-white dark:bg-slate-800 dark:border-slate-700 px-1.5 py-1 text-[9px] font-bold text-slate-500 hover:text-slate-700"
+                              className="rounded-lg border border-slate-200 bg-white dark:bg-slate-800 dark:border-slate-700 px-1.5 py-1 text-[11px] font-bold text-slate-500 hover:text-slate-700"
                               title={t('Revert to Dispatched', 'డిస్పాచ్డ్‌కు రీవర్ట్ చేయండి')}
                             >
                               {t('Revert', 'రీవర్ట్')}
@@ -1686,7 +1686,7 @@ export function EnforcementTracker({
                               const displayLabel = s.failureFinding || finding.label;
                               return (
                                 <span
-                                  className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-black uppercase ${finding.badgeCls}`}
+                                  className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-black uppercase ${finding.badgeCls}`}
                                   title={finding.description}
                                 >
                                   <AlertTriangle className="h-2.5 w-2.5" />
@@ -1695,14 +1695,14 @@ export function EnforcementTracker({
                               );
                             })()}
                             {s.labReportRef && (
-                              <span className="rounded-md bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-[10px] font-mono font-bold text-slate-700 dark:text-slate-300">
+                              <span className="rounded-md bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-[11px] font-mono font-bold text-slate-700 dark:text-slate-300">
                                 {s.labReportRef}
                               </span>
                             )}
                             <button
                               type="button"
                               onClick={() => navigate('/officer-toolkit/inspection-compliance')}
-                              className="rounded-lg bg-emerald-700 px-2 py-1 text-[10px] font-black text-white hover:bg-emerald-600"
+                              className="rounded-lg bg-emerald-700 px-2 py-1 text-[11px] font-black text-white hover:bg-emerald-600"
                               title={t('Issue statutory show cause notice', 'షోకాజ్ నోటీస్ జారీ')}
                             >
                               {t('Issue SCN', 'నోటీస్ జారీ')}
@@ -1710,7 +1710,7 @@ export function EnforcementTracker({
                             <button
                               type="button"
                               onClick={() => void handleUpdateSampleStatus(s.id, 'DISPATCHED')}
-                              className="rounded-lg border border-slate-200 bg-white dark:bg-slate-800 dark:border-slate-700 px-1.5 py-1 text-[9px] font-bold text-slate-500 hover:text-slate-700"
+                              className="rounded-lg border border-slate-200 bg-white dark:bg-slate-800 dark:border-slate-700 px-1.5 py-1 text-[11px] font-bold text-slate-500 hover:text-slate-700"
                               title={t('Revert to Dispatched', 'డిస్పాచ్డ్‌కు రీవర్ట్ చేయండి')}
                             >
                               {t('Revert', 'రీవర్ట్')}
@@ -1719,14 +1719,14 @@ export function EnforcementTracker({
                         )}
                         {status === 'TEST_PASSED' && (
                           <div className="flex flex-wrap items-center gap-1.5">
-                            <span className="inline-flex items-center gap-1 rounded-full border border-emerald-300 bg-emerald-100 px-2.5 py-0.5 text-[10px] font-black text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
+                            <span className="inline-flex items-center gap-1 rounded-full border border-emerald-300 bg-emerald-100 px-2.5 py-0.5 text-[11px] font-black text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
                               <CheckCircle2 className="h-3 w-3" />
                               {t('Standard / Passed', 'ప్రమాణాల ప్రకారం ఉంది')}
                             </span>
                             <button
                               type="button"
                               onClick={() => void handleUpdateSampleStatus(s.id, 'RECEIVED_LAB')}
-                              className="rounded-lg border border-slate-200 bg-white dark:bg-slate-800 dark:border-slate-700 px-1.5 py-1 text-[9px] font-bold text-slate-500 hover:text-slate-700"
+                              className="rounded-lg border border-slate-200 bg-white dark:bg-slate-800 dark:border-slate-700 px-1.5 py-1 text-[11px] font-bold text-slate-500 hover:text-slate-700"
                               title={t('Revert to Received at Lab', 'ల్యాబ్‌కుrio RECEIVEDకు రీవర్ట్ చేయండి')}
                             >
                               {t('Revert', 'రీవర్ట్')}
@@ -1807,21 +1807,21 @@ export function EnforcementTracker({
             <div className="mt-3.5 rounded-xl border border-slate-100 bg-slate-50/70 p-3 text-xs dark:border-slate-800 dark:bg-slate-800/40">
               <div className="grid grid-cols-2 gap-2 text-slate-600 dark:text-slate-300">
                 <div>
-                  <span className="text-[10px] font-black uppercase text-slate-400">{t('Sample Code', 'నమూనా కోడ్')}:</span>
+                  <span className="text-[11px] font-black uppercase text-slate-400">{t('Sample Code', 'నమూనా కోడ్')}:</span>
                   <p className="font-mono font-bold text-slate-900 dark:text-white">{markingSample.sample.sampleCode}</p>
                 </div>
                 <div>
-                  <span className="text-[10px] font-black uppercase text-slate-400">{t('Commodity', 'వస్తువు')}:</span>
+                  <span className="text-[11px] font-black uppercase text-slate-400">{t('Commodity', 'వస్తువు')}:</span>
                   <p className="font-bold text-slate-900 dark:text-white capitalize">{markingSample.sample.commodity}</p>
                 </div>
                 {markingSample.sample.productLabel && (
                   <div className="col-span-2">
-                    <span className="text-[10px] font-black uppercase text-slate-400">{t('Product / Crop & Variety', 'ఉత్పత్తి / పంట & రకం')}:</span>
+                    <span className="text-[11px] font-black uppercase text-slate-400">{t('Product / Crop & Variety', 'ఉత్పత్తి / పంట & రకం')}:</span>
                     <p className="font-bold text-slate-900 dark:text-white truncate">{markingSample.sample.productLabel}</p>
                   </div>
                 )}
                 <div className="col-span-2">
-                  <span className="text-[10px] font-black uppercase text-slate-400">{t('Firm / Dealer', 'డీలర్ / సంస్థ')}:</span>
+                  <span className="text-[11px] font-black uppercase text-slate-400">{t('Firm / Dealer', 'డీలర్ / సంస్థ')}:</span>
                   <p className="font-bold text-slate-900 dark:text-white truncate">{markingSample.sample.dealerName}</p>
                 </div>
               </div>

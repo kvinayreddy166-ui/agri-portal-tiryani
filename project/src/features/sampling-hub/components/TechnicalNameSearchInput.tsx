@@ -1,4 +1,5 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { X } from 'lucide-react';
 import { CIBRC_FORMULATIONS, type CibrcFormulation } from '../data/cibrcFormulationsData';
 
 const MAX_RESULTS = 25;
@@ -91,8 +92,16 @@ export function TechnicalNameSearchInput({
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
   const inputRef = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
 
   const suggestions = useMemo(() => (open ? searchFormulations(value) : []), [open, value]);
+  const showEmpty = open && value.trim().length >= 2 && suggestions.length === 0;
+
+  useEffect(() => {
+    if (activeIndex < 0 || !listRef.current) return;
+    const el = listRef.current.children[activeIndex] as HTMLElement | undefined;
+    el?.scrollIntoView({ block: 'nearest' });
+  }, [activeIndex]);
 
   const handleSelect = (item: CibrcFormulation) => {
     onSelect(item);
@@ -136,15 +145,31 @@ export function TechnicalNameSearchInput({
         }}
         onKeyDown={handleKeyDown}
         placeholder={placeholder}
-        className={className}
+        className={`${className} ${value ? 'pr-8' : ''}`}
         autoComplete="off"
         role="combobox"
-        aria-expanded={open && suggestions.length > 0}
+        aria-expanded={open && (suggestions.length > 0 || showEmpty)}
         aria-autocomplete="list"
       />
+      {value && (
+        <button
+          type="button"
+          aria-label="Clear technical name"
+          onMouseDown={(event) => {
+            event.preventDefault();
+            onChange('');
+            setActiveIndex(-1);
+            inputRef.current?.focus();
+          }}
+          className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-0.5 text-slate-400 transition hover:bg-slate-200/70 hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600/40 dark:hover:bg-slate-700 dark:hover:text-slate-200"
+        >
+          <X className="h-3.5 w-3.5" />
+        </button>
+      )}
 
       {open && suggestions.length > 0 && (
         <ul
+          ref={listRef}
           role="listbox"
           className="absolute left-0 right-0 z-50 mt-1 max-h-60 overflow-y-auto rounded-lg border border-slate-200 bg-white py-1 shadow-lg dark:border-slate-700 dark:bg-slate-900"
         >
@@ -169,11 +194,11 @@ export function TechnicalNameSearchInput({
               >
                 <div className="flex items-start justify-between gap-2">
                   <span className="font-bold leading-snug">{item.displayName}</span>
-                  <span className="shrink-0 rounded bg-slate-100 px-1.5 py-0.5 text-[9px] font-black uppercase tracking-wide text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+                  <span className="shrink-0 rounded bg-slate-100 px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-slate-600 dark:bg-slate-800 dark:text-slate-300">
                     {item.category}
                   </span>
                 </div>
-                <div className="mt-0.5 text-[10px] text-slate-500 dark:text-slate-400">
+                <div className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
                   {item.technicalName}
                   {item.activeIngredient ? ` · ${item.activeIngredient}` : ''}
                   {item.formulationType ? ` · ${item.formulationType}` : ''}
@@ -182,6 +207,11 @@ export function TechnicalNameSearchInput({
             );
           })}
         </ul>
+      )}
+      {showEmpty && (
+        <div className="absolute left-0 right-0 z-50 mt-1 rounded-lg border border-slate-200 bg-white px-3 py-2 text-[11px] font-medium text-slate-500 shadow-lg dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400">
+          No registered match — keep typing to enter manually.
+        </div>
       )}
     </div>
   );
