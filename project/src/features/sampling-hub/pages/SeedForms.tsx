@@ -741,24 +741,23 @@ export function SeedForms({
         onCancel={() => setConfirmAction(null)}
       />
       
-      <div className="mb-2 flex justify-end gap-1">
-        <button
-          type="button"
-          onClick={resetDraft}
-          className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-600 bg-slate-600 px-2.5 py-2 text-xs font-black text-white shadow-md hover:bg-slate-700 hover:border-slate-700"
-          title="Reset draft"
-        >
-          <RotateCcw className="h-4 w-4" />
-          <span>Reset</span>
-        </button>
-      </div>
-
       <div className="mb-2 rounded-xl border border-orange-200/50 dark:border-orange-800/50 bg-gradient-to-br from-orange-50/80 dark:from-orange-950/80 to-rose-50/80 dark:to-rose-950/80 p-3 shadow-sm backdrop-blur-sm">
-        <div className="flex items-center gap-2 mb-2">
-          <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-orange-500/10">
-            <Save className="h-3.5 w-3.5 text-orange-600 dark:text-orange-300" />
+        <div className="mb-2 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-orange-500/10">
+              <Save className="h-3.5 w-3.5 text-orange-600 dark:text-orange-300" />
+            </div>
+            <p className="text-xs font-semibold text-orange-800 dark:text-orange-300">Saved Drafts</p>
           </div>
-          <p className="text-xs font-semibold text-orange-800 dark:text-orange-300">Saved Drafts</p>
+          <button
+            type="button"
+            onClick={resetDraft}
+            className="inline-flex shrink-0 items-center justify-center gap-1 rounded-lg border border-slate-500/80 bg-slate-600 px-2.5 py-1 text-[11px] font-bold text-white shadow-sm transition hover:border-slate-700 hover:bg-slate-700"
+            title="Reset draft"
+          >
+            <RotateCcw className="h-3 w-3" />
+            <span>Reset</span>
+          </button>
         </div>
         {savedDrafts.length === 0 ? (
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -858,7 +857,6 @@ export function SeedForms({
           ) : (
             <p className="whitespace-pre-line rounded-lg bg-slate-50 dark:bg-slate-800/60 p-2 text-xs font-semibold text-slate-600 dark:text-slate-300">{resolved.labAddress}</p>
           )}
-          <PreviewCard title="Information Slip Logic" lines={resolved.crop === 'Cotton' ? ['Cotton selected: two slips will be generated.', '1. Purity, Moisture & Germination Test', '2. BT Protein Test'] : [`One slip: ${resolved.testRequired}`]} />
         </Card>
 
         <div ref={sampleDetailsRef}>
@@ -933,21 +931,19 @@ export function SeedForms({
           <PdfAction label="Information Slip" onPreview={() => preview('SLIP')} onDownload={() => generate('SLIP')} />
           <PdfAction label="All Forms" onPreview={() => preview('ALL')} onDownload={() => generate('ALL')} primary />
         </div>
-        <div className="mt-3 flex justify-center">
+        <div className="mt-3 flex flex-col gap-2.5 border-t border-green-200/80 pt-3 dark:border-green-800/60 lg:flex-row lg:items-center lg:justify-between">
+          <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] font-bold leading-4 text-amber-700 dark:border-amber-800/50 dark:bg-amber-950/40 dark:text-amber-300 lg:flex-1">
+            Note: Samples are added to the Covering Letter queue only via <span className="font-black">Download All Forms → Download</span>. Preview and individual form downloads will not add them.
+          </p>
           <button
             type="button"
             onClick={() => setShowCoveringLetterModal(true)}
-            className="group relative w-full sm:w-auto sm:min-w-[300px] sm:max-w-md inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-xl bg-gradient-to-r from-[#24A85C] to-[#16A34A] px-6 py-3 text-sm font-bold text-white shadow-md shadow-green-600/20 ring-1 ring-white/15 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg hover:shadow-green-600/30 hover:from-[#16A34A] hover:to-[#15803D] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#24A85C] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 min-h-[44px]"
+            className="group inline-flex min-h-[42px] w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0f4c29] to-[#15803D] px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-emerald-950/20 ring-1 ring-[#D89B18]/25 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:from-[#0b3d21] hover:to-[#166534] hover:shadow-lg active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 lg:w-auto"
           >
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/15 ring-1 ring-white/20 transition-colors group-hover:bg-white/25">
-              <FileText className="h-4 w-4" />
-            </span>
-            <span>Generate Covering Letter</span>
+            <FileText className="h-4 w-4 text-[#F5D27A]" />
+            <span className="whitespace-nowrap">Generate Covering Letter</span>
           </button>
         </div>
-        <p className="mt-2 rounded-md border border-amber-200 dark:border-amber-800/50 bg-amber-50 dark:bg-amber-950/40 px-3 py-2 text-[11px] font-bold leading-4 text-amber-700 dark:text-amber-300">
-          Note: Samples are added to the Covering Letter queue only via <span className="font-black">Download All Forms → Download</span>. Preview and individual form downloads will not add them.
-        </p>
       </div>
 
       {showDownloadAllDialog && (
@@ -1088,6 +1084,14 @@ function Card({ title, children, color = 'slate', onReset }: any) {
     slate: 'border-slate-200 text-slate-400 hover:bg-slate-50 hover:text-slate-600 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200',
   };
   
+  const sectionSubtitles: Record<string, string> = {
+    'INSPECTOR DETAILS': 'Officer credentials & collection jurisdiction',
+    'LABORATORY DETAILS': 'Target STL & dispatch address',
+    'SAMPLE DETAILS': 'Crop, Notified/Private variety, lot & source details',
+    'DEALER DETAILS': 'Dealer firm, address & seed license details',
+  };
+  const subtitle = sectionSubtitles[title];
+  
   return (
     <div className={`rounded-xl border ${colorStyles[color]} bg-white p-4 shadow-sm transition-shadow hover:shadow-md dark:bg-slate-900`}>
       <div className={`mb-3.5 flex items-center justify-between border-b pb-2.5 ${dividerStyles[color]}`}>
@@ -1097,7 +1101,10 @@ function Card({ title, children, color = 'slate', onReset }: any) {
               <SectionIcon className="h-3.5 w-3.5" />
             </span>
           )}
-          <h3 className={`text-sm font-extrabold uppercase tracking-wide ${headerColors[color]}`}>{title}</h3>
+          <div>
+            <h3 className={`text-sm font-extrabold uppercase tracking-wide ${headerColors[color]}`}>{title}</h3>
+            {subtitle && <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">{subtitle}</p>}
+          </div>
         </div>
         {onReset && (
           <button
@@ -1112,17 +1119,6 @@ function Card({ title, children, color = 'slate', onReset }: any) {
         )}
       </div>
       <div className="grid gap-2.5">{children}</div>
-    </div>
-  );
-}
-
-function PreviewCard({ title, lines }: any) {
-  return (
-    <div className="rounded-lg border border-dashed border-emerald-200 dark:border-emerald-800/50 bg-emerald-50 dark:bg-emerald-950/40 p-2.5">
-      <p className="text-xs font-black text-emerald-900 dark:text-emerald-200">{title}</p>
-      {lines.map((line: any) => (
-        <p key={line} className="text-xs font-semibold text-emerald-800 dark:text-emerald-300">{line}</p>
-      ))}
     </div>
   );
 }

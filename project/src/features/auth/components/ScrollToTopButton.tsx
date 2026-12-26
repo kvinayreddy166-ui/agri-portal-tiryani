@@ -41,33 +41,39 @@ export function ScrollToTopButton() {
       onClick={scrollToTop}
       aria-label="Back to top"
       title="Back to top"
-      className={`group fixed bottom-20 left-4 z-50 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-emerald-950/10 bg-white text-slate-700 shadow-lg shadow-emerald-950/10 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-emerald-600/40 hover:text-emerald-700 hover:shadow-xl hover:shadow-emerald-950/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 active:scale-95 ${
-        visible ? 'pointer-events-auto translate-y-0 opacity-100' : 'pointer-events-none translate-y-3 opacity-0'
+      className={`group fixed bottom-20 left-4 z-50 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-gradient-to-br from-[#042112] via-[#063b22] to-[#0d5431] text-[#F5D27A] shadow-[0_14px_30px_-8px_rgba(4,33,18,0.55)] ring-1 ring-[#F5D27A]/30 transform-gpu transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-[0_18px_36px_-8px_rgba(4,33,18,0.68)] hover:ring-[#F5D27A]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D89B18] focus-visible:ring-offset-2 active:scale-95 ${
+        visible ? 'pointer-events-auto translate-y-0 scale-100 opacity-100' : 'pointer-events-none translate-y-3 scale-90 opacity-0'
       }`}
     >
       <svg viewBox="0 0 44 44" className="absolute inset-0 h-full w-full -rotate-90" aria-hidden="true">
+        <defs>
+          <linearGradient id="scroll-progress-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#F5D27A" />
+            <stop offset="100%" stopColor="#D89B18" />
+          </linearGradient>
+        </defs>
         <circle
           cx="22"
           cy="22"
           r={RADIUS}
           fill="none"
-          stroke="rgba(22, 163, 74, 0.14)"
-          strokeWidth="2.25"
+          stroke="rgba(245, 210, 122, 0.2)"
+          strokeWidth="2.5"
         />
         <circle
           cx="22"
           cy="22"
           r={RADIUS}
           fill="none"
-          stroke="#16A34A"
-          strokeWidth="2.25"
+          stroke="url(#scroll-progress-gold)"
+          strokeWidth="2.5"
           strokeLinecap="round"
           strokeDasharray={CIRCUMFERENCE}
           strokeDashoffset={CIRCUMFERENCE * (1 - progress)}
           className="transition-[stroke-dashoffset] duration-150"
         />
       </svg>
-      <ArrowUp className="relative h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5" strokeWidth={2.25} />
+      <ArrowUp className="relative h-4 w-4 text-[#FFF7DC] transition-transform duration-200 group-hover:-translate-y-0.5" strokeWidth={2.5} />
     </button>
   );
 }

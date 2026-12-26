@@ -41,6 +41,12 @@
     <link rel="preload" as="image" href="/images/agronix-logo-original.webp" type="image/webp" fetchpriority="high" />
     <meta name="theme-color" content="#065f46" />
     <meta name="color-scheme" content="light dark" />
+    <style>
+      html, body { margin: 0; background: #f2f7f3; }
+      html.dark, html.dark body { background: #020617; }
+      #startup-loader { position: fixed; inset: 0; z-index: 9999; background: #f2f7f3; color: #0f172a; }
+      html.dark #startup-loader { background: #020617; color: #f8fafc; }
+    </style>
     <script src="/boot-theme.js"></script>
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="googlebot" content="index, follow, max-image-preview:large" />
@@ -86,7 +92,7 @@
   </head>
   <body>
     <div id="root">
-      <div id="startup-loader" style="display:flex;min-height:100vh;flex-direction:column;gap:16px;align-items:center;justify-content:center;font-family:system-ui,sans-serif;color:#0f172a;background:#eef6f0">
+      <div id="startup-loader" style="display:flex;flex-direction:column;gap:16px;align-items:center;justify-content:center;font-family:system-ui,sans-serif">
         <img src="/images/agronix-logo-original.webp" alt="Agronix" width="96" height="96" fetchpriority="high" decoding="async" style="height:96px;width:96px;border-radius:50%;object-fit:cover;background:white;box-shadow:0 18px 40px rgba(15,23,42,.16)" />
         <div style="font-size:14px;font-weight:700">Loading Agronix...</div>
       </div>

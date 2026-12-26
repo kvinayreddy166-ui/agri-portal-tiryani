@@ -485,45 +485,45 @@ export const Dashboard = React.memo(function Dashboard() {
                 </h2>
               </div>
               <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-                <div className="relative overflow-hidden rounded-xl border border-slate-200/90 bg-white p-3.5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-slate-800 dark:bg-slate-900/90">
-                  <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-700 to-emerald-600" />
+                <div className="relative overflow-hidden rounded-2xl border border-slate-200/85 bg-white p-4 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-emerald-500/40 hover:shadow-md dark:border-slate-800 dark:bg-slate-900/90">
+                  <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#0f4c29] to-[#16A34A]" />
                   <div className="flex items-center justify-between gap-2">
-                    <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{t('Gram Panchayats', 'గ్రామ పంచాయతీలు')}</p>
-                    <div className="rounded-lg bg-emerald-50 p-1.5 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+                    <p className="text-xs font-bold text-slate-500 dark:text-slate-400">{t('Gram Panchayats', 'గ్రామ పంచాయతీలు')}</p>
+                    <div className="rounded-xl bg-gradient-to-br from-[#0f4c29] to-[#15803D] p-2 text-white shadow-sm">
                       <Building2 className="h-4 w-4" />
                     </div>
                   </div>
-                  <p className="mt-1 text-2xl font-black text-slate-900 dark:text-white font-[var(--font-heading)]">{mandalData.total_gram_panchayats}</p>
+                  <p className="mt-2 text-2xl font-black tabular-nums text-slate-900 dark:text-white font-[var(--font-heading)]">{mandalData.total_gram_panchayats}</p>
                 </div>
-                <div className="relative overflow-hidden rounded-xl border border-slate-200/90 bg-white p-3.5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-slate-800 dark:bg-slate-900/90">
-                  <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-700 to-emerald-600" />
+                <div className="relative overflow-hidden rounded-2xl border border-slate-200/85 bg-white p-4 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-emerald-500/40 hover:shadow-md dark:border-slate-800 dark:bg-slate-900/90">
+                  <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#0f4c29] to-[#16A34A]" />
                   <div className="flex items-center justify-between gap-2">
-                    <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{t('Revenue Villages', 'రెవెన్యూ గ్రామాలు')}</p>
-                    <div className="rounded-lg bg-emerald-50 p-1.5 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+                    <p className="text-xs font-bold text-slate-500 dark:text-slate-400">{t('Revenue Villages', 'రెవెన్యూ గ్రామాలు')}</p>
+                    <div className="rounded-xl bg-gradient-to-br from-[#0f4c29] to-[#15803D] p-2 text-white shadow-sm">
                       <Layers className="h-4 w-4" />
                     </div>
                   </div>
-                  <p className="mt-1 text-2xl font-black text-slate-900 dark:text-white font-[var(--font-heading)]">{dashboardRevenueVillages}</p>
+                  <p className="mt-2 text-2xl font-black tabular-nums text-slate-900 dark:text-white font-[var(--font-heading)]">{dashboardRevenueVillages}</p>
                 </div>
-                <div className="relative overflow-hidden rounded-xl border border-slate-200/90 bg-white p-3.5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-slate-800 dark:bg-slate-900/90">
-                  <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-gold-500 to-gold-600" />
+                <div className="relative overflow-hidden rounded-2xl border border-slate-200/85 bg-white p-4 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#D89B18]/50 hover:shadow-md dark:border-slate-800 dark:bg-slate-900/90">
+                  <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#E6AA24] to-[#B77F14]" />
                   <div className="flex items-center justify-between gap-2">
-                    <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{t('Total Farmers', 'మొత్తం రైతులు')}</p>
-                    <div className="rounded-lg bg-gold-50 p-1.5 text-gold-700 dark:bg-gold-950/60 dark:text-gold-300">
+                    <p className="text-xs font-bold text-slate-500 dark:text-slate-400">{t('Total Farmers', 'మొత్తం రైతులు')}</p>
+                    <div className="rounded-xl bg-gradient-to-br from-[#E6AA24] to-[#B77F14] p-2 text-white shadow-sm">
                       <Users className="h-4 w-4" />
                     </div>
                   </div>
-                  <p className="mt-1 text-2xl font-black text-slate-900 dark:text-white font-[var(--font-heading)]">{dashboardTotalFarmers.toLocaleString('en-IN')}</p>
+                  <p className="mt-2 text-2xl font-black tabular-nums text-slate-900 dark:text-white font-[var(--font-heading)]">{dashboardTotalFarmers.toLocaleString('en-IN')}</p>
                 </div>
-                <div className="relative overflow-hidden rounded-xl border border-slate-200/90 bg-white p-3.5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-slate-800 dark:bg-slate-900/90">
-                  <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-700 to-emerald-600" />
+                <div className="relative overflow-hidden rounded-2xl border border-slate-200/85 bg-white p-4 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-emerald-500/40 hover:shadow-md dark:border-slate-800 dark:bg-slate-900/90">
+                  <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#0f4c29] to-[#16A34A]" />
                   <div className="flex items-center justify-between gap-2">
-                    <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{t('Cultivable Area', 'సాగు విస్తీర్ణం')}</p>
-                    <div className="rounded-lg bg-emerald-50 p-1.5 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+                    <p className="text-xs font-bold text-slate-500 dark:text-slate-400">{t('Cultivable Area', 'సాగు విస్తీర్ణం')}</p>
+                    <div className="rounded-xl bg-gradient-to-br from-[#0f4c29] to-[#15803D] p-2 text-white shadow-sm">
                       <TrendingUp className="h-4 w-4" />
                     </div>
                   </div>
-                  <p className="mt-1 text-2xl font-black text-slate-900 dark:text-white font-[var(--font-heading)]">{formatDashboardNumber(dashboardCultivableArea)}</p>
+                  <p className="mt-2 text-2xl font-black tabular-nums text-slate-900 dark:text-white font-[var(--font-heading)]">{formatDashboardNumber(dashboardCultivableArea)}</p>
                 </div>
               </div>
               <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-3">

@@ -138,8 +138,8 @@ export function Layout({ children, currentPage, onNavigate, onBack }: LayoutProp
   return (
     <div className="min-h-screen bg-[#f2f7f3] dark:bg-slate-950">
       <OfficerProfileAutofill />
-      <header className="sticky top-0 z-50 border-b border-emerald-900/30 bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-800 text-white shadow-lg">
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-gold-400/80 to-transparent" />
+      <header className="sticky top-0 z-50 border-b border-emerald-950/30 bg-gradient-to-r from-[#042112] via-[#063b22] to-[#0a4f2d] text-white shadow-[0_8px_28px_-12px_rgba(4,33,18,0.55)] transform-gpu">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-[#F5D27A]/80 to-transparent" />
         <div className="relative flex min-w-0 items-center justify-between gap-2 px-4 pb-2.5 pt-[max(0.625rem,env(safe-area-inset-top))] sm:px-5 lg:px-6">
           <div className="flex min-w-0 flex-1 items-center gap-2">
             <button
@@ -175,10 +175,10 @@ export function Layout({ children, currentPage, onNavigate, onBack }: LayoutProp
             <div className="flex min-w-0 items-center gap-2">
               {!hidePortalLogo && !user && <PortalLogo size="xs" />}
               <div className="min-w-0">
-                <h1 className="truncate text-sm font-black tracking-tight sm:text-base text-gold-300 font-[var(--font-stylish)]">
+                <h1 className="truncate text-sm font-black tracking-tight sm:text-base text-[#F5D27A] font-[var(--font-stylish)]">
                   {t('Agronix', 'తిర్యాని వ్యవసాయ పోర్టల్')}
                 </h1>
-                <p className="truncate text-[10px] font-semibold text-emerald-100">
+                <p className="truncate text-[11px] font-semibold text-emerald-100/90">
                   {t('Information Management System', 'సమాచార నిర్వహణ వ్యవస్థ')}
                 </p>
               </div>
@@ -228,20 +228,23 @@ export function Layout({ children, currentPage, onNavigate, onBack }: LayoutProp
                 <div className="fixed inset-0 z-40" onClick={profileOverlay.closeOverlay} aria-hidden />
 
                 <div
-                  className="animate-pop-in absolute right-0 top-full z-50 mt-2 w-64 origin-top-right overflow-hidden rounded-2xl border border-slate-200 bg-white text-slate-900 shadow-xl shadow-slate-950/15 dark:border-slate-800 dark:bg-slate-900 dark:text-white"
+                  className="animate-pop-in absolute right-0 top-full z-50 mt-2.5 w-68 min-w-[16.5rem] origin-top-right overflow-hidden rounded-2xl border border-emerald-950/15 bg-white text-slate-900 shadow-[0_24px_56px_-16px_rgba(4,33,18,0.38)] dark:border-slate-700/80 dark:bg-slate-900 dark:text-white"
                   role="menu"
                   onPointerMove={resetProfileIdle}
                   onPointerDown={resetProfileIdle}
                 >
-                  <div className="flex items-center gap-2.5 border-b border-slate-100 px-3.5 py-3 dark:border-slate-800">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-gold-400 to-gold-600 text-sm font-black text-white ring-2 ring-gold-100 dark:ring-slate-700">
-                      {profileInitial}
-                    </div>
-                    <div className="min-w-0">
-                      <p className="truncate text-sm font-black">{profileName}</p>
-                      <p className="truncate text-[11px] font-semibold text-slate-500 dark:text-slate-400">{profileRole}</p>
+                  <div className="bg-gradient-to-br from-[#042112] via-[#063b22] to-[#0a4f2d] px-4 py-3.5 text-white">
+                    <div className="flex items-center gap-3">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#E6AA24] to-[#B77F14] text-sm font-black text-[#042112] ring-2 ring-[#F5D27A]/50 shadow-sm">
+                        {profileInitial}
+                      </div>
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-extrabold text-white">{profileName}</p>
+                        <p className="truncate text-[11px] font-semibold text-[#F5D27A]">{profileRole}</p>
+                      </div>
                     </div>
                   </div>
+                  <div aria-hidden="true" className="h-[2px] bg-gradient-to-r from-[#0f4c29] via-[#D89B18] to-[#0f4c29]" />
                   <div className="flex items-center justify-between gap-2.5 border-b border-slate-100 px-3.5 py-2.5 dark:border-slate-800">
                     <span className="flex items-center gap-2.5 text-[13px] font-bold text-slate-700 dark:text-slate-200">
                       <Globe className="h-4 w-4 shrink-0 text-slate-400" />
@@ -339,8 +342,8 @@ export function Layout({ children, currentPage, onNavigate, onBack }: LayoutProp
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <div className="relative border-b border-slate-200 bg-gradient-to-br from-emerald-800 via-emerald-900 to-emerald-950 px-3.5 pb-3 pt-[calc(1rem_+_env(safe-area-inset-top))] text-white dark:border-slate-800">
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-gold-400/70 to-transparent" />
+        <div className="relative border-b border-emerald-950/30 bg-gradient-to-br from-[#042112] via-[#063b22] to-[#0a4f2d] px-3.5 pb-3.5 pt-[calc(1rem_+_env(safe-area-inset-top))] text-white dark:border-slate-800">
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-[#F5D27A]/80 to-transparent" />
           <div className="flex items-center justify-between gap-3">
             <div className="flex min-w-0 items-center gap-2.5">
               <PortalLogo size="sm" />
@@ -363,7 +366,7 @@ export function Layout({ children, currentPage, onNavigate, onBack }: LayoutProp
         <nav className="flex-1 overflow-y-auto overscroll-y-contain px-2.5 py-3">
           {moduleSections(visibleMenuItems, t).map((section) => (
             <div key={section.title} className="mb-3 last:mb-0">
-              <p className="mb-1.5 px-2.5 text-[9px] font-black uppercase tracking-[0.18em] text-gold-600 dark:text-gold-400">
+              <p className="mb-1.5 px-2.5 text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#9A6A14] dark:text-[#F5D27A]">
                 {t(section.title, translateMenu(section.title))}
               </p>
               <div className="space-y-0.5">
@@ -410,7 +413,7 @@ export function Layout({ children, currentPage, onNavigate, onBack }: LayoutProp
             </div>
             <div className="min-w-0 flex-1">
               <p className="truncate text-xs font-black text-slate-900 dark:text-white">{profileName}</p>
-              <p className="text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
+              <p className="truncate text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
                 {profileRole}
               </p>
             </div>

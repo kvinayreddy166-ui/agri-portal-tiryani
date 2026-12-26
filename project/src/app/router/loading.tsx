@@ -47,7 +47,7 @@ export function GlobalAppLoader({ hideLogo = false }: { hideLogo?: boolean }) {
 
 export function PageLoader({ hideLogo = false }: { hideLogo?: boolean }) {
   return (
-    <div className="flex min-h-[50vh] w-full flex-col items-center justify-center gap-4 p-8 text-center">
+    <div className="flex min-h-screen w-full flex-col items-center justify-center gap-4 bg-[#f2f7f3] p-8 text-center dark:bg-slate-950">
       {!hideLogo && <PortalLogo size="lg" />}
       <Spinner size="lg" className="text-emerald-700 dark:text-emerald-400" label="Loading page" />
       <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
@@ -59,55 +59,50 @@ export function PageLoader({ hideLogo = false }: { hideLogo?: boolean }) {
 
 export function LandingPageSkeleton() {
   return (
-    <div className="min-h-screen bg-white text-[#17251E]">
-      <header className="sticky top-0 z-50 border-b border-[#E2DAC4] bg-white/90 backdrop-blur-md">
+    <div className="min-h-screen bg-[#f5f7f4] text-white">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-emerald-950/15 bg-white shadow-[0_4px_20px_-8px_rgba(5,46,22,0.22)]">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             <PortalLogo size="sm" />
             <div>
-              <span className="agronix-wordmark block truncate text-base font-extrabold tracking-[0.04em] text-[#14532D] sm:text-lg">
+              <span className="agronix-wordmark block truncate text-base font-extrabold tracking-[0.04em] text-[#0f4c29] sm:text-lg">
                 Agronix
               </span>
-              <p className="truncate text-[10px] font-semibold tracking-wide text-[#8F6113]">
+              <p className="truncate text-[11px] font-bold tracking-wide text-[#9A6A14]">
                 Agriculture Meets Intelligence
               </p>
             </div>
           </div>
           <div className="flex items-center gap-2 sm:gap-3">
-            <div className="hidden md:block h-8 w-24 rounded-full bg-[#EFEAD9] animate-pulse" />
-            <div className="h-10 w-10 rounded-lg border border-[#E2DAC4] bg-[#FFFDF6] animate-pulse" />
+            <div className="h-8 w-20 rounded-full bg-emerald-50 animate-pulse" />
+            <div className="h-10 w-10 rounded-full bg-[#0f4c29]/85 animate-pulse" />
           </div>
         </div>
       </header>
 
-      <section className="relative overflow-hidden border-b border-[#E2DAC4] bg-white min-h-[520px]">
-        <div className="relative mx-auto max-w-7xl px-4 pb-14 pt-10 sm:px-6 sm:pb-16 sm:pt-14 lg:px-8 lg:pb-20 lg:pt-16">
-          <div className="grid items-center gap-10 lg:grid-cols-12">
-            <div className="space-y-6 lg:col-span-7">
-              <div className="h-7 w-64 rounded-full border border-[#D89B18]/40 bg-[#F3E7C8] animate-pulse" />
-              <div className="space-y-3">
-                <div className="h-10 sm:h-12 w-4/5 rounded-xl bg-[#EFEAD9] animate-pulse" />
-                <div className="h-10 sm:h-12 w-3/5 rounded-xl bg-[#F3E7C8] animate-pulse" />
-              </div>
-              <div className="h-20 w-full max-w-2xl rounded-xl bg-[#F1EDE0] animate-pulse" />
-              <div className="flex flex-wrap gap-3 pt-2">
-                <div className="h-12 w-48 rounded-lg bg-[#14532D] animate-pulse" />
-                <div className="h-12 w-40 rounded-lg border border-[#E2DAC4] bg-[#FFFDF6] animate-pulse" />
-              </div>
-            </div>
-            <div className="lg:col-span-5">
-              <div className="rounded-2xl border border-[#E2DAC4] bg-[#FFFDF6] p-5 sm:p-6 shadow-sm min-h-[300px] animate-pulse">
-                <div className="h-6 w-3/4 rounded-lg bg-[#EFEAD9] mb-4" />
+      <main className="pt-16">
+        <section className="relative min-h-[calc(100vh-4rem)] overflow-hidden bg-gradient-to-br from-[#042112] via-[#063b22] to-[#0a4f2d]">
+          <div className="relative mx-auto max-w-7xl px-4 pb-20 pt-12 sm:px-6 sm:pb-24 sm:pt-16 lg:px-8 lg:pb-28 lg:pt-20">
+            <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+              <div className="space-y-6 lg:col-span-7">
                 <div className="space-y-3">
-                  <div className="h-12 w-full rounded-lg border border-[#E2DAC4] bg-[#F5F2E8]" />
-                  <div className="h-12 w-full rounded-lg border border-[#E2DAC4] bg-[#F5F2E8]" />
-                  <div className="h-12 w-full rounded-lg bg-[#14532D]" />
+                  <div className="h-11 sm:h-14 w-4/5 rounded-xl bg-white/15 animate-pulse" />
+                  <div className="h-11 sm:h-14 w-3/5 rounded-xl bg-[#F5D27A]/25 animate-pulse" />
                 </div>
+                <div className="h-20 w-full max-w-2xl rounded-xl bg-white/10 animate-pulse" />
+                <div className="flex flex-wrap gap-3 pt-2">
+                  <div className="h-12 w-52 rounded-xl bg-[#D89B18]/60 animate-pulse" />
+                  <div className="h-12 w-44 rounded-xl border border-white/20 bg-white/10 animate-pulse" />
+                </div>
+              </div>
+              <div className="space-y-5 lg:col-span-5">
+                <div className="min-h-[200px] rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-sm animate-pulse" />
+                <div className="min-h-[200px] rounded-xl border border-[#E6D9B8]/60 bg-[#FFFDF7]/95 p-5 shadow-2xl animate-pulse" />
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </main>
     </div>
   );
 }

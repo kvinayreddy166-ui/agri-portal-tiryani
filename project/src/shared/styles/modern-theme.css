@@ -62,11 +62,11 @@ html[data-appearance='modern'] table td {
 
 /* App-like frosted header */
 html[data-appearance='modern'] header.sticky.top-0 {
-  background: linear-gradient(135deg, rgba(11, 59, 40, 0.94) 0%, rgba(15, 95, 60, 0.92) 100%);
+  background: linear-gradient(135deg, rgba(4, 33, 18, 0.96) 0%, rgba(10, 79, 45, 0.94) 100%);
   backdrop-filter: blur(18px) saturate(160%);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 6px 24px -16px rgba(2, 44, 34, 0.55);
+  border-bottom: 1px solid rgba(245, 210, 122, 0.25);
+  box-shadow: 0 8px 28px -14px rgba(4, 33, 18, 0.6);
 }
 
 html.dark[data-appearance='modern'] header.sticky.top-0 {
@@ -107,13 +107,13 @@ html[data-appearance='modern'] .modern-action-button {
 }
 
 html[data-appearance='modern'] .action-button-primary {
-  background: var(--mod-brand);
-  box-shadow: 0 4px 12px -4px rgba(15, 95, 60, 0.45);
+  background: linear-gradient(135deg, #0f4c29 0%, #15803d 100%);
+  box-shadow: 0 6px 16px -6px rgba(4, 33, 18, 0.5);
 }
 
 html[data-appearance='modern'] .action-button-primary:hover {
-  background: var(--mod-brand-hover);
-  box-shadow: 0 6px 16px -4px rgba(15, 95, 60, 0.55);
+  background: linear-gradient(135deg, #0b3d21 0%, #166534 100%);
+  box-shadow: 0 10px 22px -8px rgba(4, 33, 18, 0.6);
 }
 
 /* Crisp inputs & selects */
@@ -153,11 +153,12 @@ html[data-appearance='modern'] .overflow-x-auto > table {
 
 html[data-appearance='modern'] .table-scroll th,
 html[data-appearance='modern'] .overflow-x-auto > table th {
-  background: #0f5f3c;
+  background: linear-gradient(135deg, #042112 0%, #0a4f2d 100%);
   color: #f8fafc;
   font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.015em;
+  border-bottom: 2px solid rgba(216, 155, 24, 0.55);
 }
 
 html.dark[data-appearance='modern'] .table-scroll th,
