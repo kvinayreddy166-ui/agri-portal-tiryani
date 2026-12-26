@@ -8,6 +8,7 @@ import {
   CheckCircle2,
   ChevronRight,
   ClipboardCheck,
+  Code2,
   Database,
   FileCheck,
   FileText,
@@ -1230,23 +1231,76 @@ export function LandingPage() {
                       {t('Technical Expertise', 'సాంకేతిక నైపుణ్యం')}
                     </h4>
                   </div>
-                  <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+                  <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                     {[
-                      { label: 'React.js / TypeScript', icon: '⚛️' },
-                      { label: 'Supabase / PostgreSQL', icon: '🗄️' },
-                      { label: 'Vite / PWA', icon: '📱' },
-                      { label: 'Tailwind CSS', icon: '🎨' },
-                      { label: 'Cloudflare / Vercel', icon: '☁️' },
-                      { label: 'AI / LLM Integration', icon: '🤖' },
-                    ].map((skill) => (
-                      <div
-                        key={skill.label}
-                        className="flex items-center gap-2 rounded-xl border border-emerald-900/10 bg-[#f5f9f6] px-3 py-2.5 text-xs font-bold text-[#1E3328] transition hover:border-emerald-600/35 hover:bg-emerald-50"
-                      >
-                        <span>{skill.icon}</span>
-                        <span>{skill.label}</span>
-                      </div>
-                    ))}
+                      {
+                        role: 'Frontend Engineering',
+                        stack: 'React 18 · TypeScript · Tailwind CSS',
+                        icon: Code2,
+                        accent: 'emerald' as const,
+                      },
+                      {
+                        role: 'Backend & Database',
+                        stack: 'Supabase · PostgreSQL · pgvector',
+                        icon: Database,
+                        accent: 'gold' as const,
+                      },
+                      {
+                        role: 'Offline-First PWA',
+                        stack: 'Vite · Service Workers · Local Sync',
+                        icon: Smartphone,
+                        accent: 'emerald' as const,
+                      },
+                      {
+                        role: 'Cloud & Edge Infra',
+                        stack: 'Cloudflare Workers · R2 · Vercel',
+                        icon: Globe,
+                        accent: 'gold' as const,
+                      },
+                      {
+                        role: 'AI & Knowledge RAG',
+                        stack: 'LLM Pipelines · Hybrid Vector Search',
+                        icon: Sparkles,
+                        accent: 'emerald' as const,
+                      },
+                      {
+                        role: 'Document Automation',
+                        stack: 'Statutory PDFs · DOCX · Excel Exports',
+                        icon: FileCheck,
+                        accent: 'gold' as const,
+                      },
+                    ].map((skill) => {
+                      const SkillIcon = skill.icon;
+                      const isGold = skill.accent === 'gold';
+                      return (
+                        <div
+                          key={skill.role}
+                          className={`group flex items-start gap-3 rounded-xl border bg-[#f8faf8] p-3 transition hover:-translate-y-0.5 hover:bg-white hover:shadow-sm ${
+                            isGold
+                              ? 'border-[#E8D5A3]/70 hover:border-[#D89B18]/60'
+                              : 'border-emerald-900/10 hover:border-emerald-600/40'
+                          }`}
+                        >
+                          <span
+                            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg shadow-sm ${
+                              isGold
+                                ? 'bg-[#FDF6E3] text-[#9A6A14] ring-1 ring-[#D89B18]/25'
+                                : 'bg-emerald-50 text-[#0f4c29] ring-1 ring-emerald-700/15'
+                            }`}
+                          >
+                            <SkillIcon className="h-4 w-4" aria-hidden="true" />
+                          </span>
+                          <div className="min-w-0">
+                            <p className="text-xs font-extrabold text-[#112119]">
+                              {skill.role}
+                            </p>
+                            <p className="mt-0.5 text-[11px] font-medium leading-snug text-[#4B5D52]">
+                              {skill.stack}
+                            </p>
+                          </div>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
               </div>
@@ -1256,16 +1310,16 @@ export function LandingPage() {
           {/* Vision Statement */}
           <div className="relative mt-10 overflow-hidden rounded-3xl border border-[#E6D5A7] bg-gradient-to-br from-white via-[#FFFDF6] to-[#F4FBF6] p-8 shadow-[0_18px_40px_-24px_rgba(5,46,22,0.18)] sm:p-10">
             <img
-              src="/images/vision-banner.jpg"
+              src="/images/vision-banner.jpg?v=2"
               alt=""
               aria-hidden="true"
               loading="lazy"
               decoding="async"
-              className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-35"
+              className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-65"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/80 via-white/75 to-[#F4FBF6]/85"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/55 via-white/45 to-[#F4FBF6]/55"
             />
             <div className="relative mx-auto max-w-3xl text-center">
               <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#E6AA24] to-[#B77F14] text-white shadow-md">
