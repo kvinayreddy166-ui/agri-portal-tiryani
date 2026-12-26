@@ -559,15 +559,24 @@ export function LandingPage() {
           src="/images/paddy.webp"
           alt=""
           aria-hidden="true"
+          fetchPriority="high"
+          decoding="async"
           className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-45"
         />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#042112]/90 via-[#063b22]/70 to-[#042112]/55"
         />
-        {/* Ambient harvest light */}
-        <div className="landing-float-slow pointer-events-none absolute -right-24 -top-16 h-[28rem] w-[28rem] rounded-full bg-[#D89B18]/25 blur-[110px]" />
-        <div className="landing-float-slow pointer-events-none absolute -bottom-32 -left-24 h-96 w-96 rounded-full bg-emerald-400/20 blur-[110px]" style={{ animationDelay: '2.5s' }} />
+        {/* Ambient harvest light (radial-gradient avoids expensive GPU blur compositing) */}
+        <div
+          aria-hidden="true"
+          className="landing-float-slow pointer-events-none absolute -right-24 -top-16 h-[32rem] w-[32rem] rounded-full bg-[radial-gradient(circle,rgba(216,155,24,0.28)_0%,rgba(216,155,24,0.08)_45%,transparent_70%)]"
+        />
+        <div
+          aria-hidden="true"
+          className="landing-float-slow pointer-events-none absolute -bottom-32 -left-24 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle,rgba(52,211,153,0.22)_0%,rgba(52,211,153,0.06)_45%,transparent_70%)]"
+          style={{ animationDelay: '2.5s' }}
+        />
 
         <div className="relative mx-auto max-w-7xl px-4 pb-20 pt-12 sm:px-6 sm:pb-24 sm:pt-16 lg:px-8 lg:pb-28 lg:pt-20">
           <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
@@ -842,10 +851,10 @@ export function LandingPage() {
                   <img
                     src={
                       activeTab === 'officers'
-                        ? '/images/ecosystem-officers.jpg'
+                        ? '/images/ecosystem-officers.webp'
                         : activeTab === 'dealers'
-                        ? '/images/ecosystem-dealers.jpg'
-                        : '/images/ecosystem-farmers.jpg'
+                        ? '/images/ecosystem-dealers.webp'
+                        : '/images/ecosystem-farmers.webp'
                     }
                     alt=""
                     aria-hidden="true"
@@ -1017,7 +1026,7 @@ export function LandingPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#042112] via-[#063b22] to-[#0d5431] p-8 text-white shadow-[0_28px_60px_-24px_rgba(4,33,18,0.55)] sm:p-12">
             <img
-              src="/images/fertilizer-banner.jpg"
+              src="/images/fertilizer-banner.webp"
               alt=""
               aria-hidden="true"
               loading="lazy"
@@ -1028,8 +1037,8 @@ export function LandingPage() {
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#042112]/90 via-[#063b22]/70 to-[#042112]/45"
             />
-            <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-72 w-72 rounded-full bg-[#D89B18]/25 blur-[90px]" />
-            <div aria-hidden="true" className="pointer-events-none absolute -bottom-20 -left-12 h-64 w-64 rounded-full bg-emerald-400/20 blur-[90px]" />
+            <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(216,155,24,0.28)_0%,rgba(216,155,24,0.08)_45%,transparent_70%)]" />
+            <div aria-hidden="true" className="pointer-events-none absolute -bottom-20 -left-12 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(52,211,153,0.22)_0%,rgba(52,211,153,0.06)_45%,transparent_70%)]" />
             <div className="relative grid items-center gap-8 md:grid-cols-12">
               <div className="space-y-3 md:col-span-8">
                 <div className="inline-flex items-center gap-1.5 rounded-full border border-[#F5D27A]/40 bg-[#D89B18]/20 px-3.5 py-1 text-xs font-extrabold text-[#F5D27A]">
@@ -1317,7 +1326,7 @@ export function LandingPage() {
           {/* Vision Statement */}
           <div className="relative mt-10 overflow-hidden rounded-3xl border border-[#E6D5A7] bg-gradient-to-br from-white via-[#FFFDF6] to-[#F4FBF6] p-8 shadow-[0_18px_40px_-24px_rgba(5,46,22,0.18)] sm:p-10">
             <img
-              src="/images/vision-banner.jpg?v=2"
+              src="/images/vision-banner.webp"
               alt=""
               aria-hidden="true"
               loading="lazy"

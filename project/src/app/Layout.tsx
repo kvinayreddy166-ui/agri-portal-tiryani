@@ -229,7 +229,7 @@ export function Layout({ children, currentPage, onNavigate, onBack }: LayoutProp
                   onPointerMove={resetProfileIdle}
                   onPointerDown={resetProfileIdle}
                 >
-                  <div className="bg-gradient-to-r from-[#16a34a] via-[#15803d] to-[#16a34a] px-3.5 py-2.5 text-white">
+                  <div className="bg-gradient-to-r from-[#0a4f2d] via-[#0f6b3a] to-[#0a4f2d] px-3.5 py-2.5 text-white">
                     <div className="flex items-center gap-2.5">
                       <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#F5D27A] to-[#D89B18] text-xs font-black text-[#042112] ring-2 ring-white/40 shadow-sm">
                         {profileInitial}

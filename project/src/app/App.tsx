@@ -95,6 +95,41 @@ function AppContent() {
     };
   }, [user]);
 
+  // Warm up likely next-route JS chunks during browser idle time for snappier page switches
+  useEffect(() => {
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (conn?.saveData) return;
+
+    let cancelled = false;
+    const prefetchChunks = () => {
+      if (cancelled) return;
+      if (!user) {
+        void import('../features/auth/pages/Login');
+        return;
+      }
+      void import('../features/sampling-hub/pages/SmartSampling');
+      void import('../features/officers-toolkit/pages/InspectionCompliance');
+      void import('../features/officers-toolkit/pages/OfficersToolkit');
+      void import('../features/dealer-stock/pages/DealerManagement');
+      void import('../features/calculators/pages/FarmCalculators');
+    };
+
+    const requestIdle = window.requestIdleCallback;
+    if (requestIdle) {
+      const idleId = requestIdle(prefetchChunks, { timeout: 4000 });
+      return () => {
+        cancelled = true;
+        window.cancelIdleCallback?.(idleId);
+      };
+    }
+
+    const timerId = window.setTimeout(prefetchChunks, 2500);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timerId);
+    };
+  }, [user]);
+
   // Wait for hydration to complete before rendering
   useEffect(() => {
     // Signal the index.html pre-boot watchdog that the bundle executed and React

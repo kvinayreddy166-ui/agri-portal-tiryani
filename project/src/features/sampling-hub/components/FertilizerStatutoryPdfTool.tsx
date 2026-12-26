@@ -2676,7 +2676,7 @@ function PdfInput({
   if (field.key === 'manualDivision') {
     return (
       <div data-field-key={field.key}>
-        <div className="mb-1 flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wide text-slate-700 dark:text-slate-200">
+        <div className={`mb-1 flex items-center justify-between gap-2 text-[11px] font-bold tracking-wide text-slate-700 dark:text-slate-200 ${field.displayFlag ? '' : 'uppercase'}`}>
           <span>{displayLabel}</span>
         </div>
         <DivisionPicker
@@ -2734,7 +2734,7 @@ function PdfInput({
 
   return (
     <div data-field-key={field.key} data-validate-skip={field.key === 'composition' ? '' : undefined} className={field.type === 'textarea' ? 'sm:col-span-2' : ''}>
-      <div className="mb-1 flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wide text-slate-700 dark:text-slate-200">
+      <div className={`mb-1 flex items-center justify-between gap-2 text-[11px] font-bold tracking-wide text-slate-700 dark:text-slate-200 ${field.displayFlag ? '' : 'uppercase'}`}>
         <span>{displayLabel}</span>
         {field.type === 'date' && value ? (
           <DateClearButton onClick={() => onChange('')} />
