@@ -230,9 +230,14 @@ export function Layout({ children, currentPage, onNavigate, onBack }: LayoutProp
                   onPointerDown={resetProfileIdle}
                 >
                   <div className="bg-gradient-to-r from-[#16a34a] via-[#15803d] to-[#16a34a] px-3.5 py-2.5 text-white">
-                    <div className="min-w-0">
-                      <p className="truncate text-[13px] font-extrabold leading-tight text-white">{profileName}</p>
-                      <p className="mt-0.5 truncate text-[10px] font-semibold leading-tight text-[#F5D27A]">{profileRole}</p>
+                    <div className="flex items-center gap-2.5">
+                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#F5D27A] to-[#D89B18] text-xs font-black text-[#042112] ring-2 ring-white/40 shadow-sm">
+                        {profileInitial}
+                      </div>
+                      <div className="min-w-0">
+                        <p className="truncate text-[13px] font-extrabold leading-tight text-white">{profileName}</p>
+                        <p className="mt-0.5 truncate text-[10px] font-semibold leading-tight text-[#F5D27A]">{profileRole}</p>
+                      </div>
                     </div>
                   </div>
                   <div aria-hidden="true" className="h-[2px] bg-gradient-to-r from-[#0f4c29] via-[#D89B18] to-[#0f4c29]" />
