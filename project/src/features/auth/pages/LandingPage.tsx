@@ -18,7 +18,6 @@ import {
   Leaf,
   LogIn,
   MapPin,
-  Menu,
   Scale,
   ShieldCheck,
   Smartphone,
@@ -29,7 +28,6 @@ import {
   UserCheck,
   UserPlus,
   Users,
-  X,
   Zap,
   type LucideIcon,
 } from 'lucide-react';
@@ -364,16 +362,40 @@ export function LandingPage() {
               </button>
             </div>
 
-            {/* Modern menu button */}
+            {/* Premium animated menu button */}
             <div ref={menuRef} className="relative">
               <button
                 type="button"
                 onClick={() => setMenuOpen((v) => !v)}
                 aria-expanded={menuOpen}
                 aria-label={menuOpen ? t('Close menu', 'మెనూ మూసివేయండి') : t('Open menu', 'మెనూ తెరవండి')}
-                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-emerald-700 bg-gradient-to-br from-[#15803D] to-[#166534] text-white shadow-md shadow-green-600/25 transition hover:shadow-lg hover:shadow-green-600/35 active:scale-95"
+                className={`group relative flex h-8 w-8 cursor-pointer items-center justify-center overflow-hidden rounded-lg border bg-gradient-to-br from-[#0f4c29] via-[#146535] to-[#08351c] text-white transition-all duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D89B18] focus-visible:ring-offset-2 active:scale-95 ${
+                  menuOpen
+                    ? 'border-[#D89B18]/80 ring-2 ring-[#D89B18]/30 shadow-[0_6px_18px_-5px_rgba(4,33,18,0.55),inset_0_1px_0_rgba(255,255,255,0.22)]'
+                    : 'border-emerald-900/60 ring-1 ring-[#D89B18]/40 shadow-[0_3px_10px_-3px_rgba(4,33,18,0.4),inset_0_1px_0_rgba(255,255,255,0.2)] hover:-translate-y-0.5 hover:border-[#D89B18]/70 hover:ring-[#D89B18]/60 hover:shadow-[0_8px_20px_-5px_rgba(4,33,18,0.5),inset_0_1px_0_rgba(255,255,255,0.28)]'
+                }`}
               >
-                {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/15 to-transparent"
+                />
+                <span className="relative flex h-[12px] w-4 flex-col items-end justify-between" aria-hidden="true">
+                  <span
+                    className={`h-[2px] rounded-full bg-white transition-all duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)] origin-center ${
+                      menuOpen ? 'w-4 translate-y-[5px] rotate-45 bg-[#F5D27A]' : 'w-4'
+                    }`}
+                  />
+                  <span
+                    className={`h-[2px] rounded-full transition-all duration-200 ease-out ${
+                      menuOpen ? 'w-0 opacity-0 bg-[#F5D27A]' : 'w-2.5 bg-[#F5D27A] group-hover:w-4'
+                    }`}
+                  />
+                  <span
+                    className={`h-[2px] rounded-full bg-white transition-all duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)] origin-center ${
+                      menuOpen ? 'w-4 -translate-y-[5px] -rotate-45 bg-[#F5D27A]' : 'w-3 group-hover:w-4'
+                    }`}
+                  />
+                </span>
               </button>
 
               {menuOpen && (
@@ -529,13 +551,6 @@ export function LandingPage() {
                         <ChevronRight className="h-4 w-4 shrink-0 text-slate-400 transition-all duration-150 group-hover:translate-x-0.5 group-hover:text-[#15803D]" />
                       </a>
                     </div>
-                  </div>
-
-                  {/* Deep Forest Brand Strip */}
-                  <div className="flex items-center justify-center gap-2 bg-[#042112] px-4 py-2.5">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#F5D27A]" />
-                    <span className="text-[11px] font-extrabold tracking-[0.18em] text-white">AGRONIX</span>
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#F5D27A]" />
                   </div>
                 </div>
               )}

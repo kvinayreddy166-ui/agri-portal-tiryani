@@ -22,6 +22,7 @@ import {
 import { ToastContainer, useToast } from '../../../shared/components/ui/Toast';
 import { createOpenDownloadAction } from '../../documents/lib/documentActions';
 import { ConfirmDialog } from '../../../shared/components/ui/ConfirmDialog';
+import { ActionButton as SharedActionButton } from '../../../shared/components/ui/DesignSystem';
 import { DateClearButton } from '../../../shared/components/ui/DateInput';
 import { FilePreviewModal } from '../../../shared/components/ui/FilePreviewModal';
 import {
@@ -442,6 +443,7 @@ export function PesticideStatutoryPdfTool({ onClose }: { onClose: () => void }) 
   const [sampleDrawingMandals, setSampleDrawingMandals] = useState<string[]>([]);
   const { toasts, removeToast, showSuccess, showInfo, showReset, showSaved, showDeleted, showLoaded } = useToast();
   const [confirmAction, setConfirmAction] = useState<{ title: string; message?: string; action: () => void } | null>(null);
+  const [resetSpinKey, setResetSpinKey] = useState(0);
   const sections = useMemo(() => fieldSections, []);
   const documentValues = useMemo(() => {
     if (!isAssistantDirectorOfAgriculture(values.designation)) return values;
@@ -763,6 +765,7 @@ export function PesticideStatutoryPdfTool({ onClose }: { onClose: () => void }) 
         safeStorage.removeItem(STORAGE_KEY);
         setSelectedDraftName('');
         setPreviewError(null);
+        setResetSpinKey((key) => key + 1);
         showReset('Draft Reset Successfully', 'All entered data has been cleared successfully.', 4000);
       },
     });
@@ -1163,15 +1166,10 @@ export function PesticideStatutoryPdfTool({ onClose }: { onClose: () => void }) 
                 </div>
                 <p className="text-xs font-semibold text-emerald-800 dark:text-emerald-300">Saved Drafts</p>
               </div>
-              <button
-                type="button"
-                onClick={resetDraft}
-                className="inline-flex shrink-0 items-center justify-center gap-1 rounded-lg border border-slate-500/80 bg-slate-600 px-2.5 py-1 text-[11px] font-bold text-white shadow-sm transition hover:border-slate-700 hover:bg-slate-700"
-                title="Reset draft"
-              >
-                <RotateCcw className="h-3 w-3" />
-                <span>Reset</span>
-              </button>
+              <SharedActionButton tone="secondary" size="sm" onClick={resetDraft} className="text-red-600 dark:text-red-300" title="Reset draft">
+                <RotateCcw key={resetSpinKey} className="h-3.5 w-3.5 reset-ccw-spin" aria-hidden="true" />
+                Reset
+              </SharedActionButton>
             </div>
             {savedDrafts.length === 0 ? (
               <div className="flex flex-wrap items-center justify-between gap-2">
