@@ -145,11 +145,7 @@ export function Layout({ children, currentPage, onNavigate, onBack }: LayoutProp
             <button
               type="button"
               onClick={toggleSidebar}
-              className={`group relative flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border shadow-sm backdrop-blur-sm transition-all duration-200 focus:outline-none focus-visible:ring-4 focus-visible:ring-white/30 active:scale-90 ${
-                sidebarOpen
-                  ? 'border-white/40 bg-white text-emerald-800 shadow-md'
-                  : 'border-white/15 bg-white/10 text-white hover:border-white/30 hover:bg-white/20'
-              }`}
+              className="group relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-transparent text-white transition-transform duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 active:scale-90"
               aria-label={sidebarOpen ? t('Close menu', 'మెనూ మూసివేయండి') : t('Open menu', 'మెనూ తెరవండి')}
               aria-expanded={sidebarOpen}
             >
@@ -233,15 +229,10 @@ export function Layout({ children, currentPage, onNavigate, onBack }: LayoutProp
                   onPointerMove={resetProfileIdle}
                   onPointerDown={resetProfileIdle}
                 >
-                  <div className="bg-gradient-to-br from-[#042112] via-[#063b22] to-[#0a4f2d] px-4 py-3.5 text-white">
-                    <div className="flex items-center gap-3">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#E6AA24] to-[#B77F14] text-sm font-black text-[#042112] ring-2 ring-[#F5D27A]/50 shadow-sm">
-                        {profileInitial}
-                      </div>
-                      <div className="min-w-0">
-                        <p className="truncate text-sm font-extrabold text-white">{profileName}</p>
-                        <p className="truncate text-[11px] font-semibold text-[#F5D27A]">{profileRole}</p>
-                      </div>
+                  <div className="bg-gradient-to-r from-[#16a34a] via-[#15803d] to-[#16a34a] px-3.5 py-2.5 text-white">
+                    <div className="min-w-0">
+                      <p className="truncate text-[13px] font-extrabold leading-tight text-white">{profileName}</p>
+                      <p className="mt-0.5 truncate text-[10px] font-semibold leading-tight text-[#F5D27A]">{profileRole}</p>
                     </div>
                   </div>
                   <div aria-hidden="true" className="h-[2px] bg-gradient-to-r from-[#0f4c29] via-[#D89B18] to-[#0f4c29]" />
@@ -355,7 +346,7 @@ export function Layout({ children, currentPage, onNavigate, onBack }: LayoutProp
             <button
               type="button"
               onClick={sidebarOverlay.closeOverlay}
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/10 transition hover:bg-white/20 focus:outline-none focus:ring-4 focus:ring-white/25"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-transparent text-white transition-transform duration-200 hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 active:scale-90"
               aria-label={t('Close menu', 'మెనూ మూసివేయండి')}
             >
               <X className="h-4 w-4" />
@@ -423,7 +414,7 @@ export function Layout({ children, currentPage, onNavigate, onBack }: LayoutProp
               className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition ${
                 currentPage === 'settings'
                   ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
-                  : 'text-slate-400 hover:bg-emerald-50 hover:text-emerald-700 dark:text-slate-500 dark:hover:bg-slate-800 dark:hover:text-emerald-300'
+                  : 'text-emerald-600 hover:bg-emerald-50 hover:text-emerald-700 dark:text-emerald-400 dark:hover:bg-emerald-950/40 dark:hover:text-emerald-300'
               }`}
               title={t('Settings', 'సెట్టింగులు')}
               aria-label={t('Settings', 'సెట్టింగులు')}
