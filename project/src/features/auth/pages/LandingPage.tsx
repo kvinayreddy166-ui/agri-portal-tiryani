@@ -338,17 +338,17 @@ export function LandingPage() {
             <div
               role="group"
               aria-label={language === 'en' ? 'Swap to Telugu' : 'Swap to English'}
-              className="relative flex h-8 items-center rounded-full border border-emerald-700/30 bg-emerald-50/90 p-0.5 shadow-sm"
+              className="relative flex h-7 items-center rounded-full border border-emerald-700/30 bg-emerald-50/90 p-0.5 shadow-sm"
             >
               <span
                 aria-hidden="true"
-                className={`absolute left-0.5 top-0.5 h-7 w-[calc(50%-2px)] rounded-full bg-gradient-to-r from-[#15803D] to-[#0f4c29] shadow-md ring-1 ring-[#D89B18]/60 transition-transform duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)] ${language === 'te' ? 'translate-x-[calc(100%+0px)]' : 'translate-x-0'}`}
+                className={`absolute left-0.5 top-0.5 h-6 w-[calc(50%-2px)] rounded-full bg-gradient-to-r from-[#15803D] to-[#0f4c29] shadow-md ring-1 ring-[#D89B18]/60 transition-transform duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)] ${language === 'te' ? 'translate-x-[calc(100%+0px)]' : 'translate-x-0'}`}
               />
               <button
                 type="button"
                 onClick={() => language !== 'en' && toggleLanguage()}
                 aria-pressed={language === 'en'}
-                className={`relative z-10 flex h-7 w-9 items-center justify-center rounded-full text-[11px] font-black transition-colors duration-200 ${language === 'en' ? 'text-white' : 'text-[#4B5D52] hover:text-[#112119]'}`}
+                className={`relative z-10 flex h-6 w-7 items-center justify-center rounded-full text-[10px] font-black transition-colors duration-200 ${language === 'en' ? 'text-white' : 'text-[#4B5D52] hover:text-[#112119]'}`}
               >
                 EN
               </button>
@@ -356,7 +356,7 @@ export function LandingPage() {
                 type="button"
                 onClick={() => language !== 'te' && toggleLanguage()}
                 aria-pressed={language === 'te'}
-                className={`relative z-10 flex h-7 w-9 items-center justify-center rounded-full text-[11px] font-black transition-colors duration-200 ${language === 'te' ? 'text-white' : 'text-[#4B5D52] hover:text-[#112119]'}`}
+                className={`relative z-10 flex h-6 w-7 items-center justify-center rounded-full text-[10px] font-black transition-colors duration-200 ${language === 'te' ? 'text-white' : 'text-[#4B5D52] hover:text-[#112119]'}`}
               >
                 తె
               </button>
@@ -369,30 +369,22 @@ export function LandingPage() {
                 onClick={() => setMenuOpen((v) => !v)}
                 aria-expanded={menuOpen}
                 aria-label={menuOpen ? t('Close menu', 'మెనూ మూసివేయండి') : t('Open menu', 'మెనూ తెరవండి')}
-                className={`group relative flex h-8 w-8 cursor-pointer items-center justify-center overflow-hidden rounded-lg border bg-gradient-to-br from-[#0f4c29] via-[#146535] to-[#08351c] text-white transition-all duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D89B18] focus-visible:ring-offset-2 active:scale-95 ${
-                  menuOpen
-                    ? 'border-[#D89B18]/80 ring-2 ring-[#D89B18]/30 shadow-[0_6px_18px_-5px_rgba(4,33,18,0.55),inset_0_1px_0_rgba(255,255,255,0.22)]'
-                    : 'border-emerald-900/60 ring-1 ring-[#D89B18]/40 shadow-[0_3px_10px_-3px_rgba(4,33,18,0.4),inset_0_1px_0_rgba(255,255,255,0.2)] hover:-translate-y-0.5 hover:border-[#D89B18]/70 hover:ring-[#D89B18]/60 hover:shadow-[0_8px_20px_-5px_rgba(4,33,18,0.5),inset_0_1px_0_rgba(255,255,255,0.28)]'
-                }`}
+                className="group relative flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg bg-transparent transition-transform duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D89B18] focus-visible:ring-offset-2 active:scale-90"
               >
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/15 to-transparent"
-                />
-                <span className="relative flex h-[12px] w-4 flex-col items-end justify-between" aria-hidden="true">
+                <span className="relative flex h-[13px] w-[18px] flex-col items-end justify-between" aria-hidden="true">
                   <span
-                    className={`h-[2px] rounded-full bg-white transition-all duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)] origin-center ${
-                      menuOpen ? 'w-4 translate-y-[5px] rotate-45 bg-[#F5D27A]' : 'w-4'
+                    className={`h-[2.5px] rounded-full transition-all duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)] origin-center ${
+                      menuOpen ? 'w-[18px] translate-y-[5.25px] rotate-45 bg-[#0f4c29]' : 'w-[18px] bg-[#0f4c29]'
                     }`}
                   />
                   <span
-                    className={`h-[2px] rounded-full transition-all duration-200 ease-out ${
-                      menuOpen ? 'w-0 opacity-0 bg-[#F5D27A]' : 'w-2.5 bg-[#F5D27A] group-hover:w-4'
+                    className={`h-[2.5px] rounded-full transition-all duration-200 ease-out ${
+                      menuOpen ? 'w-0 opacity-0 bg-[#D89B18]' : 'w-3 bg-[#D89B18] group-hover:w-[18px]'
                     }`}
                   />
                   <span
-                    className={`h-[2px] rounded-full bg-white transition-all duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)] origin-center ${
-                      menuOpen ? 'w-4 -translate-y-[5px] -rotate-45 bg-[#F5D27A]' : 'w-3 group-hover:w-4'
+                    className={`h-[2.5px] rounded-full transition-all duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)] origin-center ${
+                      menuOpen ? 'w-[18px] -translate-y-[5.25px] -rotate-45 bg-[#0f4c29]' : 'w-[14px] bg-[#0f4c29] group-hover:w-[18px]'
                     }`}
                   />
                 </span>
@@ -1086,9 +1078,9 @@ export function LandingPage() {
             </p>
           </div>
 
-          <div className="mt-12 grid gap-8 lg:grid-cols-12">
+          <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:items-stretch">
             {/* Left Column: Profile Overview */}
-            <div className="space-y-6 lg:col-span-5">
+            <div className="flex flex-col gap-6 lg:col-span-5">
               {/* Profile Card */}
               <div className="overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-[0_18px_40px_-22px_rgba(5,46,22,0.2)]">
                 <div className="bg-gradient-to-br from-[#042112] via-[#063b22] to-[#0a4f2d] p-6 text-white sm:p-7">
@@ -1141,7 +1133,7 @@ export function LandingPage() {
               </div>
 
               {/* Philosophy Card */}
-              <div className="rounded-2xl border border-[#E8D5A3] bg-[#FDF8EC] p-6 shadow-sm">
+              <div className="flex-1 rounded-2xl border border-[#E8D5A3] bg-[#FDF8EC] p-6 shadow-sm">
                 <h4 className="font-[var(--font-stylish)] text-sm font-extrabold text-[#734C08]">
                   {t('Professional Philosophy', 'వృత్తిపరమైన దృక్పథం')}
                 </h4>
@@ -1155,8 +1147,8 @@ export function LandingPage() {
             </div>
 
             {/* Right Column: Journey Timeline */}
-            <div className="lg:col-span-7">
-              <div className="space-y-5">
+            <div className="flex flex-col lg:col-span-7">
+              <div className="flex flex-1 flex-col gap-5">
                 {/* Academic Journey */}
                 <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
                   <div className="mb-4 flex items-center gap-2.5">
@@ -1196,7 +1188,7 @@ export function LandingPage() {
                 </div>
 
                 {/* Career Timeline */}
-                <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
+                <div className="flex-1 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
                   <div className="mb-4 flex items-center gap-2.5">
                     <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#E6AA24] to-[#B77F14] text-white shadow-sm">
                       <Briefcase className="h-4 w-4" />
@@ -1235,89 +1227,89 @@ export function LandingPage() {
                     </div>
                   </div>
                 </div>
+              </div>
+            </div>
 
-                {/* Technical Skills */}
-                <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
-                  <div className="mb-4 flex items-center gap-2.5">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#166534] to-[#0a4f2d] text-white shadow-sm">
-                      <Zap className="h-4 w-4" />
-                    </div>
-                    <h4 className="font-[var(--font-stylish)] text-sm font-extrabold text-[#112119]">
-                      {t('Technical Expertise', 'సాంకేతిక నైపుణ్యం')}
-                    </h4>
-                  </div>
-                  <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                    {[
-                      {
-                        role: 'Frontend Engineering',
-                        stack: 'React 18 · TypeScript · Tailwind CSS',
-                        icon: Code2,
-                        accent: 'emerald' as const,
-                      },
-                      {
-                        role: 'Backend & Database',
-                        stack: 'Supabase · PostgreSQL · pgvector',
-                        icon: Database,
-                        accent: 'gold' as const,
-                      },
-                      {
-                        role: 'Offline-First PWA',
-                        stack: 'Vite · Service Workers · Local Sync',
-                        icon: Smartphone,
-                        accent: 'emerald' as const,
-                      },
-                      {
-                        role: 'Cloud & Edge Infra',
-                        stack: 'Cloudflare Workers · R2 · Vercel',
-                        icon: Globe,
-                        accent: 'gold' as const,
-                      },
-                      {
-                        role: 'AI & Knowledge RAG',
-                        stack: 'LLM Pipelines · Hybrid Vector Search',
-                        icon: Sparkles,
-                        accent: 'emerald' as const,
-                      },
-                      {
-                        role: 'Document Automation',
-                        stack: 'Statutory PDFs · DOCX · Excel Exports',
-                        icon: FileCheck,
-                        accent: 'gold' as const,
-                      },
-                    ].map((skill) => {
-                      const SkillIcon = skill.icon;
-                      const isGold = skill.accent === 'gold';
-                      return (
-                        <div
-                          key={skill.role}
-                          className={`group flex items-start gap-3 rounded-xl border bg-[#f8faf8] p-3 transition hover:-translate-y-0.5 hover:bg-white hover:shadow-sm ${
-                            isGold
-                              ? 'border-[#E8D5A3]/70 hover:border-[#D89B18]/60'
-                              : 'border-emerald-900/10 hover:border-emerald-600/40'
-                          }`}
-                        >
-                          <span
-                            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg shadow-sm ${
-                              isGold
-                                ? 'bg-[#FDF6E3] text-[#9A6A14] ring-1 ring-[#D89B18]/25'
-                                : 'bg-emerald-50 text-[#0f4c29] ring-1 ring-emerald-700/15'
-                            }`}
-                          >
-                            <SkillIcon className="h-4 w-4" aria-hidden="true" />
-                          </span>
-                          <div className="min-w-0">
-                            <p className="text-xs font-extrabold text-[#112119]">
-                              {skill.role}
-                            </p>
-                            <p className="mt-0.5 text-[11px] font-medium leading-snug text-[#4B5D52]">
-                              {skill.stack}
-                            </p>
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
+            {/* Technical Skills — Full Width */}
+            <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm lg:col-span-12">
+              <div className="mb-4 flex items-center gap-2.5">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#166534] to-[#0a4f2d] text-white shadow-sm">
+                  <Zap className="h-4 w-4" />
                 </div>
+                <h4 className="font-[var(--font-stylish)] text-sm font-extrabold text-[#112119]">
+                  {t('Technical Expertise', 'సాంకేతిక నైపుణ్యం')}
+                </h4>
+              </div>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {[
+                  {
+                    role: 'Frontend Engineering',
+                    stack: 'React 18 · TypeScript · Tailwind CSS',
+                    icon: Code2,
+                    accent: 'emerald' as const,
+                  },
+                  {
+                    role: 'Backend & Database',
+                    stack: 'Supabase · PostgreSQL · pgvector',
+                    icon: Database,
+                    accent: 'gold' as const,
+                  },
+                  {
+                    role: 'Offline-First PWA',
+                    stack: 'Vite · Service Workers · Local Sync',
+                    icon: Smartphone,
+                    accent: 'emerald' as const,
+                  },
+                  {
+                    role: 'Cloud & Edge Infra',
+                    stack: 'Cloudflare Workers · R2 · Vercel',
+                    icon: Globe,
+                    accent: 'gold' as const,
+                  },
+                  {
+                    role: 'AI & Knowledge RAG',
+                    stack: 'LLM Pipelines · Hybrid Vector Search',
+                    icon: Sparkles,
+                    accent: 'emerald' as const,
+                  },
+                  {
+                    role: 'Document Automation',
+                    stack: 'Statutory PDFs · DOCX · Excel Exports',
+                    icon: FileCheck,
+                    accent: 'gold' as const,
+                  },
+                ].map((skill) => {
+                  const SkillIcon = skill.icon;
+                  const isGold = skill.accent === 'gold';
+                  return (
+                    <div
+                      key={skill.role}
+                      className={`group flex items-start gap-3 rounded-xl border bg-[#f8faf8] p-3.5 transition hover:-translate-y-0.5 hover:bg-white hover:shadow-sm ${
+                        isGold
+                          ? 'border-[#E8D5A3]/70 hover:border-[#D89B18]/60'
+                          : 'border-emerald-900/10 hover:border-emerald-600/40'
+                      }`}
+                    >
+                      <span
+                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg shadow-sm ${
+                          isGold
+                            ? 'bg-[#FDF6E3] text-[#9A6A14] ring-1 ring-[#D89B18]/25'
+                            : 'bg-emerald-50 text-[#0f4c29] ring-1 ring-emerald-700/15'
+                        }`}
+                      >
+                        <SkillIcon className="h-4 w-4" aria-hidden="true" />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="text-xs font-extrabold text-[#112119]">
+                          {skill.role}
+                        </p>
+                        <p className="mt-0.5 text-[11px] font-medium leading-snug text-[#4B5D52]">
+                          {skill.stack}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </div>
