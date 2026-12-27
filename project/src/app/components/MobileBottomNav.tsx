@@ -6,6 +6,7 @@ interface MobileBottomNavProps {
   currentPage: string;
   onNavigate: (page: string) => void;
   isAdminUser?: boolean;
+  sidebarOpenDesktop?: boolean;
 }
 
 const ENFORCEMENT_PAGES = new Set([
@@ -32,7 +33,7 @@ function activeTabFor(page: string): TabId {
   return 'more';
 }
 
-export function MobileBottomNav({ currentPage, onNavigate, isAdminUser = false }: MobileBottomNavProps) {
+export function MobileBottomNav({ currentPage, onNavigate, isAdminUser = false, sidebarOpenDesktop = true }: MobileBottomNavProps) {
   const { t } = useLanguage();
   const active = activeTabFor(currentPage);
 
@@ -46,7 +47,9 @@ export function MobileBottomNav({ currentPage, onNavigate, isAdminUser = false }
 
   return (
     <nav
-      className="pointer-events-none fixed inset-x-0 bottom-0 z-40 px-3 pb-[calc(0.5rem+env(safe-area-inset-bottom))]"
+      className={`pointer-events-none fixed inset-x-0 bottom-0 z-40 px-3 pb-[calc(0.5rem+env(safe-area-inset-bottom))] lg:transition-[padding] lg:duration-300 lg:ease-[cubic-bezier(0.32,0.72,0,1)] ${
+        sidebarOpenDesktop ? 'lg:pl-72' : 'lg:pl-0'
+      }`}
       aria-label={t('Primary navigation', 'ప్రాథమిక నావిగేషన్')}
       style={{ WebkitTapHighlightColor: 'transparent' }}
     >

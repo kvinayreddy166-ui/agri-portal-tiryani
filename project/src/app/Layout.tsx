@@ -26,6 +26,7 @@ interface LayoutProps {
 
 export function Layout({ children, currentPage, onNavigate, onBack }: LayoutProps) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [desktopSidebarOpen, setDesktopSidebarOpen] = useState(true);
   const [profileOpen, setProfileOpen] = useState(false);
   const sidebarOverlay = useBackButtonOverlay('app-sidebar', () => setSidebarOpen(false));
   const profileOverlay = useBackButtonOverlay('profile-menu', () => setProfileOpen(false));
@@ -96,13 +97,27 @@ export function Layout({ children, currentPage, onNavigate, onBack }: LayoutProp
     onNavigate(page, { replace: replaceOverlayEntry });
   };
 
+  const isDesktopViewport = () => typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches;
+
   const toggleSidebar = () => {
+    if (isDesktopViewport()) {
+      setDesktopSidebarOpen((open) => !open);
+      return;
+    }
     if (sidebarOpen) {
       sidebarOverlay.closeOverlay();
       return;
     }
     sidebarOverlay.pushOverlay();
     setSidebarOpen(true);
+  };
+
+  const closeSidebar = () => {
+    if (isDesktopViewport()) {
+      setDesktopSidebarOpen(false);
+      return;
+    }
+    sidebarOverlay.closeOverlay();
   };
 
   const toggleProfile = () => {
@@ -138,14 +153,20 @@ export function Layout({ children, currentPage, onNavigate, onBack }: LayoutProp
   return (
     <div className="min-h-screen bg-[#f2f7f3] dark:bg-slate-950">
       <OfficerProfileAutofill />
-      <header className="sticky top-0 z-50 border-b border-emerald-950/30 bg-gradient-to-r from-[#042112] via-[#063b22] to-[#0a4f2d] text-white shadow-[0_8px_28px_-12px_rgba(4,33,18,0.55)] transform-gpu">
+      <header
+        className={`sticky top-0 z-40 border-b border-emerald-950/30 bg-gradient-to-r from-[#042112] via-[#063b22] to-[#0a4f2d] text-white shadow-[0_8px_28px_-12px_rgba(4,33,18,0.55)] transform-gpu lg:transition-[margin] lg:duration-300 lg:ease-[cubic-bezier(0.32,0.72,0,1)] ${
+          desktopSidebarOpen ? 'lg:ml-72' : 'lg:ml-0'
+        }`}
+      >
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-[#F5D27A]/80 to-transparent" />
-        <div className="relative flex min-w-0 items-center justify-between gap-2 px-4 pb-2.5 pt-[max(0.625rem,env(safe-area-inset-top))] sm:px-5 lg:px-6">
+        <div className="relative flex min-w-0 items-center justify-between gap-2 px-4 pb-2.5 pt-[max(0.625rem,env(safe-area-inset-top))] sm:px-5 lg:h-16 lg:px-6 lg:py-0">
           <div className="flex min-w-0 flex-1 items-center gap-2">
             <button
               type="button"
               onClick={toggleSidebar}
-              className="group relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-transparent text-white transition-transform duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 active:scale-90"
+              className={`group relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-transparent text-white transition-transform duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 active:scale-90 ${
+                desktopSidebarOpen ? 'lg:hidden' : 'lg:flex'
+              }`}
               aria-label={sidebarOpen ? t('Close menu', 'మెనూ మూసివేయండి') : t('Open menu', 'మెనూ తెరవండి')}
               aria-expanded={sidebarOpen}
             >
@@ -168,7 +189,7 @@ export function Layout({ children, currentPage, onNavigate, onBack }: LayoutProp
               </span>
             </button>
 
-            <div className="flex min-w-0 items-center gap-2">
+            <div className={`flex min-w-0 items-center gap-2 ${desktopSidebarOpen ? 'lg:hidden' : 'lg:flex'}`}>
               {!hidePortalLogo && !user && <PortalLogo size="xs" />}
               <div className="min-w-0">
                 <h1 className="truncate text-sm font-black tracking-tight sm:text-base text-[#F5D27A] font-[var(--font-stylish)]">
@@ -327,30 +348,30 @@ export function Layout({ children, currentPage, onNavigate, onBack }: LayoutProp
 
       {sidebarOpen && (
         <div
-          className="animate-overlay-in fixed inset-0 z-40 bg-slate-950/55 backdrop-blur-[3px]"
+          className="animate-overlay-in fixed inset-0 z-40 bg-slate-950/55 backdrop-blur-[3px] lg:hidden"
           onClick={sidebarOverlay.closeOverlay}
           aria-hidden
         />
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-80 max-w-[86vw] flex-col overflow-hidden rounded-r-3xl border-r border-emerald-100 bg-white text-slate-900 shadow-2xl shadow-slate-950/25 transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] dark:border-slate-800 dark:bg-slate-950 dark:text-white ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-80 max-w-[86vw] flex-col overflow-hidden rounded-r-3xl border-r border-emerald-100 bg-white text-slate-900 shadow-2xl shadow-slate-950/25 transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] dark:border-slate-800 dark:bg-slate-950 dark:text-white lg:z-50 lg:w-72 lg:max-w-none lg:rounded-none lg:shadow-none ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
-        }`}
+        } ${desktopSidebarOpen ? 'lg:translate-x-0' : 'lg:-translate-x-full'}`}
       >
-        <div className="relative border-b border-emerald-950/30 bg-gradient-to-br from-[#042112] via-[#063b22] to-[#0a4f2d] px-3.5 pb-3.5 pt-[calc(1rem_+_env(safe-area-inset-top))] text-white dark:border-slate-800">
+        <div className="relative border-b border-emerald-950/30 bg-gradient-to-br from-[#042112] via-[#063b22] to-[#0a4f2d] px-3.5 pb-3.5 pt-[calc(1rem_+_env(safe-area-inset-top))] text-white dark:border-slate-800 lg:flex lg:h-16 lg:items-center lg:px-3 lg:py-0">
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-[#F5D27A]/80 to-transparent" />
-          <div className="flex items-center justify-between gap-3">
+          <div className="flex w-full items-center justify-between gap-2">
             <div className="flex min-w-0 items-center gap-2.5">
               <PortalLogo size="sm" />
               <div className="min-w-0">
                 <h2 className="truncate text-base font-black tracking-tight text-gold-300 font-[var(--font-stylish)]">{t('Agronix', 'తిర్యాని')}</h2>
-                <p className="truncate text-[11px] font-semibold text-emerald-100">{t('Information Management System', 'సమాచార నిర్వహణ వ్యవస్థ')}</p>
+                <p className="truncate text-[11px] font-semibold text-emerald-100 lg:text-[10.5px]">{t('Information Management System', 'సమాచార నిర్వహణ వ్యవస్థ')}</p>
               </div>
             </div>
             <button
               type="button"
-              onClick={sidebarOverlay.closeOverlay}
+              onClick={closeSidebar}
               className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-transparent text-white transition-transform duration-200 hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 active:scale-90"
               aria-label={t('Close menu', 'మెనూ మూసివేయండి')}
             >
@@ -439,7 +460,11 @@ export function Layout({ children, currentPage, onNavigate, onBack }: LayoutProp
         </div>
       </aside>
 
-      <main className="min-h-[calc(100vh-3rem)] max-w-full overflow-x-hidden pb-20">
+      <main
+        className={`min-h-[calc(100vh-3rem)] max-w-full overflow-x-hidden pb-20 lg:transition-[padding] lg:duration-300 lg:ease-[cubic-bezier(0.32,0.72,0,1)] ${
+          desktopSidebarOpen ? 'lg:pl-72' : 'lg:pl-0'
+        }`}
+      >
         <div className="mx-auto w-full max-w-7xl overflow-x-hidden p-3 sm:p-4 md:p-5 lg:p-6">
           {currentPage !== 'dashboard' && currentPage !== 'dealer-portal' && (
             <div className="mb-4 flex items-center gap-2">
@@ -487,7 +512,12 @@ export function Layout({ children, currentPage, onNavigate, onBack }: LayoutProp
       </main>
 
       {!isDealerUser && (
-        <MobileBottomNav currentPage={currentPage} onNavigate={(page) => handleNavigation(page)} isAdminUser={isAdminUser} />
+        <MobileBottomNav
+          currentPage={currentPage}
+          onNavigate={(page) => handleNavigation(page)}
+          isAdminUser={isAdminUser}
+          sidebarOpenDesktop={desktopSidebarOpen}
+        />
       )}
 
       <ConfirmDialog

@@ -215,29 +215,14 @@ function AppContent() {
       if (backEvent.defaultPrevented) return;
     }
     if (!confirmDiscardIfDirty()) return;
-    const state = window.history.state as { idx?: number; from?: string } | null;
-    // Prefer the actual previous in-app page recorded during navigation so
-    // back behaves like an immediate back for every user role.
-    const fromPage = state?.from;
-    if (fromPage && fromPage !== currentPage && validPages.has(fromPage)) {
-      // Navigate directly (not via navigateToPage) to avoid a second
-      // dirty-check prompt - handleBack already confirmed above.
-      setCurrentPage(fromPage);
-      navigate(pageToPath(fromPage), {
-        state: { tiryaniPage: fromPage, from: currentPage },
-      });
+    const state = window.history.state as { idx?: number } | null;
+    if (typeof state?.idx === 'number' && state.idx > 0) {
+      navigate(-1);
       return;
-    }
-    if (isAdminUser || isTestUser) {
-      const idx = state?.idx;
-      if (typeof idx === 'number' && idx > 0) {
-        navigate(-1);
-        return;
-      }
     }
     const fallbackPage = getPageBackFallback(currentPage, isDealerUser, !!user);
     navigate(pageToPath(fallbackPage), { replace: true });
-  }, [currentPage, isAdminUser, isTestUser, isDealerUser, user, navigate, validPages]);
+  }, [currentPage, isDealerUser, user, navigate]);
 
   useEffect(() => {
     const nextPage = getPageFromLocation();
