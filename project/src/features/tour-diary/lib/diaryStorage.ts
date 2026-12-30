@@ -1,6 +1,8 @@
 // IndexedDB storage service for Tour Diary records
 // This service handles local storage of completed/saved diary records and drafts using IndexedDB
 
+import type { DateStatusOverride, TourJourney } from '../types/tourDiaryTypes';
+
 const DB_NAME = 'agronix-local';
 const DB_VERSION = 2; // Unified database version
 const STORE_NAME = 'tour-diaries';
@@ -19,8 +21,8 @@ export interface SavedDiaryRecord {
   opening_meter: number;
   closing_meter: number | null;
   total_km: number;
-  journeys: any[];
-  dateStatusOverrides: Record<string, any>;
+  journeys: TourJourney[];
+  dateStatusOverrides: Record<string, DateStatusOverride>;
   dateRemarks: Record<string, string>;
   status: 'SAVED';
   createdAt: string;
@@ -42,8 +44,8 @@ export interface DraftRecord {
   year: number;
   month: number;
   opening_meter: number;
-  journeys: any[];
-  dateStatusOverrides: Record<string, any>;
+  journeys: TourJourney[];
+  dateStatusOverrides: Record<string, DateStatusOverride>;
   dateRemarks: Record<string, string>;
   status: 'DRAFT';
   totalEntries?: number; // Number of journey entries

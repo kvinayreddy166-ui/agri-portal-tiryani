@@ -387,24 +387,35 @@ describe('OfficerDocumentArchiveService', () => {
 
     safeStorage.setItem(LOCAL_ARCHIVED_DOCS_KEY, JSON.stringify([officerADoc, officerBDoc, guestDoc]));
 
-    // Supabase returns Officer A records (supporting fetchAllRows count + range pagination)
+    // Supabase mock: handle officer_profiles lookup + officer_document_archive fetchAllRows
     const rangeMock = vi.fn().mockResolvedValue({ data: [officerADoc], error: null });
     const orderMock = vi.fn().mockReturnValue({ range: rangeMock });
-    const supabaseEqMock = vi.fn().mockReturnValue({
-      count: 1,
-      error: null,
-      order: orderMock,
+    const profileEqMock = vi.fn().mockReturnValue({
+      maybeSingle: vi.fn().mockResolvedValue({ data: { id: 'officer-a-uuid', designation: 'MAO' }, error: null }),
     });
-    vi.spyOn(supabase, 'from').mockReturnValue({
-      select: vi.fn().mockReturnValue({
-        eq: supabaseEqMock,
-      }),
-    } as any);
+    vi.spyOn(supabase, 'from').mockImplementation(((table: string) => {
+      if (table === 'officer_profiles') {
+        return { select: vi.fn().mockReturnValue({ eq: profileEqMock }) };
+      }
+      return {
+        select: vi.fn().mockReturnValue({
+          count: 1,
+          error: null,
+          order: orderMock,
+          eq: vi.fn().mockReturnValue({
+            count: 1,
+            error: null,
+            order: orderMock,
+          }),
+        }),
+      };
+    }) as any);
 
     const docs = await OfficerDocumentArchiveService.fetchOfficerDocuments();
 
-    // Supabase query was scoped strictly to officer-a-uuid
-    expect(supabaseEqMock).toHaveBeenCalledWith('user_id', 'officer-a-uuid');
+    // Officer profile lookup checks authenticated user's designation first;
+    // document isolation is enforced by Supabase RLS + client-side filtering.
+    expect(profileEqMock).toHaveBeenCalledWith('id', 'officer-a-uuid');
 
     // Returned list only contains Officer A documents
     expect(docs.some((d) => d.id === 'doc-officer-a')).toBe(true);

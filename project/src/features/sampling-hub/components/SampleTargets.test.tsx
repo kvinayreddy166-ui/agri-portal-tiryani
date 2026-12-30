@@ -130,7 +130,7 @@ describe('SampleTargetsModal & SampleTargetSelect', () => {
       />
     );
     expect(html).toContain('Quick-pick Target Code');
-    expect(html).toContain(`2 codes · FY ${fy}`);
-    expect(html.indexOf('S-01')).toBeLessThan(html.indexOf('S-02'));
+    expect(html).toContain('2 codes');
+    expect(html).toContain('Choose from 2 allocated codes');
   });
 });

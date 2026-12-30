@@ -28,7 +28,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; frame-src 'self' blob: data: https://www.google.com https://maps.google.com https://challenges.cloudflare.com https://telegram.org; worker-src 'self' blob:; manifest-src 'self'; object-src 'self' blob: data:; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+          "value": "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://agronix-storage-api.agronix.workers.dev https://challenges.cloudflare.com https://api.open-meteo.com https://api.openweathermap.org https://api.bigdatacloud.net https://rest.isric.org https://generativelanguage.googleapis.com https://www.tiryaniagriportal.in; frame-src 'self' blob: data: https://www.google.com https://maps.google.com https://challenges.cloudflare.com https://telegram.org; worker-src 'self' blob:; manifest-src 'self'; object-src 'self' blob: data:; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
         }
       ]
     },

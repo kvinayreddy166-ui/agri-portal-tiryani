@@ -36,13 +36,12 @@ app/main.tsx
 ## Backend (Supabase)
 
 - **Auth**: email/password via Supabase Auth. Admin = `isAdmin(email)` check (`shared/lib/supabase.ts`). Dealer accounts use custom RPC flows (`features/auth/lib/dealerAuth.ts`, `provisionDealerLogins.ts`) with `dealer` role in `user_metadata`.
-- **Database**: Postgres with RLS policies defined in `supabase/migrations/` (canonical tree at repo root). The client is untyped `createClient` — `shared/types/database.ts` documents shapes informally.
-- **Storage**: `uploads` bucket for documents/images; `knowledge-documents` (private, signed URLs) for the RAG module.
+- **Database**: Postgres with RLS policies defined in `supabase/migrations/` (canonical tree at repo root). The client uses generated types (`shared/types/database.generated.ts`) alongside informal app shapes in `shared/types/database.ts`.
+- **Storage**: `uploads` bucket for documents/images; `knowledge-documents` (private, signed URLs) for the RAG module; private Cloudflare R2 bucket via `workers/agronix-storage-api` (`/r2-proxy/*`) with JWT verification and SHA-256 integrity checks.
 - **Edge Functions** (Deno, in `supabase/functions/`):
-  - `knowledge-process` — extract text (raw PDF parser / mammoth), clean, semantic-chunk, embed via Ollama, save chunks
-  - `knowledge-search` — hybrid vector (`knowledge_vector_search` RPC) + FTS (`knowledge_keyword_search` RPC)
-  - `knowledge-ask` — retrieval → no-answer detection → LLM with `[SOURCE_N]` context → citations
-  - Ollama runs on an external VPS; keys/config only exist server-side as Supabase secrets (`OLLAMA_*`, `SUPABASE_SERVICE_ROLE_KEY`). No AI secrets reach the browser.
+  - `knowledge-process`, `knowledge-search`, `knowledge-ask` — hybrid RAG pipeline (Ollama runs server-side; secrets stay in Supabase)
+  - `crop-doctor-ai`, `ogd-proxy`, `push-notify`, `telegram-notify`
+  - `register-officer`, `review-officer`, `reset-password`, `send-email-otp`, `delete-account`
 
 ## Data flow
 
@@ -55,10 +54,11 @@ app/main.tsx
 - `npm run build` → `scripts/build-vite.mjs` (bumped heap) → `vite build` → `project/dist`
 - Vercel: install `cd project && npm ci`, build `cd project && npm run build`, output `project/dist`; SPA rewrites in `vercel.json`.
 - Capacitor wraps the same `dist` for Android (`project/android/`).
-- CI (`.github/workflows/ci.yml`): `npm ci` → `npm run typecheck` → `npm run build`. No test suite exists.
+- CI (`.github/workflows/ci.yml`): `npm ci` → `npm run lint` → `npm run typecheck` → `npm test` (Vitest, 43 test files) → `npm run build`.
+- Security CI (`.github/workflows/security.yml`): `npm audit --audit-level=high`, gitleaks secret scan, and Semgrep OWASP scan.
 
 ## Constraints & notes
 
-- Strict TypeScript (`strict: true`), no path aliases, no tests, no linter wired into CI.
+- Strict TypeScript (`strict: true`), no path aliases.
 - Supabase client has embedded **fallback credentials** (anon key only — safe by design but the URL is fixed).
-- `project/supabase/migrations/` is a stale divergent copy — see `REFACTORING_LOG.md`.
+- `project/src/shared/components/preview/DocxPreview.tsx` sanitizes Mammoth HTML via `DOMPurify`.

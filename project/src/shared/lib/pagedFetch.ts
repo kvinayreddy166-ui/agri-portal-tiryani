@@ -11,6 +11,24 @@ type OrderSpec = { column: string; ascending?: boolean; nullsFirst?: boolean };
  * Pages are fetched in small concurrent batches to stay under browser
  * connection limits.
  */
+/** Subset of PostgREST filter builder methods supported by `applyFilters`. */
+export interface PagedFilterQuery {
+  eq(column: string, value: unknown): PagedFilterQuery;
+  neq(column: string, value: unknown): PagedFilterQuery;
+  gt(column: string, value: unknown): PagedFilterQuery;
+  gte(column: string, value: unknown): PagedFilterQuery;
+  lt(column: string, value: unknown): PagedFilterQuery;
+  lte(column: string, value: unknown): PagedFilterQuery;
+  like(column: string, pattern: string): PagedFilterQuery;
+  ilike(column: string, pattern: string): PagedFilterQuery;
+  in(column: string, values: readonly unknown[]): PagedFilterQuery;
+  is(column: string, value: boolean | null): PagedFilterQuery;
+  or(filters: string): PagedFilterQuery;
+  not(column: string, operator: string, value: unknown): PagedFilterQuery;
+  match(query: Record<string, unknown>): PagedFilterQuery;
+  filter(column: string, operator: string, value: unknown): PagedFilterQuery;
+}
+
 export async function fetchAllRows<T = Record<string, unknown>>({
   table,
   columns = '*',
@@ -21,12 +39,12 @@ export async function fetchAllRows<T = Record<string, unknown>>({
   table: string;
   columns?: string;
   order?: OrderSpec[];
-  applyFilters?: (query: any) => any;
-  map?: (row: any) => T;
+  applyFilters?: (query: PagedFilterQuery) => PagedFilterQuery;
+  map?: (row: Record<string, unknown>) => T;
 }): Promise<{ data: T[]; error: { message?: string } | null }> {
   try {
     let countQuery = supabase.from(table as never).select('id', { count: 'exact', head: true });
-    if (applyFilters) countQuery = applyFilters(countQuery);
+    if (applyFilters) countQuery = applyFilters(countQuery as unknown as PagedFilterQuery) as unknown as typeof countQuery;
     const { count, error: countError } = await countQuery;
     if (countError) return { data: [], error: countError };
 
@@ -40,8 +58,8 @@ export async function fetchAllRows<T = Record<string, unknown>>({
       const pages = await Promise.all(
         Array.from({ length: batchSize }, (_, j) => {
           const page = start + j;
-          let query: any = supabase.from(table as never).select(columns);
-          if (applyFilters) query = applyFilters(query);
+          let query = supabase.from(table as never).select(columns);
+          if (applyFilters) query = applyFilters(query as unknown as PagedFilterQuery) as unknown as typeof query;
           for (const o of order ?? []) {
             query = query.order(o.column, { ascending: o.ascending ?? true, nullsFirst: o.nullsFirst });
           }
@@ -50,8 +68,8 @@ export async function fetchAllRows<T = Record<string, unknown>>({
       );
       for (const { data, error } of pages) {
         if (error) return { data: [], error };
-        const pageRows = (data ?? []) as any[];
-        rows.push(...(map ? pageRows.map(map) : (pageRows as T[])));
+        const pageRows = (data ?? []) as unknown as Record<string, unknown>[];
+        rows.push(...(map ? pageRows.map(map) : (pageRows as unknown as T[])));
       }
     }
     return { data: rows, error: null };

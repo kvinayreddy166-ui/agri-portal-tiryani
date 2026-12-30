@@ -25,6 +25,11 @@ export interface VerifyOtpResult {
 }
 
 
+interface FunctionErrorWithContext {
+  message?: string;
+  context?: { json: () => Promise<{ error?: string }> };
+}
+
 export class ResendOtpService {
   /**
    * Dispatches an OTP to the officer's email using Resend via Supabase Edge Function
@@ -59,8 +64,9 @@ export class ResendOtpService {
       if (error) {
         let serverErrorMsg = error.message;
         try {
-          if ('context' in error && (error as any).context) {
-            const errJson = await (error as any).context.json();
+          const ctx = (error as FunctionErrorWithContext).context;
+          if (ctx) {
+            const errJson = await ctx.json();
             if (errJson?.error) serverErrorMsg = errJson.error;
           }
         } catch {
@@ -187,8 +193,9 @@ export class ResendOtpService {
       if (error) {
         let serverErrorMsg = error.message;
         try {
-          if ('context' in error && (error as any).context) {
-            const errJson = await (error as any).context.json();
+          const ctx = (error as FunctionErrorWithContext).context;
+          if (ctx) {
+            const errJson = await ctx.json();
             if (errJson?.error) serverErrorMsg = errJson.error;
           }
         } catch {

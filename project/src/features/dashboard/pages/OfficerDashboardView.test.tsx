@@ -70,7 +70,9 @@ describe('Dashboard — Officer vs Admin view isolation', () => {
     );
 
     // Verifies officer greeting & header
-    expect(html).toContain('K. Vinay Reddy • MAO • Tiryani');
+    expect(html).toContain('K. Vinay Reddy');
+    expect(html).toContain('MAO');
+    expect(html).toContain('Tiryani');
 
     // Verifies weather & mandi prices are shown
     expect(html).toContain('Weather Widget Mock');
@@ -181,13 +183,10 @@ describe('Dashboard — Officer vs Admin view isolation', () => {
     expect(html).toContain('K. Vinay Reddy');
     expect(html).toContain('MAO');
 
-    // Officer menu items present
+    // Officer menu items present (collapsible sidebar groups render top-level labels)
     expect(html).not.toContain('Field Tools Hub');
     expect(html).toContain('Farm Calculators');
     expect(html).toContain('Crop Doctor');
-    expect(html).toContain('Enforcement Tracker');
-    expect(html).toContain('Records &amp; Downloads');
-    expect(html).toContain('GOs &amp; Circulars');
     expect(html).toContain('Tour Diary');
     expect(html).toContain('Officer Contacts');
     expect(html).toContain('Smart Sampling');

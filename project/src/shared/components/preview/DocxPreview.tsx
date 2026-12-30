@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { X, ExternalLink, FileType } from 'lucide-react';
 import mammoth from 'mammoth';
+import DOMPurify from 'dompurify';
 import { Spinner } from '../ui/Spinner';
 
 interface DocxPreviewProps {
@@ -40,7 +41,7 @@ export function DocxPreview({ file, onClose, onDownload, className = '' }: DocxP
         });
 
         if (mounted) {
-          setHtml(result.value);
+          setHtml(DOMPurify.sanitize(result.value, { USE_PROFILES: { html: true } }));
         }
       } catch (err) {
         console.error('Error loading DOCX:', err);

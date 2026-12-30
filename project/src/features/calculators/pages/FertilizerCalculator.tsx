@@ -666,13 +666,15 @@ function buildFertilizerReportHtml(input: FertilizerReportInput) {
   const reportDate = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
 
   // Build farmer details string for PDF
+  const escapeReportHtml = (raw: string) =>
+    raw.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   const farmerDetailsParts: string[] = [];
-  if (farmerDetails?.farmerName) farmerDetailsParts.push(`${labels.farmer}: ${farmerDetails.farmerName}`);
-  if (farmerDetails?.village) farmerDetailsParts.push(`${labels.village}: ${farmerDetails.village}`);
-  if (farmerDetails?.ppbNumber) farmerDetailsParts.push(`${labels.ppb}: ${farmerDetails.ppbNumber}`);
-  if (farmerDetails?.surveyNumber) farmerDetailsParts.push(`${labels.surveyNo}: ${farmerDetails.surveyNumber}`);
-  if (farmerDetails?.mobileNumber) farmerDetailsParts.push(`${labels.mobile}: ${farmerDetails.mobileNumber}`);
-  if (farmerDetails?.acreage) farmerDetailsParts.push(`${labels.areaAcre}: ${farmerDetails.acreage} ${labels.acre}`);
+  if (farmerDetails?.farmerName) farmerDetailsParts.push(`${labels.farmer}: ${escapeReportHtml(farmerDetails.farmerName)}`);
+  if (farmerDetails?.village) farmerDetailsParts.push(`${labels.village}: ${escapeReportHtml(farmerDetails.village)}`);
+  if (farmerDetails?.ppbNumber) farmerDetailsParts.push(`${labels.ppb}: ${escapeReportHtml(farmerDetails.ppbNumber)}`);
+  if (farmerDetails?.surveyNumber) farmerDetailsParts.push(`${labels.surveyNo}: ${escapeReportHtml(farmerDetails.surveyNumber)}`);
+  if (farmerDetails?.mobileNumber) farmerDetailsParts.push(`${labels.mobile}: ${escapeReportHtml(farmerDetails.mobileNumber)}`);
+  if (farmerDetails?.acreage) farmerDetailsParts.push(`${labels.areaAcre}: ${escapeReportHtml(farmerDetails.acreage)} ${labels.acre}`);
 
   return `
     <div class="fertilizer-pdf ${language === 'te' ? 'telugu' : 'english'}">

@@ -31,11 +31,13 @@ external configuration or paid plans.
 ### Data protection (Phase 3)
 
 - TLS everywhere (Vercel + Supabase + Cloudflare defaults).
-- Security headers via `vercel.json`: HSTS, `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, CSP (baseline — `script-src` still allows `'unsafe-inline'` because `index.html` ships inline bootstrap scripts; tighten with nonces/hashes later).
+- Security headers via `vercel.json`: HSTS, `X-Content-Type-Options`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy`, `Permissions-Policy`, CSP (`script-src 'self' https://challenges.cloudflare.com` — no `'unsafe-inline'` in `script-src`; `connect-src` restricted to explicit API origins including Supabase, R2 Worker, Turnstile, Open-Meteo, OpenWeather, BigDataCloud, SoilGrids, and Gemini).
+- HTML preview sanitization: `DocxPreview.tsx` sanitizes Mammoth-generated HTML with `DOMPurify` before rendering via `dangerouslySetInnerHTML`.
+- Static farmer seed JSON: `aadhaar_no` (`XXXX-XXXX-1234`) and `phone_number` (`XXXXXX1234`) are masked in `project/public/farmer_database_seed.json` so raw identifiers are not served publicly.
+- Client authorization claims: `supabase.ts` reads `role` and `dealer_id` strictly from service-role-controlled `app_metadata` (no `user_metadata` fallback) and uses a 60s default fetch timeout for REST/RPC calls (keeping 5 min for `/storage/v1/` uploads).
 - Secrets server-side only: `SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, `VAPID_PRIVATE_KEY`, `OLLAMA_*`, `GEE_*` live in Supabase Edge Function secrets. **Exception:** `VITE_GEMINI_API_KEY` and `VITE_RESEND_API_KEY` are optional client-side fallbacks — prefer leaving them empty.
 - R2 documents: private bucket behind `workers/agronix-storage-api`, which verifies the Supabase JWT server-side, enforces `officers/{userId}/` path isolation, and **fails closed** if Supabase Auth is unreachable (previously fell back to unsigned JWT parsing).
 - Document integrity: `original_sha256`/`stored_sha256` recorded on upload; client verifies after restore.
-- CSP note: `connect-src 'self' https: wss:` is intentionally broad to avoid breaking Turnstile, Supabase Realtime, Google Maps, Gemini, Open-Meteo and push endpoints. Tighten per-domain once verified.
 
 ### Audit logging (Phase 4)
 
@@ -63,7 +65,8 @@ external configuration or paid plans.
 2. **Turnstile** must be enabled in Supabase dashboard + `TURNSTILE_SECRET_KEY` secret to activate bot protection.
 3. **Single-active-session enforcement** — not implemented. Supabase supports `admin.signOut(jwt, 'others')`; needs a session registry to be meaningful.
 4. **Device/session tracking** — `auth.sessions` exists in Supabase; no UI built on it.
-5. **CSP tightening** — replace `'unsafe-inline'` scripts with hashes/nonces.
+5. **Farmer seed JSON git history & full removal** — `aadhaar_no` and `phone_number` are now masked in `project/public/farmer_database_seed.json`, but earlier commits still hold the unmasked file and names/survey/PPB fields remain in `public/`. For full DPDP compliance, move the seed into authenticated Supabase/private storage and scrub git history (`git filter-repo`).
+6. **CSP `style-src`** — `'unsafe-inline'` remains for Tailwind/dynamic inline styles; replace with hashes/nonces if feasible.
 6. **HSTS preload** — not submitted; current header is 1-year includeSubDomains.
 7. **OWASP ZAP** — not wired (needs a running target; can be added as scheduled DAST against preview deploys).
 8. **Backups** — see `docs/BACKUP_RESTORE.md`; verify Supabase plan retention and test restores.

@@ -42,7 +42,7 @@ export default defineConfig({
       resolveDependencies: (_filename, deps) =>
         deps.filter((dep) => {
           // Never preload heavy secondary libraries on initial load to keep main thread fast
-          if (/(vendor-pdf|vendor-doc|vendor-docx|vendor-mammoth|vendor-html2canvas|vendor-chart|vendor-exceljs|vendor-purify|data-agrochemicals|data-crop-pests|data-statutory|office|html2canvas|purify|exceljs)/.test(dep)) {
+          if (/(vendor-pdf|vendor-doc|vendor-docx|vendor-mammoth|vendor-html2canvas|vendor-chart|vendor-exceljs|vendor-purify|data-agrochemicals|data-crop-pests|data-statutory|data-sampling|office|html2canvas|purify|exceljs)/.test(dep)) {
             return false;
           }
           if (/page-(?!dashboard)/.test(dep)) {
@@ -98,6 +98,13 @@ export default defineConfig({
           if (id.includes('features/officers-toolkit/data') || id.includes('features\\officers-toolkit\\data')) {
             return 'data-statutory-acts';
           }
+          // Split static sampling reference catalogs (keep olmsPrivateVarietiesData as its own dynamic import chunk)
+          if (
+            (id.includes('features/sampling-hub/data') || id.includes('features\\sampling-hub\\data')) &&
+            !id.includes('olmsPrivateVarietiesData')
+          ) {
+            return 'data-sampling';
+          }
           // Group chart libraries
           if (id.includes('recharts')) {
             return 'vendor-charts';
@@ -116,6 +123,9 @@ export default defineConfig({
           }
           if (/node_modules[\/\\]html2canvas[\/\\]/.test(id)) {
             return 'vendor-html2canvas';
+          }
+          if (/node_modules[\/\\]dompurify[\/\\]/.test(id)) {
+            return 'vendor-purify';
           }
           return undefined;
         },
