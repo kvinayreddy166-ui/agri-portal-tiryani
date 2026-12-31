@@ -199,12 +199,9 @@ function AppContent() {
     // Chromeless tour diary pages (new editor and draft resume) should always
     // go back to the Tour Diary landing page with replace to avoid history stack
     if (currentPage === 'tour-diary-new' || currentPage === 'tour-diary-resume') {
-      // Use replace and clear the from state so back from landing page
-      // doesn't go back to chromeless page
-      navigate(pageToPath('tour-diary'), { replace: true });
+      // Use replace with state via React Router so history.state.idx stays intact
+      navigate(pageToPath('tour-diary'), { replace: true, state: { tiryaniPage: 'tour-diary' } });
       setCurrentPage('tour-diary');
-      // Clear history state to prevent back from returning to chromeless
-      window.history.replaceState({ tiryaniPage: 'tour-diary' }, '');
       return;
     }
     // Acts & Orders keeps FCO card/section/form drill-downs inside the page —

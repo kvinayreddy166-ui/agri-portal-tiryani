@@ -36,11 +36,19 @@ export function useDirtyGuard(dirty: boolean): void {
       event.preventDefault();
       event.returnValue = '';
     };
+    let lastRoute = window.location.pathname + window.location.search;
     const onPopState = () => {
+      const nextRoute = window.location.pathname + window.location.search;
+      // Closing a modal/sidebar overlay via Back pops history on the same route — do not prompt.
+      if (nextRoute === lastRoute) return;
       // Skip when the pop was triggered right after an explicit confirm (avoids double prompts).
-      if (Date.now() - lastConfirmedAt < CONFIRM_GRACE_MS) return;
+      if (Date.now() - lastConfirmedAt < CONFIRM_GRACE_MS) {
+        lastRoute = nextRoute;
+        return;
+      }
       if (window.confirm(CONFIRM_MESSAGE)) {
         lastConfirmedAt = Date.now();
+        lastRoute = nextRoute;
       } else {
         window.history.go(1);
       }

@@ -404,14 +404,12 @@ export function TourDiary({
     }
     // In chromeless mode (startInEditor or resumeDraft), go back to Tour Diary landing page
     if (startInEditor || resumeDraft) {
-      navigate('/officer-toolkit/tour-diary', { replace: true });
-      // Clear history state to prevent back from returning to chromeless
-      window.history.replaceState({ tiryaniPage: 'tour-diary' }, '');
+      navigate('/officer-toolkit/tour-diary', { replace: true, state: { tiryaniPage: 'tour-diary' } });
       return;
     }
     const idx = (window.history.state as { idx?: number } | null)?.idx;
-    if (typeof idx === 'number' && idx > 0) window.history.back();
-    else window.location.href = '/officer-toolkit';
+    if (typeof idx === 'number' && idx > 0) navigate(-1);
+    else navigate('/officer-toolkit', { replace: true, state: { tiryaniPage: 'officer-toolkit' } });
   };
 
   const openTourEditor = (mode: 'new' | 'resume', draftId?: string, replace = true) => {

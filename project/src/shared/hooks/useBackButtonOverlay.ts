@@ -45,13 +45,16 @@ export function useBackButtonOverlay(overlayKey: string, onBackClose: () => void
   useEffect(() => {
     const handlePopState = () => {
       if (!ownsHistoryRef.current) return;
+      // If a higher stacked overlay was popped and the active history entry
+      // still belongs to this overlay, keep this overlay open.
+      if (getHistoryState().tiryaniOverlay === overlayKey) return;
       ownsHistoryRef.current = false;
       onBackCloseRef.current();
     };
 
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
-  }, []);
+  }, [overlayKey]);
 
   useEffect(() => {
     return () => {

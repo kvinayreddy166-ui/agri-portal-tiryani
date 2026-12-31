@@ -222,10 +222,22 @@ export function getRouteBackFallback(pathname: string, isAuthenticated: boolean)
   if (pathname.startsWith('/officer-toolkit/')) {
     return isAuthenticated ? '/dashboard' : '/officer-toolkit';
   }
+  if (pathname === '/admin/feedback') {
+    return '/feedback';
+  }
+  if (pathname.startsWith('/knowledge/')) {
+    return '/knowledge';
+  }
   if (pathname === '/smart-sampling' || pathname === '/forms' || pathname === '/acreage-calculator' || pathname === '/agrochemicals') {
     return isAuthenticated ? '/dashboard' : '/officer-toolkit';
   }
-  if (isAuthenticated && pathname !== '/dashboard' && pathname !== '/' && pathname !== '/login') {
+  if (
+    isAuthenticated &&
+    pathname !== '/dashboard' &&
+    pathname !== '/dealer-portal' &&
+    pathname !== '/' &&
+    pathname !== '/login'
+  ) {
     return '/dashboard';
   }
   return null;

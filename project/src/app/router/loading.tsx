@@ -6,6 +6,34 @@ import { isRecoverableChunkError, recoverFromStaleAssets } from '../../shared/li
 
 const BOOT_SLOW_ERROR_CODE = 'AGRX-BOOT-001';
 
+function LoaderHalo({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="relative flex items-center justify-center">
+      <div
+        aria-hidden="true"
+        className="absolute -inset-6 rounded-full bg-[radial-gradient(circle,rgba(16,185,129,0.18)_0%,rgba(16,185,129,0)_70%)] dark:bg-[radial-gradient(circle,rgba(52,211,153,0.16)_0%,rgba(52,211,153,0)_70%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute -inset-2.5 animate-ping rounded-full border border-emerald-500/20 [animation-duration:2.4s] motion-reduce:animate-none"
+      />
+      <div className="relative">{children}</div>
+    </div>
+  );
+}
+
+function ShimmerProgressBar() {
+  return (
+    <div
+      aria-hidden="true"
+      className="relative h-1.5 w-36 overflow-hidden rounded-full bg-emerald-950/10 dark:bg-white/10"
+    >
+      <div className="h-full w-1/2 animate-[agronix-slide_1.35s_ease-in-out_infinite] rounded-full bg-gradient-to-r from-emerald-600 via-emerald-400 to-amber-400 motion-reduce:w-full motion-reduce:animate-none" />
+      <style>{`@keyframes agronix-slide { 0% { transform: translateX(-100%); } 50% { transform: translateX(65%); } 100% { transform: translateX(220%); } }`}</style>
+    </div>
+  );
+}
+
 export function GlobalAppLoader({ hideLogo = false }: { hideLogo?: boolean }) {
   const [slow, setSlow] = useState(false);
 
@@ -15,13 +43,21 @@ export function GlobalAppLoader({ hideLogo = false }: { hideLogo?: boolean }) {
   }, []);
 
   return (
-    <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center gap-4 bg-[#f2f7f3] p-6 text-center dark:bg-slate-950">
-      {!hideLogo && <PortalLogo size="xl" />}
-      <Spinner size="xl" className="text-emerald-700 dark:text-emerald-400" label="Loading AGRONIX" />
+    <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center gap-5 bg-[#f2f7f3] p-6 text-center dark:bg-slate-950">
+      {!hideLogo ? (
+        <LoaderHalo>
+          <PortalLogo size="xl" />
+        </LoaderHalo>
+      ) : (
+        <Spinner size="xl" className="text-emerald-700 dark:text-emerald-400" label="Loading AGRONIX" />
+      )}
       {!hideLogo && (
-        <p className="text-sm font-semibold text-slate-600 dark:text-slate-400">
-          Loading AGRONIX...
-        </p>
+        <div className="flex flex-col items-center gap-2.5">
+          <ShimmerProgressBar />
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-emerald-800/80 dark:text-emerald-300/80">
+            Loading AGRONIX
+          </p>
+        </div>
       )}
       {slow && (
         <div className="max-w-md rounded-2xl border border-amber-200 bg-white/90 p-4 shadow-sm dark:border-amber-900 dark:bg-slate-900">
@@ -47,12 +83,20 @@ export function GlobalAppLoader({ hideLogo = false }: { hideLogo?: boolean }) {
 
 export function PageLoader({ hideLogo = false }: { hideLogo?: boolean }) {
   return (
-    <div className="flex min-h-screen w-full flex-col items-center justify-center gap-4 bg-[#f2f7f3] p-8 text-center dark:bg-slate-950">
-      {!hideLogo && <PortalLogo size="lg" />}
-      <Spinner size="lg" className="text-emerald-700 dark:text-emerald-400" label="Loading page" />
-      <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-        Loading...
-      </p>
+    <div className="flex min-h-screen w-full flex-col items-center justify-center gap-5 bg-[#f2f7f3] p-8 text-center dark:bg-slate-950">
+      {!hideLogo ? (
+        <LoaderHalo>
+          <PortalLogo size="lg" />
+        </LoaderHalo>
+      ) : (
+        <Spinner size="lg" className="text-emerald-700 dark:text-emerald-400" label="Loading page" />
+      )}
+      <div className="flex flex-col items-center gap-2.5">
+        <ShimmerProgressBar />
+        <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
+          Loading
+        </p>
+      </div>
     </div>
   );
 }
