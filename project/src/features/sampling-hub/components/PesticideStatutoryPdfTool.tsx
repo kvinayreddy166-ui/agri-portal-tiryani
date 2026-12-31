@@ -1134,13 +1134,13 @@ export function PesticideStatutoryPdfTool({ onClose }: { onClose: () => void }) 
       />
       <div className="fixed inset-0 z-[90] flex items-center justify-center bg-slate-950/70 p-2 backdrop-blur-sm sm:p-4">
       <section className="flex h-full max-h-none w-full max-w-7xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl dark:bg-slate-900 sm:h-auto sm:max-h-[94vh]">
-        <header className="relative flex shrink-0 flex-wrap items-start justify-between gap-3 border-b border-amber-800/30 bg-gradient-to-r from-amber-600 via-amber-700 to-orange-800 px-4 py-4 text-white sm:px-6 sm:py-5">
+        <header className="relative flex shrink-0 flex-wrap items-start justify-between gap-3 border-b border-emerald-800/30 bg-gradient-to-r from-emerald-700 via-emerald-800 to-teal-900 px-4 py-4 text-white sm:px-6 sm:py-5">
           <div className="relative flex min-w-0 flex-1 items-start gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white shadow-lg ring-1 ring-white/25 backdrop-blur-xs">
               <Bug className="h-5 w-5" />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="text-[11px] font-extrabold uppercase tracking-widest text-amber-100">Pesticide Sampling</p>
+              <p className="text-[11px] font-extrabold uppercase tracking-widest text-amber-300">Pesticide Sampling</p>
               <h2 className="max-w-full whitespace-normal text-base font-bold leading-snug tracking-tight text-white sm:text-lg">Generate FORM V(C) / V(D) / V(E) & Docket Sheet</h2>
             </div>
           </div>
@@ -1166,13 +1166,13 @@ export function PesticideStatutoryPdfTool({ onClose }: { onClose: () => void }) 
         </header>
 
         <div ref={formScrollRef} className="min-h-0 flex-1 overflow-y-auto px-4 py-4 sm:px-6 sm:py-6">
-          <div className="mb-2 rounded-xl border border-amber-200/70 bg-gradient-to-br from-amber-50/80 to-orange-50/60 p-3 shadow-sm backdrop-blur-sm dark:border-amber-800/50 dark:from-amber-950/60 dark:to-orange-950/50">
+          <div className="mb-2 rounded-xl border border-emerald-200/70 bg-gradient-to-br from-emerald-50/80 to-green-50/60 p-3 shadow-sm backdrop-blur-sm dark:border-emerald-800/50 dark:from-emerald-950/60 dark:to-green-950/50">
             <div className="mb-2 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-amber-500/10">
-                  <Save className="h-3.5 w-3.5 text-amber-600 dark:text-amber-300" />
+                <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-500/10">
+                  <Save className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-300" />
                 </div>
-                <p className="text-xs font-semibold text-amber-800 dark:text-amber-300">Saved Drafts</p>
+                <p className="text-xs font-semibold text-emerald-800 dark:text-emerald-300">Saved Drafts</p>
               </div>
               <SharedActionButton tone="secondary" size="sm" onClick={resetDraft} className="text-red-600 dark:text-red-300" title="Reset draft">
                 <RotateCcw key={resetSpinKey} className="h-3.5 w-3.5 reset-ccw-spin" aria-hidden="true" />
@@ -1185,7 +1185,7 @@ export function PesticideStatutoryPdfTool({ onClose }: { onClose: () => void }) 
                 <button
                   type="button"
                   onClick={saveDraft}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-amber-600 bg-amber-600 px-3 py-1.5 text-[11px] font-black text-white shadow-sm transition hover:border-amber-700 hover:bg-amber-700"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-600 bg-[#24A85C] px-3 py-1.5 text-[11px] font-black text-white shadow-sm transition hover:border-emerald-700 hover:bg-emerald-600"
                   title="Save draft"
                 >
                   <Save className="h-3.5 w-3.5" />
@@ -1199,19 +1199,19 @@ export function PesticideStatutoryPdfTool({ onClose }: { onClose: () => void }) 
                 onChange={(event) => loadDraft(event.target.value)}
                 className={`rounded-lg border px-3 py-2 text-sm outline-none backdrop-blur-sm transition ${
                   selectedDraftName
-                    ? 'border-amber-400 bg-amber-50 text-amber-800 focus:border-amber-500 focus:bg-amber-100 focus:ring-2 focus:ring-amber-100/50 dark:border-amber-700 dark:bg-amber-950/50 dark:text-amber-200 dark:focus:bg-amber-900/50'
-                    : 'border-amber-200 bg-white/90 text-slate-900 focus:border-amber-500 focus:bg-white focus:ring-2 focus:ring-amber-100/50 dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-200 dark:focus:bg-amber-900/50'
+                    ? 'border-emerald-400 bg-emerald-50 text-emerald-800 focus:border-emerald-500 focus:bg-emerald-100 focus:ring-2 focus:ring-emerald-100/50 dark:border-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-200 dark:focus:bg-emerald-900/50'
+                    : 'border-emerald-200 bg-white/90 text-slate-900 focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-100/50 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-200 dark:focus:bg-emerald-900/50'
                 }`}
                 title={selectedDraftName || 'Load saved draft...'}
               >
                 <option value="">Load saved draft...</option>
-                {savedDrafts.map((draft) => <option key={draft.name} value={draft.name} className={selectedDraftName.trim().toLowerCase() === draft.name.trim().toLowerCase() ? 'bg-amber-50 text-amber-800 font-bold dark:bg-amber-900/50 dark:text-amber-200' : ''}>{draft.name}</option>)}
+                {savedDrafts.map((draft) => <option key={draft.name} value={draft.name} className={selectedDraftName.trim().toLowerCase() === draft.name.trim().toLowerCase() ? 'bg-emerald-50 text-emerald-800 font-bold dark:bg-emerald-900/50 dark:text-emerald-200' : ''}>{draft.name}</option>)}
               </select>
               <div className="flex gap-2">
                 <button
                   type="button"
                   onClick={saveDraft}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-amber-600 bg-amber-600 px-3 py-2 text-xs font-black text-white shadow-sm transition hover:border-amber-700 hover:bg-amber-700"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-600 bg-[#24A85C] px-3 py-2 text-xs font-black text-white shadow-sm transition hover:border-emerald-700 hover:bg-emerald-600"
                   title="Save draft"
                 >
                   <Save className="h-3.5 w-3.5" />
@@ -1481,12 +1481,12 @@ export function PesticideStatutoryPdfTool({ onClose }: { onClose: () => void }) 
             })}
           </div>
 
-          <div className="mt-3 rounded-xl border-2 border-amber-200 bg-gradient-to-br from-amber-50/80 to-orange-50/80 p-3 shadow-sm backdrop-blur-sm dark:border-amber-800/60 dark:from-amber-950/60 dark:to-orange-950/60">
+          <div className="mt-3 rounded-xl border-2 border-green-200 bg-gradient-to-br from-green-50/80 to-emerald-50/80 p-3 shadow-sm backdrop-blur-sm dark:border-green-800/60 dark:from-green-950/60 dark:to-emerald-950/60">
             <div className="flex items-center gap-2 mb-2">
-              <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-amber-500/10">
-                <FileText className="h-3.5 w-3.5 text-amber-600 dark:text-amber-300" />
+              <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-green-500/10">
+                <FileText className="h-3.5 w-3.5 text-green-600 dark:text-green-300" />
               </div>
-              <p className="text-[11px] font-black uppercase tracking-widest text-amber-700 dark:text-amber-300">PDF Generation</p>
+              <p className="text-[11px] font-black uppercase tracking-widest text-green-700 dark:text-green-300">PDF Generation</p>
             </div>
             <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
               <PesticidePdfAction label="Form V(C)" busy={busy} onPreview={() => preview('VC')} onDownload={() => download('VC')} />
@@ -1495,16 +1495,16 @@ export function PesticideStatutoryPdfTool({ onClose }: { onClose: () => void }) 
               <PesticidePdfAction label="Docket Sheet" busy={busy} onPreview={() => preview('DOCKET')} onDownload={() => download('DOCKET')} />
               <PesticidePdfAction label="All Forms" busy={busy} onPreview={previewAll} onDownload={downloadAll} primary />
             </div>
-            <div className="mt-3 flex flex-col gap-2.5 border-t border-amber-200/80 pt-3 dark:border-amber-800/60 lg:flex-row lg:items-center lg:justify-between">
+            <div className="mt-3 flex flex-col gap-2.5 border-t border-green-200/80 pt-3 dark:border-green-800/60 lg:flex-row lg:items-center lg:justify-between">
               <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] font-bold leading-4 text-amber-700 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-300 lg:flex-1">
                 Note: Samples are added to the Covering Letter queue only via <span className="font-black">Download All Forms → Download</span>. Preview and individual form downloads will not add them.
               </p>
               <button
                 type="button"
                 onClick={() => setShowCoveringLetterModal(true)}
-                className="group inline-flex min-h-[42px] w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-600 to-orange-700 px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-amber-950/20 ring-1 ring-amber-300/30 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:from-amber-700 hover:to-orange-800 hover:shadow-lg active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 lg:w-auto"
+                className="group inline-flex min-h-[42px] w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0f4c29] to-[#15803D] px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-emerald-950/20 ring-1 ring-[#D89B18]/25 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:from-[#0b3d21] hover:to-[#166534] hover:shadow-lg active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 lg:w-auto"
               >
-                <FileText className="h-4 w-4 text-amber-100" />
+                <FileText className="h-4 w-4 text-[#F5D27A]" />
                 <span className="whitespace-nowrap">Generate Covering Letter</span>
               </button>
             </div>
@@ -1512,14 +1512,14 @@ export function PesticideStatutoryPdfTool({ onClose }: { onClose: () => void }) 
 
           {showStockCalcModal && stockBreakdown && (
             <div className="fixed inset-0 z-[120] flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm" onClick={() => setShowStockCalcModal(false)}>
-              <div className="w-full max-w-sm overflow-hidden rounded-xl border border-amber-300/60 bg-white shadow-2xl dark:border-amber-700/60 dark:bg-slate-900" onClick={(e) => e.stopPropagation()}>
-                <div className="border-b border-amber-200/70 bg-gradient-to-r from-amber-50 via-white to-orange-50 px-5 py-4 dark:border-amber-800/50 dark:from-amber-950/40 dark:via-slate-900 dark:to-orange-950/40">
+              <div className="w-full max-w-sm overflow-hidden rounded-xl border border-[#24A85C]/30 bg-white shadow-2xl dark:border-[#24A85C]/40 dark:bg-slate-900" onClick={(e) => e.stopPropagation()}>
+                <div className="border-b border-[#24A85C]/20 bg-gradient-to-r from-[#DCFCE7]/80 via-white to-[#F0FDF4] px-5 py-4 dark:border-[#24A85C]/30 dark:from-emerald-950/40 dark:via-slate-900 dark:to-green-950/40">
                   <div className="flex items-center gap-2.5">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 text-white shadow-md shadow-amber-600/25">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#24A85C] to-[#16A34A] text-white shadow-md shadow-green-600/25">
                       <Calculator className="h-5 w-5" />
                     </div>
                     <div>
-                      <p className="text-[11px] font-black uppercase tracking-widest text-amber-700 dark:text-amber-400">Pesticide sampling</p>
+                      <p className="text-[11px] font-black uppercase tracking-widest text-[#16A34A] dark:text-[#4ADE80]">Pesticide sampling</p>
                       <h3 className="text-base font-black leading-tight text-slate-900 dark:text-white">Stock Calculation</h3>
                     </div>
                   </div>
@@ -1540,9 +1540,9 @@ export function PesticideStatutoryPdfTool({ onClose }: { onClose: () => void }) 
                     </div>
                   ) : (
                     <>
-                      <div className="flex justify-between gap-4 rounded-lg border border-amber-300/60 bg-amber-50 px-3 py-2.5 dark:border-amber-700/60 dark:bg-amber-950/30">
+                      <div className="flex justify-between gap-4 rounded-lg border border-[#24A85C]/25 bg-emerald-50 px-3 py-2.5 dark:border-[#24A85C]/40 dark:bg-emerald-950/30">
                         <span className="text-slate-500 dark:text-slate-400">Balance stock:</span>
-                        <span className="text-right font-black text-amber-800 dark:text-amber-300">{stockBreakdown.balanceStock}</span>
+                        <span className="text-right font-black text-[#15803D] dark:text-[#4ADE80]">{stockBreakdown.balanceStock}</span>
                       </div>
                       {stockBreakdown.balanceStockInfo && (
                         <div className="flex justify-between gap-4">
@@ -1568,7 +1568,7 @@ export function PesticideStatutoryPdfTool({ onClose }: { onClose: () => void }) 
 
           {showDownloadAllDialog && (
             <div className="fixed inset-0 z-[120] flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
-              <div className="w-full max-w-md rounded-xl border border-amber-200 bg-white p-6 shadow-2xl dark:border-amber-800 dark:bg-slate-900">
+              <div className="w-full max-w-md rounded-xl border border-emerald-200 bg-white p-6 shadow-2xl dark:border-emerald-800 dark:bg-slate-900">
                 <h3 className="text-lg font-bold text-gray-900 mb-4 dark:text-white">Download All Forms</h3>
                 
                 <label className="flex items-start gap-3 mb-6 cursor-pointer">
@@ -1576,7 +1576,7 @@ export function PesticideStatutoryPdfTool({ onClose }: { onClose: () => void }) 
                     type="checkbox"
                     checked={addToCoveringLetterChecked}
                     onChange={(e) => setAddToCoveringLetterChecked(e.target.checked)}
-                    className="mt-1 h-4 w-4 rounded border-gray-300 text-amber-600 focus:ring-amber-500 dark:border-slate-600"
+                    className="mt-1 h-4 w-4 rounded border-gray-300 text-emerald-600 focus:ring-emerald-500 dark:border-slate-600"
                   />
                   <span className="text-sm text-gray-700 dark:text-slate-200">Add sample details to Covering Letter</span>
                 </label>
@@ -1588,7 +1588,7 @@ export function PesticideStatutoryPdfTool({ onClose }: { onClose: () => void }) 
                   <button
                     type="button"
                     onClick={handleDownloadAllConfirm}
-                    className="flex-1 bg-amber-600 text-white px-4 py-2 rounded-lg hover:bg-amber-700 font-bold"
+                    className="flex-1 bg-emerald-600 text-white px-4 py-2 rounded-lg hover:bg-emerald-700 font-bold"
                   >
                     Download
                   </button>
@@ -1844,17 +1844,17 @@ function PdfInput({ field, value, onChange, onSelectFormulation, onSelectManufac
 
 function PesticidePdfAction({ label, onPreview, onDownload, busy, primary = false }: { label: string; onPreview: () => void; onDownload: () => void; busy: boolean; primary?: boolean }) {
   return (
-    <div className={`rounded-lg border p-2 ${primary ? 'border-amber-300 bg-amber-50 dark:border-amber-800/60 dark:bg-amber-950/30' : 'border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800/60'}`}>
+    <div className={`rounded-lg border p-2 ${primary ? 'border-emerald-300 bg-emerald-50 dark:border-emerald-800/60 dark:bg-emerald-950/30' : 'border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800/60'}`}>
       <div className="mb-1.5 flex items-center justify-between gap-2">
         <p className="truncate text-xs font-black text-slate-800 dark:text-slate-100">{label}</p>
-        {primary && <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[11px] font-black uppercase text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">All</span>}
+        {primary && <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-[11px] font-black uppercase text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">All</span>}
       </div>
       <div className="grid grid-cols-2 gap-1.5">
-        <button type="button" onClick={onPreview} disabled={busy} className="inline-flex items-center justify-center gap-1 rounded-md border border-amber-200 bg-white px-2 py-1.5 text-xs font-black text-amber-800 hover:bg-amber-50 disabled:opacity-60 dark:border-amber-800 dark:bg-slate-900 dark:text-amber-300 dark:hover:bg-amber-950/40">
+        <button type="button" onClick={onPreview} disabled={busy} className="inline-flex items-center justify-center gap-1 rounded-md border border-emerald-200 bg-white px-2 py-1.5 text-xs font-black text-emerald-800 hover:bg-emerald-50 disabled:opacity-60 dark:border-emerald-800 dark:bg-slate-900 dark:text-emerald-300 dark:hover:bg-emerald-950/40">
           <Eye className="h-3.5 w-3.5" />
           Preview
         </button>
-        <button type="button" onClick={onDownload} disabled={busy} className={`inline-flex items-center justify-center gap-1 rounded-md px-2 py-1.5 text-xs font-black disabled:opacity-60 ${primary ? 'bg-amber-600 text-white hover:bg-amber-700' : 'bg-slate-900 text-white hover:bg-slate-800'}`}>
+        <button type="button" onClick={onDownload} disabled={busy} className={`inline-flex items-center justify-center gap-1 rounded-md px-2 py-1.5 text-xs font-black disabled:opacity-60 ${primary ? 'bg-[#24A85C] text-white hover:bg-emerald-600' : 'bg-slate-900 text-white hover:bg-slate-800'}`}>
           <FileText className="h-3.5 w-3.5" />
           Download
         </button>
