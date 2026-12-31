@@ -1713,8 +1713,21 @@ input[type="date"][value=""]::-webkit-datetime-edit {
   display: inline-block;
   animation: agronix-letter-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+@keyframes agronix-gold-shimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+.agronix-wordmark-shimmer {
+  background-image: linear-gradient(110deg, #f5d27a 0%, #fff4cc 35%, #d89b18 65%, #f5d27a 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: agronix-gold-shimmer 5s ease-in-out infinite;
+}
 @media (prefers-reduced-motion: reduce) {
   .agronix-letter { animation: none; }
+  .agronix-wordmark-shimmer { animation: none; }
 }
 
 /* Landing page motion — GPU-composited entrance, float, and scroll reveals */

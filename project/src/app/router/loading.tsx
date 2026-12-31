@@ -106,13 +106,22 @@ export function LandingPageSkeleton() {
     <div className="min-h-screen bg-[#f5f7f4] text-white">
       <header className="fixed inset-x-0 top-0 z-50 border-b border-emerald-950/15 bg-white shadow-[0_4px_20px_-8px_rgba(5,46,22,0.22)]">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3">
-            <PortalLogo size="sm" />
-            <div>
-              <span className="agronix-wordmark block truncate text-base font-extrabold tracking-[0.04em] text-[#0f4c29] sm:text-lg">
-                Agronix
-              </span>
-              <p className="truncate text-[11px] font-bold tracking-wide text-[#9A6A14]">
+          <div className="flex min-w-0 items-center gap-3">
+            <PortalLogo size="md" />
+            <div className="min-w-0 border-l border-emerald-950/15 pl-3">
+              <div className="agronix-wordmark flex items-baseline truncate text-[19px] font-black uppercase tracking-[0.11em] leading-none drop-shadow-[0_1px_0_rgba(255,255,255,0.7)] sm:text-[22px] sm:tracking-[0.13em]">
+                <span className="bg-gradient-to-b from-[#042411] via-[#0b4626] to-[#166534] bg-clip-text text-transparent">
+                  AGRO
+                </span>
+                <span className="bg-gradient-to-b from-[#8A5A08] via-[#C99422] to-[#9A6A14] bg-clip-text text-transparent">
+                  NIX
+                </span>
+              </div>
+              <div
+                aria-hidden="true"
+                className="my-0.5 h-[1.5px] w-full max-w-[155px] bg-gradient-to-r from-[#0f4c29]/45 via-[#C99422]/80 to-transparent"
+              />
+              <p className="truncate text-[8px] font-bold uppercase tracking-[0.12em] text-[#7A5614] sm:text-[9px] sm:tracking-[0.14em]">
                 Agriculture Meets Intelligence
               </p>
             </div>

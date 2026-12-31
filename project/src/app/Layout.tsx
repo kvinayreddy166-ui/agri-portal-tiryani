@@ -192,8 +192,20 @@ export function Layout({ children, currentPage, onNavigate, onBack }: LayoutProp
             <div className={`flex min-w-0 items-center gap-2 ${desktopSidebarOpen ? 'lg:hidden' : 'lg:flex'}`}>
               {!hidePortalLogo && !user && <PortalLogo size="xs" />}
               <div className="min-w-0">
-                <h1 className="truncate text-sm font-black tracking-tight sm:text-base text-[#F5D27A] font-[var(--font-stylish)]">
-                  {t('Agronix', 'తిర్యాని వ్యవసాయ పోర్టల్')}
+                <h1 className="agronix-wordmark truncate text-sm font-black uppercase tracking-[0.09em] sm:text-base">
+                  {t('AGRONIX', 'తిర్యాని వ్యవసాయ పోర్టల్')
+                    .split('')
+                    .map((ch, i) => (
+                      <span
+                        key={i}
+                        className="agronix-letter agronix-wordmark-shimmer"
+                        style={{ animationDelay: `${i * 35}ms` }}
+                        aria-hidden="true"
+                      >
+                        {ch === ' ' ? '\u00A0' : ch}
+                      </span>
+                    ))}
+                  <span className="sr-only">{t('Agronix', 'తిర్యాని వ్యవసాయ పోర్టల్')}</span>
                 </h1>
                 <p className="truncate text-[11px] font-semibold text-emerald-100/90">
                   {t('Information Management System', 'సమాచార నిర్వహణ వ్యవస్థ')}
@@ -365,7 +377,21 @@ export function Layout({ children, currentPage, onNavigate, onBack }: LayoutProp
             <div className="flex min-w-0 items-center gap-2.5">
               <PortalLogo size="sm" />
               <div className="min-w-0">
-                <h2 className="truncate text-base font-black tracking-tight text-gold-300 font-[var(--font-stylish)]">{t('Agronix', 'తిర్యాని')}</h2>
+                <h2 className="agronix-wordmark truncate text-base font-black uppercase tracking-[0.09em]">
+                  {t('AGRONIX', 'తిర్యాని')
+                    .split('')
+                    .map((ch, i) => (
+                      <span
+                        key={i}
+                        className="agronix-letter agronix-wordmark-shimmer"
+                        style={{ animationDelay: `${i * 35}ms` }}
+                        aria-hidden="true"
+                      >
+                        {ch === ' ' ? '\u00A0' : ch}
+                      </span>
+                    ))}
+                  <span className="sr-only">{t('Agronix', 'తిర్యాని')}</span>
+                </h2>
                 <p className="truncate text-[11px] font-semibold text-emerald-100 lg:text-[10.5px]">{t('Information Management System', 'సమాచార నిర్వహణ వ్యవస్థ')}</p>
               </div>
             </div>

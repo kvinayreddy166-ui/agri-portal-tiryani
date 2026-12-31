@@ -1,7 +1,7 @@
-const RESCUE_SW_VERSION = 'agronix-rescue-sw-v20';
+const RESCUE_SW_VERSION = 'agronix-rescue-sw-v21';
 const RECOVERY_URL = '/?refresh=sw-missing-asset&reason=missing-asset';
-const STATIC_CACHE_NAME = 'agronix-static-v20';
-const RUNTIME_CACHE_NAME = 'agronix-runtime-v20';
+const STATIC_CACHE_NAME = 'agronix-static-v21';
+const RUNTIME_CACHE_NAME = 'agronix-runtime-v21';
 
 // Get recovery URL that preserves current path for public routes
 function getRecoveryUrl(request) {
@@ -18,9 +18,9 @@ function getRecoveryUrl(request) {
 const STATIC_ASSETS = [
   '/',
   '/offline.html',
-  '/images/agronix-logo-original.webp',
-  '/icons/icon-192x192.png?v=agronix-v2',
-  '/icons/icon-512x512.png?v=agronix-v2',
+  '/images/agronix-logo-original.webp?v=agronix-v4',
+  '/icons/icon-192x192.png?v=agronix-v4',
+  '/icons/icon-512x512.png?v=agronix-v4',
   '/images/telangana-govt_emblem.webp',
   '/images/agri-emblem.svg',
   '/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2',
@@ -275,8 +275,8 @@ self.addEventListener('push', (event) => {
   const title = payload.title || 'AGRONIX';
   const options = {
     body: payload.body || payload.message || '',
-    icon: '/icons/icon-192x192.png?v=agronix-v2',
-    badge: '/icons/icon-192x192.png?v=agronix-v2',
+    icon: '/icons/icon-192x192.png?v=agronix-v4',
+    badge: '/icons/icon-192x192.png?v=agronix-v4',
     tag: payload.tag || 'agronix-notification',
     renotify: false,
     data: {
