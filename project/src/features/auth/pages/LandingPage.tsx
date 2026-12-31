@@ -727,7 +727,7 @@ export function LandingPage() {
                   <div className="flex gap-2">
                     <dt className="w-24 shrink-0 font-bold text-[#17251E]">{t('Grounds', 'కారణం')}</dt>
                     <dd className="font-semibold text-[#3E4A42]">
-                      {t('Sample found below prescribed nutrient standard', 'నమూనా నిర్ధారిత పోషక స్థాయికంటే తక్కువగా కనుగొనబడింది')}
+                      {t('Selling of Fertilizer above MRP — Clause 3(3)', 'MRP కంటే ఎక్కువ ధరకు ఎరువుల విక్రయం — క్లాజ్ 3(3)')}
                     </dd>
                   </div>
                 </dl>
