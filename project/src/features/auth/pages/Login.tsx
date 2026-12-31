@@ -175,7 +175,7 @@ export function Login() {
             <div className="relative">
               <div className="flex items-center gap-3.5">
                 <div className="rounded-full p-0.5 ring-2 ring-[#F5D27A]/60 shadow-lg">
-                  <PortalLogo size="md" />
+                  <PortalLogo size="lg" />
                 </div>
                 <div>
                   <h1 className="agronix-wordmark text-2xl font-extrabold tracking-[0.04em] text-white">
@@ -268,7 +268,7 @@ export function Login() {
               {/* Mobile-only compact brand header */}
               <div className="mb-5 flex flex-col items-center gap-1.5 text-center animate-slide-up lg:hidden">
                 <div className="login-logo-hero inline-flex rounded-full ring-2 ring-[#D89B18]/50 shadow-md">
-                  <PortalLogo size="md" />
+                  <PortalLogo size="lg" />
                 </div>
                 <div>
                   <h2 className="agronix-wordmark whitespace-nowrap text-xl font-extrabold tracking-[0.04em]">

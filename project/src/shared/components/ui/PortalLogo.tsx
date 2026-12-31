@@ -37,7 +37,7 @@ export const PortalLogo = React.memo(function PortalLogo({ size = 'md', classNam
         height={pixelSizeMap[size]}
         decoding="sync"
         loading="eager"
-        className="h-full w-full object-cover"
+        className="h-full w-full scale-[1.04] object-cover"
         style={{ backfaceVisibility: 'hidden' }}
       />
     </div>

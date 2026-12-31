@@ -317,7 +317,7 @@ export function LandingPage() {
             className="group flex min-w-0 items-center gap-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 rounded-lg"
           >
             <div className="shrink-0 transition-transform group-hover:scale-105">
-              <PortalLogo size="sm" />
+              <PortalLogo size="md" />
             </div>
             <div className="min-w-0">
               <span className="agronix-wordmark block truncate text-base font-extrabold tracking-[0.04em] sm:text-lg">
@@ -1420,7 +1420,7 @@ export function LandingPage() {
             {/* Brand column */}
             <div className="space-y-3 sm:col-span-2">
               <div className="flex items-center gap-2.5">
-                <PortalLogo size="sm" />
+                <PortalLogo size="md" />
                 <div>
                   <span className="agronix-wordmark block text-base font-extrabold tracking-[0.04em]">
                     {language === 'te' ? (
