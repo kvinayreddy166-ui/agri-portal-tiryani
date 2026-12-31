@@ -31,13 +31,13 @@ export const PortalLogo = React.memo(function PortalLogo({ size = 'md', classNam
       }}
     >
       <img
-        src="/images/agronix-logo-original.webp?v=agronix-v3"
+        src="/images/agronix-logo-original.webp?v=agronix-v4"
         alt="Agronix"
         width={pixelSizeMap[size]}
         height={pixelSizeMap[size]}
         decoding="sync"
         loading="eager"
-        className="h-full w-full scale-[1.04] object-cover"
+        className="h-full w-full object-cover"
         style={{ backfaceVisibility: 'hidden' }}
       />
     </div>
