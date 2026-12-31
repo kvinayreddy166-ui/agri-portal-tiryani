@@ -44,6 +44,7 @@ import { useDealers, dealerAddressLine } from '../../../shared/hooks/useDealers'
 import { DealerPartySelect } from '../../../shared/components/DealerPartySelect';
 import { useSampleTargets } from '../../../shared/hooks/useSampleTargets';
 import { SampleTargetSelect } from './SampleTargetSelect';
+import { WholesalerSearchInput } from './WholesalerSearchInput';
 import type { Dealer } from '../../../shared/types/database';
 
 type FieldConfig = {
@@ -2546,6 +2547,7 @@ function PdfInput({
   options?: { label: string; value: string }[];
   values: FertilizerPdfValues;
 }) {
+  const { isAdminUser, officerProfile } = useAuth();
   const commonClass =
     'w-full rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-500/15 dark:border-slate-700 dark:bg-slate-800/60 dark:text-white dark:placeholder:text-slate-500 dark:focus:bg-slate-800 dark:focus:ring-emerald-500/20';
 
@@ -2690,7 +2692,17 @@ function PdfInput({
     );
   }
 
-  const inputElement = field.type === 'textarea' ? (
+  const inputElement = field.key === 'wholesalerSource' ? (
+    <WholesalerSearchInput
+      value={value}
+      onChange={onChange}
+      isAdmin={isAdminUser}
+      officerDistrict={officerProfile?.district}
+      placeholder={field.placeholder}
+      className={commonClass}
+      disabled={isCompositionFieldDisabled}
+    />
+  ) : field.type === 'textarea' ? (
     <textarea 
       value={value} 
       onChange={(event) => onChange(event.target.value)} 
