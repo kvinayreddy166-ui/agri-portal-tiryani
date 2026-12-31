@@ -461,8 +461,8 @@ export function RowTable<T extends Record<string, string>>({ title, rows, onChan
               </button>
               <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
                 {columns.map((column) => (
-                  <label key={String(column.key)} className="block">
-                    <span className={labelClass}>{column.label}</span>
+                  <label key={String(column.key)} className="block min-w-0">
+                    <span className={`${labelClass} break-words`}>{column.label}</span>
                     {column.type === 'select' ? (
                       column.allowOther && row[column.key] === '__other__' ? (
                         <input value="" onChange={(e) => update(index, column.key, e.target.value)} placeholder="Enter value" autoFocus className={inputClass} />

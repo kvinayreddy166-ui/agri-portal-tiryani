@@ -63,7 +63,6 @@ import {
   StockReceiptsSales,
   SmartSampling,
   FormsLibrary,
-  PublicOfficerTools,
   TermsConditions,
   TourDiary,
   TourDiaryNew,
@@ -419,55 +418,10 @@ export function PublicPageSwitch({ currentPage, onPublicShellHome }: PublicPageS
           <DealerManagement />
         </PublicReadOnlyShell>
       );
-    case 'officer-toolkit':
-      return <PublicToolkitPage><OfficersToolkit isAdmin={false} isTestUser={false} isPublic={true} /></PublicToolkitPage>;
-    case 'forms':
-    case 'forms-library':
-      return <PublicToolkitPage><PublicOfficerTools /></PublicToolkitPage>;
-    case 'license-services':
-      return <PublicToolkitPage><LicenseServices /></PublicToolkitPage>;
     case 'agrochemicals':
       return <PublicToolkitPage><AgrochemicalDatabase /></PublicToolkitPage>;
     case 'agri-inputs':
       return <PublicToolkitPage><AgriInputs /></PublicToolkitPage>;
-    case 'farm-calculators':
-      return <PublicToolkitPage><FarmCalculators /></PublicToolkitPage>;
-    case 'acreage-calculator':
-      return <PublicToolkitPage hideLogo><AcreageCalculator /></PublicToolkitPage>;
-    case 'fertilizer-calculator':
-      return <PublicToolkitPage hideLogo><FertilizerCalculator /></PublicToolkitPage>;
-    case 'crop-doctor':
-      return <PublicToolkitPage><CropDoctor /></PublicToolkitPage>;
-    case 'pesticide-calculator':
-      return <PublicToolkitPage><PesticideCalculator /></PublicToolkitPage>;
-    case 'plant-population-calculator':
-      return <PublicToolkitPage><PlantPopulationCalculator /></PublicToolkitPage>;
-    case 'seed-rate-calculator':
-      return <PublicToolkitPage><SeedRateCalculator /></PublicToolkitPage>;
-    case 'irrigation-calculator':
-      return <PublicToolkitPage><IrrigationCalculator /></PublicToolkitPage>;
-    case 'profitability-calculator':
-      return <PublicToolkitPage><ProfitabilityCalculator /></PublicToolkitPage>;
-    case 'soil-health-meter':
-      return <PublicToolkitPage><SoilHealthMeter /></PublicToolkitPage>;
-    case 'acts-and-orders':
-      return <PublicToolkitPage><ActsAndOrders /></PublicToolkitPage>;
-    case 'officer-contacts':
-      return <PublicToolkitPage><OfficerContacts /></PublicToolkitPage>;
-    case 'tour-diary':
-      return <PublicToolkitPage><TourDiary /></PublicToolkitPage>;
-    case 'tour-diary-new':
-      return <PublicToolkitPage><TourDiaryNew /></PublicToolkitPage>;
-    case 'tour-diary-resume':
-      return <PublicToolkitPage><TourDiaryResume /></PublicToolkitPage>;
-    case 'seed-dealer-inspection':
-      return <PublicToolkitPage><SeedDealerInspection /></PublicToolkitPage>;
-    case 'fertilizer-dealer-inspection':
-      return <PublicToolkitPage><FertilizerDealerInspection /></PublicToolkitPage>;
-    case 'insecticide-dealer-inspection':
-      return <PublicToolkitPage><InsecticideDealerInspection /></PublicToolkitPage>;
-    case 'inspection-enforcement':
-      return <PublicToolkitPage><InspectionCompliance /></PublicToolkitPage>;
     case 'disclaimer':
       return <PublicToolkitPage><Disclaimer /></PublicToolkitPage>;
     case 'privacy-policy':

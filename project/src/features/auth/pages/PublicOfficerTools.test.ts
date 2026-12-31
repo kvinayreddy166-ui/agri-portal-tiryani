@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { classifyPublicForm, getPublicFormWorkflowRank } from './PublicOfficerTools';
+import { classifyPublicForm, getPublicFormWorkflowRank } from '../../sampling-hub/lib/formClassification';
 import { FormDownload } from '../../../shared/types/database';
 
 function createMockForm(title: string, description = '', category = 'pesticides'): FormDownload {

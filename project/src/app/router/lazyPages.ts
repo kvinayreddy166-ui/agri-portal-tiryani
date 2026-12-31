@@ -9,7 +9,6 @@ export const Dashboard = lazy(() => import('../../features/dashboard/pages/Dashb
 export const DealerManagement = lazy(() => import('../../features/dealer-stock/pages/DealerManagement').then((m) => ({ default: m.DealerManagement })));
 export const SmartSampling = lazy(() => import('../../features/sampling-hub/pages/SmartSampling').then((m) => ({ default: m.SamplingHub })));
 export const FormsLibrary = lazy(() => import('../../features/sampling-hub/pages/FormsLibrary').then((m) => ({ default: m.FormsLibrary })));
-export const PublicOfficerTools = lazy(() => import('../../features/auth/pages/PublicOfficerTools').then((m) => ({ default: m.PublicOfficerTools })));
 export const OfficeRecords = lazy(() => import('../../features/farmer-database/pages/OfficeRecords').then((m) => ({ default: m.ExcelUploads })));
 export const Reports = lazy(() => import('../../features/dashboard/pages/Reports').then((m) => ({ default: m.Analytics })));
 export const FarmerDatabase = lazy(() => import('../../features/farmer-database/pages/FarmerDatabase').then((m) => ({ default: m.FarmerDatabase })));

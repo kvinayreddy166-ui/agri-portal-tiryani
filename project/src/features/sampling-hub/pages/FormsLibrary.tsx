@@ -12,7 +12,7 @@ import { uploadPortalFile } from '../../../shared/lib/uploadFile';
 import { downloadFileFromUrl, fetchBlobUrl, revokeBlobUrl } from '../../../shared/lib/fileBlob';
 import { ToastContainer, useToast } from '../../../shared/components/ui/Toast';
 import { ConfirmDialog } from '../../../shared/components/ui/ConfirmDialog';
-import { classifyPublicForm, comparePublicForms, PUBLIC_FORM_SUBGROUPS, type PublicFormSubGroup, type PublicFormGroupMeta } from '../../auth/pages/PublicOfficerTools';
+import { classifyPublicForm, comparePublicForms, PUBLIC_FORM_SUBGROUPS, type PublicFormSubGroup, type PublicFormGroupMeta } from '../lib/formClassification';
 
 import { safeStorage } from '../../../shared/lib/safeStorage';
 import { PageSkeleton } from '../../../shared/components/ui/PageSkeleton';

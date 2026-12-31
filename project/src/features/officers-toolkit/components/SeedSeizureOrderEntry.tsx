@@ -617,7 +617,7 @@ export function SeedSeizureOrderEntry() {
             />
           )}
           <SelectInput
-            label={isADAOfficer || isDAOOfficer ? 'Mandal (Place of seizure)' : 'Mandal (Area)'}
+            label={isADAOfficer || isDAOOfficer ? 'Mandal (Place of seizure)' : 'Mandal'}
             value={form.mandal}
             onChange={(value) => updateForm({ mandal: value, manualMandal: value === 'Others' ? form.manualMandal : '' })}
             options={mandalOptions}

@@ -616,7 +616,7 @@ export function LandingPage() {
 
                 <button
                   type="button"
-                  onClick={() => navigate('/officer-toolkit/farm-calculators')}
+                  onClick={() => navigate(user ? '/officer-toolkit/farm-calculators' : '/login')}
                   className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition hover:border-[#F5D27A]/60 hover:bg-white/20 active:scale-[0.98]"
                 >
                   <Calculator className="h-4 w-4 text-[#F5D27A]" />

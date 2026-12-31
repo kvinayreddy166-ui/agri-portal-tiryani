@@ -49,8 +49,7 @@ function AppContent() {
   const navigationType = useNavigationType();
   const [isHydrated, setIsHydrated] = useState(true);
   const [forceAppShell, setForceAppShell] = useState(false);
-  const currentPathIsPublic = PUBLIC_AUTH_ROUTES.has(location.pathname) || location.pathname.startsWith('/officer-toolkit/') || location.pathname === '/' || location.pathname === '/login' || location.pathname === '/disclaimer' || location.pathname === '/privacy-policy' || location.pathname === '/terms-conditions' || location.pathname === '/security-trust';
-  const isPublicToolkitPath = location.pathname === '/officer-toolkit' || location.pathname.startsWith('/officer-toolkit/');
+  const currentPathIsPublic = PUBLIC_AUTH_ROUTES.has(location.pathname) || location.pathname === '/' || location.pathname === '/login' || location.pathname === '/disclaimer' || location.pathname === '/privacy-policy' || location.pathname === '/terms-conditions' || location.pathname === '/security-trust';
   const hideCalculatorLogo =
     location.pathname === '/officer-toolkit/fertilizer-calculator' ||
     location.pathname === '/officer-toolkit/acreage-calculator' ||
@@ -261,9 +260,7 @@ function AppContent() {
       currentPage === 'dashboard' ||
       PUBLIC_VIEW_PAGES.has(currentPage) ||
       PUBLIC_PAGES.has(currentPage) ||
-      location.pathname === '/officer-toolkit' ||
       PUBLIC_AUTH_ROUTES.has(location.pathname) ||
-      location.pathname.startsWith('/officer-toolkit/') ||
       location.pathname === '/disclaimer' ||
       location.pathname === '/privacy-policy' ||
       location.pathname === '/terms-conditions' ||
@@ -325,10 +322,9 @@ function AppContent() {
     return <GlobalAppLoader hideLogo={hideCalculatorLogo} />;
   }
 
-  // Auth-required officer-toolkit routes render different content for signed-in
-  // officers vs visitors. Wait for the auth check there so refresh doesn't flash
-  // the wrong view — other toolkit pages are identical either way, render instantly.
-  const officerPathNeedsAuth = isPublicToolkitPath || location.pathname === '/enforcement-tracker';
+  // Wait for auth check on officer-toolkit routes so signed-in officers don't
+  // flash the login screen before auth resolves.
+  const officerPathNeedsAuth = location.pathname === '/officer-toolkit' || location.pathname.startsWith('/officer-toolkit/') || location.pathname === '/enforcement-tracker';
   if (!user && loading && officerPathNeedsAuth) {
     return <GlobalAppLoader hideLogo={hideCalculatorLogo} />;
   }
@@ -350,10 +346,7 @@ function AppContent() {
       );
     }
 
-    if (isPublicToolkitPath) {
-      if (!authChecked) {
-        return <GlobalAppLoader hideLogo={hideCalculatorLogo} />;
-      }
+    if (location.pathname === '/officer-toolkit' || location.pathname.startsWith('/officer-toolkit/')) {
       return <Navigate to="/login" replace />;
     }
 

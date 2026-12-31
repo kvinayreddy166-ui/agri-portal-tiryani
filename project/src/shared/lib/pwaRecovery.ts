@@ -77,7 +77,7 @@ export async function recoverFromStaleAssets() {
 
     // Preserve the current path for public routes
     const currentPath = window.location.pathname;
-    const isPublicRoute = currentPath.startsWith('/officer-toolkit/') || currentPath === '/officer-toolkit';
+    const isPublicRoute = currentPath === '/login' || currentPath === '/dealers' || currentPath === '/agrochemicals' || currentPath === '/agri-inputs';
     
     const url = new URL(isPublicRoute ? currentPath : '/', window.location.origin);
     url.searchParams.set('refresh', String(Date.now()));

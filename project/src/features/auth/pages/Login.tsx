@@ -20,19 +20,15 @@ import { translateDealerLoginError } from '../lib/dealerLoginMessages';
 import { useAuth } from '../../../shared/context/AuthContext';
 import { useLanguage } from '../../../shared/context/LanguageContext';
 import { recordSiteHit } from '../../../shared/lib/siteHits';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { TurnstileWidget, type TurnstileWidgetHandle } from '../components/TurnstileWidget';
 import { isTurnstileEnabled } from '../../../shared/lib/turnstile';
 import { safeStorage } from '../../../shared/lib/safeStorage';
-import { Spinner } from '../../../shared/components/ui/Spinner';
-
-const PublicOfficerTools = React.lazy(() => import('./PublicOfficerTools').then((m) => ({ default: m.PublicOfficerTools })));
 
 const ADMIN_EMAIL = 'k.vinayreddy166@gmail.com';
 const TEST_EMAIL = 'test@gmail.com';
 
 export function Login() {
-  const location = useLocation();
   const navigate = useNavigate();
   const [loginMode, setLoginMode] = useState<'officer' | 'dealer'>('officer');
   const [officerEmail, setOfficerEmail] = useState('');
@@ -45,12 +41,6 @@ export function Login() {
   const [error, setError] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
-
-  const showOfficerToolkit = location.pathname === '/officer-toolkit';
-  const showStatutoryForms = location.pathname === '/officer-toolkit/smart-sampling' || location.pathname === '/officer-toolkit/sampling-hub' || location.pathname === '/officer-toolkit/statutory-forms';
-  const showFormsLibrary = location.pathname === '/officer-toolkit/forms-library';
-  const calculatorOpen = location.pathname === '/officer-toolkit/acreage-calculator';
-  const fertilizerCalculatorOpen = location.pathname === '/officer-toolkit/fertilizer-calculator';
 
   const { signIn, signInDealer } = useAuth();
   const { language, toggleLanguage, t } = useLanguage();
@@ -135,18 +125,6 @@ export function Login() {
 
     setLoading(false);
   };
-
-  if (showOfficerToolkit) {
-    return null;
-  }
-
-  if (showStatutoryForms || showFormsLibrary || calculatorOpen || fertilizerCalculatorOpen) {
-    return (
-      <React.Suspense fallback={<div className="flex min-h-screen items-center justify-center bg-white"><Spinner size="lg" className="text-[#166534]" label="Loading" /></div>}>
-        <PublicOfficerTools />
-      </React.Suspense>
-    );
-  }
 
   return (
     <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-[#042112] via-[#063b22] to-[#0a4f2d] p-4 sm:p-6">
