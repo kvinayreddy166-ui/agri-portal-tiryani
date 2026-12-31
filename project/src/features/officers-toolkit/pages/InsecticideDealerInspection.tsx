@@ -28,7 +28,7 @@ import type { Dealer } from '../../../shared/types/database';
 type VariationRow = { productName: string; brandName: string; batchNumber: string; bookStock: string; physicalStock: string; variation: string; remarks: string };
 type DetainedRow = { productName: string; brandName: string; manufacturer: string; batchNumber: string; quantity: string; detentionReason: string };
 type SeizureRow = { productName: string; brandName: string; manufacturer: string; batchNumber: string; quantity: string; value: string; reason: string };
-type SampleRow = { tradeName: string; technicalName: string; manufacturer: string; batchNumber: string; quantity: string; dateOfManufacture: string; dateOfExpiry: string };
+type SampleRow = { tradeName: string; technicalName: string; sampleCode: string; batchNumber: string; quantity: string; manufacturer: string };
 
 interface InspectionForm {
   inspectionDate: string;
@@ -80,7 +80,7 @@ const DESIGNATION_OPTIONS = [
 const emptyVariation = (): VariationRow => ({ productName: '', brandName: '', batchNumber: '', bookStock: '', physicalStock: '', variation: '', remarks: '' });
 const emptyDetained = (): DetainedRow => ({ productName: '', brandName: '', manufacturer: '', batchNumber: '', quantity: '', detentionReason: '' });
 const emptySeizure = (): SeizureRow => ({ productName: '', brandName: '', manufacturer: '', batchNumber: '', quantity: '', value: '', reason: '' });
-const emptySample = (): SampleRow => ({ tradeName: '', technicalName: '', manufacturer: '', batchNumber: '', quantity: '', dateOfManufacture: '', dateOfExpiry: '' });
+const emptySample = (): SampleRow => ({ tradeName: '', technicalName: '', sampleCode: '', batchNumber: '', quantity: '', manufacturer: '' });
 
 const initialForm = (): InspectionForm => ({
   inspectionDate: localTodayDate(),
@@ -126,11 +126,10 @@ function migrateForm(parsed: Partial<InspectionForm>): Partial<InspectionForm> {
     next.sampleRows = rows.map((r) => ({
       tradeName: r.tradeName ?? r.productName ?? '',
       technicalName: r.technicalName ?? r.brandName ?? '',
-      manufacturer: r.manufacturer ?? '',
+      sampleCode: r.sampleCode ?? '',
       batchNumber: r.batchNumber ?? '',
       quantity: r.quantity ?? '',
-      dateOfManufacture: r.dateOfManufacture ?? '',
-      dateOfExpiry: r.dateOfExpiry ?? '',
+      manufacturer: r.manufacturer ?? '',
     }));
   }
   return next;
@@ -647,11 +646,10 @@ export function InsecticideDealerInspection({ embedded = false }: { embedded?: b
                   columns={[
                     { key: 'tradeName', label: 'Trade name' },
                     { key: 'technicalName', label: 'Technical name', suggestions: PESTICIDE_TECHNICAL_SUGGESTIONS, placeholder: 'Type technical name...' },
-                    { key: 'manufacturer', label: 'Manufactured By', suggestions: PESTICIDE_MANUFACTURER_SUGGESTIONS, placeholder: 'Type manufacturer...' },
+                    { key: 'sampleCode', label: 'Sample code' },
                     { key: 'batchNumber', label: 'Batch no.' },
                     { key: 'quantity', label: 'Quantity' },
-                    { key: 'dateOfManufacture', label: 'Date of Manufacture' },
-                    { key: 'dateOfExpiry', label: 'Date of Expiry' },
+                    { key: 'manufacturer', label: 'Manufactured By', suggestions: PESTICIDE_MANUFACTURER_SUGGESTIONS, placeholder: 'Type manufacturer...' },
                   ]}
                 />
               </>
@@ -814,8 +812,8 @@ function buildRows(form: InspectionForm): { items: string[][]; subTables: PdfSub
   if (form.samplesDrawn === 'yes' && form.sampleRows.length) {
     subTables.push({
       title: 'Item 20 - Insecticide samples drawn',
-      head: ['Sl. No.', 'Trade name', 'Technical name', 'Manufactured By', 'Batch no.', 'Quantity', 'Date of Manufacture', 'Date of Expiry'],
-      body: form.sampleRows.map((r, i) => [String(i + 1), r.tradeName, r.technicalName, r.manufacturer, r.batchNumber, r.quantity, r.dateOfManufacture, r.dateOfExpiry]),
+      head: ['Sl. No.', 'Trade name', 'Technical name', 'Sample code', 'Batch no.', 'Quantity', 'Manufactured By'],
+      body: form.sampleRows.map((r, i) => [String(i + 1), r.tradeName, r.technicalName, r.sampleCode, r.batchNumber, r.quantity, r.manufacturer]),
     });
   }
   return { items, subTables };

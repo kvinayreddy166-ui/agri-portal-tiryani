@@ -687,10 +687,10 @@ export function FertilizerDealerInspection({ embedded = false }: { embedded?: bo
                 addLabel="Add sample"
                 columns={[
                   { key: 'product', label: 'Fertilizer', suggestions: FERTILIZER_GRADE_SUGGESTIONS, placeholder: 'Type fertilizer grade...' },
-                  { key: 'dealerImporter', label: 'Name of Dealer/Manufacturer/Importer', suggestions: FERTILIZER_COMPANY_SUGGESTIONS, placeholder: 'Type manufacturer / importer...' },
+                  { key: 'sampleDetails', label: 'Sample code' },
                   { key: 'batchNo', label: 'Batch / Lot No.' },
                   { key: 'quantity', label: 'Quantity' },
-                  { key: 'sampleDetails', label: 'Sample code' },
+                  { key: 'dealerImporter', label: 'Name of Dealer/Manufacturer/Importer', suggestions: FERTILIZER_COMPANY_SUGGESTIONS, placeholder: 'Type manufacturer / importer...' },
                 ]}
               />
             </div>
@@ -874,7 +874,7 @@ function buildRows(form: InspectionForm, stockTotal: number): { items: string[][
   if (form.purchaseInvoiceRows.length) subTables.push({ title: `Item ${itemNo(18)} - Purchase invoice verification`, head: ['Supplier name', 'Invoice number', 'Invoice date', 'Fertilizer product', 'Quantity', 'Remarks'], body: form.purchaseInvoiceRows.map((r) => [r.supplierName, r.invoiceNo, r.invoiceDate, r.product, r.quantity, r.remarks]) });
   if (form.stockDetained.status === 'yes' && form.detentionRows.length) subTables.push({ title: `Item ${itemNo(23)} - Detention details`, head: ['Fertilizer', 'Batch / Lot No.', 'Quantity', 'Reason for Detention', 'Detention Memo No. & Date'], body: form.detentionRows.map((r) => [r.fertilizer, r.batchLotNo, r.quantity, r.reasonDetention, r.detentionMemo]) });
   if (form.majorOffences.status === 'yes' && form.seizureRows.length) subTables.push({ title: `Item ${itemNo(24)} - Stock seized details`, head: ['Fertilizer', 'Batch / Lot No.', 'Quantity Seized', 'Reason / Violation', 'Seizure Memo No. & Date'], body: form.seizureRows.map((r) => [r.fertilizer, r.batchLotNo, r.quantitySeized, r.reasonViolation, r.seizureMemo]) });
-  if (form.sampleRows.length) subTables.push({ title: `Item ${itemNo(25)} - Samples drawn`, head: ['Fertilizer', 'Name of Dealer/Manufacturer/Importer', 'Batch / Lot No.', 'Quantity', 'Sample code'], body: form.sampleRows.map((r) => [r.product, r.dealerImporter, r.batchNo, r.quantity, r.sampleDetails]) });
+  if (form.sampleRows.length) subTables.push({ title: `Item ${itemNo(25)} - Samples drawn`, head: ['Fertilizer', 'Sample code', 'Batch / Lot No.', 'Quantity', 'Name of Dealer/Manufacturer/Importer'], body: form.sampleRows.map((r) => [r.product, r.sampleDetails, r.batchNo, r.quantity, r.dealerImporter]) });
   subTables.push({ title: `Fertilizer stock position as on ${formatDate(form.inspectionDate)}`, head: ['S.No.', 'Product', `Current stock (${form.stockUnit || 'Bags'})`], body: [...form.stockRows.map((r, i) => [String(i + 1), r.product, r.currentStock]), ['', 'Total', String(stockTotal)]] });
   return { items, subTables };
 }

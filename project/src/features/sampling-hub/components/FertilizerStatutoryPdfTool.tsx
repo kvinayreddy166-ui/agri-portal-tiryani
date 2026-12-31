@@ -1639,13 +1639,13 @@ export function FertilizerStatutoryPdfTool({ onClose }: { onClose: () => void })
       />
       <div className="fixed inset-0 z-[90] flex items-center justify-center bg-slate-950/70 p-2 backdrop-blur-sm sm:p-4">
         <section className="flex h-full max-h-none w-full max-w-7xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl dark:bg-slate-900 sm:h-auto sm:max-h-[94vh]">
-          <header className="relative flex shrink-0 flex-wrap items-start justify-between gap-3 border-b border-emerald-800/30 bg-gradient-to-r from-emerald-700 via-emerald-800 to-teal-900 px-4 py-4 text-white sm:px-6 sm:py-5">
+          <header className="relative flex shrink-0 flex-wrap items-start justify-between gap-3 border-b border-sky-800/30 bg-gradient-to-r from-sky-700 via-sky-800 to-blue-900 px-4 py-4 text-white sm:px-6 sm:py-5">
             <div className="relative flex min-w-0 flex-1 items-start gap-3">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white shadow-lg ring-1 ring-white/25 backdrop-blur-xs">
                 <FlaskConical className="h-5 w-5" />
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-[11px] font-extrabold uppercase tracking-widest text-amber-300">Fertilizer Sampling</p>
+                <p className="text-[11px] font-extrabold uppercase tracking-widest text-sky-200">Fertilizer Sampling</p>
                 <h2 className="max-w-full whitespace-normal text-base font-bold leading-snug tracking-tight text-white sm:text-lg">Generate FORM J / FORM K / FORM P</h2>
               </div>
             </div>
@@ -1671,13 +1671,13 @@ export function FertilizerStatutoryPdfTool({ onClose }: { onClose: () => void })
           </header>
 
           <div ref={formScrollRef} className="min-h-0 flex-1 overflow-y-auto px-4 py-4 sm:px-6 sm:py-6">
-            <div className="mb-2 rounded-xl border border-emerald-200/70 dark:border-emerald-800/50 bg-gradient-to-br from-emerald-50/80 dark:from-emerald-950/60 to-green-50/60 dark:to-green-950/50 p-3 shadow-sm backdrop-blur-sm">
+            <div className="mb-2 rounded-xl border border-sky-200/70 dark:border-sky-800/50 bg-gradient-to-br from-sky-50/80 dark:from-sky-950/60 to-blue-50/60 dark:to-blue-950/50 p-3 shadow-sm backdrop-blur-sm">
               <div className="mb-2 flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-500/10">
-                    <Save className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-300" />
+                  <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-sky-500/10">
+                    <Save className="h-3.5 w-3.5 text-sky-600 dark:text-sky-300" />
                   </div>
-                  <p className="text-xs font-semibold text-emerald-800 dark:text-emerald-300">Saved Drafts</p>
+                  <p className="text-xs font-semibold text-sky-800 dark:text-sky-300">Saved Drafts</p>
                 </div>
                 <SharedActionButton tone="secondary" size="sm" onClick={resetDraft} className="text-red-600 dark:text-red-300" title="Reset draft">
                   <RotateCcw key={resetSpinKey} className="h-3.5 w-3.5 reset-ccw-spin" aria-hidden="true" />
@@ -1690,7 +1690,7 @@ export function FertilizerStatutoryPdfTool({ onClose }: { onClose: () => void })
                   <button
                     type="button"
                     onClick={saveDraft}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-600 bg-[#24A85C] px-3 py-1.5 text-[11px] font-black text-white shadow-sm transition hover:border-emerald-700 hover:bg-emerald-600"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-sky-600 bg-sky-600 px-3 py-1.5 text-[11px] font-black text-white shadow-sm transition hover:border-sky-700 hover:bg-sky-700"
                     title="Save draft"
                   >
                     <Save className="h-3.5 w-3.5" />
@@ -1704,14 +1704,14 @@ export function FertilizerStatutoryPdfTool({ onClose }: { onClose: () => void })
                   onChange={(event) => loadDraft(event.target.value)}
                   className={`rounded-lg border px-3 py-2 text-sm outline-none backdrop-blur-sm transition ${
                     selectedDraftName
-                      ? 'border-emerald-400 bg-emerald-50 text-emerald-700 focus:border-emerald-500 focus:bg-emerald-100 focus:ring-2 focus:ring-emerald-100/50 dark:border-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-200 dark:focus:bg-emerald-900/50'
-                      : 'border-emerald-200 bg-white/90 text-slate-900 focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-100/50 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-200 dark:focus:bg-emerald-900/50'
+                      ? 'border-sky-400 bg-sky-50 text-sky-700 focus:border-sky-500 focus:bg-sky-100 focus:ring-2 focus:ring-sky-100/50 dark:border-sky-700 dark:bg-sky-950/50 dark:text-sky-200 dark:focus:bg-sky-900/50'
+                      : 'border-sky-200 bg-white/90 text-slate-900 focus:border-sky-500 focus:bg-white focus:ring-2 focus:ring-sky-100/50 dark:border-sky-800/60 dark:bg-sky-950/40 dark:text-sky-200 dark:focus:bg-sky-900/50'
                   }`}
                   title={selectedDraftName || 'Load saved draft...'}
                 >
                   <option value="">Load saved draft...</option>
                   {savedDrafts.map((draft) => (
-                    <option key={draft.name} value={draft.name} className={selectedDraftName.trim().toLowerCase() === draft.name.trim().toLowerCase() ? 'bg-emerald-50 text-emerald-700 font-bold dark:bg-emerald-900/50 dark:text-emerald-200' : ''}>
+                    <option key={draft.name} value={draft.name} className={selectedDraftName.trim().toLowerCase() === draft.name.trim().toLowerCase() ? 'bg-sky-50 text-sky-700 font-bold dark:bg-sky-900/50 dark:text-sky-200' : ''}>
                       {draft.name}
                     </option>
                   ))}
@@ -1720,7 +1720,7 @@ export function FertilizerStatutoryPdfTool({ onClose }: { onClose: () => void })
                   <button
                     type="button"
                     onClick={saveDraft}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-600 bg-[#24A85C] px-3 py-2 text-xs font-black text-white shadow-sm transition hover:border-emerald-700 hover:bg-emerald-600"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-sky-600 bg-sky-600 px-3 py-2 text-xs font-black text-white shadow-sm transition hover:border-sky-700 hover:bg-sky-700"
                     title="Save draft"
                   >
                     <Save className="h-3.5 w-3.5" />
@@ -2044,12 +2044,12 @@ export function FertilizerStatutoryPdfTool({ onClose }: { onClose: () => void })
               })}
             </div>
 
-            <div className="mt-3 rounded-xl border-2 border-green-200 dark:border-green-800/50 bg-gradient-to-br from-green-50/80 dark:from-green-950/80 to-emerald-50/80 dark:to-emerald-950/80 p-3 shadow-sm backdrop-blur-sm">
+            <div className="mt-3 rounded-xl border-2 border-sky-200 dark:border-sky-800/50 bg-gradient-to-br from-sky-50/80 dark:from-sky-950/80 to-blue-50/80 dark:to-blue-950/80 p-3 shadow-sm backdrop-blur-sm">
               <div className="flex items-center gap-2 mb-2">
-                <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-green-500/10">
-                  <FileText className="h-3.5 w-3.5 text-green-600 dark:text-green-300" />
+                <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-sky-500/10">
+                  <FileText className="h-3.5 w-3.5 text-sky-600 dark:text-sky-300" />
                 </div>
-                <p className="text-[11px] font-black uppercase tracking-widest text-green-700 dark:text-green-300">PDF Generation</p>
+                <p className="text-[11px] font-black uppercase tracking-widest text-sky-700 dark:text-sky-300">PDF Generation</p>
               </div>
               <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
                 <FertilizerPdfAction label="Form J" busy={busyAction !== null} onPreview={() => previewPdf('J')} onDownload={() => downloadPdf('J')} />
@@ -2058,7 +2058,7 @@ export function FertilizerStatutoryPdfTool({ onClose }: { onClose: () => void })
                 <FertilizerPdfAction label="Form P" busy={busyAction !== null} onPreview={() => previewPdf('P')} onDownload={() => downloadPdf('P')} />
                 <FertilizerPdfAction label="All Forms" busy={busyAction !== null} onPreview={previewAllPdf} onDownload={downloadAllPdf} primary />
               </div>
-              <div className="mt-3 flex flex-col gap-2.5 border-t border-green-200/80 pt-3 dark:border-green-800/60 lg:flex-row lg:items-center lg:justify-between">
+              <div className="mt-3 flex flex-col gap-2.5 border-t border-sky-200/80 pt-3 dark:border-sky-800/60 lg:flex-row lg:items-center lg:justify-between">
                 <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] font-bold leading-4 text-amber-700 dark:border-amber-800/50 dark:bg-amber-950/40 dark:text-amber-300 lg:flex-1">
                   Note: Samples are added to the Covering Letter queue only via <span className="font-black">Download All Forms → Download</span>. Preview and individual form downloads will not add them.
                 </p>
@@ -2068,9 +2068,9 @@ export function FertilizerStatutoryPdfTool({ onClose }: { onClose: () => void })
                     onClick={() => {
                       setShowCoveringLetterModal(true);
                     }}
-                    className="group inline-flex min-h-[42px] w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0f4c29] to-[#15803D] px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-emerald-950/20 ring-1 ring-[#D89B18]/25 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:from-[#0b3d21] hover:to-[#166534] hover:shadow-lg active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 lg:w-auto"
+                    className="group inline-flex min-h-[42px] w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-700 to-blue-700 px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-sky-950/20 ring-1 ring-sky-300/30 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:from-sky-800 hover:to-blue-800 hover:shadow-lg active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 lg:w-auto"
                   >
-                    <FileText className="h-4 w-4 text-[#F5D27A]" />
+                    <FileText className="h-4 w-4 text-sky-200" />
                     <span className="whitespace-nowrap">Generate Covering Letter</span>
                   </button>
                 )}
@@ -2086,7 +2086,7 @@ export function FertilizerStatutoryPdfTool({ onClose }: { onClose: () => void })
       />
       {showDownloadAllDialog && (
         <div className="fixed inset-0 z-[120] flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-xl border border-emerald-200 dark:border-emerald-800/50 bg-white dark:bg-slate-900 p-6 shadow-2xl">
+          <div className="w-full max-w-md rounded-xl border border-sky-200 dark:border-sky-800/50 bg-white dark:bg-slate-900 p-6 shadow-2xl">
             <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4">Download All Forms</h3>
             
             <label className="flex items-start gap-3 mb-6 cursor-pointer">
@@ -2094,7 +2094,7 @@ export function FertilizerStatutoryPdfTool({ onClose }: { onClose: () => void })
                 type="checkbox"
                 checked={addToCoveringLetterChecked}
                 onChange={(e) => setAddToCoveringLetterChecked(e.target.checked)}
-                className="mt-1 h-4 w-4 rounded border-gray-300 dark:border-slate-600 text-emerald-600 dark:text-emerald-300 focus:ring-emerald-500"
+                className="mt-1 h-4 w-4 rounded border-gray-300 dark:border-slate-600 text-sky-600 dark:text-sky-300 focus:ring-sky-500"
               />
               <span className="text-sm text-gray-700 dark:text-slate-200">Add sample details to Covering Letter</span>
             </label>
@@ -2106,7 +2106,7 @@ export function FertilizerStatutoryPdfTool({ onClose }: { onClose: () => void })
               <button
                 type="button"
                 onClick={handleDownloadAllConfirm}
-                className="flex-1 bg-emerald-600 text-white px-4 py-2 rounded-lg hover:bg-emerald-700 font-bold"
+                className="flex-1 bg-sky-600 text-white px-4 py-2 rounded-lg hover:bg-sky-700 font-bold"
               >
                 Download
               </button>
@@ -2516,17 +2516,17 @@ function FertilizerPdfAction({
   primary?: boolean;
 }) {
   return (
-    <div className={`rounded-lg border p-2 ${primary ? 'border-emerald-300 bg-emerald-50 dark:border-emerald-800/60 dark:bg-emerald-950/30' : 'border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800/60'}`}>
+    <div className={`rounded-lg border p-2 ${primary ? 'border-sky-300 bg-sky-50 dark:border-sky-800/60 dark:bg-sky-950/30' : 'border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800/60'}`}>
       <div className="mb-1.5 flex items-center justify-between gap-2">
         <p className="truncate text-xs font-black text-slate-800 dark:text-slate-100">{label}</p>
-        {primary && <span className="rounded bg-emerald-100 dark:bg-emerald-900/40 px-1.5 py-0.5 text-[11px] font-black uppercase text-emerald-800 dark:text-emerald-300">All</span>}
+        {primary && <span className="rounded bg-sky-100 dark:bg-sky-900/40 px-1.5 py-0.5 text-[11px] font-black uppercase text-sky-800 dark:text-sky-300">All</span>}
       </div>
       <div className="grid grid-cols-2 gap-1.5">
         <button
           type="button"
           onClick={onPreview}
           disabled={busy}
-          className="inline-flex items-center justify-center gap-1 rounded-md border border-emerald-200 dark:border-emerald-800/50 bg-white dark:bg-slate-900 px-2 py-1.5 text-xs font-black text-emerald-800 dark:text-emerald-300 hover:bg-emerald-50 disabled:opacity-60"
+          className="inline-flex items-center justify-center gap-1 rounded-md border border-sky-200 dark:border-sky-800/50 bg-white dark:bg-slate-900 px-2 py-1.5 text-xs font-black text-sky-800 dark:text-sky-300 hover:bg-sky-50 disabled:opacity-60"
         >
           <Eye className="h-3.5 w-3.5" />
           Preview
@@ -2536,7 +2536,7 @@ function FertilizerPdfAction({
           onClick={onDownload}
           disabled={busy}
           className={`inline-flex items-center justify-center gap-1 rounded-md px-2 py-1.5 text-xs font-black disabled:opacity-60 ${
-            primary ? 'bg-[#24A85C] text-white hover:bg-emerald-600' : 'bg-slate-900 text-white hover:bg-slate-800'
+            primary ? 'bg-sky-600 text-white hover:bg-sky-700' : 'bg-slate-900 text-white hover:bg-slate-800'
           }`}
         >
           <FileText className="h-3.5 w-3.5" />
@@ -2562,7 +2562,7 @@ function PdfInput({
 }) {
   const { isAdminUser, officerProfile } = useAuth();
   const commonClass =
-    'w-full rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-500/15 dark:border-slate-700 dark:bg-slate-800/60 dark:text-white dark:placeholder:text-slate-500 dark:focus:bg-slate-800 dark:focus:ring-emerald-500/20';
+    'w-full rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-sky-500 focus:bg-white focus:ring-2 focus:ring-sky-500/15 dark:border-slate-700 dark:bg-slate-800/60 dark:text-white dark:placeholder:text-slate-500 dark:focus:bg-slate-800 dark:focus:ring-sky-500/20';
 
   const displayLabel = field.dynamicLabel && values?.designation === 'Asst. Director of Agriculture' && field.key === 'mandal'
     ? 'Division'

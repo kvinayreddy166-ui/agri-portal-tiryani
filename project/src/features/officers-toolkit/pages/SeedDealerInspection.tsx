@@ -29,7 +29,7 @@ import type { Dealer } from '../../../shared/types/database';
 type GroundBalanceRow = { crop: string; variety: string; lotNo: string; registerQuantity: string; groundStock: string; difference: string; unit: string };
 type DetentionRow = { crop: string; variety: string; lotNo: string; quantity: string; unit: string; remarks: string };
 type SeizureRow = { crop: string; variety: string; lotNo: string; quantity: string; unit: string; value: string; reason: string };
-type SampleRow = { crop: string; variety: string; lotNo: string; sourceOfSupply: string; dateOfPacking: string; quantity: string; sampleType: string };
+type SampleRow = { crop: string; variety: string; lotNo: string; sampleCode: string; quantity: string; sourceOfSupply: string };
 type MajorDefect = { checked: boolean; details: string; crop: string; cropOther: string; variety: string; lotNo: string; quantity: string };
 type RectifiableDefect = { checked: boolean; remarks: string };
 
@@ -92,7 +92,6 @@ const MAJOR_DEFECT_LABELS = [
 ];
 
 const UNIT_OPTIONS = ['kg', 'quintals', 'packets', 'bags'];
-const SAMPLE_TYPE_OPTIONS = ['Purity, moisture & germination', 'BT protein', 'Genetic purity', 'Seed health', 'Complete analysis'];
 export const CROP_OPTIONS = ['Bajra', 'Bengalgram', 'Blackgram', 'Castor', 'Cotton', 'Cowpea', 'Greengram', 'Groundnut', 'Maize', 'Paddy', 'Redgram', 'Safflower', 'Sesamum', 'Sorghum', 'Soybean', 'Sunflower'];
 const DESIGNATION_OPTIONS = [
   'Mandal Agriculture Officer & Seed Inspector',
@@ -103,7 +102,7 @@ const DESIGNATION_OPTIONS = [
 const emptyGroundRow = (): GroundBalanceRow => ({ crop: '', variety: '', lotNo: '', registerQuantity: '', groundStock: '', difference: '', unit: 'kg' });
 const emptyDetention = (): DetentionRow => ({ crop: '', variety: '', lotNo: '', quantity: '', unit: 'kg', remarks: '' });
 const emptySeizure = (): SeizureRow => ({ crop: '', variety: '', lotNo: '', quantity: '', unit: 'kg', value: '', reason: '' });
-const emptySample = (): SampleRow => ({ crop: '', variety: '', lotNo: '', sourceOfSupply: '', dateOfPacking: '', quantity: '', sampleType: SAMPLE_TYPE_OPTIONS[0] });
+const emptySample = (): SampleRow => ({ crop: '', variety: '', lotNo: '', sampleCode: '', quantity: '', sourceOfSupply: '' });
 
 const initialForm = (): InspectionForm => ({
   inspectionDate: localTodayDate(),
@@ -696,10 +695,9 @@ export function SeedDealerInspection({ embedded = false }: { embedded?: boolean 
                 { key: 'crop', label: 'Crop', type: 'select', options: CROP_OPTIONS, allowOther: true },
                 { key: 'variety', label: 'Variety / hybrid', suggestions: (r) => getSeedVarietiesForCrop(r.crop), placeholder: 'Type variety...' },
                 { key: 'lotNo', label: 'Lot no.' },
-                { key: 'sourceOfSupply', label: 'Source of supply', suggestions: OLMS_SEED_COMPANIES, placeholder: 'Type seed company...' },
-                { key: 'dateOfPacking', label: 'Date of packing' },
+                { key: 'sampleCode', label: 'Sample code' },
                 { key: 'quantity', label: 'Quantity' },
-                { key: 'sampleType', label: 'Sample type', type: 'select', options: SAMPLE_TYPE_OPTIONS },
+                { key: 'sourceOfSupply', label: 'Source of supply', suggestions: OLMS_SEED_COMPANIES, placeholder: 'Type seed company...' },
               ]}
             />
             <Field label="21. Remarks" textarea value={form.remarks} onChange={(v) => set('remarks', v)} placeholder="Enter overall observations or remarks..." />
@@ -852,7 +850,7 @@ function buildRows(form: InspectionForm): { items: string[][]; subTables: PdfSub
   if (form.groundBalance.status === 'no' && form.groundBalanceRows.length) subTables.push({ title: 'Item 9 - Lot-wise ground balance details', head: ['Crop', 'Variety', 'Lot no.', 'Stock register quantity', 'Ground stock', 'Difference', 'Unit'], body: form.groundBalanceRows.map((r) => [r.crop, r.variety, r.lotNo, r.registerQuantity, r.groundStock, r.difference, r.unit]) });
   if (form.detentionMade === 'yes' && form.detentions.length) subTables.push({ title: 'Item 17 - Detentions made', head: ['Crop', 'Variety', 'Lot no.', 'Quantity detained', 'Unit', 'Remarks'], body: form.detentions.map((r) => [r.crop, r.variety, r.lotNo, r.quantity, r.unit, r.remarks]) });
   if (form.stockSeized === 'yes' && form.seizures.length) subTables.push({ title: 'Item 19 - Stock seized', head: ['Crop', 'Variety', 'Lot number', 'Quantity', 'Unit', 'Value', 'Reason for seizure'], body: form.seizures.map((r) => [r.crop, r.variety, r.lotNo, r.quantity, r.unit, r.value, r.reason]) });
-  if (form.samples.length) subTables.push({ title: 'Item 20 - Seed samples drawn', head: ['Crop', 'Variety / hybrid', 'Lot no.', 'Source of supply', 'Date of packing', 'Quantity', 'Sample type'], body: form.samples.map((r) => [r.crop, r.variety, r.lotNo, r.sourceOfSupply, r.dateOfPacking, r.quantity, r.sampleType]) });
+  if (form.samples.length) subTables.push({ title: 'Item 20 - Seed samples drawn', head: ['Crop', 'Variety / hybrid', 'Lot no.', 'Sample code', 'Quantity', 'Source of supply'], body: form.samples.map((r) => [r.crop, r.variety, r.lotNo, r.sampleCode, r.quantity, r.sourceOfSupply]) });
   return { items, subTables };
 }
 
