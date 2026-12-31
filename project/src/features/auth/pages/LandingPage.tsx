@@ -316,17 +316,38 @@ export function LandingPage() {
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             className="group flex min-w-0 items-center gap-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 rounded-lg"
           >
-            <div className="shrink-0 transition-transform group-hover:scale-105">
+            <div className="shrink-0 transition-transform duration-300 group-hover:scale-105">
               <PortalLogo size="md" />
             </div>
-            <div className="min-w-0">
-              <span className="agronix-wordmark block truncate text-base font-extrabold tracking-[0.04em] sm:text-lg">
-                {'Agronix'.split('').map((ch, i) => (
-                  <span key={i} className="agronix-letter text-[#0f4c29]" style={{ animationDelay: `${i * 35}ms` }} aria-hidden="true">{ch}</span>
+            <div className="min-w-0 border-l border-emerald-950/15 pl-3">
+              <div className="agronix-wordmark flex items-baseline truncate text-[19px] font-black uppercase tracking-[0.11em] leading-none drop-shadow-[0_1px_0_rgba(255,255,255,0.7)] sm:text-[22px] sm:tracking-[0.13em]">
+                {'AGRO'.split('').map((ch, i) => (
+                  <span
+                    key={`a-${i}`}
+                    className="agronix-letter bg-gradient-to-b from-[#042411] via-[#0b4626] to-[#166534] bg-clip-text text-transparent"
+                    style={{ animationDelay: `${i * 35}ms` }}
+                    aria-hidden="true"
+                  >
+                    {ch}
+                  </span>
+                ))}
+                {'NIX'.split('').map((ch, i) => (
+                  <span
+                    key={`n-${i}`}
+                    className="agronix-letter bg-gradient-to-b from-[#8A5A08] via-[#C99422] to-[#9A6A14] bg-clip-text text-transparent"
+                    style={{ animationDelay: `${(i + 4) * 35}ms` }}
+                    aria-hidden="true"
+                  >
+                    {ch}
+                  </span>
                 ))}
                 <span className="sr-only">Agronix</span>
-              </span>
-              <p className="truncate text-[11px] font-bold tracking-wide text-[#9A6A14]">
+              </div>
+              <div
+                aria-hidden="true"
+                className="my-0.5 h-[1.5px] w-full max-w-[155px] bg-gradient-to-r from-[#0f4c29]/45 via-[#C99422]/80 to-transparent"
+              />
+              <p className="truncate text-[8px] font-bold uppercase tracking-[0.12em] text-[#7A5614] sm:text-[9px] sm:tracking-[0.14em]">
                 Agriculture Meets Intelligence
               </p>
             </div>
