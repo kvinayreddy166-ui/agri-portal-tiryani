@@ -1713,21 +1713,30 @@ input[type="date"][value=""]::-webkit-datetime-edit {
   display: inline-block;
   animation: agronix-letter-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-@keyframes agronix-gold-shimmer {
+@keyframes agronix-sheen-pan {
   0%, 100% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
 }
-.agronix-wordmark-shimmer {
-  background-image: linear-gradient(110deg, #f5d27a 0%, #fff4cc 35%, #d89b18 65%, #f5d27a 100%);
+.agronix-agro-sheen {
+  background-image: linear-gradient(110deg, #042411 0%, #0b4626 35%, #16a34a 55%, #0b4626 75%, #042411 100%);
   background-size: 220% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: agronix-gold-shimmer 5s ease-in-out infinite;
+  animation: agronix-letter-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both, agronix-sheen-pan 6s ease-in-out 0.6s infinite;
+}
+.agronix-nix-sheen {
+  background-image: linear-gradient(110deg, #8a5a08 0%, #c99422 35%, #f5d27a 55%, #c99422 75%, #8a5a08 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: agronix-letter-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both, agronix-sheen-pan 6s ease-in-out 0.6s infinite;
 }
 @media (prefers-reduced-motion: reduce) {
-  .agronix-letter { animation: none; }
-  .agronix-wordmark-shimmer { animation: none; }
+  .agronix-letter,
+  .agronix-agro-sheen,
+  .agronix-nix-sheen { animation: none; }
 }
 
 /* Landing page motion — GPU-composited entrance, float, and scroll reveals */

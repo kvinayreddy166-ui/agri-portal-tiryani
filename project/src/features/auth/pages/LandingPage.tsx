@@ -324,8 +324,8 @@ export function LandingPage() {
                 {'AGRO'.split('').map((ch, i) => (
                   <span
                     key={`a-${i}`}
-                    className="agronix-letter bg-gradient-to-b from-[#042411] via-[#0b4626] to-[#166534] bg-clip-text text-transparent"
-                    style={{ animationDelay: `${i * 35}ms` }}
+                    className="agronix-letter agronix-agro-sheen"
+                    style={{ animationDelay: `${i * 35}ms, ${0.6 + i * 0.08}s` }}
                     aria-hidden="true"
                   >
                     {ch}
@@ -334,8 +334,8 @@ export function LandingPage() {
                 {'NIX'.split('').map((ch, i) => (
                   <span
                     key={`n-${i}`}
-                    className="agronix-letter bg-gradient-to-b from-[#8A5A08] via-[#C99422] to-[#9A6A14] bg-clip-text text-transparent"
-                    style={{ animationDelay: `${(i + 4) * 35}ms` }}
+                    className="agronix-letter agronix-nix-sheen"
+                    style={{ animationDelay: `${(i + 4) * 35}ms, ${0.6 + (i + 4) * 0.08}s` }}
                     aria-hidden="true"
                   >
                     {ch}
