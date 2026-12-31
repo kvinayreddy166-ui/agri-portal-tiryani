@@ -4,6 +4,7 @@ import { Bug, Calculator, Eye, FileText, HelpCircle, RotateCcw, Save, UserCheck,
 import { PesticideCoveringLetterModal } from './PesticideCoveringLetterModal';
 import { PesticideInstructionModal } from './PesticideInstructionModal';
 import { patchEmptyOfficerFields, useOfficerJurisdictionAutofill } from '../../officers-toolkit/hooks/useOfficerJurisdictionAutofill';
+import { getPincodeForMandal } from '../../../shared/data/telanganaMandalPincodes';
 import {
   generateAllPesticideStatutoryPdf,
   generatePesticideStatutoryPdf,
@@ -357,6 +358,7 @@ export function PesticideStatutoryPdfTool({ onClose }: { onClose: () => void }) 
         district: 'district',
         division: 'division',
         mandal: 'mandal',
+        pinCode: 'pincode',
       }) as unknown as PesticidePdfValues
     );
   });
@@ -633,6 +635,9 @@ export function PesticideStatutoryPdfTool({ onClose }: { onClose: () => void }) 
         next.manualMandal = '';
         const resolvedPlace = value === 'Others' ? next.manualMandal : value;
         next.place = resolvedPlace;
+        const resolvedDist = next.district === 'Others' ? next.manualDistrict : next.district;
+        const mappedPin = value !== 'Others' ? getPincodeForMandal(resolvedDist, value) : '';
+        if (mappedPin) next.pincode = mappedPin;
       }
       if (key === 'division') {
         next.manualDivision = '';
@@ -657,6 +662,9 @@ export function PesticideStatutoryPdfTool({ onClose }: { onClose: () => void }) 
       }
       if (key === 'manualMandal') {
         next.place = value;
+        const resolvedDist = next.district === 'Others' ? next.manualDistrict : next.district;
+        const mappedPin = getPincodeForMandal(resolvedDist, value);
+        if (mappedPin) next.pincode = mappedPin;
       }
       if (key === 'qualification') {
         next.manualQualification = '';

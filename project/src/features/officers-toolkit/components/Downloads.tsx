@@ -1028,13 +1028,10 @@ export function OfficerRecordsHub() {
         return;
       }
 
-      // 1. Check genuine Cloudflare R2 health (never display static active)
-      await OfficerDocumentArchiveService.checkR2StorageHealth();
-
-      // 2. Fetch Archived Documents & Storage Overview
-      const [docsData, statsData, formsData] = await Promise.all([
+      // Fetch archived documents and form records once in parallel (avoid blocking
+      // on the unused R2 health check and avoid the duplicate fetch inside getStorageOverview()).
+      const [docsData, formsData] = await Promise.all([
         OfficerDocumentArchiveService.fetchOfficerDocuments(),
-        OfficerDocumentArchiveService.getStorageOverview(),
         OfficerCloudSyncService.fetchAllOfficerRecords(),
       ]);
 
@@ -1047,7 +1044,7 @@ export function OfficerRecordsHub() {
         : formsData.filter((rec) => Boolean(user?.id) && rec.officerId === user?.id);
 
       setDocuments(scopedDocs);
-      setStorageStats(isAdminUser ? statsData : computeStorageOverviewFromDocuments(scopedDocs));
+      setStorageStats(computeStorageOverviewFromDocuments(scopedDocs));
       setRecords(scopedRecords);
     } catch (err) {
       console.error('Failed to load officer archives:', err);

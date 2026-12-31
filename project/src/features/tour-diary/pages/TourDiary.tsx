@@ -8,6 +8,7 @@ import { Plus, FileText, Table, Edit, Trash2, ChevronLeft, ChevronRight, Chevron
 import { ModulePageHeader } from '../../../shared/components/ui/ModulePageHeader';
 import { ActionButton } from '../../../shared/components/ui/DesignSystem';
 import { TELANGANA_DISTRICTS, getMandalsForDistrict, SEED_DESIGNATION_OPTIONS, getDivisionsForDistrict } from '../../../shared/data/telanganaDistrictMandalData';
+import { loadVillagesForDistrict, loadVillagesForMandal } from '../../../shared/data/telanganaMandalVillages';
 import { statutoryDesignationForProfile, normalizeTelanganaDistrict } from '../../auth/lib/officerInspectorDefaults';
 import { OFFICER_DESIGNATION_OPTIONS } from '../../auth/lib/officerProfileForm';
 import { statutoryDesignationDisplay } from '../../../shared/data/assistantDirectorLocation';
@@ -1566,6 +1567,124 @@ export function TourDiary({
     return Array.from(places).sort((a, b) => a.localeCompare(b));
   }, [journeys, allDrafts]);
 
+  // Village search suggestions for "To Place":
+  // - DAO & ADA: all villages in the concerned district
+  // - Other roles (MAO, etc.): villages in the concerned mandal
+  const [mandalVillages, setMandalVillages] = useState<string[]>([]);
+  const activeDistrictForVillages = (district === 'Others' ? customDistrict : district) || officerProfile?.district || '';
+  const activeMandalForVillages = (mandal === 'Others' ? customMandal : mandal) || officerProfile?.mandal || '';
+  const activeDesignationRaw = designation || officerProfile?.designation || '';
+  const activeStatutoryDesignation = statutoryDesignationForProfile(activeDesignationRaw);
+  const isDistrictWideVillageRole =
+    activeStatutoryDesignation === 'District Agriculture Officer' ||
+    activeStatutoryDesignation === 'Asst. Director of Agriculture' ||
+    /\b(dao|ada)\b/i.test(activeDesignationRaw);
+
+  useEffect(() => {
+    let cancelled = false;
+    if (isDistrictWideVillageRole) {
+      if (!activeDistrictForVillages) {
+        setMandalVillages([]);
+        return;
+      }
+      void loadVillagesForDistrict(activeDistrictForVillages).then((list) => {
+        if (!cancelled) setMandalVillages(list);
+      });
+      return () => { cancelled = true; };
+    }
+    if (!activeMandalForVillages) {
+      setMandalVillages([]);
+      return;
+    }
+    void loadVillagesForMandal(activeDistrictForVillages, activeMandalForVillages).then((list) => {
+      if (!cancelled) setMandalVillages(list);
+    });
+    return () => { cancelled = true; };
+  }, [activeDistrictForVillages, activeMandalForVillages, isDistrictWideVillageRole]);
+
+  const toPlaceSuggestions = useMemo(() => {
+    const merged = new Map<string, string>();
+    for (const p of placeSuggestions) merged.set(p.toLowerCase(), p);
+    for (const v of mandalVillages) {
+      if (!merged.has(v.toLowerCase())) merged.set(v.toLowerCase(), v);
+    }
+    const trimmedDistrict = activeDistrictForVillages.trim();
+    if (trimmedDistrict) {
+      const canonicalDistrict = normalizeTelanganaDistrict(trimmedDistrict) || trimmedDistrict;
+      if (!merged.has(canonicalDistrict.toLowerCase())) {
+        merged.set(canonicalDistrict.toLowerCase(), canonicalDistrict);
+      }
+    }
+    return Array.from(merged.values()).sort((a, b) => a.localeCompare(b));
+  }, [placeSuggestions, mandalVillages, activeDistrictForVillages]);
+
+  const [toPlaceFocused, setToPlaceFocused] = useState(false);
+  const RECENT_TO_PLACES_KEY = 'tiryani-tour-diary-recent-places';
+  const [recentToPlaces, setRecentToPlaces] = useState<string[]>(() => {
+    try {
+      const raw = safeStorage.getItem(RECENT_TO_PLACES_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed.filter((v): v is string => typeof v === 'string' && v.trim().length > 0).slice(0, 12) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  const recordRecentToPlace = (value: string) => {
+    const clean = value.trim();
+    if (!clean) return;
+    setRecentToPlaces((prev) => {
+      const next = [clean, ...prev.filter((p) => p.toLowerCase() !== clean.toLowerCase())].slice(0, 12);
+      try {
+        safeStorage.setItem(RECENT_TO_PLACES_KEY, JSON.stringify(next));
+      } catch {
+        // ignore storage quota errors
+      }
+      return next;
+    });
+  };
+
+  // Ordered list of recently typed/selected + previously saved places
+  const orderedRecentPlaces = useMemo(() => {
+    const merged = new Map<string, string>();
+    for (const p of recentToPlaces) {
+      const clean = p.trim();
+      if (clean && !merged.has(clean.toLowerCase())) merged.set(clean.toLowerCase(), clean);
+    }
+    for (const p of placeSuggestions) {
+      const clean = p.trim();
+      if (clean && !merged.has(clean.toLowerCase())) merged.set(clean.toLowerCase(), clean);
+    }
+    return Array.from(merged.values());
+  }, [recentToPlaces, placeSuggestions]);
+
+  const recentPlacesLower = useMemo(() => {
+    return new Set(orderedRecentPlaces.map((p) => p.toLowerCase()));
+  }, [orderedRecentPlaces]);
+
+  const filteredToPlaceSuggestions = useMemo(() => {
+    const query = formData.to_place.trim().toLowerCase();
+    if (!query) {
+      // When empty & focused, show only recently used / saved places (never the full village list)
+      return orderedRecentPlaces.slice(0, 6);
+    }
+    const recentPrefix: string[] = [];
+    const otherPrefix: string[] = [];
+    const recentContains: string[] = [];
+    const otherContains: string[] = [];
+    for (const item of toPlaceSuggestions) {
+      const lower = item.toLowerCase();
+      if (lower === query) continue;
+      const isRecent = recentPlacesLower.has(lower);
+      if (lower.startsWith(query)) {
+        (isRecent ? recentPrefix : otherPrefix).push(item);
+      } else if (lower.includes(query)) {
+        (isRecent ? recentContains : otherContains).push(item);
+      }
+    }
+    return [...recentPrefix, ...otherPrefix, ...recentContains, ...otherContains].slice(0, 8);
+  }, [formData.to_place, toPlaceSuggestions, orderedRecentPlaces, recentPlacesLower]);
+
   const distanceSuggestions = useMemo(() => {
     const distances = new Set<number>();
     const collect = (list: TourJourney[]) => {
@@ -1844,6 +1963,7 @@ export function TourDiary({
         // Add new journey to local state
         setJourneys(prev => [...prev, journeyData]);
       }
+      recordRecentToPlace(formData.to_place);
 
       // If tour diary exists in database, also sync to Supabase.
       // tourDiary can be a local placeholder (recovery/draft id, not a real
@@ -3479,21 +3599,81 @@ export function TourDiary({
                     <p id="jf-from-place-err" role="alert" className="mt-1 text-xs font-semibold text-red-600 dark:text-red-400">{formErrors.from_place}</p>
                   )}
                 </div>
-                <div>
+                <div className="relative">
                   <label htmlFor="jf-to-place" className="mb-1 block text-xs font-bold text-slate-700 dark:text-slate-300">To Place</label>
-                  <input
-                    id="jf-to-place"
-                    type="text"
-                    list="jf-place-suggestions"
-                    value={formData.to_place}
-                    onChange={(e) => {
-                      setFormData({ ...formData, to_place: e.target.value });
-                      if (formErrors.to_place) setFormErrors({ ...formErrors, to_place: '' });
-                    }}
-                    aria-invalid={!!formErrors.to_place}
-                    aria-describedby={formErrors.to_place ? 'jf-to-place-err' : undefined}
-                    className="w-full rounded-lg border border-emerald-200 bg-white px-3 py-2 text-sm font-semibold text-slate-900 dark:border-emerald-800 dark:bg-slate-800 dark:text-white"
-                  />
+                  <div className="relative">
+                    <input
+                      id="jf-to-place"
+                      type="text"
+                      autoComplete="off"
+                      value={formData.to_place}
+                      onFocus={() => setToPlaceFocused(true)}
+                      onBlur={() => setToPlaceFocused(false)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Escape') setToPlaceFocused(false);
+                      }}
+                      onChange={(e) => {
+                        setFormData({ ...formData, to_place: e.target.value });
+                        setToPlaceFocused(true);
+                        if (formErrors.to_place) setFormErrors({ ...formErrors, to_place: '' });
+                      }}
+                      aria-invalid={!!formErrors.to_place}
+                      aria-describedby={formErrors.to_place ? 'jf-to-place-err' : undefined}
+                      className="w-full rounded-lg border border-emerald-200 bg-white px-3 py-2 pr-9 text-sm font-semibold text-slate-900 dark:border-emerald-800 dark:bg-slate-800 dark:text-white"
+                    />
+                    {formData.to_place && (
+                      <button
+                        type="button"
+                        aria-label="Clear To Place"
+                        onMouseDown={(e) => {
+                          e.preventDefault();
+                          setFormData({ ...formData, to_place: '' });
+                          if (formErrors.to_place) setFormErrors({ ...formErrors, to_place: '' });
+                        }}
+                        className="absolute right-2 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-white"
+                      >
+                        <X className="h-3.5 w-3.5" aria-hidden="true" />
+                      </button>
+                    )}
+                  </div>
+                  {toPlaceFocused && filteredToPlaceSuggestions.length > 0 && (
+                    <ul
+                      role="listbox"
+                      aria-label="To Place suggestions"
+                      className="absolute left-0 right-0 top-full z-30 mt-1 max-h-52 overflow-y-auto rounded-lg border border-emerald-200 bg-white py-1 shadow-lg dark:border-emerald-800 dark:bg-slate-800"
+                    >
+                      {!formData.to_place.trim() && (
+                        <li className="px-3 pb-0.5 pt-1 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+                          Recent
+                        </li>
+                      )}
+                      {filteredToPlaceSuggestions.map((place) => {
+                        const isRecent = recentPlacesLower.has(place.toLowerCase());
+                        return (
+                          <li key={place} role="option" aria-selected={false}>
+                            <button
+                              type="button"
+                              onMouseDown={(e) => {
+                                e.preventDefault();
+                                setFormData({ ...formData, to_place: place });
+                                recordRecentToPlace(place);
+                                if (formErrors.to_place) setFormErrors({ ...formErrors, to_place: '' });
+                                setToPlaceFocused(false);
+                              }}
+                              className="flex w-full items-center justify-between gap-2 px-3 py-1.5 text-left text-sm font-semibold text-slate-800 transition-colors hover:bg-emerald-50 hover:text-emerald-800 dark:text-slate-100 dark:hover:bg-emerald-950/60 dark:hover:text-emerald-300"
+                            >
+                              <span className="truncate">{place}</span>
+                              {isRecent && formData.to_place.trim() && (
+                                <span className="shrink-0 text-[10px] font-bold uppercase tracking-wide text-emerald-600 dark:text-emerald-400">
+                                  Recent
+                                </span>
+                              )}
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  )}
                   {formErrors.to_place && (
                     <p id="jf-to-place-err" role="alert" className="mt-1 text-xs font-semibold text-red-600 dark:text-red-400">{formErrors.to_place}</p>
                   )}

@@ -7,6 +7,7 @@ import {
   normalizeMandalName,
   resolveDistrictForMandal,
 } from '../../../shared/data/telanganaDistrictMandalData';
+import { getPincodeForMandal } from '../../../shared/data/telanganaMandalPincodes';
 
 export interface OfficerJurisdictionDefaults {
   officerName: string;
@@ -18,6 +19,7 @@ export interface OfficerJurisdictionDefaults {
   district: string;
   division: string;
   mandal: string;
+  pinCode: string;
 }
 
 const normalizeKey = (value: unknown) =>
@@ -70,6 +72,7 @@ export function getOfficerJurisdictionDefaults(
       district: '',
       division: '',
       mandal: '',
+      pinCode: '',
     };
   }
   const mandal = normalizeMandalName(profile.mandal);
@@ -91,6 +94,7 @@ export function getOfficerJurisdictionDefaults(
     district,
     division,
     mandal,
+    pinCode: getPincodeForMandal(district, mandal),
   };
 }
 

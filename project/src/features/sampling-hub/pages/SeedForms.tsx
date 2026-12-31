@@ -25,6 +25,7 @@ import { applyDeterministicPdfMetadata } from '../../../shared/lib/pdfDeterminis
 import { safeStorage } from '../../../shared/lib/safeStorage';
 import { useAuth } from '../../../shared/context/AuthContext';
 import { patchEmptyOfficerFields, useOfficerJurisdictionAutofill } from '../../officers-toolkit/hooks/useOfficerJurisdictionAutofill';
+import { getPincodeForMandal } from '../../../shared/data/telanganaMandalPincodes';
 import { OfficerDocumentArchiveService } from '../../officers-toolkit/services/officerDocumentArchiveService';
 import { getDefaultCoveringLetterFinancialYear } from '../hooks/useCoveringLetterMetadata';
 import { findQueuedSampleCodeMatches, normalizeDealerKey, upsertCoveringLetterSample } from '../services/coveringLetterQueue';
@@ -190,6 +191,7 @@ export function SeedForms({
         district: 'district',
         division: 'division',
         mandal: 'mandal',
+        pinCode: 'pinCode',
       })
     );
   });
@@ -324,7 +326,7 @@ export function SeedForms({
       }
       if (key === 'district') {
         // Reset manual edit flags when district changes
-        return { ...current, district: value, mandal: '', manualDistrict: '', manualMandal: '', manualDivision: '', division: '', customDivision: '', placeOfCollectionMandal: '', manualPlaceOfCollection: '', place: '', placeManuallyEdited: false, collectionPlaceManuallyEdited: false };
+        return { ...current, district: value, mandal: '', manualDistrict: '', manualMandal: '', manualDivision: '', division: '', customDivision: '', placeOfCollectionMandal: '', manualPlaceOfCollection: '', place: '', pinCode: '', placeManuallyEdited: false, collectionPlaceManuallyEdited: false };
       }
       if (key === 'division') {
         return { ...current, division: value, customDivision: '' };
@@ -332,13 +334,16 @@ export function SeedForms({
       if (key === 'mandal') {
         // Only for non-ADA designations (MAO, etc.)
         // Only auto-populate place and collectionPlace if it has NEVER been set before (not just if currently empty)
+        const resolvedDist = current.district === 'Others' ? current.manualDistrict : current.district;
+        const mappedPin = value !== 'Others' ? getPincodeForMandal(resolvedDist, value) : '';
+        const pinUpdate = mappedPin ? { pinCode: mappedPin } : {};
         const hasNeverBeenSet = !current.placeManuallyEdited && !current.collectionPlaceManuallyEdited;
         if (hasNeverBeenSet && value) {
           const resolvedPlace = value === 'Others' ? current.manualMandal : value;
           // Auto-populate both place and collectionPlace for all designations
-          return { ...current, mandal: value, manualMandal: '', place: resolvedPlace, collectionPlace: resolvedPlace };
+          return { ...current, mandal: value, manualMandal: '', place: resolvedPlace, collectionPlace: resolvedPlace, ...pinUpdate };
         }
-        return { ...current, mandal: value, manualMandal: '' };
+        return { ...current, mandal: value, manualMandal: '', ...pinUpdate };
       }
       if (key === 'manualDivision') {
         // For ADA, manual Division input - auto-populate place if never set
@@ -350,12 +355,15 @@ export function SeedForms({
       }
       if (key === 'manualMandal') {
         // Only auto-populate place and collectionPlace if it has NEVER been set before
+        const resolvedDist = current.district === 'Others' ? current.manualDistrict : current.district;
+        const mappedPin = getPincodeForMandal(resolvedDist, value);
+        const pinUpdate = mappedPin ? { pinCode: mappedPin } : {};
         const hasNeverBeenSet = !current.placeManuallyEdited && !current.collectionPlaceManuallyEdited;
         if (hasNeverBeenSet && value) {
           // Auto-populate both place and collectionPlace for all designations
-          return { ...current, manualMandal: value, place: value, collectionPlace: value };
+          return { ...current, manualMandal: value, place: value, collectionPlace: value, ...pinUpdate };
         }
-        return { ...current, manualMandal: value };
+        return { ...current, manualMandal: value, ...pinUpdate };
       }
       if (key === 'placeOfCollectionMandal') {
         // Auto-populate collectionPlace with selected mandal

@@ -17,6 +17,7 @@ import {
 } from '../lib/statutoryFertilizerPdf';
 import { FertilizerInstructionModal } from './FertilizerInstructionModal';
 import { patchEmptyOfficerFields, useOfficerJurisdictionAutofill } from '../../officers-toolkit/hooks/useOfficerJurisdictionAutofill';
+import { getPincodeForMandal } from '../../../shared/data/telanganaMandalPincodes';
 import { ToastContainer, useToast } from '../../../shared/components/ui/Toast';
 import { createOpenDownloadAction } from '../../documents/lib/documentActions';
 import { ConfirmDialog } from '../../../shared/components/ui/ConfirmDialog';
@@ -685,6 +686,7 @@ export function FertilizerStatutoryPdfTool({ onClose }: { onClose: () => void })
         district: 'district',
         division: 'division',
         mandal: 'mandal',
+        pinCode: 'pinCode',
       }) as unknown as FertilizerPdfValues
     );
   });
@@ -866,6 +868,14 @@ export function FertilizerStatutoryPdfTool({ onClose }: { onClose: () => void })
     }
     setValues((current) => {
       const next = { ...current, [key]: value };
+      if (key === 'district') {
+        next.pinCode = '';
+      } else if (key === 'mandal' || key === 'manualMandal') {
+        const resolvedDist = next.district === 'Others' ? next.manualDistrict : next.district;
+        const resolvedMandal = key === 'mandal' ? (value === 'Others' ? '' : value) : value;
+        const mappedPin = getPincodeForMandal(resolvedDist, resolvedMandal);
+        if (mappedPin) next.pinCode = mappedPin;
+      }
       if (key === 'fertilizerTypeGrade' && (!current.nameGrade || current.nameGrade === current.fertilizerTypeGrade)) {
         next.nameGrade = value;
       }
