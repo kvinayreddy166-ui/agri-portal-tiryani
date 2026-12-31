@@ -31,7 +31,7 @@ export const PortalLogo = React.memo(function PortalLogo({ size = 'md', classNam
       }}
     >
       <img
-        src="/images/agronix-logo-original.webp"
+        src="/images/agronix-logo-original.webp?v=agronix-v3"
         alt="Agronix"
         width={pixelSizeMap[size]}
         height={pixelSizeMap[size]}
