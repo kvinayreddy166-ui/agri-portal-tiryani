@@ -13,6 +13,7 @@ import { addEmblemImageWatermark } from '../lib/pdfWatermark';
 import { setupPdfUnicodeFonts } from '../../../shared/lib/pdfUnicodeFonts';
 import { applyDeterministicPdfMetadata } from '../../../shared/lib/pdfDeterministic';
 import { ActionButton, ExportMenu, Field, InspectionSummaryBar, InspectionTheme, Modal, RowTable, Section, StatusButtons, StatusInput, useInputClass } from '../inspection/ui';
+import { PESTICIDE_MANUFACTURER_SUGGESTIONS, PESTICIDE_TECHNICAL_SUGGESTIONS } from '../inspection/statutorySuggestions';
 import { emptyStatus, formatDate, listOrNil, statusText, toggleText } from '../inspection/types';
 import type { DraftRecord as DraftRecordBase, PdfSubTable, Status, StatusField } from '../inspection/types';
 import { exportDraftsFile, loadPersistedDrafts, loadPersistedForm, persistDraftRecords, savePersistedForm } from '../inspection/persistence';
@@ -27,7 +28,7 @@ import type { Dealer } from '../../../shared/types/database';
 type VariationRow = { productName: string; brandName: string; batchNumber: string; bookStock: string; physicalStock: string; variation: string; remarks: string };
 type DetainedRow = { productName: string; brandName: string; manufacturer: string; batchNumber: string; quantity: string; detentionReason: string };
 type SeizureRow = { productName: string; brandName: string; manufacturer: string; batchNumber: string; quantity: string; value: string; reason: string };
-type SampleRow = { tradeName: string; technicalName: string; manufacturer: string; batchNumber: string; quantity: string; date: string; dateOfManufacture: string; dateOfExpiry: string };
+type SampleRow = { tradeName: string; technicalName: string; manufacturer: string; batchNumber: string; quantity: string; dateOfManufacture: string; dateOfExpiry: string };
 
 interface InspectionForm {
   inspectionDate: string;
@@ -79,7 +80,7 @@ const DESIGNATION_OPTIONS = [
 const emptyVariation = (): VariationRow => ({ productName: '', brandName: '', batchNumber: '', bookStock: '', physicalStock: '', variation: '', remarks: '' });
 const emptyDetained = (): DetainedRow => ({ productName: '', brandName: '', manufacturer: '', batchNumber: '', quantity: '', detentionReason: '' });
 const emptySeizure = (): SeizureRow => ({ productName: '', brandName: '', manufacturer: '', batchNumber: '', quantity: '', value: '', reason: '' });
-const emptySample = (): SampleRow => ({ tradeName: '', technicalName: '', manufacturer: '', batchNumber: '', quantity: '', date: '', dateOfManufacture: '', dateOfExpiry: '' });
+const emptySample = (): SampleRow => ({ tradeName: '', technicalName: '', manufacturer: '', batchNumber: '', quantity: '', dateOfManufacture: '', dateOfExpiry: '' });
 
 const initialForm = (): InspectionForm => ({
   inspectionDate: localTodayDate(),
@@ -128,7 +129,6 @@ function migrateForm(parsed: Partial<InspectionForm>): Partial<InspectionForm> {
       manufacturer: r.manufacturer ?? '',
       batchNumber: r.batchNumber ?? '',
       quantity: r.quantity ?? '',
-      date: r.date ?? '',
       dateOfManufacture: r.dateOfManufacture ?? '',
       dateOfExpiry: r.dateOfExpiry ?? '',
     }));
@@ -536,7 +536,7 @@ export function InsecticideDealerInspection({ embedded = false }: { embedded?: b
                 addLabel="Add product"
                 columns={[
                   { key: 'productName', label: 'Trade name' },
-                  { key: 'brandName', label: 'Technical name' },
+                  { key: 'brandName', label: 'Technical name', suggestions: PESTICIDE_TECHNICAL_SUGGESTIONS, placeholder: 'Type technical name...' },
                   { key: 'batchNumber', label: 'Batch number' },
                   { key: 'bookStock', label: 'Register stock' },
                   { key: 'physicalStock', label: 'Physical stock' },
@@ -593,8 +593,8 @@ export function InsecticideDealerInspection({ embedded = false }: { embedded?: b
                   addLabel="Add stock"
                   columns={[
                     { key: 'productName', label: 'Trade name' },
-                    { key: 'brandName', label: 'Technical name' },
-                    { key: 'manufacturer', label: 'Manufacturer' },
+                    { key: 'brandName', label: 'Technical name', suggestions: PESTICIDE_TECHNICAL_SUGGESTIONS, placeholder: 'Type technical name...' },
+                    { key: 'manufacturer', label: 'Manufacturer', suggestions: PESTICIDE_MANUFACTURER_SUGGESTIONS, placeholder: 'Type manufacturer...' },
                     { key: 'batchNumber', label: 'Batch number' },
                     { key: 'quantity', label: 'Quantity' },
                     { key: 'detentionReason', label: 'Reason for detention' },
@@ -619,8 +619,8 @@ export function InsecticideDealerInspection({ embedded = false }: { embedded?: b
                   addLabel="Add seized stock"
                   columns={[
                     { key: 'productName', label: 'Trade name' },
-                    { key: 'brandName', label: 'Technical name' },
-                    { key: 'manufacturer', label: 'Manufacturer' },
+                    { key: 'brandName', label: 'Technical name', suggestions: PESTICIDE_TECHNICAL_SUGGESTIONS, placeholder: 'Type technical name...' },
+                    { key: 'manufacturer', label: 'Manufacturer', suggestions: PESTICIDE_MANUFACTURER_SUGGESTIONS, placeholder: 'Type manufacturer...' },
                     { key: 'batchNumber', label: 'Batch number' },
                     { key: 'quantity', label: 'Quantity' },
                     { key: 'value', label: 'Value' },
@@ -646,11 +646,10 @@ export function InsecticideDealerInspection({ embedded = false }: { embedded?: b
                   addLabel="Add sample"
                   columns={[
                     { key: 'tradeName', label: 'Trade name' },
-                    { key: 'technicalName', label: 'Technical name' },
-                    { key: 'manufacturer', label: 'Manufactured By' },
+                    { key: 'technicalName', label: 'Technical name', suggestions: PESTICIDE_TECHNICAL_SUGGESTIONS, placeholder: 'Type technical name...' },
+                    { key: 'manufacturer', label: 'Manufactured By', suggestions: PESTICIDE_MANUFACTURER_SUGGESTIONS, placeholder: 'Type manufacturer...' },
                     { key: 'batchNumber', label: 'Batch no.' },
                     { key: 'quantity', label: 'Quantity' },
-                    { key: 'date', label: 'Date' },
                     { key: 'dateOfManufacture', label: 'Date of Manufacture' },
                     { key: 'dateOfExpiry', label: 'Date of Expiry' },
                   ]}
@@ -815,8 +814,8 @@ function buildRows(form: InspectionForm): { items: string[][]; subTables: PdfSub
   if (form.samplesDrawn === 'yes' && form.sampleRows.length) {
     subTables.push({
       title: 'Item 20 - Insecticide samples drawn',
-      head: ['Sl. No.', 'Trade name', 'Technical name', 'Manufactured By', 'Batch no.', 'Quantity', 'Date', 'Date of Manufacture', 'Date of Expiry'],
-      body: form.sampleRows.map((r, i) => [String(i + 1), r.tradeName, r.technicalName, r.manufacturer, r.batchNumber, r.quantity, r.date, r.dateOfManufacture, r.dateOfExpiry]),
+      head: ['Sl. No.', 'Trade name', 'Technical name', 'Manufactured By', 'Batch no.', 'Quantity', 'Date of Manufacture', 'Date of Expiry'],
+      body: form.sampleRows.map((r, i) => [String(i + 1), r.tradeName, r.technicalName, r.manufacturer, r.batchNumber, r.quantity, r.dateOfManufacture, r.dateOfExpiry]),
     });
   }
   return { items, subTables };

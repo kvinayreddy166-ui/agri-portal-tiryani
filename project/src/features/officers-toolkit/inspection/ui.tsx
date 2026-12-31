@@ -2,6 +2,7 @@ import React, { createContext, useContext, useEffect, useRef, useState } from 'r
 import { createPortal } from 'react-dom';
 import { ChevronDown, FileDown, FileSpreadsheet, FileText, Plus, Printer, Trash2, type LucideIcon } from 'lucide-react';
 import type { Column, Status, StatusField } from './types';
+import { SuggestionInput } from './SuggestionInput';
 import { ActionButton as SharedActionButton } from '../../../shared/components/ui/DesignSystem';
 import { DateClearButton } from '../../../shared/components/ui/DateInput';
 import { FIELD_ERROR_CLASSES, FieldErrorMessage } from '../components/FieldError';
@@ -481,8 +482,16 @@ export function RowTable<T extends Record<string, string>>({ title, rows, onChan
                       <StatusButtons value={row[column.key] as Status} onChange={(v) => update(index, column.key, v)} />
                     ) : column.type === 'computed' || column.compute ? (
                       <p className={`${inputClass} bg-slate-100 font-black dark:bg-slate-800/60`}>{row[column.key] || '—'}</p>
+                    ) : column.suggestions ? (
+                      <SuggestionInput
+                        value={row[column.key]}
+                        onChange={(v) => update(index, column.key, v)}
+                        suggestions={typeof column.suggestions === 'function' ? column.suggestions(row) : column.suggestions}
+                        placeholder={column.placeholder}
+                        className={inputClass}
+                      />
                     ) : (
-                      <input value={row[column.key]} onChange={(e) => update(index, column.key, e.target.value)} className={inputClass} />
+                      <input value={row[column.key]} onChange={(e) => update(index, column.key, e.target.value)} placeholder={column.placeholder} className={inputClass} />
                     )}
                   </label>
                 ))}

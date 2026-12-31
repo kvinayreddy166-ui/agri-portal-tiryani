@@ -18,6 +18,13 @@ import { useConfirmDialog } from '../../../shared/components/ui/useConfirmDialog
 import { DateClearButton } from '../../../shared/components/ui/DateInput';
 import { FIELD_ERROR_CLASSES, FieldErrorMessage } from './FieldError';
 import { DivisionPicker } from '../../../shared/components/ui/DivisionPicker';
+import { SuggestionInput } from '../inspection/SuggestionInput';
+import {
+  ALL_SEED_CROPS,
+  FERTILIZER_GRADE_SUGGESTIONS,
+  getSeedVarietiesForCrop,
+  PESTICIDE_TECHNICAL_SUGGESTIONS,
+} from '../inspection/statutorySuggestions';
 import {
   noticeCategoryConfigs,
   allShowCauseViolations,
@@ -75,6 +82,30 @@ export function ShowCauseNoticeEntry({ lockedCategory }: { lockedCategory?: Noti
   const [savedSearch, setSavedSearch] = useState('');
   const [showSavedList, setShowSavedList] = useState(false);
   const [showProductDetails, setShowProductDetails] = useState(false);
+  const [seedCrop, setSeedCrop] = useState('');
+  const [seedVariety, setSeedVariety] = useState('');
+  const [pestTradeName, setPestTradeName] = useState('');
+  const [pestTechnicalName, setPestTechnicalName] = useState('');
+
+  const splitSeedProduct = (value: string): [string, string] => {
+    const idx = value.indexOf(' - ');
+    if (idx === -1) return [value.trim(), ''];
+    return [value.slice(0, idx).trim(), value.slice(idx + 3).trim()];
+  };
+
+  const updateSeedProduct = (crop: string, variety: string) => {
+    setSeedCrop(crop);
+    setSeedVariety(variety);
+    const combined = [crop.trim(), variety.trim()].filter(Boolean).join(' - ');
+    updateForm({ productName: combined });
+  };
+
+  const updatePestProduct = (tradeName: string, technicalName: string) => {
+    setPestTradeName(tradeName);
+    setPestTechnicalName(technicalName);
+    const combined = [tradeName.trim(), technicalName.trim()].filter(Boolean).join(' - ');
+    updateForm({ productName: combined });
+  };
   const [showNoticePreview, setShowNoticePreview] = useState(false);
   const [enclosuresOpen, setEnclosuresOpen] = useState(false);
   const [otherEnclosureEnabled, setOtherEnclosureEnabled] = useState(false);
@@ -222,6 +253,24 @@ export function ShowCauseNoticeEntry({ lockedCategory }: { lockedCategory?: Noti
     if (draft) {
       setForm(draft);
       setShowProductDetails(Boolean(draft.productName || draft.batchLotNumber || draft.quantityInvolved || draft.productRemarks));
+      if (draft.category === 'seed' && draft.productName) {
+        const [c, v] = splitSeedProduct(draft.productName);
+        setSeedCrop(c);
+        setSeedVariety(v);
+        setPestTradeName('');
+        setPestTechnicalName('');
+      } else if (draft.category === 'pesticide' && draft.productName) {
+        const [t, tech] = splitSeedProduct(draft.productName);
+        setPestTradeName(t);
+        setPestTechnicalName(tech);
+        setSeedCrop('');
+        setSeedVariety('');
+      } else {
+        setSeedCrop('');
+        setSeedVariety('');
+        setPestTradeName('');
+        setPestTechnicalName('');
+      }
       setShowNoticePreview(false);
       return;
     }
@@ -242,6 +291,10 @@ export function ShowCauseNoticeEntry({ lockedCategory }: { lockedCategory?: Noti
       inspectedBy: 'self',
     });
     setShowProductDetails(false);
+    setSeedCrop('');
+    setSeedVariety('');
+    setPestTradeName('');
+    setPestTechnicalName('');
     setShowNoticePreview(false);
   };
 
@@ -372,6 +425,24 @@ export function ShowCauseNoticeEntry({ lockedCategory }: { lockedCategory?: Noti
     };
     setForm(noticeForm);
     setShowProductDetails(Boolean(notice.productName || notice.batchLotNumber || notice.quantityInvolved || notice.productRemarks));
+    if (notice.category === 'seed') {
+      const [c, v] = splitSeedProduct(notice.productName || '');
+      setSeedCrop(c);
+      setSeedVariety(v);
+      setPestTradeName('');
+      setPestTechnicalName('');
+    } else if (notice.category === 'pesticide') {
+      const [t, tech] = splitSeedProduct(notice.productName || '');
+      setPestTradeName(t);
+      setPestTechnicalName(tech);
+      setSeedCrop('');
+      setSeedVariety('');
+    } else {
+      setSeedCrop('');
+      setSeedVariety('');
+      setPestTradeName('');
+      setPestTechnicalName('');
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
     showLoaded('Draft loaded', notice.memoNumber || 'Untitled notice');
   };
@@ -403,6 +474,10 @@ export function ShowCauseNoticeEntry({ lockedCategory }: { lockedCategory?: Noti
       enclosures: '',
     });
     setShowProductDetails(false);
+    setSeedCrop('');
+    setSeedVariety('');
+    setPestTradeName('');
+    setPestTechnicalName('');
     setShowNoticePreview(false);
     showReset('Form reset');
   };
@@ -818,6 +893,10 @@ export function ShowCauseNoticeEntry({ lockedCategory }: { lockedCategory?: Noti
                     size="sm"
                     onClick={() => {
                       setShowProductDetails(false);
+                      setSeedCrop('');
+                      setSeedVariety('');
+                      setPestTradeName('');
+                      setPestTechnicalName('');
                       updateForm({ productName: '', batchLotNumber: '', quantityInvolved: '', productRemarks: '', invoiceDetails: '' });
                     }}
                     icon={X}
@@ -826,7 +905,59 @@ export function ShowCauseNoticeEntry({ lockedCategory }: { lockedCategory?: Noti
                   </ActionButton>
                 </div>
                 <div className="grid gap-3 md:grid-cols-4">
-                  <TextInput label="Product Name" value={form.productName} onChange={(value) => updateForm({ productName: value })} />
+                  {form.category === 'seed' ? (
+                    <>
+                      <label className="block">
+                        <span className="mb-1 block text-xs font-black text-slate-600 dark:text-slate-300">Crop / Seed</span>
+                        <SuggestionInput
+                          value={seedCrop}
+                          onChange={(value) => updateSeedProduct(value, seedVariety)}
+                          suggestions={ALL_SEED_CROPS}
+                          placeholder="Type crop / seed..."
+                          className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100"
+                        />
+                      </label>
+                      <label className="block">
+                        <span className="mb-1 block text-xs font-black text-slate-600 dark:text-slate-300">Variety</span>
+                        <SuggestionInput
+                          value={seedVariety}
+                          onChange={(value) => updateSeedProduct(seedCrop, value)}
+                          suggestions={getSeedVarietiesForCrop(seedCrop)}
+                          placeholder="Type variety..."
+                          className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100"
+                        />
+                      </label>
+                    </>
+                  ) : form.category === 'pesticide' ? (
+                    <>
+                      <TextInput
+                        label="Trade Name"
+                        value={pestTradeName}
+                        onChange={(value) => updatePestProduct(value, pestTechnicalName)}
+                      />
+                      <label className="block">
+                        <span className="mb-1 block text-xs font-black text-slate-600 dark:text-slate-300">Technical Name</span>
+                        <SuggestionInput
+                          value={pestTechnicalName}
+                          onChange={(value) => updatePestProduct(pestTradeName, value)}
+                          suggestions={PESTICIDE_TECHNICAL_SUGGESTIONS}
+                          placeholder="Type technical / formulation..."
+                          className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100"
+                        />
+                      </label>
+                    </>
+                  ) : (
+                    <label className="block">
+                      <span className="mb-1 block text-xs font-black text-slate-600 dark:text-slate-300">Product Name</span>
+                      <SuggestionInput
+                        value={form.productName}
+                        onChange={(value) => updateForm({ productName: value })}
+                        suggestions={FERTILIZER_GRADE_SUGGESTIONS}
+                        placeholder="Type fertilizer grade..."
+                        className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100"
+                      />
+                    </label>
+                  )}
                   <TextInput label="Batch/Lot Number" value={form.batchLotNumber} onChange={(value) => updateForm({ batchLotNumber: value })} />
                   <TextInput label="Quantity" value={form.quantityInvolved} onChange={(value) => updateForm({ quantityInvolved: value })} />
                   <TextInput label="Remarks" value={form.productRemarks} onChange={(value) => updateForm({ productRemarks: value })} />

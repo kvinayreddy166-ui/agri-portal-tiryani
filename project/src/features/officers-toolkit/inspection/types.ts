@@ -30,6 +30,8 @@ export type Column<T> = {
   type?: 'text' | 'select' | 'status' | 'computed';
   options?: string[];
   allowOther?: boolean;
+  suggestions?: string[] | ((row: T) => string[]);
+  placeholder?: string;
   compute?: (row: T) => string;
   dependsOn?: (keyof T)[];
 };

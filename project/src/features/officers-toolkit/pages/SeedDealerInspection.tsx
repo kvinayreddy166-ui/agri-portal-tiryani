@@ -12,6 +12,8 @@ import { addEmblemImageWatermark } from '../lib/pdfWatermark';
 import { setupPdfUnicodeFonts } from '../../../shared/lib/pdfUnicodeFonts';
 import { applyDeterministicPdfMetadata } from '../../../shared/lib/pdfDeterministic';
 import { ActionButton, ExportMenu, CheckRow, Field, InspectionSummaryBar, InspectionTheme, Modal, RowTable, Section, StatusButtons, StatusInput, useInputClass } from '../inspection/ui';
+import { SuggestionInput } from '../inspection/SuggestionInput';
+import { getSeedVarietiesForCrop, OLMS_SEED_COMPANIES } from '../inspection/statutorySuggestions';
 import { emptyStatus, formatDate, listOrNil, statusText } from '../inspection/types';
 import type { DraftRecord as DraftRecordBase, PdfSubTable, Status, StatusField } from '../inspection/types';
 import { exportDraftsFile, loadPersistedDrafts, loadPersistedForm, persistDraftRecords, savePersistedForm } from '../inspection/persistence';
@@ -556,7 +558,7 @@ export function SeedDealerInspection({ embedded = false }: { embedded?: boolean 
                 addLabel="Add lot"
                 columns={[
                   { key: 'crop', label: 'Crop', type: 'select', options: CROP_OPTIONS, allowOther: true },
-                  { key: 'variety', label: 'Variety' },
+                  { key: 'variety', label: 'Variety', suggestions: (r) => getSeedVarietiesForCrop(r.crop), placeholder: 'Type variety...' },
                   { key: 'lotNo', label: 'Lot no.' },
                   { key: 'registerQuantity', label: 'Stock register quantity' },
                   { key: 'groundStock', label: 'Ground stock' },
@@ -618,7 +620,16 @@ export function SeedDealerInspection({ embedded = false }: { embedded?: boolean 
                           <input value={item.cropOther} onChange={(e) => update({ cropOther: e.target.value })} placeholder="Enter crop" className={`${inputClass} mt-1`} autoFocus />
                         )}
                       </div>
-                      <Field label="Variety" value={item.variety} onChange={(v) => update({ variety: v })} />
+                      <label className="block">
+                        <span className="mb-1 block text-[11px] font-bold text-slate-600 dark:text-slate-300">Variety</span>
+                        <SuggestionInput
+                          value={item.variety}
+                          onChange={(v) => update({ variety: v })}
+                          suggestions={getSeedVarietiesForCrop(item.crop === 'Other' ? item.cropOther : item.crop)}
+                          placeholder="Type variety..."
+                          className={inputClass}
+                        />
+                      </label>
                       <Field label="Lot number" value={item.lotNo} onChange={(v) => update({ lotNo: v })} />
                       <Field label="Quantity" value={item.quantity} onChange={(v) => update({ quantity: v })} />
                     </div>
@@ -642,7 +653,7 @@ export function SeedDealerInspection({ embedded = false }: { embedded?: boolean 
                 addLabel="Add detention"
                 columns={[
                   { key: 'crop', label: 'Crop', type: 'select', options: CROP_OPTIONS, allowOther: true },
-                  { key: 'variety', label: 'Variety' },
+                  { key: 'variety', label: 'Variety', suggestions: (r) => getSeedVarietiesForCrop(r.crop), placeholder: 'Type variety...' },
                   { key: 'lotNo', label: 'Lot no.' },
                   { key: 'quantity', label: 'Quantity detained' },
                   { key: 'unit', label: 'Unit', type: 'select', options: UNIT_OPTIONS },
@@ -663,7 +674,7 @@ export function SeedDealerInspection({ embedded = false }: { embedded?: boolean 
                 addLabel="Add seized stock"
                 columns={[
                   { key: 'crop', label: 'Crop', type: 'select', options: CROP_OPTIONS, allowOther: true },
-                  { key: 'variety', label: 'Variety' },
+                  { key: 'variety', label: 'Variety', suggestions: (r) => getSeedVarietiesForCrop(r.crop), placeholder: 'Type variety...' },
                   { key: 'lotNo', label: 'Lot number' },
                   { key: 'quantity', label: 'Quantity' },
                   { key: 'unit', label: 'Unit', type: 'select', options: UNIT_OPTIONS },
@@ -683,9 +694,9 @@ export function SeedDealerInspection({ embedded = false }: { embedded?: boolean 
               addLabel="Add sample"
               columns={[
                 { key: 'crop', label: 'Crop', type: 'select', options: CROP_OPTIONS, allowOther: true },
-                { key: 'variety', label: 'Variety / hybrid' },
+                { key: 'variety', label: 'Variety / hybrid', suggestions: (r) => getSeedVarietiesForCrop(r.crop), placeholder: 'Type variety...' },
                 { key: 'lotNo', label: 'Lot no.' },
-                { key: 'sourceOfSupply', label: 'Source of supply' },
+                { key: 'sourceOfSupply', label: 'Source of supply', suggestions: OLMS_SEED_COMPANIES, placeholder: 'Type seed company...' },
                 { key: 'dateOfPacking', label: 'Date of packing' },
                 { key: 'quantity', label: 'Quantity' },
                 { key: 'sampleType', label: 'Sample type', type: 'select', options: SAMPLE_TYPE_OPTIONS },

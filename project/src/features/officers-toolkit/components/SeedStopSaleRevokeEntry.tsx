@@ -6,6 +6,8 @@ import { ActionButton } from '../../../shared/components/ui/DesignSystem';
 import { ExportActionsMenu } from './ExportActionsMenu';
 import { currentFinancialYear } from '../../../shared/utils/financialYear';
 import { CROP_OPTIONS } from '../pages/SeedDealerInspection';
+import { SuggestionInput } from '../inspection/SuggestionInput';
+import { getSeedVarietiesForCrop, OLMS_SEED_COMPANIES } from '../inspection/statutorySuggestions';
 import { withOthersOption, effectiveLocationValue } from '../../../shared/data/assistantDirectorLocation';
 import {
   TELANGANA_DISTRICTS,
@@ -719,13 +721,40 @@ export function SeedStopSaleRevokeEntry({ prefill }: { prefill?: SavedSeedStopSa
                 {row.crop === 'Others' ? (
                   <TextInput label="Enter Crop" value={row.cropOther} onChange={(value) => updateProduct(row.id, { cropOther: value })} />
                 ) : (
-                  <TextInput label="Variety" value={row.variety} onChange={(value) => updateProduct(row.id, { variety: value })} />
+                  <label className="block">
+                    <span className="mb-1 block text-xs font-black text-slate-600 dark:text-slate-300">Variety</span>
+                    <SuggestionInput
+                      value={row.variety}
+                      onChange={(value) => updateProduct(row.id, { variety: value })}
+                      suggestions={getSeedVarietiesForCrop(row.crop)}
+                      placeholder="Type variety..."
+                      className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100"
+                    />
+                  </label>
                 )}
                 {row.crop === 'Others' && (
-                  <TextInput label="Variety" value={row.variety} onChange={(value) => updateProduct(row.id, { variety: value })} />
+                  <label className="block">
+                    <span className="mb-1 block text-xs font-black text-slate-600 dark:text-slate-300">Variety</span>
+                    <SuggestionInput
+                      value={row.variety}
+                      onChange={(value) => updateProduct(row.id, { variety: value })}
+                      suggestions={getSeedVarietiesForCrop(row.cropOther)}
+                      placeholder="Type variety..."
+                      className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100"
+                    />
+                  </label>
                 )}
                 <TextInput label="Lot / Batch No." value={row.lotNo} onChange={(value) => updateProduct(row.id, { lotNo: value })} />
-                <TextInput label="Source / Purchased from" value={row.source} onChange={(value) => updateProduct(row.id, { source: value })} />
+                <label className="block">
+                  <span className="mb-1 block text-xs font-black text-slate-600 dark:text-slate-300">Source / Purchased from</span>
+                  <SuggestionInput
+                    value={row.source}
+                    onChange={(value) => updateProduct(row.id, { source: value })}
+                    suggestions={OLMS_SEED_COMPANIES}
+                    placeholder="Type seed company..."
+                    className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100"
+                  />
+                </label>
                 <TextInput label="Quantity" value={row.quantity} onChange={(value) => updateProduct(row.id, { quantity: value })} />
                 <TextInput label="Value (₹)" value={row.value ?? ''} onChange={(value) => updateProduct(row.id, { value: value })} />
                 <TextInput label="Remarks" value={row.remarks} onChange={(value) => updateProduct(row.id, { remarks: value })} />

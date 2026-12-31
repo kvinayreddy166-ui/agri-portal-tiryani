@@ -6,6 +6,8 @@ import { ActionButton } from '../../../shared/components/ui/DesignSystem';
 import { ExportActionsMenu } from './ExportActionsMenu';
 import { currentFinancialYear } from '../../../shared/utils/financialYear';
 import { withOthersOption, effectiveLocationValue } from '../../../shared/data/assistantDirectorLocation';
+import { SuggestionInput } from '../inspection/SuggestionInput';
+import { FERTILIZER_COMPANY_SUGGESTIONS, FERTILIZER_GRADE_SUGGESTIONS } from '../inspection/statutorySuggestions';
 import {
   TELANGANA_DISTRICTS,
   getMandalsForDistrict,
@@ -760,16 +762,25 @@ export function FertilizerSeizureOrderEntry() {
               <div className="grid gap-3 md:grid-cols-4">
                 <label className="block md:col-span-2">
                   <span className="mb-1 block text-xs font-black text-slate-600 dark:text-slate-300">Name of Fertilizer</span>
-                  <textarea
+                  <SuggestionInput
                     value={row.name}
-                    onChange={(event) => updateProduct(row.id, { name: event.target.value })}
-                    rows={1}
-                    aria-invalid={index === 0 && fieldErrors.productName ? 'true' : undefined}
+                    onChange={(value) => updateProduct(row.id, { name: value })}
+                    suggestions={FERTILIZER_GRADE_SUGGESTIONS}
+                    placeholder="Type fertilizer grade..."
                     className={`w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100${index === 0 && fieldErrors.productName ? ` ${FIELD_ERROR_CLASSES}` : ''}`}
                   />
                   {index === 0 && <FieldErrorMessage message={fieldErrors.productName} />}
                 </label>
-                <TextInput label="Name of the Manufacturer" value={row.manufacturer} onChange={(value) => updateProduct(row.id, { manufacturer: value })} />
+                <label className="block">
+                  <span className="mb-1 block text-xs font-black text-slate-600 dark:text-slate-300">Name of the Manufacturer</span>
+                  <SuggestionInput
+                    value={row.manufacturer}
+                    onChange={(value) => updateProduct(row.id, { manufacturer: value })}
+                    suggestions={FERTILIZER_COMPANY_SUGGESTIONS}
+                    placeholder="Type manufacturer..."
+                    className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100"
+                  />
+                </label>
                 <TextInput label="Quantity" value={row.quantityMt} onChange={(value) => updateProduct(row.id, { quantityMt: value })} />
                 <TextInput label="Batch No (if applicable)" value={row.batchNo} onChange={(value) => updateProduct(row.id, { batchNo: value })} />
                 <TextInput label="Remarks" value={row.remarks} onChange={(value) => updateProduct(row.id, { remarks: value })} />
