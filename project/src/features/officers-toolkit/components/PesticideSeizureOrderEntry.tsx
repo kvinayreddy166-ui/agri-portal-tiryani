@@ -41,6 +41,8 @@ import { FIELD_ERROR_CLASSES, FieldErrorMessage } from './FieldError';
 import { OfficerCloudSyncService } from '../services/officerCloudSyncService';
 import { useDealers, dealerAddressLine } from '../../../shared/hooks/useDealers';
 import { DealerPartySelect } from '../../../shared/components/DealerPartySelect';
+import { ChainedRecordPicker } from './ChainedRecordPicker';
+import { consumeChainedInspectionHandoff, type ChainedPrefillData } from '../services/crossFormChainingService';
 import { DivisionPicker } from '../../../shared/components/ui/DivisionPicker';
 import type { Dealer } from '../../../shared/types/database';
 import { InspectionTheme, Modal } from '../inspection/ui';
@@ -383,6 +385,42 @@ export function PesticideSeizureOrderEntry() {
     updateForm({ firmName: dealer.dealer_name, premisesAt: dealerAddressLine(dealer) });
   };
 
+  const applyChainedPrefill = (prefill: ChainedPrefillData) => {
+    const mappedProducts: PestSeizureProductRow[] = prefill.products.length > 0
+      ? prefill.products.map((item) => ({
+          id: uid(),
+          name: item.tradeName && item.technicalName && item.tradeName !== item.technicalName
+            ? `${item.tradeName} (${item.technicalName})`
+            : item.tradeName || item.technicalName || item.productName || '',
+          manufacturedBy: item.manufacturer || item.producer || '',
+          batchNo: item.batchOrLot || item.batchNumber || '',
+          mfgDate: item.mfgDate || '',
+          expiryDate: item.expiryDate || '',
+          quantity: item.quantity || '',
+          folioNo: '',
+          remarks: prefill.sampleCode
+            ? `Sample ${prefill.sampleCode}`
+            : prefill.orderNumber
+              ? `Stop Sale ${prefill.orderNumber}`
+              : '',
+        }))
+      : form.products;
+
+    updateForm({
+      firmName: prefill.firmName || form.firmName,
+      premisesAt: prefill.dealerAddress || form.premisesAt,
+      products: mappedProducts,
+    });
+  };
+
+  useEffect(() => {
+    const handoff = consumeChainedInspectionHandoff('seizure', 'pesticide');
+    if (handoff) {
+      applyChainedPrefill(handoff.prefill);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const updateProduct = (id: string, patch: Partial<PestSeizureProductRow>) => {
     setForm((current) => ({
       ...current,
@@ -660,6 +698,12 @@ export function PesticideSeizureOrderEntry() {
       <div className="rounded-lg border border-amber-200/80 dark:border-amber-800/60 bg-white dark:bg-slate-900 p-3 shadow-sm">
         <h3 className="mb-2.5 pb-2 border-b border-amber-200/80 dark:border-amber-800/60 text-sm font-black uppercase tracking-wide text-amber-700 dark:text-amber-400 font-black">Dealer Details</h3>
         <div className="grid gap-3">
+          <ChainedRecordPicker
+            commodity="pesticide"
+            allowedSources={['sample', 'stop_sale', 'inspection']}
+            onPick={applyChainedPrefill}
+            label="Chain from Pesticide Sample / Stop Sale / Inspection"
+          />
           <DealerPartySelect dealers={directoryDealers} onPick={applyDealerPick} label="Select dealer / party" />
           <TextInput label="Firm Name" value={form.firmName} onChange={(value) => updateForm({ firmName: value })} error={fieldErrors.firmName} />
           <label className="block">

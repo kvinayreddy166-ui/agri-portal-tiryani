@@ -41,6 +41,7 @@ import { useAuth } from '../../../shared/context/AuthContext';
 import { OfficerDocumentArchiveService } from '../../officers-toolkit/services/officerDocumentArchiveService';
 import { findQueuedSampleCodeMatches, normalizeDealerKey, upsertCoveringLetterSample } from '../services/coveringLetterQueue';
 import { getDefaultCoveringLetterFinancialYear } from '../hooks/useCoveringLetterMetadata';
+import { evaluatePesticideDates, resolveFinancialYearFromDate } from '../lib/sampleDateValidation';
 import { validateAllModuleFields } from '../lib/statutoryRequiredFields';
 import { useDealers, dealerAddressLine } from '../../../shared/hooks/useDealers';
 import { DealerPartySelect } from '../../../shared/components/DealerPartySelect';
@@ -728,6 +729,10 @@ export function PesticideStatutoryPdfTool({ onClose }: { onClose: () => void }) 
           next.sampleDrawnDay = String(date.getDate()).padStart(2, '0');
           next.sampleDrawnMonth = date.toLocaleString('en-IN', { month: 'long' });
           next.sampleDrawnYear = String(date.getFullYear()).slice(-2);
+        }
+        const nextFy = resolveFinancialYearFromDate(value);
+        if (nextFy) {
+          next.financialYear = nextFy;
         }
       }
       return next;
@@ -1833,6 +1838,25 @@ function PdfInput({ field, value, onChange, onSelectFormulation, onSelectManufac
           Type to search registered formulations — selecting auto-fills Active Ingredient % and Formulation Type. Enter only the technical name.
         </span>
       )}
+      {field.key === 'expiryDate' && (() => {
+        const hint = evaluatePesticideDates(
+          values?.sampleDrawnDate || values?.date,
+          values?.manufactureDate,
+          value
+        );
+        if (!hint) return null;
+        const cls =
+          hint.status === 'error'
+            ? 'text-red-700 bg-red-50 border-red-200 dark:text-red-300 dark:bg-red-950/40 dark:border-red-800/60'
+            : hint.status === 'warning'
+              ? 'text-amber-800 bg-amber-50 border-amber-200 dark:text-amber-300 dark:bg-amber-950/40 dark:border-amber-800/60'
+              : 'text-emerald-800 bg-emerald-50 border-emerald-200 dark:text-emerald-300 dark:bg-emerald-950/40 dark:border-emerald-800/60';
+        return (
+          <p className={`mt-1.5 rounded-md border px-2 py-1 text-[11px] font-semibold leading-snug ${cls}`}>
+            {hint.message}
+          </p>
+        );
+      })()}
       {field.key === 'manufacturedBy' && (
         <span className="mt-1.5 block text-[11px] font-medium leading-tight text-blue-700/80 dark:text-blue-400/90">
           Search by name, city, or license — auto-fills address &amp; license no.

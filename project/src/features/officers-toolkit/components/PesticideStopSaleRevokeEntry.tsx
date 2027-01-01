@@ -45,6 +45,8 @@ import { InspectionTheme, Modal } from '../inspection/ui';
 import { OfficerCloudSyncService } from '../services/officerCloudSyncService';
 import { useDealers, dealerAddressLine } from '../../../shared/hooks/useDealers';
 import { DealerPartySelect } from '../../../shared/components/DealerPartySelect';
+import { ChainedRecordPicker } from './ChainedRecordPicker';
+import type { ChainedPrefillData } from '../services/crossFormChainingService';
 import { DivisionPicker } from '../../../shared/components/ui/DivisionPicker';
 import type { Dealer } from '../../../shared/types/database';
 interface PestRevokeProductRow {
@@ -407,6 +409,33 @@ export function PesticideStopSaleRevokeEntry({ prefill }: { prefill?: SavedPestS
     });
   };
 
+  const applyChainedPrefill = (prefill: ChainedPrefillData) => {
+    const mappedProducts: PestRevokeProductRow[] = prefill.products.length > 0
+      ? prefill.products.map((item) => ({
+          id: uid(),
+          name: item.tradeName && item.technicalName && item.tradeName !== item.technicalName
+            ? `${item.tradeName} (${item.technicalName})`
+            : item.tradeName || item.technicalName || item.productName || '',
+          manufacturer: item.manufacturer || item.producer || '',
+          batchNo: item.batchOrLot || item.batchNumber || '',
+          mfgDate: item.mfgDate || '',
+          expiryDate: item.expiryDate || '',
+          quantity: item.quantity || '',
+          value: item.estimatedValue || '',
+          remarks: prefill.orderNumber ? `Ref Stop Sale ${prefill.orderNumber}` : '',
+        }))
+      : form.products;
+
+    updateForm({
+      firmName: prefill.firmName || form.firmName,
+      dealerAddress: prefill.dealerAddress || form.dealerAddress,
+      licenceNumber: prefill.licenceNumber || form.licenceNumber,
+      noticeNo: prefill.orderNumber || form.noticeNo,
+      issuedOn: prefill.orderDate || form.issuedOn,
+      products: mappedProducts,
+    });
+  };
+
   const updateProduct = (id: string, patch: Partial<PestRevokeProductRow>) =>
     setForm((current) => ({
       ...current,
@@ -680,6 +709,12 @@ export function PesticideStopSaleRevokeEntry({ prefill }: { prefill?: SavedPestS
       <div className="rounded-lg border border-amber-200/80 dark:border-amber-800/60 bg-white dark:bg-slate-900 p-3 shadow-sm">
         <h3 className="mb-2.5 pb-2 border-b border-amber-200/80 dark:border-amber-800/60 text-sm font-black uppercase tracking-wide text-amber-700 dark:text-amber-400 font-black">Dealer Details</h3>
         <div className="grid gap-3 md:grid-cols-3">
+          <ChainedRecordPicker
+            commodity="pesticide"
+            allowedSources={['stop_sale']}
+            onPick={applyChainedPrefill}
+            label="Chain from Active Pesticide Stop Sale Order"
+          />
           <DealerPartySelect dealers={directoryDealers} onPick={applyDealerPick} label="Select dealer / party" />
           <TextInput label="Firm Name" value={form.firmName} onChange={(value) => updateForm({ firmName: value })} error={fieldErrors.firmName} />
           <TextInput label="Licence No." value={form.licenceNumber} onChange={(value) => updateForm({ licenceNumber: value })} />

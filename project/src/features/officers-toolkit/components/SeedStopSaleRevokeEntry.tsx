@@ -46,6 +46,8 @@ import { InspectionTheme, Modal } from '../inspection/ui';
 import { OfficerCloudSyncService } from '../services/officerCloudSyncService';
 import { useDealers, dealerAddressLine } from '../../../shared/hooks/useDealers';
 import { DealerPartySelect } from '../../../shared/components/DealerPartySelect';
+import { ChainedRecordPicker } from './ChainedRecordPicker';
+import type { ChainedPrefillData } from '../services/crossFormChainingService';
 import { DivisionPicker } from '../../../shared/components/ui/DivisionPicker';
 import type { Dealer } from '../../../shared/types/database';
 interface SeedRevokeProductRow {
@@ -398,6 +400,35 @@ export function SeedStopSaleRevokeEntry({ prefill }: { prefill?: SavedSeedStopSa
     });
   };
 
+  const applyChainedPrefill = (prefill: ChainedPrefillData) => {
+    const mappedProducts: SeedRevokeProductRow[] = prefill.products.length > 0
+      ? prefill.products.map((item) => {
+          const rawCrop = (item.crop || '').trim();
+          const matchedCrop = CROP_OPTIONS.find((c) => c.toLowerCase() === rawCrop.toLowerCase());
+          return {
+            id: uid(),
+            crop: matchedCrop || (rawCrop ? 'Other' : ''),
+            cropOther: matchedCrop ? '' : rawCrop,
+            variety: item.variety || '',
+            lotNo: item.lotNumber || item.batchOrLot || '',
+            source: item.producer || item.manufacturer || '',
+            quantity: item.quantity || '',
+            value: item.estimatedValue || '',
+            remarks: prefill.orderNumber ? `Ref Stop Sale ${prefill.orderNumber}` : '',
+          };
+        })
+      : form.products;
+
+    updateForm({
+      firmName: prefill.firmName || form.firmName,
+      dealerAddress: prefill.dealerAddress || form.dealerAddress,
+      licenceNumber: prefill.licenceNumber || form.licenceNumber,
+      noticeNo: prefill.orderNumber || form.noticeNo,
+      issuedOn: prefill.orderDate || form.issuedOn,
+      products: mappedProducts,
+    });
+  };
+
   const updateProduct = (id: string, patch: Partial<SeedRevokeProductRow>) =>
     setForm((current) => ({
       ...current,
@@ -671,6 +702,12 @@ export function SeedStopSaleRevokeEntry({ prefill }: { prefill?: SavedSeedStopSa
       <div className="rounded-lg border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-slate-900 p-3 shadow-sm">
         <h3 className="mb-2.5 pb-2 border-b border-emerald-200/80 dark:border-emerald-800/60 text-sm font-black uppercase tracking-wide text-emerald-700 dark:text-emerald-400 font-black">Dealer Details</h3>
         <div className="grid gap-3 md:grid-cols-3">
+          <ChainedRecordPicker
+            commodity="seed"
+            allowedSources={['stop_sale']}
+            onPick={applyChainedPrefill}
+            label="Chain from Active Seed Stop Sale Order"
+          />
           <DealerPartySelect dealers={directoryDealers} onPick={applyDealerPick} label="Select dealer / party" />
           <TextInput label="Firm Name" value={form.firmName} onChange={(value) => updateForm({ firmName: value })} error={fieldErrors.firmName} />
           <TextInput label="Licence No." value={form.licenceNumber} onChange={(value) => updateForm({ licenceNumber: value })} />

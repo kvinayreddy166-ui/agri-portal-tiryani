@@ -2,7 +2,8 @@ import { localTodayDate } from '../../../shared/utils/dateUtils';
 import { SearchClearButton } from '../../../shared/components/ui/SearchClearButton';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ClipboardCheck, Eye, FileDown, FolderOpen, RotateCcw, Save, Search, Trash2 } from 'lucide-react';
+import { ClipboardCheck, Eye, FileDown, FolderOpen, RotateCcw, Save, Scale, Search, ShieldAlert, Trash2 } from 'lucide-react';
+import { setChainedInspectionHandoff, type ChainedTargetAction } from '../services/crossFormChainingService';
 import { ToastContainer, useToast } from '../../../shared/components/ui/Toast';
 import { createOpenDownloadAction } from '../../documents/lib/documentActions';
 import { ActionButton as SharedActionButton } from '../../../shared/components/ui/DesignSystem';
@@ -135,7 +136,13 @@ function migrateForm(parsed: Partial<InspectionForm>): Partial<InspectionForm> {
   return next;
 }
 
-export function InsecticideDealerInspection({ embedded = false }: { embedded?: boolean } = {}) {
+export function InsecticideDealerInspection({
+  embedded = false,
+  onChainEnforcement,
+}: {
+  embedded?: boolean;
+  onChainEnforcement?: (targetAction: ChainedTargetAction) => void;
+} = {}) {
   const navigate = useNavigate();
   const { toasts, removeToast, showSaved, showLoaded, showDeleted, showReset, showSuccess, showInfo, showWarning } = useToast();
   const [confirmAction, setConfirmAction] = useState<{ title: string; message?: string; action: () => void } | null>(null);
@@ -441,6 +448,37 @@ export function InsecticideDealerInspection({ embedded = false }: { embedded?: b
     else navigate('/officer-toolkit/inspection-compliance');
   };
 
+  const handleChainEnforcement = (targetAction: ChainedTargetAction) => {
+    const obsParts = [
+      form.inspectionDate ? `Insecticide Dealer Inspection on ${form.inspectionDate}` : '',
+      summary.no > 0 ? `${summary.no} non-compliance item(s) observed` : '',
+      form.remarks?.trim() || '',
+    ].filter(Boolean);
+
+    setChainedInspectionHandoff({
+      targetAction,
+      commodity: 'pesticide',
+      prefill: {
+        sourceKind: 'inspection',
+        sourceId: `pest-insp-${Date.now()}`,
+        sourceLabel: `Pesticide Inspection (${form.inspectionDate || localTodayDate()})`,
+        commodity: 'pesticide',
+        firmName: form.dealerName,
+        dealerName: form.licenceHolderName || form.dealerName,
+        dealerAddress: form.sellingPointDoorNo || form.storagePointDoorNo || '',
+        licenceNumber: form.licenceNo || '',
+        inspectionDate: form.inspectionDate || localTodayDate(),
+        observations: obsParts.join(' | '),
+        products: [],
+      },
+    });
+    if (onChainEnforcement) {
+      onChainEnforcement(targetAction);
+    } else {
+      navigate('/officer-toolkit/inspection-compliance');
+    }
+  };
+
   return (
     <InspectionTheme tone="amber">
     <div className={`${embedded ? 'min-h-0' : 'min-h-screen'} bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50 dark:from-slate-950 dark:via-amber-950 dark:to-orange-950 pb-10`}>
@@ -677,6 +715,23 @@ export function InsecticideDealerInspection({ embedded = false }: { embedded?: b
             </>
           }
         />
+
+        <div className="mt-4 rounded-xl border border-amber-200/80 bg-amber-50/50 p-4 dark:border-amber-900/50 dark:bg-amber-950/20">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h3 className="text-xs font-black uppercase tracking-wider text-amber-800 dark:text-amber-300">
+                Enforcement Actions
+              </h3>
+              <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
+                Carry forward this dealer&apos;s details, licence no., inspection date, and observations.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <ActionButton size="sm" onClick={() => handleChainEnforcement('stop_sale')} icon={ShieldAlert} tone="white">Issue Stop Sale</ActionButton>
+              <ActionButton size="sm" onClick={() => handleChainEnforcement('show_cause')} icon={Scale} tone="white">Issue Show Cause</ActionButton>
+            </div>
+          </div>
+        </div>
       </div>
 
       {showDrafts && (

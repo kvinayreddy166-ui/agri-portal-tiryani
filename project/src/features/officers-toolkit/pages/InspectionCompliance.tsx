@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Ban, Bug, ChevronDown, ChevronRight, ClipboardCheck, FileText, FlaskConical, PackageX, Scale, Sprout } from 'lucide-react';
 import { ModulePageHeader } from '../../../shared/components/ui/ModulePageHeader';
@@ -6,6 +6,7 @@ import { ToolkitPageHeader } from '../../../shared/components/ui/ToolkitPageHead
 import { useAuth } from '../../../shared/context/AuthContext';
 import { useLanguage } from '../../../shared/context/LanguageContext';
 import type { SavedPestStopSaleOrder } from '../components/PesticideStopSaleEntry';
+import { peekChainedInspectionHandoff, type ChainedTargetAction } from '../services/crossFormChainingService';
 import type { SavedFertStopSaleOrder } from '../components/FertilizerStopSaleEntry';
 import type { SavedSeedStopSaleOrder } from '../components/SeedStopSaleEntry';
 import type { NoticeCategory } from '../data/showCauseViolationData';
@@ -158,7 +159,12 @@ type InspectionModalKey = 'seed' | 'fertilizer' | 'pesticide';
 const inspectionModals: Record<
   InspectionModalKey,
   {
-    component: React.LazyExoticComponent<React.ComponentType<{ embedded?: boolean }>>;
+    component: React.LazyExoticComponent<
+      React.ComponentType<{
+        embedded?: boolean;
+        onChainEnforcement?: (targetAction: ChainedTargetAction) => void;
+      }>
+    >;
     icon: typeof Sprout;
     theme: NoticeCategory;
     eyebrow: string;
@@ -191,6 +197,32 @@ export function InspectionEnforcementHub() {
   const [showPesticideSeizure, setShowPesticideSeizure] = useState(false);
   const [showReanalysis, setShowReanalysis] = useState(false);
   const [activeInspection, setActiveInspection] = useState<InspectionModalKey | null>(null);
+
+  const openChainedTarget = (targetAction: ChainedTargetAction, commodity: 'seed' | 'fertilizer' | 'pesticide') => {
+    setActiveInspection(null);
+    if (targetAction === 'show_cause') {
+      setOpenCard('notices');
+      setSelectedNoticeCategory(commodity === 'fertilizer' ? 'fertiliser' : commodity);
+      return;
+    }
+    if (targetAction === 'stop_sale') {
+      setOpenCard('stopSale');
+      if (commodity === 'seed') setShowSeedStopSale(true);
+      else if (commodity === 'fertilizer') setShowFertilizerStopSale(true);
+      else setShowPesticideStopSale(true);
+      return;
+    }
+    setOpenCard('seizure');
+    if (commodity === 'seed') setShowSeedSeizure(true);
+    else if (commodity === 'fertilizer') setShowFertilizerSeizure(true);
+    else setShowPesticideSeizure(true);
+  };
+
+  useEffect(() => {
+    const handoff = peekChainedInspectionHandoff();
+    if (!handoff) return;
+    openChainedTarget(handoff.targetAction, handoff.commodity);
+  }, []);
 
   const activeInspectionModal = activeInspection ? inspectionModals[activeInspection] : null;
 
@@ -741,7 +773,10 @@ export function InspectionEnforcementHub() {
             </header>
             <div className="min-h-0 flex-1 overflow-y-auto p-0">
               <Suspense fallback={<LazySubLoader />}>
-                <activeInspectionModal.component embedded />
+                <activeInspectionModal.component
+                  embedded
+                  onChainEnforcement={(targetAction: ChainedTargetAction) => openChainedTarget(targetAction, activeInspection)}
+                />
               </Suspense>
             </div>
           </section>

@@ -44,6 +44,8 @@ import { InspectionTheme, Modal } from '../inspection/ui';
 import { OfficerCloudSyncService } from '../services/officerCloudSyncService';
 import { useDealers, dealerAddressLine } from '../../../shared/hooks/useDealers';
 import { DealerPartySelect } from '../../../shared/components/DealerPartySelect';
+import { ChainedRecordPicker } from './ChainedRecordPicker';
+import { resolveSelectOrOther, type ChainedPrefillData } from '../services/crossFormChainingService';
 import { DivisionPicker } from '../../../shared/components/ui/DivisionPicker';
 import type { Dealer } from '../../../shared/types/database';
 import { fertilizerTypeGradeOptions, microNutrientTypeGradeOptions, waterSolubleTypeGradeOptions, dealerManufacturerImporterOptions } from '../../sampling-hub/components/FertilizerStatutoryPdfTool';
@@ -423,6 +425,34 @@ export function FertilizerStopSaleRevokeEntry({ prefill }: { prefill?: SavedFert
     });
   };
 
+  const applyChainedPrefill = (prefill: ChainedPrefillData) => {
+    const mappedProducts: FertRevokeProductRow[] = prefill.products.length > 0
+      ? prefill.products.map((item) => {
+          const prodName = resolveSelectOrOther(item.grade || item.productName || '', allFertilizerTypeGradeOptions);
+          const mfg = resolveSelectOrOther(item.manufacturer || item.producer || '', dealerManufacturerImporterOptions);
+          return {
+            id: uid(),
+            name: prodName.value,
+            nameOther: prodName.other,
+            manufacturer: mfg.value,
+            manufacturerOther: mfg.other,
+            quantityMt: item.quantity || '',
+            value: item.estimatedValue || '',
+            remarks: prefill.orderNumber ? `Ref Stop Sale ${prefill.orderNumber}` : '',
+          };
+        })
+      : form.products;
+
+    updateForm({
+      firmName: prefill.firmName || form.firmName,
+      dealerAddress: prefill.dealerAddress || form.dealerAddress,
+      formA2Number: prefill.licenceNumber || form.formA2Number,
+      noticeNo: prefill.orderNumber || form.noticeNo,
+      noticeDate: prefill.orderDate || form.noticeDate,
+      products: mappedProducts,
+    });
+  };
+
   const updateProduct = (id: string, patch: Partial<FertRevokeProductRow>) =>
     setForm((current) => ({
       ...current,
@@ -703,6 +733,12 @@ export function FertilizerStopSaleRevokeEntry({ prefill }: { prefill?: SavedFert
       <div className="rounded-lg border border-sky-200/80 dark:border-sky-800/60 bg-white dark:bg-slate-900 p-3 shadow-sm">
         <h3 className="mb-2.5 pb-2 border-b border-sky-200/80 dark:border-sky-800/60 text-sm font-black uppercase tracking-wide text-sky-700 dark:text-sky-400 font-black">Dealer Details</h3>
         <div className="grid gap-3 md:grid-cols-3">
+          <ChainedRecordPicker
+            commodity="fertilizer"
+            allowedSources={['stop_sale']}
+            onPick={applyChainedPrefill}
+            label="Chain from Active Fertilizer Stop Sale Order"
+          />
           <DealerPartySelect dealers={directoryDealers} onPick={applyDealerPick} label="Select dealer / party" />
           <TextInput label="Firm Name" value={form.firmName} onChange={(value) => updateForm({ firmName: value })} error={fieldErrors.firmName} />
           <TextInput label="Form A2 / Licence No." value={form.formA2Number} onChange={(value) => updateForm({ formA2Number: value })} />

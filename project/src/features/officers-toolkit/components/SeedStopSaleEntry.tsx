@@ -43,6 +43,8 @@ import { sha256Hex } from '../lib/fileHash';
 import { OfficerCloudSyncService } from '../services/officerCloudSyncService';
 import { useDealers, dealerAddressLine } from '../../../shared/hooks/useDealers';
 import { DealerPartySelect } from '../../../shared/components/DealerPartySelect';
+import { ChainedRecordPicker } from './ChainedRecordPicker';
+import { consumeChainedInspectionHandoff, type ChainedPrefillData } from '../services/crossFormChainingService';
 import { DivisionPicker } from '../../../shared/components/ui/DivisionPicker';
 import type { Dealer } from '../../../shared/types/database';
 import { OfficerDocumentArchiveService } from '../services/officerDocumentArchiveService';
@@ -399,6 +401,43 @@ export function SeedStopSaleEntry({ onRevoke }: { onRevoke?: (order: SavedSeedSt
     });
   };
 
+  const applyChainedPrefill = (prefill: ChainedPrefillData) => {
+    const mappedProducts: SeedStopSaleProductRow[] = prefill.products.length > 0
+      ? prefill.products.map((item) => {
+          const rawCrop = (item.crop || '').trim();
+          const matchedCrop = CROP_OPTIONS.find((c) => c.toLowerCase() === rawCrop.toLowerCase());
+          return {
+            id: uid(),
+            crop: matchedCrop || (rawCrop ? 'Other' : ''),
+            cropOther: matchedCrop ? '' : rawCrop,
+            variety: item.variety || '',
+            lotNo: item.lotNumber || item.batchOrLot || '',
+            source: item.producer || item.manufacturer || '',
+            quantity: item.quantity || '',
+            value: item.estimatedValue || '',
+            remarks: prefill.sampleCode ? `Sample ${prefill.sampleCode}` : '',
+          };
+        })
+      : form.products;
+
+    updateForm({
+      firmName: prefill.firmName || form.firmName,
+      dealerName: prefill.dealerName || form.dealerName,
+      dealerAddress: prefill.dealerAddress || form.dealerAddress,
+      licenceNumber: prefill.licenceNumber || form.licenceNumber,
+      defects: prefill.observations || form.defects,
+      products: mappedProducts,
+    });
+  };
+
+  useEffect(() => {
+    const handoff = consumeChainedInspectionHandoff('stop_sale', 'seed');
+    if (handoff) {
+      applyChainedPrefill(handoff.prefill);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const updateProduct = (id: string, patch: Partial<SeedStopSaleProductRow>) =>
     setForm((current) => ({
       ...current,
@@ -665,6 +704,12 @@ export function SeedStopSaleEntry({ onRevoke }: { onRevoke?: (order: SavedSeedSt
       <div className="rounded-lg border border-emerald-200/80 dark:border-emerald-800/60 bg-white dark:bg-slate-900 p-3 shadow-sm">
         <h3 className="mb-2.5 pb-2 border-b border-emerald-200/80 dark:border-emerald-800/60 text-sm font-black uppercase tracking-wide text-emerald-700 dark:text-emerald-400 font-black">Dealer Details</h3>
         <div className="grid gap-3 md:grid-cols-3">
+          <ChainedRecordPicker
+            commodity="seed"
+            allowedSources={['sample', 'inspection']}
+            onPick={applyChainedPrefill}
+            label="Chain from Seed Sample / Inspection"
+          />
           <DealerPartySelect dealers={directoryDealers} onPick={applyDealerPick} label="Select dealer / party" />
           <TextInput label="Firm Name" value={form.firmName} onChange={(value) => updateForm({ firmName: value })} error={fieldErrors.firmName} />
           <TextInput label="Licence No." value={form.licenceNumber} onChange={(value) => updateForm({ licenceNumber: value })} />

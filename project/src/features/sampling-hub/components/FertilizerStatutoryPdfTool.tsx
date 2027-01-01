@@ -37,6 +37,7 @@ import { DivisionPicker } from '../../../shared/components/ui/DivisionPicker';
 import { safeStorage } from '../../../shared/lib/safeStorage';
 import { useAuth } from '../../../shared/context/AuthContext';
 import { getDefaultCoveringLetterFinancialYear } from '../hooks/useCoveringLetterMetadata';
+import { resolveFinancialYearFromDate } from '../lib/sampleDateValidation';
 const showCoveringLetter = true;
 import { OfficerDocumentArchiveService } from '../../officers-toolkit/services/officerDocumentArchiveService';
 import { findQueuedSampleCodeMatches, normalizeDealerKey, upsertCoveringLetterSample } from '../services/coveringLetterQueue';
@@ -992,9 +993,19 @@ export function FertilizerStatutoryPdfTool({ onClose }: { onClose: () => void })
         }
       }
       if (key === 'date') {
-        // Auto-populate samplingDate from date field
+        // Auto-populate samplingDate and Financial Year from date field
         if (value && (!current.samplingDate || current.samplingDate === current.date)) {
           next.samplingDate = value;
+        }
+        const nextFy = resolveFinancialYearFromDate(value);
+        if (nextFy) {
+          next.financialYear = nextFy;
+        }
+      }
+      if (key === 'samplingDate') {
+        const nextFy = resolveFinancialYearFromDate(value);
+        if (nextFy) {
+          next.financialYear = nextFy;
         }
       }
       if (key === 'fertilizerTypeGrade') {
@@ -2691,7 +2702,7 @@ function PdfInput({
   if (field.key === 'manualDivision') {
     return (
       <div data-field-key={field.key}>
-        <div className={`mb-1 flex items-center justify-between gap-2 text-[11px] font-bold tracking-wide text-slate-700 dark:text-slate-200 ${field.displayFlag ? '' : 'uppercase'}`}>
+        <div className={`mb-1 flex items-center justify-between gap-2 text-[11px] font-bold tracking-wide text-slate-700 dark:text-slate-200 ${field.displayFlag || field.key.startsWith('micro') ? '' : 'uppercase'}`}>
           <span>{displayLabel}</span>
         </div>
         <DivisionPicker
@@ -2759,7 +2770,7 @@ function PdfInput({
 
   return (
     <div data-field-key={field.key} data-validate-skip={field.key === 'composition' ? '' : undefined} className={field.type === 'textarea' ? 'sm:col-span-2' : ''}>
-      <div className={`mb-1 flex items-center justify-between gap-2 text-[11px] font-bold tracking-wide text-slate-700 dark:text-slate-200 ${field.displayFlag ? '' : 'uppercase'}`}>
+      <div className={`mb-1 flex items-center justify-between gap-2 text-[11px] font-bold tracking-wide text-slate-700 dark:text-slate-200 ${field.displayFlag || field.key.startsWith('micro') ? '' : 'uppercase'}`}>
         <span>{displayLabel}</span>
         {field.type === 'date' && value ? (
           <DateClearButton onClick={() => onChange('')} />

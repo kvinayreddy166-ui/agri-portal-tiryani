@@ -41,6 +41,8 @@ import { sha256Hex } from '../lib/fileHash';
 import { OfficerCloudSyncService } from '../services/officerCloudSyncService';
 import { useDealers, dealerAddressLine } from '../../../shared/hooks/useDealers';
 import { DealerPartySelect } from '../../../shared/components/DealerPartySelect';
+import { ChainedRecordPicker } from './ChainedRecordPicker';
+import { consumeChainedInspectionHandoff, type ChainedPrefillData } from '../services/crossFormChainingService';
 import { DivisionPicker } from '../../../shared/components/ui/DivisionPicker';
 import type { Dealer } from '../../../shared/types/database';
 import { OfficerDocumentArchiveService } from '../services/officerDocumentArchiveService';
@@ -376,6 +378,39 @@ export function FertilizerSeizureOrderEntry() {
     updateForm({ firmName: dealer.dealer_name, dealerAddress: dealerAddressLine(dealer) });
   };
 
+  const applyChainedPrefill = (prefill: ChainedPrefillData) => {
+    const mappedProducts: FertSeizureProductRow[] = prefill.products.length > 0
+      ? prefill.products.map((item) => ({
+          id: uid(),
+          name: item.grade || item.productName || '',
+          manufacturer: item.manufacturer || item.producer || '',
+          quantityMt: item.quantity || '',
+          batchNo: item.batchOrLot || item.batchNumber || '',
+          remarks: prefill.sampleCode
+            ? `Sample ${prefill.sampleCode}`
+            : prefill.orderNumber
+              ? `Stop Sale ${prefill.orderNumber}`
+              : '',
+        }))
+      : form.products;
+
+    const firstProd = prefill.products[0];
+    updateForm({
+      firmName: prefill.firmName || form.firmName,
+      dealerAddress: prefill.dealerAddress || form.dealerAddress,
+      fertilizerDesc: firstProd?.grade || firstProd?.productName || form.fertilizerDesc,
+      products: mappedProducts,
+    });
+  };
+
+  useEffect(() => {
+    const handoff = consumeChainedInspectionHandoff('seizure', 'fertilizer');
+    if (handoff) {
+      applyChainedPrefill(handoff.prefill);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const updateProduct = (id: string, patch: Partial<FertSeizureProductRow>) => {
     setForm((current) => ({
       ...current,
@@ -689,6 +724,12 @@ export function FertilizerSeizureOrderEntry() {
       <div className="rounded-lg border border-sky-200/80 dark:border-sky-800/60 bg-white dark:bg-slate-900 p-3 shadow-sm">
         <h3 className="mb-2.5 pb-2 border-b border-sky-200/80 dark:border-sky-800/60 text-sm font-black uppercase tracking-wide text-sky-700 dark:text-sky-400 font-black">Dealer Details</h3>
         <div className="grid gap-3 md:grid-cols-3">
+          <ChainedRecordPicker
+            commodity="fertilizer"
+            allowedSources={['sample', 'stop_sale', 'inspection']}
+            onPick={applyChainedPrefill}
+            label="Chain from Fertilizer Sample / Stop Sale / Inspection"
+          />
           <DealerPartySelect dealers={directoryDealers} onPick={applyDealerPick} label="Select dealer / party" />
           <TextInput label="Firm Name" value={form.firmName} onChange={(value) => updateForm({ firmName: value })} error={fieldErrors.firmName} />
           <label className="block md:col-span-3">

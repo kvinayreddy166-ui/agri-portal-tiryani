@@ -41,6 +41,12 @@ import { sha256Hex } from '../lib/fileHash';
 import { OfficerCloudSyncService } from '../services/officerCloudSyncService';
 import { useDealers, dealerAddressLine } from '../../../shared/hooks/useDealers';
 import { DealerPartySelect } from '../../../shared/components/DealerPartySelect';
+import { ChainedRecordPicker } from './ChainedRecordPicker';
+import {
+  consumeChainedInspectionHandoff,
+  resolveSelectOrOther,
+  type ChainedPrefillData,
+} from '../services/crossFormChainingService';
 
 // Keeps legacy/free-typed values selectable in the statutory dropdowns.
 const withCurrentOption = (options: { label: string; value: string }[], value: string) =>
@@ -436,6 +442,42 @@ export function FertilizerStopSaleEntry({ onRevoke }: { onRevoke?: (order: Saved
     });
   };
 
+  const applyChainedPrefill = (prefill: ChainedPrefillData) => {
+    const mappedProducts: FertStopSaleProductRow[] = prefill.products.length > 0
+      ? prefill.products.map((item) => {
+          const prodName = resolveSelectOrOther(item.grade || item.productName || '', allFertilizerTypeGradeOptions);
+          const mfg = resolveSelectOrOther(item.manufacturer || item.producer || '', dealerManufacturerImporterOptions);
+          return {
+            id: uid(),
+            name: prodName.value,
+            nameOther: prodName.other,
+            batchNo: item.batchOrLot || item.batchNumber || '',
+            manufacturer: mfg.value,
+            manufacturerOther: mfg.other,
+            quantityMt: item.quantity || '',
+            value: item.estimatedValue || '',
+            remarks: prefill.sampleCode ? `Sample ${prefill.sampleCode}` : '',
+          };
+        })
+      : form.products;
+
+    updateForm({
+      firmName: prefill.firmName || form.firmName,
+      dealerAddress: prefill.dealerAddress || form.dealerAddress,
+      formA2Number: prefill.licenceNumber || form.formA2Number,
+      observations: prefill.observations || form.observations,
+      products: mappedProducts,
+    });
+  };
+
+  useEffect(() => {
+    const handoff = consumeChainedInspectionHandoff('stop_sale', 'fertilizer');
+    if (handoff) {
+      applyChainedPrefill(handoff.prefill);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const updateProduct = (id: string, patch: Partial<FertStopSaleProductRow>) =>
     setForm((current) => ({
       ...current,
@@ -710,6 +752,12 @@ export function FertilizerStopSaleEntry({ onRevoke }: { onRevoke?: (order: Saved
       <div className="rounded-lg border border-sky-200/80 dark:border-sky-800/60 bg-white dark:bg-slate-900 p-3 shadow-sm">
         <h3 className="mb-2.5 pb-2 border-b border-sky-200/80 dark:border-sky-800/60 text-sm font-black uppercase tracking-wide text-sky-700 dark:text-sky-400 font-black">Dealer Details</h3>
         <div className="grid gap-3 md:grid-cols-3">
+          <ChainedRecordPicker
+            commodity="fertilizer"
+            allowedSources={['sample', 'inspection']}
+            onPick={applyChainedPrefill}
+            label="Chain from Fertilizer Sample / Inspection"
+          />
           <DealerPartySelect dealers={directoryDealers} onPick={applyDealerPick} label="Select dealer / party" />
           <TextInput label="Firm Name" value={form.firmName} onChange={(value) => updateForm({ firmName: value })} error={fieldErrors.firmName} />
           <TextInput label="Form A2 / Licence No." value={form.formA2Number} onChange={(value) => updateForm({ formA2Number: value })} />

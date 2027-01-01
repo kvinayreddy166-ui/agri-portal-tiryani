@@ -28,6 +28,7 @@ import { patchEmptyOfficerFields, useOfficerJurisdictionAutofill } from '../../o
 import { getPincodeForMandal } from '../../../shared/data/telanganaMandalPincodes';
 import { OfficerDocumentArchiveService } from '../../officers-toolkit/services/officerDocumentArchiveService';
 import { getDefaultCoveringLetterFinancialYear } from '../hooks/useCoveringLetterMetadata';
+import { evaluateSeedPackingDate, resolveFinancialYearFromDate } from '../lib/sampleDateValidation';
 import { findQueuedSampleCodeMatches, normalizeDealerKey, upsertCoveringLetterSample } from '../services/coveringLetterQueue';
 import { validateAllModuleFields } from '../lib/statutoryRequiredFields';
 import { useDealers, dealerAddressLine } from '../../../shared/hooks/useDealers';
@@ -415,8 +416,14 @@ export function SeedForms({
         return { ...current, collectionPlace: value, collectionPlaceManuallyEdited: true };
       }
       if (key === 'date') {
-        // Sync collectionDate with date
-        return { ...current, date: value, collectionDate: value };
+        // Sync collectionDate and auto-fill Financial Year from the drawn date
+        const nextFy = resolveFinancialYearFromDate(value);
+        return {
+          ...current,
+          date: value,
+          collectionDate: value,
+          ...(nextFy ? { financialYear: nextFy } : {}),
+        };
       }
       if (key === 'sourceOfSupply') {
         // Mark as manually edited when user changes it
@@ -892,7 +899,24 @@ export function SeedForms({
             <Input label="Quantity of sample drawn" value={form.quantityDrawn} onChange={(value: any) => setField('quantityDrawn', value)} />
             <Input label="Quantity of sample in lot" value={form.quantityInLot} onChange={(value: any) => setField('quantityInLot', value)} />
             <SelectWithOther label="Class / Origin of seed" valueKey="seedClass" otherKey="seedClassOther" form={form} setField={setField} options={classOptions} />
-            <Input label="Date of packing" type="date" value={form.packingDate} onChange={(value: any) => setField('packingDate', value)} />
+            <div>
+              <Input label="Date of packing" type="date" value={form.packingDate} onChange={(value: any) => setField('packingDate', value)} />
+              {(() => {
+                const hint = evaluateSeedPackingDate(form.date || form.collectionDate, form.packingDate);
+                if (!hint) return null;
+                const cls =
+                  hint.status === 'error'
+                    ? 'text-red-700 bg-red-50 border-red-200 dark:text-red-300 dark:bg-red-950/40 dark:border-red-800/60'
+                    : hint.status === 'warning'
+                      ? 'text-amber-800 bg-amber-50 border-amber-200 dark:text-amber-300 dark:bg-amber-950/40 dark:border-amber-800/60'
+                      : 'text-emerald-800 bg-emerald-50 border-emerald-200 dark:text-emerald-300 dark:bg-emerald-950/40 dark:border-emerald-800/60';
+                return (
+                  <p className={`mt-1.5 rounded-md border px-2 py-1 text-[11px] font-semibold leading-snug ${cls}`}>
+                    {hint.message}
+                  </p>
+                );
+              })()}
+            </div>
           </div>
           {isCottonCrop && <Input label="Produced & Packed by" value={form.producedPackedBy} onChange={(value: any) => setField('producedPackedBy', value)} placeholder="Enter Producer Details" textarea />}
           <SeedCompanySearchInput label="Source of supply" value={form.sourceOfSupply} onChange={(value: any) => setField('sourceOfSupply', value)} placeholder="Search seed company or enter distributor / marketer details" />

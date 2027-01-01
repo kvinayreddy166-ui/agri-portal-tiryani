@@ -37,6 +37,8 @@ import { sha256Hex } from '../lib/fileHash';
 import { OfficerCloudSyncService } from '../services/officerCloudSyncService';
 import { useDealers, dealerAddressLine } from '../../../shared/hooks/useDealers';
 import { DealerPartySelect } from '../../../shared/components/DealerPartySelect';
+import { ChainedRecordPicker } from './ChainedRecordPicker';
+import { consumeChainedInspectionHandoff, type ChainedPrefillData } from '../services/crossFormChainingService';
 import type { Dealer } from '../../../shared/types/database';
 import { OfficerDocumentArchiveService } from '../services/officerDocumentArchiveService';
 import type { StatutoryCommodity } from '../../auth/types/officerAuth';
@@ -219,6 +221,33 @@ export function ShowCauseNoticeEntry({ lockedCategory }: { lockedCategory?: Noti
       licenceNumber: dealer.license_number || form.licenceNumber,
     });
   };
+
+  const applyChainedPrefill = (prefill: ChainedPrefillData) => {
+    const firstProd = prefill.products[0];
+    const mappedCategory: NoticeCategory =
+      prefill.commodity === 'fertilizer' ? 'fertiliser' : prefill.commodity;
+    updateForm({
+      category: lockedCategory || mappedCategory || form.category,
+      firmName: prefill.firmName || form.firmName,
+      dealerName: prefill.dealerName || prefill.firmName || form.dealerName,
+      dealerAddress: prefill.dealerAddress || form.dealerAddress,
+      licenceNumber: prefill.licenceNumber || form.licenceNumber,
+      inspectionDate: prefill.inspectionDate || prefill.sampleDate || prefill.orderDate || form.inspectionDate,
+      productName: firstProd?.productName || firstProd?.grade || form.productName,
+      batchLotNumber: firstProd?.batchOrLot || firstProd?.batchNumber || firstProd?.lotNumber || form.batchLotNumber,
+      quantityInvolved: firstProd?.quantity || form.quantityInvolved,
+      invoiceDetails: firstProd?.invoiceNo || form.invoiceDetails,
+      observation: prefill.observations || form.observation,
+    });
+  };
+
+  useEffect(() => {
+    const handoff = consumeChainedInspectionHandoff('show_cause');
+    if (handoff) {
+      applyChainedPrefill(handoff.prefill);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const selectedEnclosures = useMemo(
     () => form.enclosures.split(',').map((item) => item.trim()).filter(Boolean),
@@ -735,6 +764,16 @@ export function ShowCauseNoticeEntry({ lockedCategory }: { lockedCategory?: Noti
           <div className={`rounded-lg border ${sectionBorderColor} bg-white dark:bg-slate-900 p-3 shadow-sm`}>
             <h3 className={`mb-2.5 pb-2 border-b ${sectionDividerColor} text-sm font-black uppercase tracking-wide ${sectionHeaderColor}`}>Dealer Details</h3>
             <div className="grid gap-3 md:grid-cols-4">
+            <ChainedRecordPicker
+              commodity={
+                lockedCategory
+                  ? (lockedCategory === 'fertiliser' ? 'fertilizer' : lockedCategory)
+                  : undefined
+              }
+              allowedSources={['sample', 'stop_sale', 'inspection']}
+              onPick={applyChainedPrefill}
+              label="Chain from Sample / Stop Sale / Inspection"
+            />
             <DealerPartySelect dealers={directoryDealers} onPick={applyDealerPick} label="Select dealer / party" />
             <TextInput label="Firm Name" value={form.firmName} onChange={(value) => updateForm({ firmName: value, dealerName: value })} error={fieldErrors.firmName} />
             <label className="block md:col-span-2">
