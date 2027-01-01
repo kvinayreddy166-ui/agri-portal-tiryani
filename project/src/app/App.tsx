@@ -94,10 +94,22 @@ function AppContent() {
     };
   }, [user]);
 
-  // Warm up likely next-route JS chunks during browser idle time for snappier page switches
+  // Warm up likely next-route JS chunks during browser idle time only on fast connections
   useEffect(() => {
-    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    if (conn?.saveData) return;
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+    const conn = (navigator as Navigator & {
+      connection?: { saveData?: boolean; effectiveType?: string; rtt?: number; downlink?: number };
+    }).connection;
+    if (
+      conn?.saveData ||
+      conn?.effectiveType === 'slow-2g' ||
+      conn?.effectiveType === '2g' ||
+      conn?.effectiveType === '3g' ||
+      (typeof conn?.rtt === 'number' && conn.rtt > 300) ||
+      (typeof conn?.downlink === 'number' && conn.downlink < 1.5)
+    ) {
+      return;
+    }
 
     let cancelled = false;
     const prefetchChunks = () => {
@@ -108,9 +120,6 @@ function AppContent() {
       }
       void import('../features/sampling-hub/pages/SmartSampling');
       void import('../features/officers-toolkit/pages/InspectionCompliance');
-      void import('../features/officers-toolkit/pages/OfficersToolkit');
-      void import('../features/dealer-stock/pages/DealerManagement');
-      void import('../features/calculators/pages/FarmCalculators');
     };
 
     const requestIdle = window.requestIdleCallback;

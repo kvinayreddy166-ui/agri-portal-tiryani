@@ -1,7 +1,7 @@
-const RESCUE_SW_VERSION = 'agronix-rescue-sw-v21';
+const RESCUE_SW_VERSION = 'agronix-rescue-sw-v22';
 const RECOVERY_URL = '/?refresh=sw-missing-asset&reason=missing-asset';
-const STATIC_CACHE_NAME = 'agronix-static-v21';
-const RUNTIME_CACHE_NAME = 'agronix-runtime-v21';
+const STATIC_CACHE_NAME = 'agronix-static-v22';
+const RUNTIME_CACHE_NAME = 'agronix-runtime-v22';
 
 // Get recovery URL that preserves current path for public routes
 function getRecoveryUrl(request) {
@@ -73,13 +73,13 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Always keep offline page + logo fresh when online
-  if (url.pathname === '/offline.html' || url.pathname === '/images/agronix-logo-original.webp') {
+  // Serve logo & static images stale-while-revalidate so 4G never blocks rendering
+  if (url.pathname === '/offline.html') {
     event.respondWith(networkFirstStatic(request));
     return;
   }
 
-  if (STATIC_ASSETS.some(asset => url.pathname === asset || url.pathname.startsWith('/fonts/') || url.pathname.startsWith('/icons/'))) {
+  if (STATIC_ASSETS.some(asset => url.pathname === asset || url.pathname.startsWith('/fonts/') || url.pathname.startsWith('/icons/') || url.pathname.startsWith('/images/'))) {
     event.respondWith(staleWhileRevalidate(request));
     return;
   }
@@ -96,12 +96,15 @@ self.addEventListener('fetch', (event) => {
 
 async function networkOnlyNavigation(request) {
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 5000);
+  const timeoutId = setTimeout(() => controller.abort(), 3000);
   try {
     const response = await fetch(new Request(request, { cache: 'no-store' }), {
       signal: controller.signal,
     });
     clearTimeout(timeoutId);
+    if (response.ok) {
+      caches.open(STATIC_CACHE_NAME).then((c) => c.put('/', response.clone())).catch(() => {});
+    }
     return response;
   } catch (error) {
     clearTimeout(timeoutId);
@@ -146,11 +149,15 @@ async function precacheOfflineAssets() {
 
 async function networkFirstStatic(request) {
   const cache = await caches.open(STATIC_CACHE_NAME);
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 3000);
   try {
-    const response = await fetch(new Request(request, { cache: 'no-store' }));
+    const response = await fetch(request, { signal: controller.signal });
+    clearTimeout(timeoutId);
     if (response.ok) await cache.put(request, response.clone());
     return response;
   } catch (error) {
+    clearTimeout(timeoutId);
     const cached = await cache.match(request);
     if (cached) return cached;
     if (new URL(request.url).pathname === '/offline.html') {
@@ -183,7 +190,11 @@ async function cacheFirstBuildAsset(request) {
     return cached;
   }
   try {
-    const response = await fetch(new Request(request, { cache: 'no-store' }));
+    let response = await fetch(request);
+    if (!response.ok && response.type !== 'opaque' && response.status !== 404 && response.status !== 410) {
+      // Transient 4G/gateway glitch: retry once before failing
+      response = await fetch(request);
+    }
     if (response.ok) {
       if (isHtmlFallbackForAsset(request, response)) {
         // SPA rewrite returned index.html for a missing hashed asset after deployment
@@ -200,7 +211,17 @@ async function cacheFirstBuildAsset(request) {
     }
     return response;
   } catch (error) {
-    return missingAssetRecoveryResponse(request);
+    // Transient 4G drop: retry once; do NOT force-reload the whole app on offline/timeout
+    try {
+      const retryResponse = await fetch(request);
+      if (retryResponse.ok && !isHtmlFallbackForAsset(request, retryResponse)) {
+        await cache.put(request, retryResponse.clone());
+        return retryResponse;
+      }
+    } catch {
+      // Fall through to 503 response
+    }
+    return new Response('', { status: 503, statusText: 'Network error on slow connection' });
   }
 }
 

@@ -2,7 +2,7 @@ const RECOVERY_KEY = 'tiryani-pwa-recovery-attempted-at';
 const RECOVERY_WINDOW_MS = 10_000;
 
 // Must match STATIC_CACHE_NAME / RUNTIME_CACHE_NAME in public/service-worker.js.
-const CURRENT_SW_CACHES = ['agronix-static-v21', 'agronix-runtime-v21'];
+const CURRENT_SW_CACHES = ['agronix-static-v22', 'agronix-runtime-v22'];
 
 const CHUNK_ERROR_PATTERNS = [
   /ChunkLoadError/i,
