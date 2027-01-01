@@ -17,6 +17,8 @@ const CHUNK_ERROR_PATTERNS = [
   /text\/html/i,
   /Unexpected token '<'/i,
   /Cannot read properties of undefined \(reading 'default'\)/i,
+  /Cannot read properties of undefined \(reading '[A-Z][A-Za-z0-9_]*'\)/,
+  /Cannot destructure property '[A-Z][A-Za-z0-9_]*' of 'undefined'/,
   /Element type is invalid.*but got: undefined/i,
   /Minified React error #306.*args\[\]=undefined/i,
   /invariant=306&args\[\]=undefined/i,
@@ -30,8 +32,11 @@ export function installPwaRecovery() {
   // interfere with lazy imports used by downloads (jspdf/docx/xlsx).
   if (import.meta.env.DEV) return;
 
-  window.addEventListener('vite:preloadError', (event) => {
-    event.preventDefault();
+  window.addEventListener('vite:preloadError', () => {
+    // Do NOT call event.preventDefault() — in Vite 5 that resolves dynamic
+    // imports to `undefined` and triggers "Cannot read properties of undefined (reading 'Layout')"
+    // / "Cannot destructure ... of 'undefined'". Let the rejection propagate cleanly
+    // so LazyLoadBoundary sees the real chunk error while recovery runs.
     void recoverFromStaleAssets();
   });
 

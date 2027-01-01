@@ -66,16 +66,24 @@ function AppContent() {
     let cancelled = false;
     const runBackgroundSync = () => {
       if (cancelled) return;
-      void import('../features/officers-toolkit/services/officerDocumentArchiveService').then(
-        ({ OfficerDocumentArchiveService }) => {
-          if (!cancelled) OfficerDocumentArchiveService.initBackgroundSync();
-        }
-      );
-      void import('../features/officers-toolkit/services/officerCloudSyncService').then(
-        ({ OfficerCloudSyncService }) => {
-          if (!cancelled) OfficerCloudSyncService.initOfflineSyncRetry();
-        }
-      );
+      void import('../features/officers-toolkit/services/officerDocumentArchiveService')
+        .then((mod) => {
+          if (!cancelled && mod?.OfficerDocumentArchiveService) {
+            mod.OfficerDocumentArchiveService.initBackgroundSync();
+          }
+        })
+        .catch(() => {
+          // Ignore transient chunk errors during background sync warm-up
+        });
+      void import('../features/officers-toolkit/services/officerCloudSyncService')
+        .then((mod) => {
+          if (!cancelled && mod?.OfficerCloudSyncService) {
+            mod.OfficerCloudSyncService.initOfflineSyncRetry();
+          }
+        })
+        .catch(() => {
+          // Ignore transient chunk errors during background sync warm-up
+        });
     };
 
     const requestIdle = window.requestIdleCallback;
@@ -115,11 +123,11 @@ function AppContent() {
     const prefetchChunks = () => {
       if (cancelled) return;
       if (!user) {
-        void import('../features/auth/pages/Login');
+        void import('../features/auth/pages/Login').catch(() => {});
         return;
       }
-      void import('../features/sampling-hub/pages/SmartSampling');
-      void import('../features/officers-toolkit/pages/InspectionCompliance');
+      void import('../features/sampling-hub/pages/SmartSampling').catch(() => {});
+      void import('../features/officers-toolkit/pages/InspectionCompliance').catch(() => {});
     };
 
     const requestIdle = window.requestIdleCallback;
