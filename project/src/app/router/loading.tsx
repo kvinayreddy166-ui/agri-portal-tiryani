@@ -168,16 +168,30 @@ type LazyLoadBoundaryProps = {
 
 type LazyLoadBoundaryState = {
   error: Error | null;
+  recovering: boolean;
   showUpdateScreen: boolean;
 };
 
 const RELOAD_ATTEMPT_KEY = 'agronix-lazy-reload-attempt';
 
+function hasRecentReloadAttempt(): boolean {
+  try {
+    const lastAttempt = window.sessionStorage.getItem(RELOAD_ATTEMPT_KEY);
+    return Boolean(lastAttempt && Date.now() - Number(lastAttempt) < 30000);
+  } catch {
+    return false;
+  }
+}
+
 class LazyLoadBoundary extends Component<LazyLoadBoundaryProps, LazyLoadBoundaryState> {
-  state: LazyLoadBoundaryState = { error: null, showUpdateScreen: false };
+  state: LazyLoadBoundaryState = { error: null, recovering: false, showUpdateScreen: false };
 
   static getDerivedStateFromError(error: Error): LazyLoadBoundaryState {
-    return { error, showUpdateScreen: isRecoverableChunkError(error.message) };
+    if (isRecoverableChunkError(error.message)) {
+      const alreadyTried = hasRecentReloadAttempt();
+      return { error, recovering: !alreadyTried, showUpdateScreen: alreadyTried };
+    }
+    return { error, recovering: false, showUpdateScreen: false };
   }
 
   componentDidCatch(error: Error) {
@@ -191,23 +205,21 @@ class LazyLoadBoundary extends Component<LazyLoadBoundaryProps, LazyLoadBoundary
 
   async attemptAutomaticRecovery() {
     try {
-      // Check if we've already attempted recovery to prevent infinite loops
-      const lastAttempt = window.sessionStorage.getItem(RELOAD_ATTEMPT_KEY);
-      if (lastAttempt && Date.now() - Number(lastAttempt) < 30000) {
+      if (hasRecentReloadAttempt()) {
         // Already attempted within last 30 seconds, show update screen
-        this.setState({ showUpdateScreen: true });
+        this.setState({ recovering: false, showUpdateScreen: true });
         return;
       }
 
       window.sessionStorage.setItem(RELOAD_ATTEMPT_KEY, String(Date.now()));
 
       // Attempt automatic recovery with cache-busting
-      await recoverFromStaleAssets();
+      await recoverFromStaleAssets(true);
 
       // If recovery succeeds, the page will reload automatically
     } catch {
       // If automatic recovery fails, show the update screen
-      this.setState({ showUpdateScreen: true });
+      this.setState({ recovering: false, showUpdateScreen: true });
     }
   }
 
@@ -239,6 +251,18 @@ class LazyLoadBoundary extends Component<LazyLoadBoundaryProps, LazyLoadBoundary
   render() {
     if (!this.state.error) {
       return this.props.children;
+    }
+
+    if (this.state.recovering) {
+      return (
+        <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center gap-4 bg-[#f2f7f3] p-6 text-center dark:bg-slate-950">
+          <PortalLogo size="lg" />
+          <Spinner size="lg" className="text-emerald-700 dark:text-emerald-400" label="Updating AGRONIX" />
+          <p className="text-sm font-bold text-slate-700 dark:text-slate-200">
+            Updating AGRONIX…
+          </p>
+        </div>
+      );
     }
 
     if (this.state.showUpdateScreen) {

@@ -2,7 +2,7 @@ const RECOVERY_KEY = 'tiryani-pwa-recovery-attempted-at';
 const RECOVERY_WINDOW_MS = 10_000;
 
 // Must match STATIC_CACHE_NAME / RUNTIME_CACHE_NAME in public/service-worker.js.
-const CURRENT_SW_CACHES = ['agronix-static-v19', 'agronix-runtime-v19'];
+const CURRENT_SW_CACHES = ['agronix-static-v21', 'agronix-runtime-v21'];
 
 const CHUNK_ERROR_PATTERNS = [
   /ChunkLoadError/i,
@@ -10,8 +10,11 @@ const CHUNK_ERROR_PATTERNS = [
   /Failed to fetch dynamically imported module/i,
   /Importing a module script failed/i,
   /error loading dynamically imported module/i,
+  /Unable to preload CSS/i,
   /Expected a JavaScript-or-Wasm module script/i,
+  /is not a valid JavaScript MIME type/i,
   /Strict MIME type checking/i,
+  /text\/html/i,
   /Unexpected token '<'/i,
 ];
 
@@ -47,8 +50,8 @@ export function isRecoverableChunkError(message: string) {
   return CHUNK_ERROR_PATTERNS.some((pattern) => pattern.test(message));
 }
 
-export async function recoverFromStaleAssets() {
-  if (!shouldAttemptRecovery()) return;
+export async function recoverFromStaleAssets(force = false) {
+  if (!force && !shouldAttemptRecovery()) return;
 
   try {
     navigator.serviceWorker?.controller?.postMessage({ type: 'CLEAR_RUNTIME_CACHES' });
@@ -75,11 +78,8 @@ export async function recoverFromStaleAssets() {
       // Startup recovery state is best-effort only.
     }
 
-    // Preserve the current path for public routes
-    const currentPath = window.location.pathname;
-    const isPublicRoute = currentPath === '/login' || currentPath === '/dealers' || currentPath === '/agrochemicals' || currentPath === '/agri-inputs';
-    
-    const url = new URL(isPublicRoute ? currentPath : '/', window.location.origin);
+    // Preserve the current path so users stay on their intended page after update
+    const url = new URL(window.location.pathname || '/', window.location.origin);
     url.searchParams.set('refresh', String(Date.now()));
     url.searchParams.set('reason', 'stale-assets');
     window.location.replace(url.toString());
