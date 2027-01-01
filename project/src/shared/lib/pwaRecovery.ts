@@ -2,7 +2,7 @@ const RECOVERY_KEY = 'tiryani-pwa-recovery-attempted-at';
 const RECOVERY_WINDOW_MS = 10_000;
 
 // Must match STATIC_CACHE_NAME / RUNTIME_CACHE_NAME in public/service-worker.js.
-const CURRENT_SW_CACHES = ['agronix-static-v22', 'agronix-runtime-v22'];
+const CURRENT_SW_CACHES = ['agronix-static-v23', 'agronix-runtime-v23'];
 
 const CHUNK_ERROR_PATTERNS = [
   /ChunkLoadError/i,
@@ -16,6 +16,10 @@ const CHUNK_ERROR_PATTERNS = [
   /Strict MIME type checking/i,
   /text\/html/i,
   /Unexpected token '<'/i,
+  /Cannot read properties of undefined \(reading 'default'\)/i,
+  /Element type is invalid.*but got: undefined/i,
+  /Missing build asset/i,
+  /Stale build asset/i,
 ];
 
 export function installPwaRecovery() {

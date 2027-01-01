@@ -1,7 +1,7 @@
-const RESCUE_SW_VERSION = 'agronix-rescue-sw-v22';
+const RESCUE_SW_VERSION = 'agronix-rescue-sw-v23';
 const RECOVERY_URL = '/?refresh=sw-missing-asset&reason=missing-asset';
-const STATIC_CACHE_NAME = 'agronix-static-v22';
-const RUNTIME_CACHE_NAME = 'agronix-runtime-v22';
+const STATIC_CACHE_NAME = 'agronix-static-v23';
+const RUNTIME_CACHE_NAME = 'agronix-runtime-v23';
 
 // Get recovery URL that preserves current path for public routes
 function getRecoveryUrl(request) {
@@ -228,7 +228,8 @@ async function cacheFirstBuildAsset(request) {
 function missingAssetRecoveryResponse(request) {
   if (request.destination === 'style') {
     return new Response('', {
-      status: 200,
+      status: 404,
+      statusText: 'Missing stylesheet after deployment',
       headers: {
         'Content-Type': 'text/css; charset=utf-8',
         'Cache-Control': 'no-store',
@@ -238,7 +239,7 @@ function missingAssetRecoveryResponse(request) {
 
   const recoveryUrl = getRecoveryUrl(request);
   return new Response(
-    "try{location.replace('" + recoveryUrl + "&ts='+Date.now())}catch(e){location.href='" + recoveryUrl + "'}; export {};",
+    "try{location.replace('" + recoveryUrl + "&ts='+Date.now())}catch(e){};throw new Error('ChunkLoadError: Missing build asset after deployment');",
     {
       status: 200,
       headers: {

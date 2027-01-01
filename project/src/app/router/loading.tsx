@@ -255,10 +255,13 @@ class LazyLoadBoundary extends Component<LazyLoadBoundaryProps, LazyLoadBoundary
 
     if (this.state.recovering) {
       return (
-        <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center gap-4 bg-[#f2f7f3] p-6 text-center dark:bg-slate-950">
+        <div
+          className="fixed inset-0 z-[9999] flex flex-col items-center justify-center gap-4 bg-[#f2f7f3] p-6 text-center dark:bg-slate-950"
+          style={{ position: 'fixed', inset: 0, zIndex: 9999, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16, background: '#f2f7f3', padding: 24, textAlign: 'center', fontFamily: 'system-ui, sans-serif' }}
+        >
           <PortalLogo size="lg" />
           <Spinner size="lg" className="text-emerald-700 dark:text-emerald-400" label="Updating AGRONIX" />
-          <p className="text-sm font-bold text-slate-700 dark:text-slate-200">
+          <p className="text-sm font-bold text-slate-700 dark:text-slate-200" style={{ fontSize: 14, fontWeight: 700, color: '#334155', margin: 0 }}>
             Updating AGRONIX…
           </p>
         </div>
@@ -267,16 +270,19 @@ class LazyLoadBoundary extends Component<LazyLoadBoundaryProps, LazyLoadBoundary
 
     if (this.state.showUpdateScreen) {
       return (
-        <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#f2f7f3] p-6 text-center dark:bg-slate-950">
+        <div
+          className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#f2f7f3] p-6 text-center dark:bg-slate-950"
+          style={{ position: 'fixed', inset: 0, zIndex: 9999, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16, background: '#f2f7f3', padding: 24, textAlign: 'center', fontFamily: 'system-ui, sans-serif' }}
+        >
           <PortalLogo size="lg" />
-          <div className="mt-8 max-w-md">
-            <h1 className="text-2xl font-black text-slate-900 dark:text-white">
+          <div className="mt-8 max-w-md" style={{ maxWidth: 420 }}>
+            <h1 className="text-2xl font-black text-slate-900 dark:text-white" style={{ fontSize: 24, fontWeight: 800, color: '#0f172a', margin: 0 }}>
               AGRONIX
             </h1>
-            <p className="mt-4 text-base font-bold text-slate-700 dark:text-slate-200">
+            <p className="mt-4 text-base font-bold text-slate-700 dark:text-slate-200" style={{ fontSize: 16, fontWeight: 700, color: '#334155', margin: '12px 0 0' }}>
               A new version of AGRONIX is available.
             </p>
-            <p className="mt-2 text-sm font-semibold text-slate-600 dark:text-slate-400">
+            <p className="mt-2 text-sm font-semibold text-slate-600 dark:text-slate-400" style={{ fontSize: 14, color: '#475569', margin: '8px 0 0' }}>
               Please refresh the application to continue.
             </p>
           </div>
@@ -284,6 +290,7 @@ class LazyLoadBoundary extends Component<LazyLoadBoundaryProps, LazyLoadBoundary
             type="button"
             onClick={this.handleRefreshNow}
             className="mt-8 rounded-xl bg-emerald-700 px-8 py-3 text-base font-bold text-white hover:bg-emerald-800 transition-colors dark:bg-emerald-600 dark:hover:bg-emerald-500"
+            style={{ marginTop: 16, borderRadius: 12, background: '#047857', color: '#ffffff', padding: '12px 28px', fontSize: 15, fontWeight: 700, border: 'none', cursor: 'pointer' }}
           >
             Refresh Now
           </button>
@@ -293,18 +300,24 @@ class LazyLoadBoundary extends Component<LazyLoadBoundaryProps, LazyLoadBoundary
 
     // Non-recoverable errors show a generic error message without technical details
     return (
-      <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center gap-4 bg-[#f2f7f3] p-6 text-center dark:bg-slate-950">
+      <div
+        className="fixed inset-0 z-[9999] flex flex-col items-center justify-center gap-4 bg-[#f2f7f3] p-6 text-center dark:bg-slate-950"
+        style={{ position: 'fixed', inset: 0, zIndex: 9999, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16, background: '#f2f7f3', padding: 24, textAlign: 'center', fontFamily: 'system-ui, sans-serif' }}
+      >
         <PortalLogo size="xl" />
-        <div className="max-w-md rounded-2xl border border-red-200 bg-white/95 p-5 shadow-sm dark:border-red-900 dark:bg-slate-900">
-          <h2 className="text-base font-black text-slate-950 dark:text-white">Something went wrong</h2>
-          <p className="mt-2 text-sm font-semibold text-slate-600 dark:text-slate-300">
+        <div
+          className="max-w-md rounded-2xl border border-red-200 bg-white/95 p-5 shadow-sm dark:border-red-900 dark:bg-slate-900"
+          style={{ maxWidth: 420, borderRadius: 16, border: '1px solid #fecaca', background: '#ffffff', padding: 20, boxShadow: '0 1px 3px rgba(0,0,0,0.08)' }}
+        >
+          <h2 className="text-base font-black text-slate-950 dark:text-white" style={{ fontSize: 16, fontWeight: 800, color: '#0f172a', margin: 0 }}>Something went wrong</h2>
+          <p className="mt-2 text-sm font-semibold text-slate-600 dark:text-slate-300" style={{ fontSize: 14, color: '#475569', margin: '8px 0 0' }}>
             The page could not load. Please try refreshing.
           </p>
-          <div className="mt-4 flex flex-wrap justify-center gap-2">
-            <button type="button" onClick={() => window.location.reload()} className="rounded-xl bg-emerald-700 px-4 py-2 text-sm font-black text-white hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500">
+          <div className="mt-4 flex flex-wrap justify-center gap-2" style={{ marginTop: 16, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 8 }}>
+            <button type="button" onClick={() => window.location.reload()} className="rounded-xl bg-emerald-700 px-4 py-2 text-sm font-black text-white hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500" style={{ borderRadius: 12, background: '#047857', color: '#ffffff', padding: '8px 16px', fontSize: 14, fontWeight: 700, border: 'none', cursor: 'pointer' }}>
               Retry
             </button>
-            <button type="button" onClick={() => void clearAppCacheAndReload()} className="rounded-xl border border-emerald-200 bg-white px-4 py-2 text-sm font-black text-emerald-800 hover:bg-emerald-50 dark:border-emerald-800 dark:bg-slate-800 dark:text-emerald-300 dark:hover:bg-slate-700">
+            <button type="button" onClick={() => void clearAppCacheAndReload()} className="rounded-xl border border-emerald-200 bg-white px-4 py-2 text-sm font-black text-emerald-800 hover:bg-emerald-50 dark:border-emerald-800 dark:bg-slate-800 dark:text-emerald-300 dark:hover:bg-slate-700" style={{ borderRadius: 12, border: '1px solid #a7f3d0', background: '#ffffff', color: '#065f46', padding: '8px 16px', fontSize: 14, fontWeight: 700, cursor: 'pointer' }}>
               Clear cache and reload
             </button>
           </div>

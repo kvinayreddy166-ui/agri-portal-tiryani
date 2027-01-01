@@ -618,9 +618,38 @@ export function GlobalMobileDatePickerProvider() {
   }, []);
 
   // Set up global touch/click interceptor that accurately distinguishes between
-  // intentional taps vs. vertical page scrolling on mobile devices.
+  // intentional taps vs. vertical page scrolling on mobile devices, and opens
+  // the calendar when clicking the calendar icon on desktop.
   useEffect(() => {
-    if (!isMobileDevice()) return;
+    if (!isMobileDevice()) {
+      const onDesktopIconClick = (e: MouseEvent) => {
+        const target = e.target as HTMLElement | null;
+        const input = target?.closest('input[type="date"]') as HTMLInputElement | null;
+        if (!input || input.disabled || input.readOnly) return;
+
+        // Ignore clicks on DateInput's own Lucide calendar button (it handles itself)
+        if (input.classList.contains('date-input-calendar')) return;
+
+        const rect = input.getBoundingClientRect();
+        // Rightmost 40px houses the SVG calendar icon
+        if (e.clientX >= rect.right - 40) {
+          e.preventDefault();
+          e.stopPropagation();
+          input.blur();
+          setPickerState({
+            input,
+            value: input.value || '',
+            min: input.min || undefined,
+            max: input.max || undefined,
+          });
+        }
+      };
+
+      document.addEventListener('click', onDesktopIconClick, { capture: true, passive: false });
+      return () => {
+        document.removeEventListener('click', onDesktopIconClick, true);
+      };
+    }
 
     let touchStartX = 0;
     let touchStartY = 0;
