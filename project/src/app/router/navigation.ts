@@ -26,12 +26,9 @@ export function useAppScrollRestoration(location: Location, navigationType: Navi
     const scrollKey = location.key || getRouteUrl(location);
     const positions = readScrollPositions();
     const restoreY = navigationType === 'POP' ? positions[scrollKey] || 0 : 0;
-    const restoreTimer = window.setTimeout(() => {
-      window.scrollTo({ top: restoreY, left: 0 });
-    }, 0);
+    window.scrollTo({ top: restoreY, left: 0 });
 
     return () => {
-      window.clearTimeout(restoreTimer);
       writeScrollPosition(scrollKey, window.scrollY);
     };
   }, [location, navigationType]);

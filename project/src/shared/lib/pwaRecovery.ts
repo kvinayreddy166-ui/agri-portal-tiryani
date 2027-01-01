@@ -18,6 +18,8 @@ const CHUNK_ERROR_PATTERNS = [
   /Unexpected token '<'/i,
   /Cannot read properties of undefined \(reading 'default'\)/i,
   /Element type is invalid.*but got: undefined/i,
+  /Minified React error #306.*args\[\]=undefined/i,
+  /invariant=306&args\[\]=undefined/i,
   /Missing build asset/i,
   /Stale build asset/i,
 ];

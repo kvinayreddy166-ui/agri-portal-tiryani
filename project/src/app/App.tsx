@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, lazy, startTransition, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useAuth, AuthProvider } from '../shared/context/AuthContext';
 import { LanguageProvider } from '../shared/context/LanguageContext';
 import { ThemeProvider, useTheme } from '../shared/context/ThemeContext';
@@ -189,7 +189,9 @@ function AppContent() {
     (page: string, options: { replace?: boolean } = {}) => {
       if (!validPages.has(page)) return;
       if (page !== pageRef.current && !confirmDiscardIfDirty()) return;
-      setCurrentPage(page);
+      startTransition(() => {
+        setCurrentPage(page);
+      });
       navigate(pageToPath(page), {
         replace: options.replace,
         state: { tiryaniPage: page, from: pageRef.current },
@@ -209,7 +211,9 @@ function AppContent() {
     if (currentPage === 'tour-diary-new' || currentPage === 'tour-diary-resume') {
       // Use replace with state via React Router so history.state.idx stays intact
       navigate(pageToPath('tour-diary'), { replace: true, state: { tiryaniPage: 'tour-diary' } });
-      setCurrentPage('tour-diary');
+      startTransition(() => {
+        setCurrentPage('tour-diary');
+      });
       return;
     }
     // Acts & Orders keeps FCO card/section/form drill-downs inside the page —
@@ -231,7 +235,9 @@ function AppContent() {
 
   useEffect(() => {
     const nextPage = getPageFromLocation();
-    setCurrentPage(nextPage);
+    startTransition(() => {
+      setCurrentPage(nextPage);
+    });
   }, [getPageFromLocation]);
 
   useEffect(() => {
@@ -393,7 +399,7 @@ function AppContent() {
   );
 
   return (
-    <SafeSuspense fallback={<PageLoader hideLogo={hideCalculatorLogo} />}>
+    <SafeSuspense resetKey={currentPage} fallback={<PageLoader hideLogo={hideCalculatorLogo} />}>
       {FULL_SCREEN_PAGE_KEYS.has(currentPage) ? (
         pageSwitch
       ) : (

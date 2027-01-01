@@ -82,16 +82,26 @@ export function GlobalAppLoader({ hideLogo = false }: { hideLogo?: boolean }) {
 }
 
 export function PageLoader({ hideLogo = false }: { hideLogo?: boolean }) {
+  const [visible, setVisible] = useState(false);
+
+  // Avoid flashing a full loader on fast or cached route transitions (<150ms)
+  useEffect(() => {
+    const timer = window.setTimeout(() => setVisible(true), 150);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  if (!visible) {
+    return <div className="min-h-[60vh] w-full" aria-hidden="true" />;
+  }
+
   return (
-    <div className="flex min-h-screen w-full flex-col items-center justify-center gap-5 bg-[#f2f7f3] p-8 text-center dark:bg-slate-950">
+    <div className="flex min-h-[60vh] w-full flex-col items-center justify-center gap-4 p-8 text-center">
       {!hideLogo ? (
-        <LoaderHalo>
-          <PortalLogo size="lg" />
-        </LoaderHalo>
+        <PortalLogo size="md" />
       ) : (
         <Spinner size="lg" className="text-emerald-700 dark:text-emerald-400" label="Loading page" />
       )}
-      <div className="flex flex-col items-center gap-2.5">
+      <div className="flex flex-col items-center gap-2">
         <ShimmerProgressBar />
         <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
           Loading
@@ -164,6 +174,7 @@ export function LandingPageSkeleton() {
 type LazyLoadBoundaryProps = {
   children: React.ReactNode;
   fallback?: React.ReactNode;
+  resetKey?: string;
 };
 
 type LazyLoadBoundaryState = {
@@ -192,6 +203,12 @@ class LazyLoadBoundary extends Component<LazyLoadBoundaryProps, LazyLoadBoundary
       return { error, recovering: !alreadyTried, showUpdateScreen: alreadyTried };
     }
     return { error, recovering: false, showUpdateScreen: false };
+  }
+
+  componentDidUpdate(prevProps: LazyLoadBoundaryProps) {
+    if (this.state.error && prevProps.resetKey !== this.props.resetKey) {
+      this.setState({ error: null, recovering: false, showUpdateScreen: false });
+    }
   }
 
   componentDidCatch(error: Error) {
@@ -327,9 +344,9 @@ class LazyLoadBoundary extends Component<LazyLoadBoundaryProps, LazyLoadBoundary
   }
 }
 
-export function SafeSuspense({ children, fallback }: LazyLoadBoundaryProps) {
+export function SafeSuspense({ children, fallback, resetKey }: LazyLoadBoundaryProps) {
   return (
-    <LazyLoadBoundary fallback={fallback}>
+    <LazyLoadBoundary fallback={fallback} resetKey={resetKey}>
       <Suspense fallback={fallback || <PageLoader />}>{children}</Suspense>
     </LazyLoadBoundary>
   );
