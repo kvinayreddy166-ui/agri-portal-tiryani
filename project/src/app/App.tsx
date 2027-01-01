@@ -331,10 +331,14 @@ function AppContent() {
     return <GlobalAppLoader hideLogo={hideCalculatorLogo} />;
   }
 
-  // Wait for auth check on officer-toolkit routes so signed-in officers don't
-  // flash the login screen before auth resolves.
+  // Wait for auth check on officer-toolkit routes or auth callback URLs so
+  // signed-in users don't flash the landing/login screen before auth resolves.
   const officerPathNeedsAuth = location.pathname === '/officer-toolkit' || location.pathname.startsWith('/officer-toolkit/') || location.pathname === '/enforcement-tracker';
-  if (!user && loading && officerPathNeedsAuth) {
+  const hasAuthCallbackParams =
+    location.hash.includes('access_token=') ||
+    location.hash.includes('refresh_token=') ||
+    new URLSearchParams(location.search).has('code');
+  if (!user && loading && (officerPathNeedsAuth || hasAuthCallbackParams)) {
     return <GlobalAppLoader hideLogo={hideCalculatorLogo} />;
   }
 
@@ -373,6 +377,15 @@ function AppContent() {
         <Login />
       </SafeSuspense>
     );
+  }
+
+  if (
+    location.pathname === '/' ||
+    location.pathname === '/home' ||
+    location.pathname === '/landing' ||
+    location.pathname === '/login'
+  ) {
+    return <Navigate to={isDealerUser ? '/dealer-portal' : '/dashboard'} replace />;
   }
 
   const pageSwitch = (

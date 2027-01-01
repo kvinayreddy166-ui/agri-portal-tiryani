@@ -112,11 +112,7 @@ export function PageSwitch({ currentPage, isAdminUser, isTestUser, isOfficerUser
   switch (currentPage) {
     case 'landing':
     case 'home':
-      return (
-        <SafeSuspense fallback={<PageLoader />}>
-          <LandingPage />
-        </SafeSuspense>
-      );
+      return <Dashboard />;
     case 'register':
     case 'officer-register':
       return (
